@@ -2,7 +2,8 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { submitLead } from "@/lib/lead";
+import { LEAD_LIMITS, submitLead } from "@/lib/lead";
+import { TURNSTILE_ERROR, useTurnstile } from "@/lib/turnstile";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/sign-in")({
@@ -25,6 +26,7 @@ function SignIn() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const turnstile = useTurnstile();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,15 +34,26 @@ function SignIn() {
     setSending(true);
 
     const data = new FormData(e.currentTarget);
+    const turnstileToken = await turnstile.getToken();
+    if (turnstileToken === null) {
+      setSending(false);
+      setError(TURNSTILE_ERROR);
+      turnstile.reset();
+      return;
+    }
     const result = await submitLead({
       source: "sign-in",
       email: String(data.get("email") || ""),
       nash_hp: String(data.get("nash_hp") || ""),
+      turnstileToken,
     });
 
     setSending(false);
     if (result.ok) setSubmitted(true);
-    else setError(result.error);
+    else {
+      setError(result.error);
+      turnstile.reset();
+    }
   }
 
   return (
@@ -65,6 +78,7 @@ function SignIn() {
                   name="email"
                   type="email"
                   placeholder="you@company.com"
+                  maxLength={LEAD_LIMITS.email}
                   required
                 />
                 {/* Honeypot — hidden from users, filled by bots. */}
@@ -76,6 +90,8 @@ function SignIn() {
                   aria-hidden
                   className="hidden"
                 />
+                {/* Cloudflare Turnstile — empty unless VITE_TURNSTILE_SITE_KEY is set. */}
+                <div ref={turnstile.containerRef} />
                 {error && (
                   <p className="text-sm text-destructive" role="alert">
                     {error}

@@ -19,7 +19,9 @@ export const Route = createFileRoute("/privacy")({
 
 // What this page states about the website is accurate as built: the only data
 // the marketing site collects is what a visitor types into a lead form (posted
-// to /api/lead and emailed on) plus GA4 analytics when VITE_GA4_ID is set.
+// to /api/lead and emailed on, with the sender's IP address and user agent),
+// the Turnstile bot check on those forms when VITE_TURNSTILE_SITE_KEY is set,
+// plus GA4 analytics when VITE_GA4_ID is set.
 // Everything concerning the NashOS *product* — retention, sub-processors,
 // transfers, DPAs — needs counsel and is marked below.
 function PrivacyPage() {
@@ -50,6 +52,11 @@ function PrivacyPage() {
           <code className="text-foreground">/sign-in</code> — we receive the fields you complete
           (such as your name, work email, company and what you'd like modelled). Those
           submissions are delivered to us by email so we can reply.
+        </p>
+        <p>
+          To keep automated submissions out, we also record the IP address and browser user
+          agent each submission came from, and the forms may run Cloudflare Turnstile, a bot
+          check that sends your IP address and browser details to Cloudflare.
         </p>
         <p>
           If website analytics are enabled, we use Google Analytics 4 to understand which pages
