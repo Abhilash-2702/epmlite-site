@@ -28,6 +28,9 @@ nothing to the running site.
 | `RESEND_API_KEY` | Sending lead emails | ✅ set (Sensitive) |
 | `LEAD_FROM_EMAIL` | `From:` on lead emails | ✅ `NashOS <sales@nashos.ai>` (was `hello@` — a mailbox that never existed; changed 6 Aug 2026) |
 | `LEAD_TO_EMAIL` | Where leads land | ✅ `admin@nashos.ai` |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public, build-time) | ❌ **Not set — bot check off.** See [Abuse controls](#abuse-controls-added-december-2026) |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret, read by `api/lead.ts` | ❌ **Not set.** Mark Sensitive |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Shared store for the lead form's rate limit and duplicate check (`KV_REST_API_URL` / `KV_REST_API_TOKEN` are read too) | ❌ **Not set — both run on per-instance memory.** |
 | `VITE_GSC_TOKEN` | Search Console meta tag | **Unused.** Verification happened via the GA4 tag instead. Kept in code as a fallback. |
 
 > **The `From:` address must be a real mailbox.** Resend only verifies the
@@ -103,9 +106,62 @@ Failure modes are deliberately visible:
 | `RESEND_API_KEY` / `LEAD_FROM_EMAIL` unset | `503` | "Please email admin@nashos.ai" |
 | Resend rejects the send | `502` | same |
 | Delivered | `200` | confirmation panel |
+| Form name not `try` / `sign-in`, invalid email, non-text or over-length field | `400` | the specific reason |
+| Turnstile token missing or rejected (only once `TURNSTILE_SECRET_KEY` is set) | `403` | "Reload the page and try again, or email admin@nashos.ai" |
+| Turnstile unreachable or its secret is wrong | `503` | "Please email admin@nashos.ai" |
+| Same submission still being sent | `409` | "That is already being sent" |
+| Too many submissions from one IP address | `429` | "Please try again later, or email admin@nashos.ai" |
+| Identical submission already delivered in the last 24 hours | `200` + `duplicate: true` | confirmation panel, no second email |
+| Honeypot field filled | `200` | confirmation panel, nothing sent |
 
 The exact Resend rejection is written to `console.error`, so Vercel's runtime logs give the real
 reason rather than a generic failure.
+
+### Abuse controls (added December 2026)
+
+Added after scripted test submissions reached the inbox on 13 and 16 December 2026. All of it lives
+in `api/lead.ts`; `npm test` exercises each control without touching the network.
+
+- **Rate limit.** Per IP address: 5 submissions in 10 minutes and 20 in 24 hours (`RATE_LIMITS`).
+  Invalid submissions count too.
+- **Duplicates.** A submission identical to one delivered in the last 24 hours is acknowledged but
+  not emailed again.
+- **Form names.** Only `try` and `sign-in` are accepted. The email subject is now
+  `NashOS lead — <form label> [<reference>]`, built entirely on the server. The company name no
+  longer appears in the subject; it is still in the body.
+- **Validation.** Strict email syntax; caps of 100 (name), 254 (email), 120 (company),
+  40 (entities) and 2,000 (message) characters. The inputs carry the same `maxLength`.
+- **Tracing.** Every log line and every alert email carries a reference, the sender's IP address
+  and user agent. Search Vercel → Logs for `[lead]` or for the reference in an email's subject.
+- **Turnstile.** Off until its two keys are set (below).
+
+#### ⚠️ Two things to set up before these are at full strength
+
+**1. Cloudflare Turnstile (the bot check is OFF until this is done).**
+
+1. Cloudflare dashboard → **Turnstile** → **Add widget**. A free Cloudflare account is enough; the
+   domain does not need to use Cloudflare DNS.
+2. Hostnames: `nashos.ai` (add `www.nashos.ai` and any preview hostname you want to test on).
+   Widget mode: **Managed** (or Invisible).
+3. In Vercel, add `VITE_TURNSTILE_SITE_KEY` (the site key) and `TURNSTILE_SECRET_KEY` (the secret
+   key, Sensitive), **both in the same change**, then redeploy.
+
+Set both or neither. The secret alone rejects every submission (the page sends no token); the site
+key alone shows the widget but nothing checks it. To rehearse on a preview deployment first, use
+Cloudflare's test keys: site key `1x00000000000000000000AA` with secret
+`1x0000000000000000000000000000000AA` always passes; secret `2x0000000000000000000000000000000AA`
+always fails.
+
+Turnstile sends the visitor's IP address and browser signals to Cloudflare. `/privacy` says so.
+
+**2. A shared store for the rate limit and duplicate check.**
+
+Without one, both counters live in the memory of a single function instance. Vercel starts and
+discards instances freely, so a patient script can get past them. To make them hold: Vercel →
+Storage (Marketplace) → **Upstash for Redis** → connect to this project (the free tier is ample).
+That sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`, which the endpoint reads; redeploy afterwards.
+If Redis is ever unreachable the endpoint logs it and falls back to memory rather than refusing
+leads.
 
 ### Current state — verified ✅
 
@@ -167,6 +223,10 @@ curl -s -X POST https://nashos.ai/api/lead -H "Content-Type: application/json" \
 
 `{"ok":true}` means an email was genuinely sent. Anything else is a real failure — read the reason
 in Vercel → Logs.
+
+Once Turnstile is switched on this `curl` returns `403`, which is the point: it carries no token.
+Verify delivery through the form on `/try` instead. Repeating the same `curl` inside 24 hours
+returns `{"ok":true,"duplicate":true}` and sends nothing, so change the message to send again.
 
 Structured data:
 - <https://search.google.com/test/rich-results> — FAQPage and BreadcrumbList
