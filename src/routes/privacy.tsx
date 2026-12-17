@@ -54,9 +54,9 @@ function PrivacyPage() {
           submissions are delivered to us by email so we can reply.
         </p>
         <p>
-          To keep automated submissions out, we also record the IP address and browser user
-          agent each submission came from, and the forms may run Cloudflare Turnstile, a bot
-          check that sends your IP address and browser details to Cloudflare.
+          To keep automated submissions out, we also record the IP address and browser user agent
+          each submission came from, and the forms may run Cloudflare Turnstile, a bot check that
+          sends your IP address and browser details to Cloudflare.
         </p>
         <p>
           If website analytics are enabled, we use Google Analytics 4 to understand which pages
