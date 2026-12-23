@@ -214,7 +214,10 @@ export function CtaStrip({
     <div className="pg-strip">
       <div>
         <h2>
-          {title} {highlight ? <span className="hp-em">{highlight}</span> : null}
+          {/* One string with the space inside: as a text of its own, Chrome leaves the
+              space out of the name it gives to screen readers. */}
+          {typeof title === "string" && highlight ? `${title} ` : title}
+          {highlight ? <span className="hp-em">{highlight}</span> : null}
         </h2>
         {lede ? <p>{lede}</p> : null}
       </div>
