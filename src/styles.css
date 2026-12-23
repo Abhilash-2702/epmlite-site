@@ -1,6 +1,12 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* No page imports src/components/ui (46 generated components). Tailwind reads every file under src, so without these
+   lines their class names, and the example names in the README files, end up in the stylesheet every visitor loads.
+   When a page starts to use one of them, narrow the first line to the files that are still unused. */
+@source not "../src/components/ui";
+@source not "../src/**/*.md";
 @import "tw-animate-css";
+@import "./styles/fonts.css";
 /* Homepage redesign (2026-11): the approved mock-up's stylesheet (every class
    .hp-*, scoped to .hp-home, .hp-site-header and .hp-site-footer). It styles
    the homepage and the header and footer of every page. See

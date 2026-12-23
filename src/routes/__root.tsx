@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
@@ -11,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import inter600 from "../assets/fonts/inter-600.woff2?url";
+import roboto400 from "../assets/fonts/roboto-400.woff2?url";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { LinkRows } from "@/components/page/links";
@@ -159,7 +160,7 @@ const SOFTWARE_JSON_LD = {
 const GA4_ID = import.meta.env.VITE_GA4_ID as string | undefined;
 const GSC_TOKEN = import.meta.env.VITE_GSC_TOKEN as string | undefined;
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -195,23 +196,32 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap",
-      },
+      // The two fonts of every first screen, fetched along with the stylesheet instead of after it.
+      ...[inter600, roboto400].map((href) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href,
+        crossOrigin: "anonymous" as const,
+      })),
       { rel: "stylesheet", href: appCss },
     ],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify(ORG_JSON_LD) },
-      { type: "application/ld+json", children: JSON.stringify(WEBSITE_JSON_LD) },
-      { type: "application/ld+json", children: JSON.stringify(SOFTWARE_JSON_LD) },
+      // Structured data is for search engines, who read it in the HTML the server sends. The
+      // browser keeps what was sent, so its copy of the script does not carry it a second time.
+      ...(import.meta.env.SSR
+        ? [ORG_JSON_LD, WEBSITE_JSON_LD, SOFTWARE_JSON_LD].map((data) => ({
+            type: "application/ld+json",
+            children: JSON.stringify(data),
+          }))
+        : []),
       ...(GA4_ID
         ? [
-            { src: `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`, async: true },
             {
-              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');`,
+              // Google's file is 181 KB, more than everything of our own together, so it waits
+              // until the page has loaded. What is measured before that is kept in dataLayer and
+              // sent, with its own time, when the file is there.
+              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA4_ID}';document.head.appendChild(s)},1000)});`,
             },
           ]
         : []),
@@ -252,7 +262,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const router = useRouter();
 
   // After a change of page the focus is on the new headline (or on the section the
@@ -272,9 +281,5 @@ function RootComponent() {
     [router],
   );
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <Outlet />
-    </QueryClientProvider>
-  );
+  return <Outlet />;
 }

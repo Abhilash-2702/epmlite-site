@@ -1,0 +1,55 @@
+/* The site's three fonts, served from the site itself: Inter (headings), Roboto (text), JetBrains Mono (figures and small
+   labels). They are the application's own files (@fontsource 5.3.0; licence OFL-1.1, beside the files), cut to the
+   characters the site prints by scripts/subset-fonts.py. A character outside that list is drawn in the next font of
+   the family's list.
+
+   Faces in use: Inter 600 700, Roboto 400 500 700 (600 is drawn with 700), JetBrains Mono 400 500 600. Inter 600 and
+   Roboto 400 are preloaded in __root.tsx, because every page's first screen uses them. */
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-600.woff2") format("woff2");
+}
