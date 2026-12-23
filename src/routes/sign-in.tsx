@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
+import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
 import { GateFigure } from "@/components/page/figures/gate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
@@ -82,7 +82,11 @@ function SignIn() {
                   aria-hidden
                   className="hidden"
                 />
-                {error && <FormError>{error}</FormError>}
+                {error && (
+                  <p className="pg-form-error" role="alert">
+                    <Message text={error} />
+                  </p>
+                )}
                 <SendButton sending={sending}>Request access</SendButton>
                 <p className="pg-form-note">
                   New to Nash? <Link to="/try">Try with your data</Link>

@@ -41,7 +41,9 @@ export function Outro({
     <div className="pg-outro">
       <div>
         <h2>
-          {title} {highlight ? <span className="hp-em">{highlight}</span> : null}
+          {/* The space inside the string: see CtaStrip. */}
+          {typeof title === "string" && highlight ? `${title} ` : title}
+          {highlight ? <span className="hp-em">{highlight}</span> : null}
         </h2>
         {lede ? <p>{lede}</p> : null}
         <div className="hp-hero-cta">

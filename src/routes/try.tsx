@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
+import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -105,7 +105,11 @@ function Try() {
               aria-hidden
               className="hidden"
             />
-            {error && <FormError>{error}</FormError>}
+            {error && (
+              <p className="pg-form-error" role="alert">
+                <Message text={error} />
+              </p>
+            )}
             <div className="pg-form-foot">
               <SendButton sending={sending}>
                 Request pilot <span aria-hidden="true">→</span>

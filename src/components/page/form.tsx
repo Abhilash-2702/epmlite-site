@@ -126,15 +126,15 @@ export function SendButton({ sending, children }: { sending: boolean; children: 
   );
 }
 
-/** What went wrong, read out at once. An address in the message is a link. */
-export function FormError({ children }: { children: string }) {
-  const [before, address, after] = children.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
+/** A message from the server. An address in it is a link: on a phone nobody copies it. */
+export function Message({ text }: { text: string }) {
+  const [before, address, after] = text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
   return (
-    <p className="pg-form-error" role="alert">
+    <>
       {before}
       {address ? <a href={`mailto:${address}`}>{address}</a> : null}
       {after}
-    </p>
+    </>
   );
 }
 

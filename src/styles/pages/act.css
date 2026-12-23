@@ -179,6 +179,7 @@
 /* ---------- /calculator: four lines, one number ---------- */
 .pg-roi {
   --row: 84px;
+  --pg-left: var(--pg-gutter);
   position: relative;
   margin-top: clamp(10px, 2.2vw, 30px);
 }
@@ -340,8 +341,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-inline: calc(-1 * var(--pg-gutter));
-  padding: 12px var(--pg-gutter) calc(12px + env(safe-area-inset-bottom, 0px));
+  margin: 0 calc(-1 * var(--pg-gutter)) 0 calc(-1 * var(--pg-left));
+  padding: 12px var(--pg-gutter) calc(12px + env(safe-area-inset-bottom, 0px)) var(--pg-left);
   border-top: 1.5px solid var(--hp-accent);
   background: #132846;
 }
@@ -445,6 +446,11 @@
 @media (max-width: 600px) {
   .pg-roi {
     --row: 78px;
+  }
+}
+@media (min-width: 768px) {
+  .pg-roi {
+    --pg-left: calc(var(--pg-gutter) - var(--pg-out));
   }
 }
 /* The number keeps the foot of the window: a slider reached with the keyboard stops above it. */
@@ -653,15 +659,6 @@
 }
 
 /* ---------- /contact ---------- */
-.pg-hero-lede a {
-  color: var(--hp-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.pg-hero-lede a:hover {
-  text-decoration-thickness: 2px;
-}
 .pg-fl-middle {
   text-align: center;
 }
@@ -870,9 +867,8 @@
 /* A form on the page's line. Every field is a node; a filled field lights its node; once
    everything that is asked for is there, the line runs on into the page. */
 .pg-lined {
-  --out: 22px;
+  --out: calc(var(--pg-gutter) / 2);
   position: relative;
-  margin-left: var(--out);
 }
 .pg-lined::before {
   content: "";
@@ -931,10 +927,17 @@
 .pg-lined .pg-form:has(.pg-form-error) .pg-form-foot::before {
   --node: var(--hp-alarm-dark, #ec6552);
 }
+@media (max-width: 759px) {
+  .pg-hero:has(.pg-lined) .pg-hero-line {
+    width: 0;
+    height: var(--pg-exit);
+    border-top: 0;
+    border-radius: 0;
+  }
+}
 @media (min-width: 760px) {
   .pg-lined {
     --out: 26px;
-    margin-left: 0;
   }
   /* Down along the fields, round the corner, and out to the left: into the spine. */
   .pg-lined::before {
