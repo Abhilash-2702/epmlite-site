@@ -30,7 +30,7 @@ export const Route = createFileRoute("/demo")({
 
 const HIGHLIGHTS: DrawnRow[] = [
   {
-    title: "Executive dashboard on $50M ARR sample",
+    title: "Executive dashboard on sample data",
     body: "Revenue, Gross Profit, EBITDA, Net Income with variance vs budget. Status badge on top. Drill into any KPI.",
     figure: <KpiFigure names={["Revenue", "Gross Profit", "EBITDA", "Net Income"]} />,
   },
@@ -40,7 +40,7 @@ const HIGHLIGHTS: DrawnRow[] = [
     figure: <ToolsFigure tools={45} />,
   },
   {
-    title: "What-if",
+    title: "What-if scenarios",
     body: "Change revenue or hiring, see EBITDA + runway recompute in <1\u00a0second.",
     figure: <KnobFigure sliders={["revenue", "hiring"]} results={["EBITDA", "runway"]} />,
   },
@@ -59,7 +59,7 @@ function DemoPage() {
         eyebrow="Live demo · sample data"
         title="See the product"
         highlight="live."
-        lede="A working slice of NashOS running on sample data from a $50M ARR SaaS. We go through the dashboard, ask the agent a question, and run a what-if. When you're ready, we do the same on your data."
+        lede="A working slice of NashOS running on sample data. We go through the dashboard, ask the agent a question, and run a what-if. When you're ready, we do the same on your data."
         primaryCta={{ label: "Book a walkthrough", to: "/try" }}
         figure={
           <WhatIfFigure

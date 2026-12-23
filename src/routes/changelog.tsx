@@ -83,7 +83,7 @@ const ENTRIES: Entry[] = [
     items: [
       {
         tag: "feature",
-        text: "A close load that moves a figure by more than the limits you set waits until an administrator approves it.",
+        text: "A close load that moves figures beyond set limits waits until an administrator approves it.",
       },
       {
         tag: "feature",
