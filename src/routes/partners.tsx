@@ -60,9 +60,6 @@ function PartnersPage() {
       <Band tone="light">
         <Head title="Three tracks" />
         <Tracks items={tracks} />
-      </Band>
-
-      <Band tone="navy">
         <CtaStrip
           title="Become a"
           highlight="partner."
