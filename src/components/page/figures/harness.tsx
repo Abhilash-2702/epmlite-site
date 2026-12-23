@@ -66,7 +66,6 @@ export function HarnessFigure({
         <Beat
           key={k}
           d={k ? climb(PILOT, FIRST, H, row(k), OPERATE) : `M ${PILOT} ${H} H ${OPERATE}`}
-
           at={[1.7, 2.7]}
         />
       ))}
@@ -78,7 +77,6 @@ export function HarnessFigure({
               ? `M ${OPERATE} ${row(a)} H ${ENTERPRISE}`
               : climb(OPERATE, SECOND, row(a), row(b), ENTERPRISE)
           }
-
           at={[2.9, 4.2]}
         />
       ))}

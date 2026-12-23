@@ -272,10 +272,14 @@ function RootComponent() {
   // After a change of page the focus is on the new headline (or on the section the
   // link names): a screen reader reads it out, and the Tab key goes on from there
   // instead of from the top. The link that had the focus is gone.
+  // A link to the page you are on goes to its top, as it does on any site. Left alone, the
+  // router puts back the position it has just noted, and the link seems to be dead.
   useEffect(
     () =>
-      router.subscribe("onRendered", ({ fromLocation, pathChanged, toLocation }) => {
-        if (!fromLocation || !pathChanged) return;
+      router.subscribe("onRendered", ({ fromLocation, hrefChanged, pathChanged, toLocation }) => {
+        const again = !hrefChanged && !toLocation.hash;
+        if (!fromLocation || !(pathChanged || again)) return;
+        if (again) window.scrollTo(0, 0);
         const target = toLocation.hash
           ? document.getElementById(toLocation.hash)
           : document.querySelector<HTMLElement>("main h1");

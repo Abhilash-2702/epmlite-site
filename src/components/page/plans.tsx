@@ -20,7 +20,7 @@ export type Plan = {
 /**
  * Plans in one frame. The rows of the three columns share their lines (subgrid),
  * so names, prices and buttons stand level however long the texts are. Under
- * 900 px the plans stack in the same order.
+ * 760 px the plans stack in the same order.
  */
 export function Plans({ items }: { items: Plan[] }) {
   return (
