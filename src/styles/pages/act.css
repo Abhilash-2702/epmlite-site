@@ -784,10 +784,6 @@
 
 /* ---------- /try and /sign-in ---------- */
 /* The edge of a field has to be seen: 3:1 against the panel. */
-.pg-field input,
-.pg-field textarea {
-  border-color: var(--hp-muted);
-}
 .pg-field input:hover,
 .pg-field textarea:hover {
   border-color: var(--hp-fg-2);

@@ -28,6 +28,7 @@ function Try() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     setError(null);
     setSending(true);
 

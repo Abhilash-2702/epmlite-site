@@ -325,14 +325,20 @@ function LoopConsole() {
             ))}
           </div>
         </div>
-        <div className="hp-console-rail hp-step-in" key={view.gen}>
-          <div className="hp-rail-tag">
+        {/* The texts enter anew with every step. The buttons under them stay the same
+            elements, so "Next step" keeps the keyboard's focus. */}
+        <div className="hp-console-rail">
+          <div className="hp-rail-tag hp-step-in" key={`tag-${view.gen}`}>
             <span>{`${s.n} / ${s.label.toUpperCase()}`}</span>
             <i />
           </div>
-          <h3>{s.title}</h3>
-          <p>{s.desc}</p>
-          <ul className="hp-bullets">
+          <h3 className="hp-step-in" key={`title-${view.gen}`}>
+            {s.title}
+          </h3>
+          <p className="hp-step-in" key={`desc-${view.gen}`}>
+            {s.desc}
+          </p>
+          <ul className="hp-bullets hp-step-in" role="list" key={`points-${view.gen}`}>
             {s.bullets.map((b, i) => (
               <li
                 key={b}

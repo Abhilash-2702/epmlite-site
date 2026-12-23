@@ -12,7 +12,7 @@ import { CollapseStep, CompressionStep, ImpactStep } from "./system-steps";
 // - auto-advance: the connector under the open step fills over AUTO_MS, then
 //   the next step opens (step 3 has no connector and simply waits AUTO_MS);
 // - clicking a step opens it and restarts the timer;
-// - on hover-capable devices, the pointer over the band pauses the timer and
+// - the pointer over the band, or keyboard focus on a step, holds the timer;
 //   leaving restarts it from zero;
 // - an IntersectionObserver (threshold 0.12) on the stepper and canvas: coming
 //   into view rebuilds the open step and starts the timer; leaving stops it;
@@ -79,19 +79,23 @@ export function SystemBand() {
     sys.startAuto = startSysAuto;
     const stopListening = onStillChange(startSysAuto);
 
-    const onEnter = () => {
-      sys.paused = true;
-      cancelAnimationFrame(sys.raf);
-    };
-    const onLeave = () => {
-      sys.paused = false;
-      startSysAuto();
-    };
+    // In use: the pointer rests on the band, or keyboard focus is inside it.
     const hover = window.matchMedia("(hover: hover)").matches;
-    if (hover) {
-      bandEl.addEventListener("mouseenter", onEnter);
-      bandEl.addEventListener("mouseleave", onLeave);
-    }
+    const sync = () => {
+      const held =
+        (hover && bandEl.matches(":hover")) ||
+        (bandEl.contains(document.activeElement) &&
+          !!document.activeElement?.matches("button:focus-visible"));
+      if (held === sys.paused) return;
+      sys.paused = held;
+      if (held) cancelAnimationFrame(sys.raf);
+      else startSysAuto();
+    };
+    const onFocus = () => window.setTimeout(sync, 0);
+    bandEl.addEventListener("mouseenter", sync);
+    bandEl.addEventListener("mouseleave", sync);
+    bandEl.addEventListener("focusin", onFocus);
+    bandEl.addEventListener("focusout", onFocus);
 
     let io: IntersectionObserver | undefined;
     let stepsIo: IntersectionObserver | undefined;
@@ -133,10 +137,10 @@ export function SystemBand() {
       stopListening();
       io?.disconnect();
       stepsIo?.disconnect();
-      if (hover) {
-        bandEl.removeEventListener("mouseenter", onEnter);
-        bandEl.removeEventListener("mouseleave", onLeave);
-      }
+      bandEl.removeEventListener("mouseenter", sync);
+      bandEl.removeEventListener("mouseleave", sync);
+      bandEl.removeEventListener("focusin", onFocus);
+      bandEl.removeEventListener("focusout", onFocus);
       cancelAnimationFrame(sys.raf);
       sys.startAuto = () => {};
       sys.visible = false;
@@ -173,7 +177,7 @@ export function SystemBand() {
         lede="Most EPM tools sell you modules. NashOS gives you one system that operates as one."
       />
       <div className="hp-sys" ref={sysRef}>
-        <ul className="hp-stepper" ref={stepsRef}>
+        <ul className="hp-stepper" role="list" ref={stepsRef}>
           {SSTEPS.map((st, i) => {
             const active = i === view.step;
             const done = i < view.step;

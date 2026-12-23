@@ -318,18 +318,23 @@ export function CommitPane({
           </div>
         ))}
         {ready && !committed ? <span className="hp-caret" /> : null}
-        {committed ? (
-          <div className="hp-row-in hp-gold" style={{ marginTop: 4 }}>
-            ✓ committed · scenario saved beside base
-          </div>
-        ) : null}
+        {/* Always there, so that a screen reader hears the line when it arrives. */}
+        <div role="status">
+          {committed ? (
+            <div className="hp-row-in hp-gold" style={{ marginTop: 4 }}>
+              ✓ committed · scenario saved beside base
+            </div>
+          ) : null}
+        </div>
       </div>
       <div className="hp-pane-actions">
         <button
           className="hp-btn hp-btn-primary"
           type="button"
-          disabled={!ready || committed}
+          // Not `disabled`: that would throw the keyboard off the button it just pressed.
+          aria-disabled={!ready || committed}
           onClick={() => {
+            if (!ready || committed) return;
             setCommitted(true);
             onCommit();
           }}

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -252,6 +253,24 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  // After a change of page the focus is on the new headline (or on the section the
+  // link names): a screen reader reads it out, and the Tab key goes on from there
+  // instead of from the top. The link that had the focus is gone.
+  useEffect(
+    () =>
+      router.subscribe("onRendered", ({ fromLocation, pathChanged, toLocation }) => {
+        if (!fromLocation || !pathChanged) return;
+        const target = toLocation.hash
+          ? document.getElementById(toLocation.hash)
+          : document.querySelector<HTMLElement>("main h1");
+        if (!target) return;
+        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }),
+    [router],
+  );
 
   return (
     <QueryClientProvider client={queryClient}>

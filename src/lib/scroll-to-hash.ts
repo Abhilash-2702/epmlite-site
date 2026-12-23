@@ -12,6 +12,9 @@ export function scrollToHash(hash: string): boolean {
   const el = document.getElementById(hash);
   if (!el) return false;
   el.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" });
+  // The keyboard goes along: the next Tab is the first control of that section.
+  if (!el.hasAttribute("tabindex")) el.tabIndex = -1;
+  el.focus({ preventScroll: true });
   // Keep the router's history state; only the hash changes.
   history.replaceState(history.state, "", `#${hash}`);
   return true;

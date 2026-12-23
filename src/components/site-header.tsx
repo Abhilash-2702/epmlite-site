@@ -71,8 +71,16 @@ export function SiteHeader() {
   // tap anywhere outside the header.
   const headerRef = useRef<HTMLElement>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
+    // While the menu is open the page behind it is out of reach, for the Tab key
+    // and for screen readers too, and the keyboard starts at the first link.
+    const behind = [...document.querySelectorAll<HTMLElement>("main, footer, .pg-sticky")].filter(
+      (el) => !el.contains(headerRef.current),
+    );
+    behind.forEach((el) => (el.inert = true));
+    menuRef.current?.querySelector("a")?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
@@ -84,6 +92,7 @@ export function SiteHeader() {
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onDown);
     };
@@ -198,7 +207,7 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile menu */}
-      <div className="hp-mobile-menu" id="mobileMenu" hidden={!open}>
+      <div className="hp-mobile-menu" id="mobileMenu" ref={menuRef} hidden={!open}>
         <nav aria-label="Mobile">
           {hashLinks.map((l) => (
             <a

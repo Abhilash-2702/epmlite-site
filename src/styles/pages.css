@@ -34,8 +34,12 @@
     --pg-tick: 44px;
   }
 }
-.pg main:focus {
+.pg main:focus,
+[tabindex="-1"]:focus-visible {
   outline: none;
+}
+main {
+  overflow-wrap: break-word;
 }
 /* Blocks inside a band: one gap between blocks, a wider one before a new head.
    Zero specificity on purpose, so a block can set its own distance. */
@@ -85,7 +89,8 @@
 
 /* A hyphenated word in a headline stays on one line. */
 .pg-nb {
-  white-space: nowrap;
+  /* It moves to the next line as a whole, and breaks only if it is wider than that. */
+  display: inline-block;
 }
 
 /* ---------- hero ---------- */
@@ -127,15 +132,10 @@
 .pg-crumbs li {
   flex: none;
 }
-/* One line, always: a long page name is cut, the headline right below has it. */
+/* A long page name takes a second line on a narrow phone; both fit in the 44px. */
 .pg-crumbs li:last-child {
   flex: 0 1 auto;
   min-width: 0;
-}
-.pg-crumbs li:last-child span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .pg-crumbs a {
   display: inline-flex;
@@ -415,7 +415,8 @@
   transform: translateX(-100%);
 }
 .pg-fl-muted {
-  color: var(--hp-muted);
+  /* a little lighter than the muted text: the ground is brighter down here */
+  color: rgba(237, 234, 226, 0.66);
 }
 .pg-fl-accent {
   color: var(--hp-accent);
@@ -498,6 +499,9 @@
 }
 .hp-light .pg-d-strong {
   fill: var(--hp-accent);
+}
+.hp-light .pg-fl-muted {
+  color: var(--hp-muted);
 }
 
 /* ---------- section heads ---------- */
@@ -1714,13 +1718,18 @@
   font: 500 14.5px/1.35 var(--font-display);
   color: var(--hp-fg-2);
 }
+.pg-field small {
+  font: 400 12.5px/1 var(--font-sans);
+  color: var(--hp-muted);
+}
 .pg-field input,
 .pg-field textarea {
   display: block;
   width: 100%;
   min-height: 50px;
   padding: 12px 14px;
-  border: 1px solid var(--hp-line-2);
+  /* 3 to 1 against the white panel and against the field */
+  border: 1px solid rgba(11, 11, 13, 0.52);
   border-radius: 8px;
   background: var(--hp-bg);
   font: 400 16px/1.5 var(--font-sans);
@@ -1770,7 +1779,7 @@
   width: 100%;
   min-height: 50px;
 }
-.pg-form .hp-btn[disabled] {
+.pg-form .hp-btn[aria-disabled="true"] {
   opacity: 0.6;
   cursor: default;
 }
@@ -1814,6 +1823,10 @@
 .pg-sticky {
   display: none;
 }
+/* What gets the focus must not end up behind the button. */
+:root:has(.pg-sticky-on) {
+  scroll-padding-bottom: 104px;
+}
 @media (max-width: 639px) {
   .pg-sticky {
     position: fixed;
@@ -1845,7 +1858,7 @@
   left: 20px;
   top: 8px;
   z-index: 60;
-  padding: 12px 18px;
+  padding: 13px 18px;
   border-radius: 8px;
   background: #ffffff;
   font: 600 15px/1.2 var(--font-display);
