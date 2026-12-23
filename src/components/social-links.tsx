@@ -17,7 +17,7 @@ export function XMark({ className }: { className?: string }) {
  */
 export function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex items-center gap-3 ${className}`}>
+    <ul className={`flex items-center gap-3 ${className}`} role="list">
       {SOCIAL_PROFILES.map((p) => (
         <li key={p.url}>
           <a
