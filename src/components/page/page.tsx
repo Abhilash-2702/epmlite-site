@@ -133,6 +133,7 @@ export function PageHero({
                 screen readers, copied text. It has to be inside the string: a space of its own
                 between two elements is left out of the name that screen readers get. */}
             {noBreak(typeof title === "string" && highlight ? `${title} ` : title)}
+            {typeof title !== "string" && highlight ? " " : null}
             {highlight ? (
               <>
                 {typeof title === "string" &&

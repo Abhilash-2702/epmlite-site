@@ -2,14 +2,53 @@
 
     npm pack @fontsource/inter @fontsource/roboto @fontsource/jetbrains-mono   (or use a copy that is installed)
     python scripts/subset-fonts.py FOLDER_WITH_THE_THREE_PACKAGES src/assets/fonts --hinted
+    python scripts/subset-fonts.py --symbols FOLDER_WITH_THE_COMPLETE_FONTS src/assets/fonts
+
+The second line cuts the arrows, ticks and signs. The packages leave them out, so without these two files every device
+draws them in a font of its own (an iPhone shows U+2197 as an emoji). It needs the complete Inter-SemiBold.ttf and
+JetBrainsMono-Regular.ttf of the two projects' releases. Roboto has no arrows at all: it borrows Inter's (fonts.css).
 
 Needs fontTools with brotli (pip install fonttools brotli). The source files are only read. Run it again when a page
-prints a character that is not in CORE: such a character still shows, but in the next font of the family's list.
---hinted keeps Roboto's instructions for Windows screens, which Google's own service sends to Windows as well.
+prints a character that is not in CORE or SYMBOLS: such a character still shows, but in the next font of the family's
+list. --hinted keeps Roboto's instructions for Windows screens, which Google's own service sends to Windows as well.
 """
 import os
 import sys
 from fontTools import subset
+
+# Arrows, the ticks and crosses, the small and large triangles, and the signs of formulas.
+SYMBOLS = [*range(0x2190, 0x219A), 0x21BA, 0x21BB, 0x2713, 0x2717, 0x25B2, 0x25B4, 0x25B6, 0x25B8, 0x25BC, 0x25BE,
+           0x25CF, 0x25CB, 0x0394, 0x03A3, 0x03C3, 0x2211, 0x2248, 0x2260, 0x2264, 0x2265]
+
+
+def unicode_range(codes):
+    """As fonts.css wants it: U+2190-2199,U+21BA-21BB."""
+    parts = []
+    for c in sorted(codes):
+        if parts and parts[-1][1] == c - 1:
+            parts[-1][1] = c
+        else:
+            parts.append([c, c])
+    return ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in parts)
+
+
+if sys.argv[1] == "--symbols":
+    src_dir, out_dir = sys.argv[2], sys.argv[3]
+    for name, out in (("Inter-SemiBold.ttf", "inter-symbols.woff2"), ("JetBrainsMono-Regular.ttf", "jetbrains-mono-symbols.woff2")):
+        o = subset.Options()
+        o.flavor = "woff2"
+        o.layout_features = []
+        o.hinting = False
+        o.name_IDs = ["*"]
+        o.name_languages = ["*"]
+        font = subset.load_font(f"{src_dir}/{name}", o)
+        there = [c for c in SYMBOLS if c in font.getBestCmap()]
+        s = subset.Subsetter(o)
+        s.populate(unicodes=there)
+        s.subset(font)
+        subset.save_font(font, f"{out_dir}/{out}", o)
+        print(f"{out:30} {os.path.getsize(f'{out_dir}/{out}'):6} bytes  {unicode_range(there)}")
+    sys.exit()
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
@@ -53,5 +92,4 @@ for family, name in FACES:
     total[1] += b
     print(f"{out.split('/')[-1]:28} {a:6} -> {b:6}  ({len(font.getGlyphOrder())} glyphs)")
 print(f"{'together':28} {total[0]:6} -> {total[1]:6}")
-print("unicode-range:", ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in
-      (lambda c: [(r[0], r[-1]) for r in __import__('functools').reduce(lambda acc, x: (acc[-1].append(x) or acc) if acc and acc[-1][-1] == x - 1 else acc + [[x]], c, [])])(sorted(CORE))))
+print("unicode-range:", unicode_range(CORE))

@@ -828,7 +828,7 @@ details.hp-more>summary{padding:8px 0}
 .hp-nb{white-space:nowrap}
 .hp-home p,.hp-home li,.hp-more-body,.hp-closing p{text-wrap:pretty}
 .hp-home .hp-lens-line{text-wrap:balance}
-.hp-faq-q,.hp-step-tag,.hp-links a,.hp-log .hp-m,.hp-more>summary>span{text-wrap:balance}
+.hp-faq-list summary>:first-child,.hp-faq-q,.hp-step-tag,.hp-links a,.hp-log .hp-m,.hp-more>summary>span{text-wrap:balance}
 .hp-src>div,.hp-summary,.hp-term .hp-row-in{text-wrap:pretty}
 .hp-hero-label,.hp-bubble .hp-who,.hp-mini,.hp-col-label,.hp-pane-head,.hp-pane-head .hp-r,.hp-who,.hp-tools-label,.hp-kpis .hp-k,.hp-ticks,.hp-step-node,.hp-cbar-top,.hp-cbar-bot,.hp-ba-head,.hp-ba-head span,.hp-nowrow .hp-n,.hp-nowrow .hp-s,.hp-log,.hp-log .hp-t,.hp-log .hp-op,.hp-log .hp-m,.hp-mock-head,.hp-mock-head .hp-on,.hp-mock-head .hp-dot,.hp-tri .hp-k,.hp-duo .hp-k,.hp-stats .hp-k,.hp-runway .hp-d,.hp-badge,.hp-tags,.hp-step-tag,.hp-foot-brand address small,.hp-foot-head{font-size:12px}
 .hp-mini{letter-spacing:.16em}

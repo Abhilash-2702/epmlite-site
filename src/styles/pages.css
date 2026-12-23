@@ -167,7 +167,7 @@ main {
   line-height: 1.07;
   letter-spacing: -0.035em;
 }
-.pg-hero-sub {
+.pg-hero .pg-hero-sub {
   margin-top: 14px;
   font: 600 clamp(1.3rem, 2.35vw, 2rem) / 1.18 var(--font-display);
   letter-spacing: -0.025em;
@@ -409,7 +409,7 @@ main {
   white-space: nowrap;
 }
 .pg-fl-small {
-  font: 500 11.5px/1.2 var(--font-mono);
+  font: 500 12px/1.2 var(--font-mono);
   letter-spacing: 0.06em;
 }
 .pg-fl-big {
@@ -1126,7 +1126,7 @@ main {
     content: attr(data-label);
     display: block;
     margin-bottom: 4px;
-    font: 500 11.5px/1.3 var(--font-mono);
+    font: 500 12px/1.3 var(--font-mono);
     letter-spacing: 0.04em;
     color: var(--hp-muted);
   }
@@ -1252,7 +1252,7 @@ main {
   .pg-table-lab {
     display: block;
     margin-bottom: 3px;
-    font: 500 11.5px/1.3 var(--font-mono);
+    font: 500 12px/1.3 var(--font-mono);
     letter-spacing: 0.04em;
   }
 }

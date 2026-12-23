@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { useMoves } from "@/lib/motion";
 
 // The line figures of the inner pages.
 //
@@ -24,7 +25,7 @@ import {
 // - Text goes in <FigLabel>, never in <text>: it is HTML, so it keeps its size
 //   on a phone. Use only words or numbers that stand on that page.
 // - It must be complete without motion. Lines draw themselves once on load;
-//   pulses are hidden under reduced motion (see styles/pages.css).
+//   Pulses and Beats are not there at all when motion is paused or unwanted.
 
 const TailContext = createContext("");
 
@@ -79,13 +80,11 @@ export function Figure({
     const el = ref.current;
     const svg = el?.querySelector("svg");
     if (!el || !svg) return;
-    const beats = svg.querySelector(".pg-beat") !== null;
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         el.classList.add("pg-in");
-        if (beats) svg.setCurrentTime(0);
-        else seen.disconnect();
+        if (svg.querySelector(".pg-beat")) svg.setCurrentTime(0);
       },
       { threshold: 0.4 },
     );
@@ -281,6 +280,7 @@ export function Pulse({
   stay?: boolean;
 }) {
   const tail = useContext(TailContext);
+  if (!useMoves()) return null;
   return (
     <circle r="2.5" className="pg-pulse">
       {/* Negative begin: the pulses are already spread along the lines when they appear. */}
@@ -304,6 +304,7 @@ export function Pulse({
 export function Beat({ d, at, r = 2.5 }: { d: string; at: [number, number]; r?: number }) {
   const [from, to] = at;
   const time = { begin: `${from}s`, dur: `${Math.round((to - from) * 100) / 100}s` };
+  if (!useMoves()) return null;
   return (
     <circle r={r} className="pg-beat" opacity="0">
       <animateMotion {...time} path={d} />

@@ -20,4 +20,9 @@ export default defineConfig({
     }),
     viteReact(),
   ],
+  build: {
+    // A font stays a file of its own, however small: inside the stylesheet it would hold up the first paint of
+    // every page, also of those that never print one of its characters.
+    assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined),
+  },
 });
