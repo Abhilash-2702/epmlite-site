@@ -18,7 +18,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = POSTS.find((p) => p.slug === params.slug);
     if (!post) {
       return seo({
-        title: "Post not found — NashOS Blog",
+        title: "Post not found | NashOS Blog",
         description: "This post has moved or is being rebuilt under the new site.",
         path: `/blog/${params.slug}`,
         breadcrumbs: [{ name: "Blog", path: "/blog" }],

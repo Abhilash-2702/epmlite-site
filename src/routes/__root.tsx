@@ -37,7 +37,7 @@ function NotFoundComponent() {
         eyebrow="404"
         title="That page isn't here."
         highlight="Here's what is."
-        lede="The link may be out of date, or the page may have moved as the site was rebuilt. Nothing is lost - pick up from one of these."
+        lede="The link may be out of date, or the page may have moved as the site was rebuilt. Nothing is lost: pick up from one of these."
         figure={<LostFigure />}
       />
       <Band tone="light">
@@ -99,7 +99,7 @@ const ORG_JSON_LD = {
   logo: "https://nashos.ai/og-image.png",
   email: "admin@nashos.ai",
   description:
-    "NashOS is agentic finance — one continuously computed system for planning, forecasting, and decisions.",
+    "NashOS is agentic finance: one continuously computed system for planning, forecasting, and decisions.",
   contactPoint: {
     "@type": "ContactPoint",
     email: "admin@nashos.ai",
@@ -163,14 +163,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#194071" },
       ...(GSC_TOKEN ? [{ name: "google-site-verification", content: GSC_TOKEN }] : []),
-      { title: "NashOS — Agentic Finance" },
+      { title: "NashOS | Agentic Finance" },
       {
         name: "description",
         content:
-          "NashOS runs your finance as one continuously computed system — multi-entity, multi-currency, audit-ready from day one.",
+          "NashOS runs your finance as one continuously computed system: multi-entity, multi-currency, audit-ready from day one.",
       },
       { name: "author", content: "NashOS" },
-      { property: "og:title", content: "NashOS — Agentic Finance" },
+      { property: "og:title", content: "NashOS | Agentic Finance" },
       {
         property: "og:description",
         content: "A unified system for planning, forecasting, and decisions.",
@@ -179,7 +179,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: "https://nashos.ai" },
       { property: "og:image", content: "https://nashos.ai/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "NashOS — Agentic Finance" },
+      { name: "twitter:title", content: "NashOS | Agentic Finance" },
       {
         name: "twitter:description",
         content: "A unified system for planning, forecasting, and decisions.",
