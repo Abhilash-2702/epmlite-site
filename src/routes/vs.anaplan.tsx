@@ -13,6 +13,7 @@ import {
 } from "@/components/page/blocks";
 import { Compare, type CompareRow } from "@/components/page/tables";
 import { ForkFigure } from "@/components/page/figures/fork";
+import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -234,6 +235,7 @@ function VsAnaplanPage() {
           secondaryCta={{ label: "Book a demo", to: "/demo" }}
         />
       </Band>
+      <StickyCta label="Book a demo" to="/demo" />
     </Page>
   );
 }
