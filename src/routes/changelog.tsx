@@ -33,19 +33,11 @@ type Entry = {
 const ENTRIES: Entry[] = [
   {
     date: "2026-12",
-    title: "Inner pages redesigned, KPI cards corrected",
+    title: "Inner pages redesigned",
     items: [
       {
         tag: "improvement",
         text: "The inner pages of nashos.ai now follow the design of the new homepage.",
-      },
-      {
-        tag: "fix",
-        text: "Custom dashboards: a KPI card on a calculated line such as net income now shows the P&L figure instead of zero.",
-      },
-      {
-        tag: "improvement",
-        text: "Connectors page: planners and analysts see the run history; set-up, schedules and runs stay with administrators.",
       },
     ],
   },
@@ -87,11 +79,11 @@ const ENTRIES: Entry[] = [
   },
   {
     date: "2026-09",
-    title: "Held close loads and a deeper consolidation",
+    title: "Close loads held for approval, deeper consolidation",
     items: [
       {
         tag: "feature",
-        text: "A close load that moves figures beyond the hold policy waits until an administrator approves it.",
+        text: "A close load that moves a figure by more than the limits you set waits until an administrator approves it.",
       },
       {
         tag: "feature",
@@ -104,6 +96,10 @@ const ENTRIES: Entry[] = [
       {
         tag: "feature",
         text: "QuickBooks Online and Stripe connectors, inbound, set up with our team. Shown with test accounts so far.",
+      },
+      {
+        tag: "improvement",
+        text: "The audit log now also records sign-ins and exports.",
       },
     ],
   },
@@ -121,7 +117,7 @@ const ENTRIES: Entry[] = [
       },
       {
         tag: "feature",
-        text: "Audit mode: a close run's figures can be recomputed and checked against what the run reported.",
+        text: "Audit mode: a close run's main figures can be recomputed and checked against what the run reported.",
       },
       {
         tag: "improvement",
@@ -158,10 +154,6 @@ const ENTRIES: Entry[] = [
       {
         tag: "feature",
         text: "Onboarding wizard: upload a P&L or GL, accounts are mapped automatically and a live workspace opens.",
-      },
-      {
-        tag: "improvement",
-        text: "The audit log now also records sign-ins and exports.",
       },
     ],
   },
@@ -207,7 +199,7 @@ const ENTRIES: Entry[] = [
   {
     date: "2026-05-03",
     version: "v0.5 · numeric truth",
-    title: "Deterministic summaries for every number",
+    title: "Deterministic summaries in the numeric tools",
     items: [
       {
         tag: "feature",

@@ -1004,6 +1004,11 @@ a .pg-nb {
   padding-top: clamp(28px, 3.2vw, 40px);
   border-top: 1px solid var(--ns-line-2);
 }
+/* First in its band there is nothing above it to part it from. */
+.ns-spine + .pg-strip {
+  padding-top: 0;
+  border-top: 0;
+}
 .pg-strip h2 {
   max-width: 24em;
   font-size: clamp(1.5rem, 2.5vw, 2.1rem);

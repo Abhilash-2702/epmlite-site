@@ -66,7 +66,7 @@ function PartnersPage() {
         <CtaStrip
           title="Become a"
           highlight="partner."
-          lede="We're onboarding the first wave now. Tell us about your practice, your customers, and what you'd need from us."
+          lede="Tell us about your practice, your customers, and what you'd need from us."
           primaryCta={{ label: "Write to us", href: MAIL }}
         />
       </Band>

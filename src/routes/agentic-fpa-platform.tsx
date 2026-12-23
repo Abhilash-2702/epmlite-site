@@ -203,7 +203,7 @@ function AgenticFpaPlatformPage() {
         <CtaStrip
           title="Watch the agent run"
           highlight="live."
-          lede="Open the demo, ask the agent a question, watch it chain six tool calls in real time."
+          lede="Book a demo, ask the agent a question, watch it chain six tool calls in real time."
           primaryCta={{ label: "Try with your data", to: "/try" }}
           secondaryCta={{ label: "Book a demo", to: "/demo" }}
         />

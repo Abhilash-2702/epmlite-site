@@ -1351,6 +1351,9 @@
   .pg-cl-table tbody tr:not(.pg-scale-us) > * {
     white-space: nowrap;
   }
+  .pg-cl-table .pg-scale-us td {
+    text-wrap: balance;
+  }
 }
 @media (max-width: 767px) {
   /* All rows are set in by the same measure, so that every line of the table starts at one edge. */

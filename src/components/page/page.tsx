@@ -72,7 +72,7 @@ function Crumbs({ items }: { items: Crumb[] }) {
             ) : c.path ? (
               <Link to={c.path}>{c.name}</Link>
             ) : (
-              c.name
+              <span>{c.name}</span>
             )}
           </li>
         ))}

@@ -8,7 +8,7 @@ export const POST_BODIES: Record<string, string> = {
 
 Phase 1: Reconciliation (days 1–5). Most of this week is waiting for trial balance to land from the ERP, then waiting for adjustments from regional teams. The fix is continuous: connectors run on schedule, not on a deadline. Trial balance should land in your cube on day 1, not day 5. If reconciliation lives in a Slack thread, you've already lost.
 
-Phase 2: Variance pack assembly (days 6–9). This is where the 40-hour ritual lives. Spreadsheet template, copy-paste the actuals, manually identify the top movers, hand-write commentary on each. Every pivot of the variance pack format is a 4-hour rewrite. The fix here has two parts: (1) rank movers by financial impact, not by raw %, and (2) draft commentary from the cube: the agent ranks the movers and opens the sub-account drill-down, so you write from facts.
+Phase 2: Variance pack assembly (days 6–9). This is where the 40-hour ritual lives. Spreadsheet template, copy-paste the actuals, manually identify the top movers, hand-write commentary on each. Every pivot of the variance pack format is a 4-hour rewrite. The fix here has two parts: (1) rank movers by financial impact, not by raw %, and (2) base the commentary on the cube: the agent opens the sub-account drill-down behind each mover, so you write from facts.
 
 Phase 3: Review and sign-off (days 10–11). Senior controller and CFO review. Comments come back. Re-cycle. The fix is upstream: if phases 1 and 2 collapse from 9 days to 3, this phase happens with a fresher pack and tighter feedback loop. Sign-off goes from 2 days to half a day.
 

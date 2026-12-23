@@ -40,13 +40,13 @@ const HIGHLIGHTS: DrawnRow[] = [
     figure: <ToolsFigure tools={45} />,
   },
   {
-    title: "What-if slider",
-    body: "Drag the revenue / hiring sliders, see EBITDA + runway recompute in <1 second.",
+    title: "What-if",
+    body: "Change revenue or hiring, see EBITDA + runway recompute in <1\u00a0second.",
     figure: <KnobFigure sliders={["revenue", "hiring"]} results={["EBITDA", "runway"]} />,
   },
   {
     title: "Forecast comparison",
-    body: "Run 5 algorithms side-by-side on the same series. See R² / RMSE / MAPE.",
+    body: "Run 5 algorithms side-by-side on the same series. See R²\u00a0/ RMSE\u00a0/ MAPE.",
     figure: <FiveFigure />,
   },
 ];
