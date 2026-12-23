@@ -28,7 +28,7 @@ nothing to the running site.
 | `RESEND_API_KEY` | Sending lead emails | ✅ set (Sensitive) |
 | `LEAD_FROM_EMAIL` | `From:` on lead emails | ✅ `NashOS <sales@nashos.ai>` (was `hello@` — a mailbox that never existed; changed 6 Aug 2026) |
 | `LEAD_TO_EMAIL` | Where leads land | ✅ `admin@nashos.ai` |
-| `VITE_GSC_TOKEN` | Search Console meta tag | **Unused.** Verification happened via the GA4 tag instead. Setting it also lets the homepage load analytics later: see section 1 before you do. |
+| `VITE_GSC_TOKEN` | Search Console meta tag | **Unused.** Verification happened via the GA4 tag instead. Kept in code as a fallback. |
 
 > **The `From:` address must be a real mailbox.** Resend only verifies the
 > *domain*, so it will happily send as any `@nashos.ai` address — including one
@@ -62,7 +62,8 @@ provided; do not modify it. If you modify it, verification will fail", and it mu
 other page (December 2026): the homepage carries Google's snippet as it is, the other pages load Google's
 file (181 KB) one second after the page.
 
-**To make the homepage as light as the other pages**, and ownership independent of analytics:
+**To make the homepage as light as the other pages**, and ownership independent of analytics, use the
+`VITE_GSC_TOKEN` that is in the code already:
 
 1. Search Console → *Settings → Ownership verification → HTML tag*: copy the `content="…"` value.
 2. Vercel → Environment Variables: add it as `VITE_GSC_TOKEN`, then redeploy.
