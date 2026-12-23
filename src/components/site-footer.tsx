@@ -1,3 +1,4 @@
+import { nb } from "@/components/home/nb";
 import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
 import { NashLockup, NashMonogram } from "@/components/nash-marks";
@@ -129,8 +130,9 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
               <NashLockup />
             </Link>
             <p>
-              Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency,
-              audit-ready from day one.
+              {nb(
+                "Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency, audit-ready from day one.",
+              )}
             </p>
             {/* NAP: Name, Address, Phone. The address is lib/org.ts, the same
                 constant ORG_JSON_LD in routes/__root.tsx emits, so the two cannot

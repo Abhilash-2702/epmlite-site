@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AlignRight, X, Mail, Phone } from "lucide-react";
 import { NashLockup } from "@/components/nash-marks";
 import { scrollToHash } from "@/lib/scroll-to-hash";
@@ -43,6 +43,28 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The open menu closes on Escape (focus goes back to its button) and on a
+  // tap anywhere outside the header.
+  const headerRef = useRef<HTMLElement>(null);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuBtn.current?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
   // Lock scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -69,7 +91,10 @@ export function SiteHeader() {
   };
 
   return (
-    <header className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}`}>
+    <header
+      ref={headerRef}
+      className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}`}
+    >
       <a className="pg-skip" href="#main">
         Skip to content
       </a>
@@ -130,6 +155,7 @@ export function SiteHeader() {
             <span aria-hidden="true">→</span>
           </Link>
           <button
+            ref={menuBtn}
             type="button"
             className="hp-menu-btn"
             aria-label={open ? "Close menu" : "Open menu"}

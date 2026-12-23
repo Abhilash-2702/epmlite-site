@@ -65,13 +65,13 @@ export function InsideNashSection() {
               <span className="chip-dot" />
               Inside Nash
             </span>
-            <button
-              type="button"
+            <a
+              href="#how-they-fit"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 backdrop-blur px-4 py-2 text-xs font-medium text-foreground/85 hover:border-gold/40 hover:text-gold transition-colors"
             >
               <Play className="w-3 h-3 fill-current" />
               See how it works
-            </button>
+            </a>
           </div>
 
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.02] max-w-4xl">

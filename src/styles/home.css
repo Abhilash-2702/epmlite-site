@@ -405,7 +405,6 @@ details.hp-more[open]>summary .hp-ic{transform:rotate(180deg)}
 @media (min-width:1100px){
   .hp-site-footer>.hp-wrap{padding-left:calc(max(20px, env(safe-area-inset-left, 0px)) + 64px)}
   .hp-foot-spine{display:block;position:absolute;left:max(20px, env(safe-area-inset-left, 0px));top:0;width:64px;height:calc(clamp(44px,5.5vw,72px) + 64px);border-left:1px solid var(--hp-navy-100);border-bottom:1px solid var(--hp-navy-100);border-bottom-left-radius:28px;opacity:.75}
-  .hp-foot-short .hp-foot-spine{width:52px;height:calc(clamp(44px,5.5vw,72px) + 14px)}
 }
 /* motion kept from the live site */
 @keyframes hp-pulse-soft{0%,100%{box-shadow:0 0 8px #B5D4F8,0 0 18px #B5D4F8;opacity:1}50%{box-shadow:0 0 14px #B5D4F8,0 0 28px #B5D4F8;opacity:.85}}
@@ -558,3 +557,342 @@ details.hp-more>summary{padding:8px 0}
 @media (pointer:coarse) and (max-width:767px){:where(.hp-home,.hp-site-header,.hp-site-footer){--hp-header-h:100px}}
 /* Inner pages: the current page's nav link keeps the highlight it had before. */
 .hp-nav a[data-active="true"]{color:var(--hp-accent)}
+
+/* ---------- second pass (2026-12) ---------- */
+/* P1. The line at every width: the figure in the hero, the spine in the left
+   gutter (phones), and the spine column (tablets). */
+.hp-spine{display:block}
+.hp-hero-figure-space{height:96px;margin-top:26px}
+.hp-hero-in{padding-bottom:30px}
+.hp-sec-head>.hp-eyebrow::before{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;background:var(--hp-bg);border:1.5px solid var(--hp-accent)}
+.hp-foot-spine{display:block;position:absolute;top:0;border-left:1px solid var(--hp-navy-100);border-bottom:1px solid var(--hp-navy-100);opacity:.75}
+@media (max-width:767px){
+  .hp-spine,.hp-spine-anchor{left:calc(max(20px, env(safe-area-inset-left, 0px)) / 2)}
+  .hp-sec-head>.hp-eyebrow::before{left:-13.5px;width:7px;height:7px;margin-top:-3.5px}
+  .hp-foot-spine{left:calc(max(20px, env(safe-area-inset-left, 0px)) / 2);width:calc(max(20px, env(safe-area-inset-left, 0px)) / 2);height:calc(clamp(44px,5.5vw,72px) + 40px);border-bottom-left-radius:10px}
+  .hp-hero-label{padding:0;gap:9px;background:none;letter-spacing:.1em}
+  .hp-hero-label i{width:6px;height:6px}
+}
+@media (min-width:700px){
+  .hp-hero-figure-space{height:176px;margin-top:0}
+  .hp-hero-in{padding-bottom:44px}
+}
+@media (min-width:768px) and (max-width:1099px){
+  .hp-band>.hp-wrap,.hp-hero>.hp-wrap,.hp-site-footer>.hp-wrap{padding-left:calc(max(20px, env(safe-area-inset-left, 0px)) + 40px)}
+  .hp-sec-head>.hp-eyebrow::before{left:-44px}
+  .hp-sec-head>.hp-eyebrow::after{content:"";position:absolute;left:-32px;top:50%;width:22px;height:1px;background:var(--hp-line-2)}
+  .hp-foot-spine{left:max(20px, env(safe-area-inset-left, 0px));width:40px;height:calc(clamp(44px,5.5vw,72px) + 56px);border-bottom-left-radius:24px}
+  .hp-hero-label{letter-spacing:.16em}
+}
+/* Without the closing block the line ends at the logo. */
+.hp-foot-short .hp-foot-spine{width:7px;height:calc(clamp(44px,5.5vw,72px) + 22px);border-bottom-left-radius:7px}
+@media (min-width:768px){.hp-foot-short .hp-foot-spine{width:30px;border-bottom-left-radius:20px}}
+@media (min-width:1100px){.hp-foot-short .hp-foot-spine{width:52px;border-bottom-left-radius:28px}}
+/* The figure draws itself once, in the order it is read: nine lines, three, one,
+   and the one turns down into the page. The paths run from the right edge
+   inwards, so an offset of 1 to 0 draws them that way. It is built after
+   hydration, so on a slow connection this is also how it arrives. */
+@media (prefers-reduced-motion:no-preference){
+  .hp-draw{stroke-dasharray:1;animation:hp-draw .55s ease-in both}
+  .hp-draw.hp-draw-1{animation:hp-draw .4s linear .5s both}
+  .hp-draw.hp-draw-2{animation:hp-draw .75s ease-out .88s both}
+  .hp-dot-in{animation:hp-fade .3s ease-out .5s both}
+  .hp-dot-in.hp-draw-2{animation-delay:.88s}
+  .hp-hero.hp-has-signal .hp-hero-label{animation:hp-fade .5s ease-out 1.1s both}
+  .hp-hero.hp-has-signal .hp-hero-label.hp-b{animation-delay:.6s}
+}
+@keyframes hp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hp-fade{from{opacity:0}}
+/* From 1100px the hero is as before in a window 800px tall or more, and fits a
+   shorter laptop window whole, line figure included. */
+@media (min-width:1100px){
+  .hp-hero h1{font-size:min(clamp(2.5rem,6.6vw,5.5rem),max(3.6rem,11vh))}
+  .hp-hero-in{padding-top:calc(var(--hp-header-h) + clamp(32px,calc(40px + (100vh - 640px)*.3),min(6.5vw,88px)));padding-bottom:clamp(34px,calc(36px + (100vh - 640px)*.23),72px)}
+  .hp-hero-row{margin-top:min(44px,5.4vh)}
+  .hp-hero-figure-space{height:clamp(156px,calc(156px + (100vh - 640px)*.5),236px)}
+}
+
+/* P2. The console: one height for every state, and nothing moves by itself. */
+.hp-console{grid-template-areas:"ask ask" "rail pane";grid-template-rows:auto minmax(650px,auto);min-height:0}
+.hp-ask-bar{grid-area:ask;border:0;border-bottom:1px solid var(--hp-line-2)}
+.hp-console-rail{grid-area:rail}
+.hp-console-pane{grid-area:pane}
+.hp-wait{visibility:hidden}
+.hp-stack{display:grid}
+.hp-stack>*{grid-area:1/1;align-self:start}
+.hp-stack>.hp-wait{align-self:stretch}
+/* one turn of the chat is one line: who, then what */
+.hp-turn{display:flex;align-items:flex-start;gap:14px;padding:11px 17px}
+.hp-turn .hp-who{flex:none;width:34px;padding-top:6px}
+.hp-turn .hp-say{flex:1;min-width:0;min-height:1.6em;margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.hp-turn .hp-say:has(.hp-typing-dot){gap:0}
+.hp-turn .hp-tools-label{margin-bottom:0}
+.hp-bubble.hp-answer{padding:15px 20px 14px}
+.hp-summary{margin-top:13px}
+.hp-rows{margin-top:13px;gap:8px}
+.hp-src{margin-top:13px;padding-top:10px}
+/* Test: the three results share the height; Commit: the draft's line */
+.hp-deltas{flex:1;grid-auto-rows:1fr}
+.hp-delta{display:flex;flex-direction:column;justify-content:space-between}
+.hp-delta .hp-v{font-size:clamp(1.45rem,2.7vw,2.4rem)}
+.hp-pane-note{margin-top:0}
+.hp-term{display:flex;flex-direction:column;padding:6px 18px}
+.hp-term>div{padding:9px 0;border-bottom:1px solid var(--hp-line)}
+.hp-term>.hp-caret{margin:14px 0 0 2px}
+.hp-gate{display:grid;grid-template-columns:repeat(3,1fr);font:500 12px/1 var(--font-mono);letter-spacing:.06em;color:var(--hp-muted);padding:6px 0 4px}
+.hp-gate span{position:relative;padding-top:24px;transition:color .3s ease-out}
+.hp-gate span:nth-child(2){text-align:center}
+.hp-gate span:nth-child(3){text-align:right}
+.hp-gate span::before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border:1.5px solid var(--hp-accent);border-radius:50%;background:var(--hp-bg);transition:background .3s ease-out;z-index:1}
+.hp-gate span:nth-child(2)::before{left:calc(50% - 5.5px)}
+.hp-gate span:nth-child(3)::before{left:auto;right:0}
+.hp-gate span.hp-on{color:var(--hp-fg)}
+.hp-gate span.hp-on::before{background:var(--hp-accent)}
+.hp-gate span:nth-child(n+2)::after{content:"";position:absolute;top:5px;height:1px;background:linear-gradient(var(--hp-accent),var(--hp-accent)) 0 0/0 100% no-repeat,var(--hp-line-2);transition:background-size .5s ease-out}
+.hp-gate span:nth-child(2)::after{left:-100%;right:50%;margin-left:11px}
+.hp-gate span:nth-child(3)::after{left:-50%;right:0}
+.hp-gate span.hp-on::after{background-size:100% 100%,auto}
+.hp-ticks-10{position:relative;height:11px}
+.hp-ticks-10 span{position:absolute;left:0}
+.hp-ticks-10 span:nth-child(2){left:calc(8px + (100% - 16px)*4/9);transform:translateX(-50%)}
+.hp-ticks-10 span:nth-child(3){left:auto;right:0}
+/* P3. The rail: its three points hang on the line and fill the column */
+.hp-bullets{flex:1;display:flex;flex-direction:column;gap:0}
+.hp-bullets li{position:relative;flex:1 0 auto;padding-left:28px;padding-bottom:14px}
+.hp-bullets li:last-child{flex:none;padding-bottom:0}
+.hp-bullets li::before{position:absolute;left:0;top:.38em;width:11px;height:11px;margin:0;border:1.5px solid var(--hp-accent);background:var(--hp-accent);animation:hp-lit .3s ease-out var(--hp-d,0ms) both}
+.hp-bullets li:not(:last-child)::after{content:"";position:absolute;left:5px;top:calc(.38em + 11px);bottom:-.38em;width:1px;background:linear-gradient(var(--hp-accent),var(--hp-accent)) 0 0/100% 100% no-repeat,var(--hp-line-2);animation:hp-seg var(--hp-t,0ms) linear var(--hp-d,0ms) both}
+@keyframes hp-lit{from{background:var(--hp-panel)}}
+@keyframes hp-seg{from{background-size:100% 0,auto}}
+.hp-rail-foot{padding-top:32px}
+@media (prefers-reduced-motion:reduce){
+  .hp-bullets li::before,.hp-bullets li:not(:last-child)::after,.hp-caret{animation:none}
+  .hp-gate span,.hp-gate span::before,.hp-gate span::after{transition:none}
+}
+/* No question is cut: a long one takes a second line */
+.hp-ask-chip{align-content:start}
+.hp-ask-chip .hp-q,.hp-ask-chip .hp-a{white-space:normal;overflow:visible}
+/* P13. The selected question reads as selected, not as switched off */
+.hp-ask-chip[aria-pressed="true"]{background:linear-gradient(var(--hp-tint),var(--hp-tint)),var(--hp-panel)}
+@media (max-width:900px){
+  .hp-console{grid-template-areas:"rail" "ask" "pane";grid-template-rows:none}
+  .hp-ask-bar{border-top:1px solid var(--hp-line-2);border-bottom:0}
+  .hp-bullets{margin-top:22px}
+}
+@media (min-width:600px) and (max-width:900px){
+  .hp-console-rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;grid-template-rows:auto auto 1fr}
+  .hp-console-rail>.hp-bullets{grid-column:2;grid-row:1/span 3;margin-top:2px}
+  .hp-rail-foot{grid-column:1/-1;padding-top:26px}
+}
+@media (max-width:767px){
+  .hp-ask-bar{padding:16px 22px 18px}
+  .hp-loop[data-step="0"] .hp-ask-bar{display:block}
+  .hp-ask-chips{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hp-ask-chip{padding:10px 14px;min-height:44px}
+  .hp-ask-bar-head .hp-mini{letter-spacing:.1em}
+  .hp-pane-head{letter-spacing:.07em}
+  .hp-console-pane{min-height:0}
+  .hp-console-rail{min-height:430px}
+  .hp-term>div{padding:7px 0}
+}
+
+/* P7. System: one canvas height for the three steps; the comparison lines up;
+   the eight and five lines on phones and tablets too. */
+.hp-ba-card{display:flex;flex-direction:column}
+.hp-ba-card .hp-stats{margin-top:auto}
+.hp-flow{gap:8px}
+.hp-cw{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.hp-ba-card .hp-flow,.hp-ba-card .hp-nowrow:has(+.hp-stats){margin-bottom:16px}
+@media (min-width:1024px){
+  .hp-canvas-in{display:flex;flex-direction:column;min-height:680px}
+  .hp-canvas-body{flex:1;display:flex;flex-direction:column}
+  .hp-impact,.hp-ba{flex:1}
+  .hp-flow .hp-c{padding:9px 14px;font-size:14.5px}
+  .hp-impact{grid-auto-rows:1fr}
+  .hp-impact-card{display:flex;flex-direction:column}
+  .hp-impact-card .hp-note{margin-top:auto;padding-top:16px}
+  .hp-legacy span{padding-block:5px}
+  .hp-collapse{margin-top:26px}
+  .hp-collapse .hp-tags{flex-wrap:nowrap;width:max-content;gap:10px;letter-spacing:.04em}
+  .hp-collapse-grid{grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,264px)}
+}
+@media (max-width:1023px){
+  .hp-collapse svg{display:inline}
+  .hp-hub-cell{padding:46px 0 40px;margin-top:-4px}
+}
+
+/* P4. For Leaders: the three columns share their rows, and no audit line is cut. */
+.hp-lenses{gap:0 1px}
+.hp-lens-line{text-wrap:balance}
+.hp-log{gap:0}
+.hp-log div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;padding:6px 0;border-top:1px solid var(--hp-line)}
+.hp-log div:first-child{border-top:0;padding-top:0}
+.hp-log div:last-child{padding-bottom:0}
+.hp-log .hp-m{grid-column:1/-1;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.hp-mock{display:flex;flex-direction:column}
+.hp-mock-head{flex:none}
+/* one driver, three results: from the slider's knob to the three figures */
+.hp-split{display:block;flex:1 0 52px;width:100%;height:52px;margin-top:-14px;color:var(--hp-accent);opacity:.55}
+.hp-tri{margin-top:0}
+.hp-tri>div{padding:14px 4px}
+.hp-tri .hp-v{font-size:clamp(15px,1.35vw,19px);letter-spacing:-.03em}
+.hp-fake-slider{margin:16px 0 14px}
+.hp-runway{margin:auto 0;padding:10px 0}
+.hp-runway .hp-big{font-size:clamp(3.6rem,6vw,5.4rem)}
+.hp-duo{margin-top:0;padding-top:12px;border-top:1px solid var(--hp-line);gap:8px 16px}
+.hp-duo .hp-v{display:block;margin:6px 0 0;font-size:16px}
+.hp-lens-cta{align-self:start;justify-self:start}
+@supports (grid-template-rows:subgrid){
+  @media (min-width:1024px){
+    .hp-lenses{grid-template-rows:auto auto 1fr auto auto}
+    .hp-lens{display:grid;grid-row:1/span 5;grid-template-rows:subgrid;row-gap:0}
+  }
+}
+@media (max-width:1023px){
+  .hp-lenses{grid-template-columns:minmax(0,1fr);gap:1px 0}
+}
+@media (min-width:600px) and (max-width:1023px){
+  /* tablet: words on the left, the screen on the right */
+  .hp-lens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:36px}
+  .hp-lens>*{grid-column:1}
+  .hp-lens>.hp-lens-head{grid-row:1}
+  .hp-lens>.hp-mock{grid-column:2;grid-row:1/span 4;margin-top:0}
+  .hp-lens>.hp-badge{grid-column:1;grid-row:1;justify-self:end;align-self:start;position:static}
+}
+
+/* P5. Inside Nash: the band's line turns off the spine and passes all six
+   systems. --hp-b is its fill, 0..1, and follows the spine's (--hp-p). */
+.hp-six{--hp-j:.53;--hp-b:clamp(0,(var(--hp-p,0) - var(--hp-j))*5.5,1);position:relative;grid-auto-rows:1fr;overflow:visible}
+.hp-six article:first-child{border-top-left-radius:13px}
+.hp-six article:last-child{border-bottom-right-radius:13px}
+.hp-fig{display:block;width:72px;height:40px;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--hp-accent)}
+.hp-six h3{margin-top:26px}
+.hp-six::before{content:"";position:absolute;z-index:1;pointer-events:none}
+.hp-six article::before,.hp-six article::after{content:"";position:absolute;z-index:1}
+.hp-six article::before{background:var(--hp-accent)}
+.hp-six article::after{width:9px;height:9px;border:1.5px solid var(--hp-accent);border-radius:50%;background:var(--hp-panel);box-shadow:inset 0 0 0 calc(clamp(0,(var(--hp-b) - var(--hp-at,0))*12,1)*4px) var(--hp-accent)}
+@media (min-width:1024px){
+  /* two rows of three: the line is the frame's middle rule */
+  .hp-six article:nth-child(3){border-top-right-radius:13px}
+  .hp-six article:nth-child(4){border-bottom-left-radius:13px}
+  .hp-six{--hp-in:calc(clamp(24px,3.2vw,44px) + 4.5px)}
+  .hp-six::before{left:-41px;top:calc(50% - .5px);height:1px;width:calc(41px + 66.667% + var(--hp-in));background:linear-gradient(var(--hp-accent),var(--hp-accent)) 0 0/calc(var(--hp-b)*100%) 100% no-repeat,var(--hp-line-2)}
+  .hp-six article::before{left:var(--hp-in);width:1px;height:17px}
+  .hp-six article::after{left:calc(var(--hp-in) - 4px)}
+  .hp-six article:nth-child(-n+3)::before{bottom:0}
+  .hp-six article:nth-child(-n+3)::after{bottom:17px}
+  .hp-six article:nth-child(n+4)::before{top:0}
+  .hp-six article:nth-child(n+4)::after{top:17px}
+  .hp-six article:nth-child(3n+1){--hp-at:.12}
+  .hp-six article:nth-child(3n+2){--hp-at:.5}
+  .hp-six article:nth-child(3n){--hp-at:.9}
+}
+@media (min-width:1100px){
+  .hp-six{--hp-j:.577}
+  .hp-six::before{left:-65px;width:calc(65px + 66.667% + var(--hp-in))}
+}
+@media (min-width:768px) and (max-width:1023px){
+  /* three rows of two: along the frame's top rule, then down its middle one */
+  .hp-six{--hp-b:clamp(0,(var(--hp-p,0) - .2)*1.75,1)}
+  .hp-six article:nth-child(2){border-top-right-radius:13px}
+  .hp-six article:nth-child(5){border-bottom-left-radius:13px}
+  .hp-six::before{left:-41px;top:-1px;width:calc(50% + 41.5px);height:calc(66.667% + clamp(24px,3.2vw,44px) + 21px);border:solid var(--hp-accent);border-width:1px 1px 0 0;border-top-right-radius:20px;clip-path:inset(0 0 calc((1 - var(--hp-b))*100%) 0)}
+  .hp-six article::before{top:calc(clamp(24px,3.2vw,44px) + 20px);width:12px;height:1px}
+  .hp-six article::after{top:calc(clamp(24px,3.2vw,44px) + 16px);background:var(--hp-panel);box-shadow:none}
+  .hp-six article:nth-child(odd)::before{right:0}
+  .hp-six article:nth-child(odd)::after{right:12px}
+  .hp-six article:nth-child(even)::before{left:0}
+  .hp-six article:nth-child(even)::after{left:12px}
+  .hp-six article:nth-child(even){padding-left:44px}
+}
+@media (max-width:767px){
+  /* one column: every system is plugged into the spine beside it */
+  .hp-six article:first-child{border-radius:13px 13px 0 0}
+  .hp-six article:last-child{border-radius:0 0 13px 13px}
+  .hp-six::before{display:none}
+  .hp-six article::before{top:42px;left:calc(max(20px, env(safe-area-inset-left, 0px))/-2 - 1px);width:calc(max(20px, env(safe-area-inset-left, 0px))/2 - 4px);height:1px}
+  .hp-six article::after{top:38px;left:-5px;box-shadow:none}
+  .hp-six{grid-auto-rows:auto}
+  /* the button follows the headline, not the eyebrow */
+  .hp-sec-head>h2{grid-row:2}
+  .hp-sec-head>.hp-side{grid-row:3}
+}
+
+/* P8. No text under 12px, no broken compounds, no single last words. */
+.hp-nb{white-space:nowrap}
+.hp-home p,.hp-home li,.hp-more-body,.hp-closing p{text-wrap:pretty}
+.hp-home .hp-lens-line{text-wrap:balance}
+.hp-faq-list summary .hp-faq-q{text-wrap:balance}
+.hp-faq-list summary .hp-faq-q,.hp-faq-list summary .hp-nb{color:inherit;transform:none}
+.hp-hero-label,.hp-bubble .hp-who,.hp-mini,.hp-col-label,.hp-pane-head,.hp-pane-head .hp-r,.hp-who,.hp-tools-label,.hp-kpis .hp-k,.hp-ticks,.hp-step-node,.hp-cbar-top,.hp-cbar-bot,.hp-ba-head,.hp-ba-head span,.hp-nowrow .hp-n,.hp-nowrow .hp-s,.hp-log,.hp-log .hp-t,.hp-log .hp-op,.hp-log .hp-m,.hp-mock-head,.hp-mock-head .hp-on,.hp-mock-head .hp-dot,.hp-tri .hp-k,.hp-duo .hp-k,.hp-stats .hp-k,.hp-runway .hp-d,.hp-badge,.hp-tags,.hp-step-tag,.hp-foot-brand address small,.hp-site-footer h4{font-size:12px}
+.hp-mini{letter-spacing:.16em}
+.hp-tags{letter-spacing:.07em}
+.hp-col-label{letter-spacing:.1em}
+.hp-step-tag{letter-spacing:.05em;opacity:1}
+.hp-tri .hp-k,.hp-duo .hp-k,.hp-stats .hp-k{letter-spacing:.04em}
+.hp-mock-head{letter-spacing:.03em}
+.hp-badge{letter-spacing:.08em}
+.hp-turn .hp-tools-label{letter-spacing:.04em}
+@media (max-width:767px){
+  .hp-cbar,.hp-ba-card{padding:18px 16px}
+  .hp-cbar-top{letter-spacing:.01em}
+  .hp-cbar-bot{letter-spacing:-.03em}
+  .hp-flow,.hp-cw{gap:6px}
+  .hp-flow{row-gap:9px}
+  .hp-flow .hp-c{padding:7px 9px}
+  .hp-kpis{gap:12px 26px}
+  .hp-kpis .hp-k{letter-spacing:.03em}
+}
+
+/* P9. Keyboard focus and hover that can be seen on navy, Bone and white */
+.hp-home :focus-visible,.hp-site-header :focus-visible,.hp-site-footer :focus-visible{outline:3px solid var(--hp-accent);outline-offset:3px}
+.hp-loop-tab:focus-visible{outline-offset:-6px}
+.hp-closing :focus-visible{outline-color:#FFFFFF}
+.hp-faq-list summary{transition:color .24s ease-out}
+.hp-faq-list summary:hover{color:var(--hp-accent)}
+
+/* P10. The closing block: words left, buttons right, at every width that has room */
+@media (min-width:768px){
+  .hp-closing{flex-wrap:nowrap;gap:clamp(24px,4vw,64px)}
+  .hp-closing>div:first-child{flex:1;min-width:0}
+  .hp-closing-cta{flex:none}
+}
+@media (min-width:768px) and (max-width:1279px){
+  .hp-closing-cta{flex-direction:column;align-items:stretch}
+}
+
+/* P11. Links that jump to a band land on it: no strip of the band above */
+.hp-band{scroll-margin-top:calc(var(--hp-header-h) - 7.5rem)}
+
+/* P12. Touch: nothing under 44px */
+.hp-menu-btn{width:44px;height:44px}
+@media (pointer:coarse){
+  .hp-util a,.hp-nav a,.hp-signin,.hp-lens-cta,.hp-foot-brand address a,.hp-foot-bottom a,.hp-site-footer ul.hp-links a{min-height:44px}
+  .hp-nav a,.hp-foot-brand address a{display:inline-flex;align-items:center}
+  .hp-nav-actions .hp-signin{padding-block:11px}
+  .hp-util-in{height:38px}
+  .hp-util a{margin-block:-3px}
+  .hp-site-footer .hp-logo,.hp-site-header .hp-logo{padding:11px 0}
+  .hp-lens-cta{display:inline-flex;align-items:center;gap:.4em}
+  .hp-foot-bottom a,.hp-site-footer ul.hp-links a{display:inline-flex;align-items:center;padding:0}
+  .hp-social a{width:44px;height:44px}
+}
+.hp-inset input[type=range]{height:44px;margin:0 0 -14px;cursor:pointer}
+.hp-inset .hp-ticks{position:relative;z-index:1;pointer-events:none}
+
+/* P14. What NashOS is: the "More detail" rows start on one line */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:901px){
+    .hp-prose-2{grid-template-rows:auto auto;row-gap:0}
+    .hp-prose-2>*{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+    .hp-deep{grid-template-rows:auto auto auto;row-gap:0}
+    .hp-deep article{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  }
+}
+/* tablet: the band's button shares the eyebrow's row, as on a desktop */
+@media (min-width:600px) and (max-width:900px){
+  .hp-sec-head:has(>.hp-side)>.hp-eyebrow{grid-column:1/span 7}
+  .hp-sec-head>.hp-side{grid-column:8/-1;grid-row:1;justify-self:end}
+}
+/* the eight old modules step back but stay readable */
+@keyframes hp-merge-out{0%{opacity:1;transform:translateX(0) scale(1);filter:none}60%{opacity:.85}100%{opacity:.8;transform:translateX(8px) scale(.97);filter:grayscale(.4)}}

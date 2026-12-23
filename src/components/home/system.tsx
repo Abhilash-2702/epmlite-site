@@ -40,10 +40,13 @@ export function SystemBand() {
   const ctl = useRef({
     step: 0,
     paused: false,
+    chosen: false,
     visible: false,
+    stepsOn: false,
     raf: 0,
     startAuto: () => {},
   });
+  const stepsRef = useRef<HTMLUListElement>(null);
 
   // renderSys(): open `step` and rebuild it.
   const renderSys = useCallback((step: number) => {
@@ -61,7 +64,7 @@ export function SystemBand() {
 
     const startSysAuto = () => {
       cancelAnimationFrame(sys.raf);
-      if (prm.matches || sys.paused || !sys.visible) return;
+      if (prm.matches || sys.paused || sys.chosen || !sys.visible || !sys.stepsOn) return;
       const start = performance.now();
       const tick = (t: number) => {
         const p = Math.min(1, ((t || performance.now()) - start) / AUTO_MS);
@@ -90,26 +93,44 @@ export function SystemBand() {
     }
 
     let io: IntersectionObserver | undefined;
-    if ("IntersectionObserver" in window) {
+    let stepsIo: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window && stepsRef.current) {
       io = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
             const w = sys.visible;
             sys.visible = e.isIntersecting;
             if (sys.visible && !w) renderSys(sys.step);
-            else if (!sys.visible) cancelAnimationFrame(sys.raf);
+            else if (!sys.visible) {
+              cancelAnimationFrame(sys.raf);
+              sys.chosen = false;
+            }
           });
         },
         { threshold: 0.12 },
       );
       io.observe(sysEl);
+      // As on the console: the steps advance by themselves only while the
+      // stepper, where the progress shows, is on the screen. On a phone it
+      // scrolls away, and nothing may move once it has.
+      stepsIo = new IntersectionObserver(
+        (entries) => {
+          sys.stepsOn = entries[entries.length - 1].isIntersecting;
+          if (sys.stepsOn) startSysAuto();
+          else cancelAnimationFrame(sys.raf);
+        },
+        { threshold: 0.6, rootMargin: "-100px 0px 0px 0px" },
+      );
+      stepsIo.observe(stepsRef.current);
     } else {
       sys.visible = true;
+      sys.stepsOn = true;
       startSysAuto();
     }
 
     return () => {
       io?.disconnect();
+      stepsIo?.disconnect();
       if (hover) {
         bandEl.removeEventListener("mouseenter", onEnter);
         bandEl.removeEventListener("mouseleave", onLeave);
@@ -118,6 +139,7 @@ export function SystemBand() {
       sys.startAuto = () => {};
       sys.visible = false;
       sys.paused = false;
+      sys.chosen = false;
     };
   }, [renderSys]);
 
@@ -149,7 +171,7 @@ export function SystemBand() {
         lede="Most EPM tools sell you modules. NashOS gives you one system that operates as one."
       />
       <div className="hp-sys" ref={sysRef}>
-        <ul className="hp-stepper">
+        <ul className="hp-stepper" ref={stepsRef}>
           {SSTEPS.map((st, i) => {
             const active = i === view.step;
             const done = i < view.step;
@@ -169,7 +191,10 @@ export function SystemBand() {
                   type="button"
                   data-i={i}
                   aria-current={active ? "step" : undefined}
-                  onClick={() => renderSys(i)}
+                  onClick={() => {
+                    ctl.current.chosen = true;
+                    renderSys(i);
+                  }}
                 >
                   <span className="hp-step-node">{done ? <CheckMark /> : st.n}</span>
                   <span className="hp-step-txt">

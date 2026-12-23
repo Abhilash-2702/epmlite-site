@@ -1,23 +1,27 @@
 import { Link } from "@tanstack/react-router";
-import { Activity, Brain, Database, Play, Plug, ShieldCheck, Workflow } from "lucide-react";
 import { Band, SectionHead } from "./band";
+import { nb } from "./nb";
+import {
+  AuditFig,
+  DecisionFig,
+  ExecutionFig,
+  FoundationFig,
+  IntegrationsFig,
+  PlanningFig,
+} from "./six-figures";
 
-// Inside Nash band (light): the six-systems frame and the footer line.
-// "See how it works" does nothing, exactly as on the live site (owner flag 2).
+// Inside Nash band (light): the six-systems frame and the footer line. The
+// band's own line turns off the spine into the frame and passes all six; its
+// fill follows the scroll, like the spine's (.hp-six in home.css).
 export function InsideNashBand() {
   return (
     <Band id="inside-nash" tone="light">
       <SectionHead
         eyebrow="Inside Nash"
         side={
-          <button className="hp-btn hp-btn-ghost hp-btn-sm" type="button">
-            <Play
-              className="hp-ic"
-              aria-hidden="true"
-              style={{ fill: "currentColor", fontSize: 12 }}
-            />
-            See how it works
-          </button>
+          <Link className="hp-btn hp-btn-ghost hp-btn-sm" to="/inside-nash" hash="how-they-fit">
+            See how it works <span aria-hidden="true">→</span>
+          </Link>
         }
         title={
           <>
@@ -29,23 +33,25 @@ export function InsideNashBand() {
       />
       <div className="hp-six">
         <article>
-          <Brain className="hp-ic" aria-hidden="true" />
+          <DecisionFig />
           <h3>Decision System</h3>
           <p>
-            Understands the business: P&amp;L, Balance Sheet, Cash Flow as one model with variance,
-            drivers, and drill-down to source of truth.
+            {nb(
+              "Understands the business: P&L, Balance Sheet, Cash Flow as one model with variance, drivers, and drill-down to source of truth.",
+            )}
           </p>
         </article>
         <article>
-          <Activity className="hp-ic" aria-hidden="true" />
+          <PlanningFig />
           <h3>Continuous Planning</h3>
           <p>
-            Keeps it current: driver-based planning, scenarios, what-ifs and continuous
-            recomputation across the model.
+            {nb(
+              "Keeps it current: driver-based planning, scenarios, what-ifs and continuous recomputation across the model.",
+            )}
           </p>
         </article>
         <article>
-          <Workflow className="hp-ic" aria-hidden="true" />
+          <ExecutionFig />
           <h3>Agentic Execution</h3>
           <p>
             Turns intent into action. Ask in plain English; the system plans and drafts, and you
@@ -53,23 +59,25 @@ export function InsideNashBand() {
           </p>
         </article>
         <article>
-          <ShieldCheck className="hp-ic" aria-hidden="true" />
+          <AuditFig />
           <h3>Audit &amp; Control</h3>
           <p>
-            Every figure saved is recorded, attributed to its user, with before/after kept on most
-            committed drafts, and role-based control.
+            {nb(
+              "Every figure saved is recorded, attributed to its user, with before/after kept on most committed drafts, and role-based control.",
+            )}
           </p>
         </article>
         <article>
-          <Database className="hp-ic" aria-hidden="true" />
+          <FoundationFig />
           <h3>Data Foundation</h3>
           <p>
-            Holds it together: multi-entity, multi-currency, shared dimensions, consistent
-            computation everywhere.
+            {nb(
+              "Holds it together: multi-entity, multi-currency, shared dimensions, consistent computation everywhere.",
+            )}
           </p>
         </article>
         <article>
-          <Plug className="hp-ic" aria-hidden="true" />
+          <IntegrationsFig />
           <h3>Integrations</h3>
           <p>
             Connects Nash to your data: APIs, SFTP, CSV, Excel, validated on every run with full run

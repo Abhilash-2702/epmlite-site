@@ -143,7 +143,6 @@ export const LOG_LINES: { t: string; c: "gold" | "dim" }[] = [
 
 // Timings, as the mock-up writes them.
 export const AUTO_MS = 7000; // auto-advance to the next step
-export const PAUSE_MS = 6000; // pause after a click or a slider move
 export const TYPE_MS = 28; // typewriter, per character
 export const TOOL_STAGGER_MS = 220; // tool chips
 export const ROW_STAGGER_MS = 90; // answer rows

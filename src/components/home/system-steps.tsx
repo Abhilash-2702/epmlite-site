@@ -17,18 +17,24 @@ type Figure = {
   gen: number;
   W: number;
   H: number;
+  /** One column: the lines run downwards, so hl/hr are the hub's top and bottom. */
+  down: boolean;
   hl: number;
   hr: number;
   hx: number;
   hy: number;
   ins: Flow[];
   outs: Flow[];
+  /** Where the lines start and end, along the direction they run. */
+  top: number;
+  end: number;
 };
 
 /**
  * 8 legacy modules on the left, the "8 → 5" hub in the middle, the five Nash
- * systems on the right, and (from 1024px up) an svg behind them with a curve
- * from every box to the hub and a pulse travelling along each curve.
+ * systems on the right, and an svg behind them with a curve from every box to
+ * the hub and a pulse travelling along each curve. On one column (below 1024px)
+ * the same eight and five lines run downwards: into the hub, and out of it.
  *
  * The curves are measured from the laid-out boxes with offsetLeft/offsetTop
  * (which ignore the boxes' own entry transforms), redrawn by a ResizeObserver
@@ -38,6 +44,7 @@ type Figure = {
 export function CollapseStep() {
   const boxRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLSpanElement>(null);
+  const hubCellRef = useRef<HTMLDivElement>(null);
   const legacyRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const nashRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [fig, setFig] = useState<Figure | null>(null);
@@ -45,7 +52,8 @@ export function CollapseStep() {
   useLayoutEffect(() => {
     const c = boxRef.current;
     const hubEl = hubRef.current;
-    if (!c || !hubEl) return;
+    const hubCell = hubCellRef.current;
+    if (!c || !hubEl || !hubCell) return;
     const legacyEls = legacyRefs.current.filter((el): el is HTMLSpanElement => !!el);
     const nashEls = nashRefs.current.filter((el): el is HTMLDivElement => !!el);
     // Position of el inside the figure, summed up the offsetParent chain.
@@ -64,16 +72,38 @@ export function CollapseStep() {
     let gen = 0;
     const draw = () => {
       if (!c.isConnected) return;
-      if (window.innerWidth < 1024) {
-        setFig(null);
-        lastW = "";
-        return;
-      }
       const W = c.offsetWidth;
       const H = c.offsetHeight;
       if (`${W}x${H}` === lastW) return;
       lastW = `${W}x${H}`;
       const hb = off(hubEl);
+      if (window.innerWidth < 1024) {
+        const cell = off(hubCell);
+        const hx = hb.x + hb.w / 2;
+        const flow = (x: number, y: number, x2: number, y2: number) => ({
+          d: `M ${x} ${y} C ${x} ${(y + y2) / 2}, ${x2} ${(y + y2) / 2}, ${x2} ${y2}`,
+          len: Math.ceil(Math.abs(x2 - x) + Math.abs(y2 - y) + 40),
+        });
+        const at = (i: number, n: number) => Math.round((W * (i + 0.5)) / n) + 0.5;
+        gen += 1;
+        setFig({
+          gen,
+          W,
+          H,
+          down: true,
+          hl: hb.y,
+          hr: hb.y + hb.h,
+          hx,
+          hy: hb.y + hb.h / 2,
+          ins: legacyEls.map((_, i) => flow(at(i, legacyEls.length), cell.y, hx, hb.y)),
+          outs: nashEls.map((_, i) =>
+            flow(hx, hb.y + hb.h, at(i, nashEls.length), cell.y + cell.h),
+          ),
+          top: cell.y,
+          end: cell.y + cell.h,
+        });
+        return;
+      }
       const hy = hb.y + hb.h / 2;
       const hl = hb.x;
       const hr = hb.x + hb.w;
@@ -99,7 +129,7 @@ export function CollapseStep() {
         };
       });
       gen += 1;
-      setFig({ gen, W, H, hl, hr, hx, hy, ins, outs });
+      setFig({ gen, W, H, down: false, hl, hr, hx, hy, ins, outs, top: 0, end: W });
     };
     draw();
     let ro: ResizeObserver | undefined;
@@ -123,9 +153,9 @@ export function CollapseStep() {
                   id="hp-flowIn"
                   gradientUnits="userSpaceOnUse"
                   x1="0"
-                  y1="0"
-                  x2={fig.hl}
-                  y2="0"
+                  y1={fig.down ? fig.top : 0}
+                  x2={fig.down ? 0 : fig.hl}
+                  y2={fig.down ? fig.hl : 0}
                 >
                   <stop offset="0%" stopColor="#999999" stopOpacity=".15" />
                   <stop offset="100%" stopColor="#B5D4F8" stopOpacity=".9" />
@@ -133,10 +163,10 @@ export function CollapseStep() {
                 <linearGradient
                   id="hp-flowOut"
                   gradientUnits="userSpaceOnUse"
-                  x1={fig.hr}
-                  y1="0"
-                  x2={fig.W}
-                  y2="0"
+                  x1={fig.down ? 0 : fig.hr}
+                  y1={fig.down ? fig.hr : 0}
+                  x2={fig.down ? 0 : fig.W}
+                  y2={fig.down ? fig.end : 0}
                 >
                   <stop offset="0%" stopColor="#B5D4F8" stopOpacity=".9" />
                   <stop offset="100%" stopColor="#999999" stopOpacity=".2" />
@@ -146,7 +176,8 @@ export function CollapseStep() {
                   <stop offset="100%" stopColor="#B5D4F8" stopOpacity="0" />
                 </radialGradient>
               </defs>
-              <circle cx={fig.hx} cy={fig.hy} r="70" fill="url(#hp-hubGlow)" />
+              {/* the desktop figure's soft light; small screens never had it */}
+              {fig.down ? null : <circle cx={fig.hx} cy={fig.hy} r="70" fill="url(#hp-hubGlow)" />}
               {fig.ins.map((f, i) => (
                 <Fragment key={`in-${i}`}>
                   <path
@@ -218,7 +249,7 @@ export function CollapseStep() {
               <span>sync issues</span>
             </div>
           </div>
-          <div className="hp-hub-cell">
+          <div className="hp-hub-cell" ref={hubCellRef}>
             <span className="hp-hub hp-node-pop" ref={hubRef} style={{ animationDelay: "400ms" }}>
               8 → 5
             </span>
@@ -311,14 +342,14 @@ export function CompressionStep() {
           </div>
           <div className="hp-flow">
             {BEFORE.map((b, i) => (
-              <Fragment key={b}>
+              <span key={b} className="hp-cw">
                 <span className={`hp-c${i === BEFORE.length - 1 ? " hp-bad" : ""}`}>{b}</span>
                 {i < BEFORE.length - 1 ? (
                   <span className="hp-ar" aria-hidden="true">
                     →
                   </span>
                 ) : null}
-              </Fragment>
+              </span>
             ))}
           </div>
           <Stats rows={BEFORE_STATS} />

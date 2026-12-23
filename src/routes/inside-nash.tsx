@@ -62,7 +62,7 @@ function InsideNashPage() {
       {/* The same borderless grid the homepage renders. */}
       <InsideNashSection />
 
-      <Section>
+      <Section id="how-they-fit">
         <SectionHeader
           eyebrow="How they fit"
           title={

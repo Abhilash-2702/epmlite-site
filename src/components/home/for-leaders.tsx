@@ -94,6 +94,22 @@ export function ForLeadersBand() {
               <span>0 hires</span>
               <span>10 hires</span>
             </div>
+            <svg
+              className="hp-split"
+              viewBox="0 0 100 40"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+            >
+              {[16, 50, 84].map((x) => (
+                <path
+                  key={x}
+                  d={`M 58 0 C 58 24, ${x} 14, ${x} 40`}
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+            </svg>
             <div className="hp-tri">
               <div>
                 <div className="hp-k">Runway</div>
