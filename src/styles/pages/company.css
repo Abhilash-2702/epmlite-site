@@ -1,0 +1,182 @@
+/* /roadmap, /changelog, /about, /careers, /partners, /contact.
+   Loaded after pages.css; same rules: pg- classes, colours only through --hp-*. */
+
+/* ---------- roadmap: a horizon's certainty is the way its lines are drawn ---------- */
+.pg-hz-when {
+  margin-top: 14px;
+  font: 500 14px/1.4 var(--font-mono);
+  color: var(--hp-accent);
+}
+.pg-hz .pg-duo > .pg-head h2 {
+  font-size: clamp(2.35rem, 4.9vw, 4rem);
+  line-height: 1;
+}
+.pg .pg-hz-list {
+  padding: 0;
+  list-style: none;
+}
+.pg-hz-list li {
+  position: relative;
+  padding: clamp(22px, 2.4vw, 30px) 0 clamp(22px, 2.4vw, 30px) 34px;
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-hz-list li:last-child {
+  border-bottom: 1px solid var(--hp-line-2);
+}
+.pg-hz-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(clamp(22px, 2.4vw, 30px) + 0.5em);
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-hz-list h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-hz-list p {
+  margin-top: 10px;
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--hp-muted);
+}
+.pg-hz-next .pg-hz-list li {
+  border-style: dashed;
+  border-width: 1px 0 0;
+}
+.pg-hz-next .pg-hz-list li:last-child {
+  border-width: 1px 0;
+}
+.pg-hz-next .pg-hz-list li::before,
+.pg-hz-later .pg-hz-list li::before {
+  background: var(--hp-bg);
+}
+.pg-hz-later .pg-hz-list li {
+  border-style: dotted;
+  border-width: 1.5px 0 0;
+}
+.pg-hz-later .pg-hz-list li:last-child {
+  border-width: 1.5px 0;
+}
+.pg-hz-later .pg-hz-list li::before {
+  border-style: dotted;
+  border-width: 2px;
+}
+.pg-hz-next .hp-spine,
+.pg-hz-next .hp-spine i {
+  background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 7px, transparent 7px 13px);
+}
+.pg-hz-later .hp-spine,
+.pg-hz-later .hp-spine i {
+  background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 2px, transparent 2px 8px);
+}
+.pg-hz-next .hp-spine i {
+  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 7px, var(--hp-bg) 7px 13px);
+}
+.pg-hz-later .hp-spine i {
+  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, var(--hp-bg) 2px 8px);
+}
+.pg-l-dash-long .pg-l-dash {
+  stroke-dasharray: 9 6;
+}
+.pg-l-dots .pg-l-dash {
+  stroke-dasharray: 0.1 6;
+  stroke-width: 1.8;
+}
+
+/* ---------- changelog: releases hang on the spine ---------- */
+.pg .pg-log,
+.pg .pg-log ul {
+  padding: 0;
+  list-style: none;
+}
+.pg-log > li {
+  position: relative;
+  padding-bottom: clamp(38px, 4.4vw, 60px);
+}
+.pg-log > li:last-child {
+  padding-bottom: 0;
+}
+.pg-log-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-bottom: 10px;
+  font: 500 13px/1.6 var(--font-mono);
+  color: var(--hp-muted);
+}
+.pg-log-when time {
+  color: var(--hp-accent);
+}
+.pg-log h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.pg-log ul {
+  margin-top: 18px;
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-log ul li {
+  display: grid;
+  gap: 2px 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hp-line);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--hp-fg-2);
+}
+.pg-log-tag {
+  font: 500 12.5px/1.6 var(--font-mono);
+  color: var(--hp-muted);
+}
+@media (min-width: 640px) {
+  .pg-log ul li {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+  .pg-log-tag {
+    padding-top: 0.2em;
+  }
+}
+@media (min-width: 901px) {
+  .pg-log > li {
+    padding-left: var(--pg-margin);
+  }
+  .pg-log-when {
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: calc(var(--pg-margin) - 32px);
+    flex-direction: column;
+    margin: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .pg-log-when::before,
+  .pg-log-when::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+  }
+  .pg-log-when::before {
+    left: -68px;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border: 1.5px solid var(--hp-accent);
+    border-radius: 50%;
+    background: var(--hp-bg);
+  }
+  .pg-log-when::after {
+    left: -56px;
+    width: 44px;
+    height: 1px;
+    background: var(--hp-line-2);
+  }
+}
