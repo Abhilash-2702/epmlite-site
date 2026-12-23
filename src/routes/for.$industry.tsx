@@ -27,7 +27,6 @@ export const Route = createFileRoute("/for/$industry")({
       title: ind.seoTitle ?? `FP&A Software for ${ind.name} Teams | NashOS`,
       description: ind.seoDescription ?? desc,
       path: `/for/${params.industry}`,
-      type: "article",
       breadcrumbs: [
         { name: "Products", path: "/products" },
         { name: ind.name, path: `/for/${params.industry}` },

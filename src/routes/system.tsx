@@ -46,7 +46,6 @@ export const Route = createFileRoute("/system")({
       description:
         "Explore the NashOS finance automation system for planning, forecasting, reporting, financial data, audit controls and agentic finance execution.",
       path: "/system",
-      type: "article",
       faq: FAQ,
       breadcrumbs: CRUMBS,
       webPage: true,

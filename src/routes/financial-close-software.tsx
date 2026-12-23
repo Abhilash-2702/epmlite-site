@@ -27,6 +27,7 @@ export const Route = createFileRoute("/financial-close-software")({
         "Financial Close Automation with NashOS. Speed up reconciliation, consolidation, reporting and variance analysis with AI-powered financial close automation.",
       breadcrumbs: CRUMBS,
       path: "/financial-close-software",
+      faq: FAQ,
     }),
   component: FinancialCloseSoftwarePage,
 });

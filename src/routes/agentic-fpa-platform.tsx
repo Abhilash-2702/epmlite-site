@@ -29,6 +29,7 @@ export const Route = createFileRoute("/agentic-fpa-platform")({
         "Discover AI for FP&A with NashOS. Automate planning, forecasting, scenarios and finance decisions with AI agents built for modern FP&A teams.",
       breadcrumbs: CRUMBS,
       path: "/agentic-fpa-platform",
+      faq: FAQ,
     }),
   component: AgenticFpaPlatformPage,
 });

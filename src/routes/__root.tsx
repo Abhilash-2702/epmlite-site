@@ -16,6 +16,7 @@ import { LinkRows } from "@/components/page/links";
 import { LostFigure } from "@/components/page/figures/lost";
 import { SOCIAL_SAME_AS } from "@/lib/social";
 import { ORG_POSTAL_ADDRESS } from "@/lib/org";
+import { ogPicture } from "@/lib/seo";
 
 // Where a visitor who hit a dead URL most likely wanted to go. Kept short on
 // purpose - a 404 that dumps the whole sitemap is just another dead end.
@@ -96,7 +97,7 @@ const ORG_JSON_LD = {
   "@id": "https://nashos.ai/#organization",
   name: "NashOS",
   url: "https://nashos.ai",
-  logo: "https://nashos.ai/og-image.png",
+  logo: "https://nashos.ai/icon-512.png",
   email: "admin@nashos.ai",
   description:
     "NashOS is agentic finance: one continuously computed system for planning, forecasting, and decisions.",
@@ -177,14 +178,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://nashos.ai" },
-      { property: "og:image", content: "https://nashos.ai/og-image.png" },
+      { property: "og:image", content: ogPicture("/").url },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "NashOS | Agentic Finance" },
       {
         name: "twitter:description",
         content: "A unified system for planning, forecasting, and decisions.",
       },
-      { name: "twitter:image", content: "https://nashos.ai/og-image.png" },
+      { name: "twitter:image", content: ogPicture("/").url },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

@@ -14,5 +14,5 @@ Requirements:
     here is a misrepresentation of a real person, not a placeholder.
 
 Until `photo` is set the page renders the person's initials and publishes no
-image URL — deliberate, because a Person.image pointing at a 404 is worse for
+image URL: deliberate, because a Person.image pointing at a 404 is worse for
 search than having none.

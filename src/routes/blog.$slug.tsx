@@ -7,7 +7,7 @@ import { Head } from "@/components/page/blocks";
 import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
 import { StickyCta } from "@/components/sticky-cta";
-import { absoluteUrl, DEFAULT_OG_IMAGE, seo } from "@/lib/seo";
+import { absoluteUrl, ogPicture, seo } from "@/lib/seo";
 import { TEAM_BY_ID, personId } from "@/lib/team";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -29,7 +29,12 @@ export const Route = createFileRoute("/blog/$slug")({
       title: post.seoTitle ?? `${post.title} | NashOS`,
       description: post.seoDescription ?? post.description,
       path: `/blog/${post.slug}`,
-      type: "article",
+      article: {
+        published: post.date,
+        modified: post.updated,
+        author: personId(post.author),
+        section: CATEGORY_LABEL[post.category] ?? post.category,
+      },
       breadcrumbs: [
         { name: "Blog", path: "/blog" },
         { name: post.title, path: `/blog/${post.slug}` },
@@ -52,7 +57,7 @@ export const Route = createFileRoute("/blog/$slug")({
       dateModified: post.updated ?? post.date,
       articleSection: CATEGORY_LABEL[post.category] ?? post.category,
       wordCount: post.body.split(/\s+/).length,
-      image: DEFAULT_OG_IMAGE,
+      image: ogPicture(`/blog/${post.slug}`).url,
       author: {
         "@type": "Person",
         "@id": personId(author.id),
