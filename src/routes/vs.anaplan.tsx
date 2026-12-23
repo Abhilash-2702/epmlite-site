@@ -30,14 +30,14 @@ export const Route = createFileRoute("/vs/anaplan")({
 });
 
 const ROWS: ComparisonRow[] = [
-  { label: "Setup time", nashos: "Hours", rival: "6–9 months", winner: "nashos" },
+  { label: "Setup time", nashos: "Guided set-up from your own file", rival: "6–9 months", winner: "draw" },
   { label: "Commercial model", nashos: "Quoted to your entity count and volume", rival: "Six-figure annual contract", winner: "nashos" },
   { label: "AI architecture", nashos: "Native · 45 tools", rival: "Bolt-on copilot", winner: "nashos" },
   { label: "Forecast algorithms", nashos: "15 (compare side-by-side)", rival: "Limited / single-model", winner: "nashos" },
   { label: "What-if scenarios", nashos: "Live slider · sub-second", rival: "Yes (slower modeling)", winner: "nashos" },
   { label: "Multi-entity / currency", nashos: "10-dim cube · built in", rival: "Yes", winner: "draw" },
   { label: "Audit trail", nashos: "Per-save log · before/after on most draft edits", rival: "Yes", winner: "draw" },
-  { label: "Implementation team needed", nashos: "1 finance lead", rival: "Anaplan model builder team", winner: "nashos" },
+  { label: "Implementation team needed", nashos: "Your finance lead, with our team", rival: "Anaplan model builder team", winner: "nashos" },
   { label: "Plain-English query", nashos: "Native chat agent", rival: "Through partner add-ons", winner: "nashos" },
   { label: "Best fit", nashos: "Mid-market · SMB", rival: "Enterprise · Fortune 500", winner: "draw" },
 ];
@@ -67,9 +67,9 @@ const CARDS = [
       "Anaplan's chat sits on top of a model-builder paradigm from 2010. NashOS was designed around LLM tool-use from day one — the chat is how you read AND write to the cube.",
   },
   {
-    title: "Implementation tax = 0",
+    title: "No model-builder team",
     body:
-      "Anaplan needs trained model builders and 6+ months. NashOS is set up by your finance lead in an afternoon. The same week you sign, you have variance reporting.",
+      "Anaplan needs trained model builders and 6+ months. NashOS starts from a guided set-up that takes your own file, maps your accounts and builds your workspace, with our team alongside.",
   },
   {
     title: "AI forecasting software, judged on what it writes",
@@ -91,7 +91,7 @@ function VsAnaplanPage() {
         eyebrow="NashOS vs Anaplan"
         title="Anaplan Alternatives"
         subtitle="The Anaplan model — without the 6-month implementation."
-        lede="Anaplan is excellent for Fortune 500s with full BPM teams. For everyone else, the implementation tax is the killer. Among Anaplan alternatives, NashOS gives you AI-native planning, drivers, and forecasting at mid-market price — live in your environment in hours."
+        lede="Anaplan is excellent for Fortune 500s with full BPM teams. For everyone else, the implementation tax is the killer. Among Anaplan alternatives, NashOS gives you AI-native planning, drivers, and forecasting at mid-market price."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
       />
@@ -109,18 +109,18 @@ function VsAnaplanPage() {
         <div className="max-w-3xl space-y-5 text-foreground/85 leading-relaxed">
           <p>
             Most Anaplan alternatives get compared on a grid of features, and the grid rarely
-            settles anything. Who operates the model day to day — a trained model builder, or the
-            finance lead who owns the numbers? How long until the first real report — a quarter,
-            or the same week? What is the commercial model — a six-figure annual contract, or a
-            quote against your entity count and volume? And what is the AI actually allowed to
-            do — describe the plan, or change it under review?
+            settles anything. Who operates the model day to day: a trained model builder, or the
+            finance lead who owns the numbers? How long until the first real report? What is the
+            commercial model: a six-figure annual contract, or a quote against your entity count
+            and volume? And what is the AI actually allowed to do: describe the plan, or change
+            it under review?
           </p>
           <p>
-            On those four, NashOS is built for the mid-market answer: a finance lead can have a
-            live workspace in hours and a pilot running in days rather than a quarter; planning,
+            On those four, NashOS is built for the mid-market answer: a finance lead can start
+            from a guided set-up on the company's own file, with our team alongside; planning,
             reporting and consolidation sit on one
             10-dimension cube rather than separate builds; pricing is quoted to your scale; and
-            the agent drafts writes that a person approves. Forecasting is its own comparison —
+            the agent drafts writes that a person approves. Forecasting is its own comparison:
             NashOS fits 15 algorithms and scores them on holdout error, covered in depth on the{" "}
             <Link to="/ai-forecasting-software" className="text-gold hover:underline">
               AI forecasting software
@@ -183,8 +183,8 @@ function VsAnaplanPage() {
       </Section>
 
       <CtaBand
-        title="See it on your data in"
-        highlight="15 minutes."
+        title="See it on"
+        highlight="your own data."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a demo", to: "/demo" }}
       />

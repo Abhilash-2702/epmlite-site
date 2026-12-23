@@ -22,9 +22,14 @@ export const Route = createFileRoute("/pricing")({
 const tiers = [
   {
     name: "Pilot",
-    price: "On request",
-    blurb: "Stand up NashOS on a single entity in days.",
-    features: ["1 entity", "Connectors to your ERP", "Audit-ready ledger", "Onboarding squad"],
+    price: "Free",
+    blurb: "A free pilot on your own numbers, with no commitment.",
+    features: [
+      "Your own numbers",
+      "Excel and CSV loads, ERP connectors set up with you",
+      "Audit log of changes",
+      "Onboarding squad",
+    ],
     cta: "Start a pilot",
     highlight: false,
   },
@@ -60,7 +65,7 @@ function PricingPage() {
         <div className="max-w-3xl">
           <span className="chip"><span className="chip-dot pulse-dot" />Pricing</span>
           <h1 className="mt-8 text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
-            Pilot in days. <span className="text-gradient-gold">Scale with confidence.</span>
+            Pilot on your own numbers. <span className="text-gradient-gold">Scale with confidence.</span>
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
             Plans are tailored to your entity count, data volume and rollout pace.

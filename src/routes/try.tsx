@@ -60,7 +60,7 @@ function Try() {
           See NashOS run on <span className="text-gradient-gold">your numbers.</span>
         </h1>
         <p className="mt-6 text-muted-foreground">
-          Tell us about your finance stack. We'll line up a pilot in days.
+          Tell us about your finance stack. The pilot is free, on your own numbers, with no commitment.
         </p>
 
         {sent ? (

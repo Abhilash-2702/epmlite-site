@@ -5,20 +5,17 @@ const nash = ["Decision System", "Continuous Planning", "Data Foundation", "Audi
 
 const before = ["Build", "Model", "Scenario", "Export", "Rework"];
 const now = [
-  { n: "1", t: "Ask", s: "~5s" },
-  { n: "2", t: "System executes", s: "~30s" },
-  { n: "3", t: "Draft → Commit", s: "~25s" },
+  { n: "1", t: "Ask", s: "In chat" },
+  { n: "2", t: "System executes", s: "Recomputed" },
+  { n: "3", t: "Draft → Commit", s: "You confirm" },
 ];
 
-// Two DIFFERENT metrics live in this component and must never be presented
-// interchangeably (SEO package, 2026-09-09):
-//   1. Close cycle      — the end-to-end monthly process. 11 days -> 1 day,
-//                         canonical site-wide (user decision, 2026-08-04).
-//   2. Recompute time   — how long the model takes to settle after a driver
-//                         change. ~1 min. This is NOT a close-cycle claim.
+// No time figure is stated here (owner decision, 2026-12-23: the site states
+// no time saving). This replaces the 2026-08-04 "11 days -> 1 day" rule and
+// the "~1 min" recompute figure. The cards say what the product does instead.
 const impact = [
-  { k: "Close cycle", from: "11 days", to: "1 day", note: "Compressed from ~11 days to ~1 day." },
-  { k: "Variance analysis", from: "40 hours", to: "90 min", note: "Variance pack in ~90 mins." },
+  { k: "Close cycle", from: "Month-end sprint", to: "One run", note: "Collect, reconcile, calculate, review, report." },
+  { k: "Variance analysis", from: "Rebuilt each period", to: "Computed", note: "Actual against budget and last year, from one model." },
   { k: "Forecasting", from: "Periodic", to: "Continuous", note: "Instant recompute across drivers." },
   { k: "Decisions", from: "Manual", to: "System", note: "Drafted, reviewed, recorded." },
 ];
@@ -406,7 +403,7 @@ function CompressionStep({ prm }: { prm: boolean }) {
       <div className="mt-7 rounded-2xl border border-border bg-card/40 p-5">
         <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
           <span className="text-muted-foreground">Driver change → recomputed model</span>
-          <span className="text-gold tabular-nums">~10–14d → ~1 min</span>
+          <span className="text-gold tabular-nums">Rework → recompute</span>
         </div>
         <div className="relative mt-3 h-2 rounded-full bg-card/60 border border-border overflow-hidden">
           <div
@@ -415,8 +412,8 @@ function CompressionStep({ prm }: { prm: boolean }) {
           />
         </div>
         <div className="mt-1.5 flex justify-between text-[10px] font-mono text-muted-foreground">
-          <span>~10–14 days of rework</span>
-          <span className="text-gold">~1 min recompute</span>
+          <span>Rework by hand</span>
+          <span className="text-gold">Recomputed in place</span>
         </div>
       </div>
 
@@ -424,7 +421,7 @@ function CompressionStep({ prm }: { prm: boolean }) {
         <div className="rounded-2xl border border-border bg-card/40 p-5">
           <div className="flex items-center justify-between mb-4">
             <span className="text-[11px] uppercase tracking-wider font-bold text-muted-foreground">Before · Workflows</span>
-            <span className="text-[10px] font-mono text-rose-400/90">~10–14d</span>
+            <span className="text-[10px] font-mono text-rose-400/90">Manual</span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {before.map((b, i) => (
@@ -447,7 +444,7 @@ function CompressionStep({ prm }: { prm: boolean }) {
         <div className="rounded-2xl border border-gold/30 bg-gradient-to-br from-card/80 to-card/40 p-5">
           <div className="flex items-center justify-between mb-4">
             <span className="text-[11px] uppercase tracking-wider font-bold text-gold">Now · Nash</span>
-            <span className="text-[10px] font-mono text-gold">~1 min</span>
+            <span className="text-[10px] font-mono text-gold">One request</span>
           </div>
           <div className="space-y-1.5">
             {now.map((n, i) => (
@@ -480,7 +477,7 @@ function ImpactStep() {
   return (
     <>
       <h3 className="text-2xl lg:text-3xl font-semibold">Compressed cycles. Continuous decisions.</h3>
-      <p className="mt-2 text-muted-foreground">Real outcomes from teams running Nash.</p>
+      <p className="mt-2 text-muted-foreground">What changes when finance runs as one system.</p>
 
       {/* 2×2 at all desktop widths — the capped panel width can't fit 4-across
           without the 3xl stat values ("Continuous" ~155px) overflowing the border. */}

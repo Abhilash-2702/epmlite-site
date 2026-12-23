@@ -38,11 +38,11 @@ export const Route = createFileRoute("/system")({
   head: () =>
     seo({
       title: "Finance Automation System | Agentic Finance Platform – NashOS",
-      // Close-cycle figure is 11 days -> 1 DAY, canonical site-wide (user
-      // decision, 2026-08-04, revising the earlier 11 -> 4 pick the same day).
-      // Product claims must all say 1 day. The blog post at
+      // No close-time or other time-saving figure is stated for NashOS (owner
+      // decision, 2026-12-23). This replaces the 2026-08-04 "11 days -> 1 day"
+      // rule. The blog post at
       // /blog/cut-your-close-cycle-from-11-days-to-4 is an industry-benchmark
-      // piece, not a product claim, and keeps its 4.
+      // piece, not a product claim, and keeps its figures.
       description:
         "Explore the NashOS finance automation system for planning, forecasting, reporting, financial data, audit controls and agentic finance execution.",
       path: "/system",

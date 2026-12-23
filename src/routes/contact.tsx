@@ -26,7 +26,7 @@ const FAQ = [
   {
     question: "Do you offer free trials?",
     answer:
-      "Yes — 14 days, no credit card. Mention it in your note and we'll set you up.",
+      "We offer a free pilot on your own numbers, with no commitment. Mention it in your note and we'll set you up.",
   },
   {
     question: "Can I see a live demo first?",

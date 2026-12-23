@@ -59,7 +59,7 @@ const GROUPS: { heading: string; caption: string; pages: SitePage[] }[] = [
       {
         to: "/pricing",
         title: "Pricing",
-        blurb: "Pilot in days. Scale with confidence.",
+        blurb: "Pilot on your own numbers. Scale with confidence.",
       },
       {
         to: "/demo",
@@ -95,7 +95,7 @@ const GROUPS: { heading: string; caption: string; pages: SitePage[] }[] = [
       {
         to: "/vs/anaplan",
         title: "NashOS vs Anaplan",
-        blurb: "AI-native FP&A in hours, not 6-month implementations.",
+        blurb: "AI-native FP&A without a model-builder team.",
       },
       {
         to: "/vs/adaptive",
@@ -110,7 +110,7 @@ const GROUPS: { heading: string; caption: string; pages: SitePage[] }[] = [
       {
         to: "/financial-close-software",
         title: "Financial close software",
-        blurb: "Close in 1 day, not 12 — an agentic AI layer over the close.",
+        blurb: "An agentic AI layer over the close.",
       },
     ],
   },
@@ -234,7 +234,7 @@ const GROUPS: { heading: string; caption: string; pages: SitePage[] }[] = [
       {
         to: "/blog/what-driver-based-planning-actually-means",
         title: "What driver-based planning actually means",
-        blurb: "A worked example: one driver, one formula, 3 days of rework collapsed to 30 seconds.",
+        blurb: "A worked example: one driver, one formula, a model rework collapsed to a single edit.",
       },
       {
         to: "/blog/agentic-ai-in-finance-explained",

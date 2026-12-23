@@ -28,7 +28,7 @@ export const Route = createFileRoute("/vs/adaptive")({
 });
 
 const ROWS: ComparisonRow[] = [
-  { label: "Setup time", nashos: "Hours", rival: "3–6 months", winner: "nashos" },
+  { label: "Setup time", nashos: "Guided set-up from your own file", rival: "3–6 months", winner: "draw" },
   { label: "Commercial model", nashos: "Quoted to your entity count and volume", rival: "Six-figure annual contract", winner: "nashos" },
   { label: "AI architecture", nashos: "Native · 45 tools", rival: "Bolt-on assistant", winner: "nashos" },
   { label: "Forecast algorithms", nashos: "15 · side-by-side compare", rival: "2–3 traditional", winner: "nashos" },
@@ -71,7 +71,7 @@ function VsAdaptivePage() {
         eyebrow="NashOS vs Adaptive"
         title="AI-native planning,"
         highlight="without the Workday tax."
-        lede="Workday Adaptive Planning is a great fit if you're already a Workday HCM customer. If you're not, you're paying an enterprise tax for a tool that wasn't designed around modern AI. NashOS is the alternative: AI-first, mid-market price, ready in hours."
+        lede="Workday Adaptive Planning is a great fit if you're already a Workday HCM customer. If you're not, you're paying an enterprise tax for a tool that wasn't designed around modern AI. NashOS is the alternative: AI-first, mid-market price."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
       />
@@ -94,8 +94,8 @@ function VsAdaptivePage() {
             </p>
             <p className="text-foreground/90 leading-relaxed">
               You want a planning tool that's AI-native, not retrofitted. You're not on Workday
-              HCM (or don't care about that integration). You want to be live this quarter, not
-              next year.
+              HCM (or don't care about that integration). You want to start with a free pilot on
+              your own numbers, with no commitment.
             </p>
           </div>
           <div className="surface-card p-7">

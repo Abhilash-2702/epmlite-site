@@ -107,7 +107,7 @@ export function SiteFooter() {
             <h3>
               Run finance as <span className="hp-em">one system</span>.
             </h3>
-            <p>See NashOS plan, forecast and decide on your own data in minutes, not months.</p>
+            <p>See NashOS plan, forecast and decide on your own data.</p>
           </div>
           <div className="hp-closing-cta">
             <Link to="/try" className="hp-btn hp-btn-primary">
@@ -127,7 +127,7 @@ export function SiteFooter() {
             </Link>
             <p>
               Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency,
-              audit-ready from day one.
+              with an audit trail.
             </p>
             {/* NAP: Name, Address, Phone. The address is lib/org.ts, the same
                 constant ORG_JSON_LD in routes/__root.tsx emits, so the two cannot

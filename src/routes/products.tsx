@@ -91,7 +91,7 @@ const operations = [
     Icon: Plug,
     title: "Connectors",
     body:
-      "Inbound + outbound. Self-serve today: REST · SFTP · Excel · CSV — with connection testing and full run history on every run, and scheduled REST and SFTP pulls (hourly, daily, weekly or any cron schedule). The SAP S/4HANA, NetSuite (SuiteQL), QuickBooks Online, Stripe, Oracle and ODBC engines are built and covered by automated tests, and we set those up with you — ask if you need one. NetSuite, QuickBooks Online and Stripe are inbound.",
+      "Inbound + outbound. Self-serve today: REST · SFTP · Excel · CSV, with connection testing and full run history on every run, and scheduled REST and SFTP pulls (hourly, daily, weekly or any cron schedule). The SAP S/4HANA, NetSuite (SuiteQL), QuickBooks Online, Stripe and Oracle database engines are built and covered by automated tests, and we set those up with you. Ask if you need one. NetSuite, QuickBooks Online and Stripe are inbound, and QuickBooks Online and Stripe have been shown with test accounts so far. ODBC is not available on our standard hosting today.",
   },
   {
     Icon: ShieldCheck,

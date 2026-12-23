@@ -76,11 +76,11 @@ const INDUSTRIES: Record<string, Industry> = {
     fitPoints: [
       "Drivers: NEW_LOGOS, ACV, CHURN_RATE, EXPANSION_RATE — recompute the plan when any of these moves.",
       "AI agent: ask it to model 'extend runway by 6 months without slowing growth' — it stress-tests headcount + S&M + churn assumptions.",
-      "The Stripe connector loads invoices as monthly billing by product and customer country, with revenue recognised over each service period. CRM data, for example from HubSpot or Salesforce, loads as a CSV or Excel file.",
+      "The Stripe connector (shown so far with a test account) loads invoices as monthly billing by product and customer country, with revenue recognised over each service period. CRM data, for example from HubSpot or Salesforce, loads as a CSV or Excel file.",
       "Every figure saved is recorded with who saved it and when, every load is recorded as a run, and most edits committed from a Nash draft card carry before/after values.",
     ],
     scenario:
-      "$15M ARR, 60% growth, 11-day close. Move to a 1-day close, run weekly re-forecasts, and surface board-ready variance commentary in 90 minutes per cycle.",
+      "$15M ARR, 60% growth, 11-day close. Run the close as one close run, re-forecast weekly, and build the variance pack from the cube instead of from slides.",
   },
   services: {
     name: "Services",
@@ -104,7 +104,7 @@ const INDUSTRIES: Record<string, Industry> = {
       "When a client asks about a change, the audit trail shows who saved each plan and load, and when, with before/after values on most edits committed from a Nash draft card.",
     ],
     scenario:
-      "Marketing-services firm, 50% retainer / 40% project / 10% one-off. Close in 1 day, weekly cash-conversion forecast, and project-margin investigation in seconds.",
+      "Marketing-services firm, 50% retainer / 40% project / 10% one-off. One close run across all three revenue streams, a weekly cash-conversion forecast, and project-margin questions answered from the cube.",
   },
   consulting: {
     name: "Consulting",
@@ -128,7 +128,7 @@ const INDUSTRIES: Record<string, Industry> = {
       "Multi-entity ready: collaborative billing across regions handled in the cube, not a workbook.",
     ],
     scenario:
-      "60-person consultancy, 4 practices, mixed T&M and fixed-fee. Cut variance investigation from 2 days to 30 minutes; weekly re-forecast on utilization that ties to gross margin live.",
+      "60-person consultancy, 4 practices, mixed T&M and fixed-fee. Variance investigation starts from movers ranked by financial impact; weekly re-forecast on utilization that ties to gross margin live.",
   },
   manufacturing: {
     name: "Manufacturing",
@@ -149,7 +149,7 @@ const INDUSTRIES: Record<string, Industry> = {
       "Drivers per SKU: BOM_COST, SUPPLIER_PRICE_INDEX, YIELD_PCT, VOLUME — the plan is built on real unit economics.",
       "What-if a 5% supplier price hike across the top 3 components — see the gross margin impact in seconds.",
       "10-dim cube tracks Entity × Product × Period — perfect fit for SKU-level reporting.",
-      "Connector to your ERP / MES pulls actual cost, yield, and volume; the cube handles the rest.",
+      "Actual cost, yield, and volume load from your ERP or MES by CSV or Excel file, or through an ERP connector we set up with you; the cube handles the rest.",
     ],
     scenario:
       "Mid-stage manufacturer, 14 SKUs, 3 contract manufacturers. Per-SKU gross margin auto-computed; supplier-price-shock scenarios run weekly during sourcing season.",
@@ -173,7 +173,7 @@ const INDUSTRIES: Record<string, Industry> = {
       "Drivers per SKU: BOM_COST, SUPPLIER_PRICE_INDEX, YIELD_PCT, VOLUME — the plan is built on real unit economics.",
       "What-if a 5% supplier price hike across the top 3 components — see the gross margin impact in seconds.",
       "10-dim cube tracks Entity × Product × Period — perfect fit for SKU-level reporting.",
-      "Connector to your ERP / MES pulls actual cost, yield, and volume; the cube handles the rest.",
+      "Actual cost, yield, and volume load from your ERP or MES by CSV or Excel file, or through an ERP connector we set up with you; the cube handles the rest.",
     ],
     scenario:
       "Mid-stage hardware company, 14 SKUs, 3 contract manufacturers. Per-SKU gross margin auto-computed; supplier-price-shock scenarios run weekly during sourcing season.",
@@ -194,7 +194,7 @@ function ForIndustry() {
   const known = getIndustry(industry);
   const pretty = industry
     .split("-")
-    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .map((s: string) => s.charAt(0).toUpperCase() + s.slice(1))
     .join(" ");
 
   if (!known) {
@@ -206,12 +206,12 @@ function ForIndustry() {
           highlight="yet."
           lede={
             <>
-              The 10-dim cube is industry-agnostic — it'll model {pretty.toLowerCase()} fine. Drop
+              The 10-dim cube is industry-agnostic: it'll model {pretty.toLowerCase()} fine. Drop
               us a note at{" "}
               <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
                 admin@nashos.ai
               </a>{" "}
-              and we'll send the relevant case study by hand.
+              and we'll walk you through it by hand.
             </>
           }
           primaryCta={{ label: "Talk to us", to: "/try" }}

@@ -36,7 +36,7 @@ const SECTION_1 = [
     Icon: GitBranch,
     title: "The change that used to be a model rebuild",
     body:
-      "Move HEADCOUNT_ENG from 12 to 15 and the member formula recomputes salaries, which roll through OPEX, EBITDA, and net income. What was three days of re-pointing formulas is one edit the agent can make and hand back as a draft.",
+      "Move HEADCOUNT_ENG from 12 to 15 and the member formula recomputes salaries, which roll through OPEX, EBITDA, and net income. What was a round of re-pointing formulas is one edit the agent can make and hand back as a draft.",
   },
   {
     Icon: ShieldCheck,
@@ -55,14 +55,14 @@ const SECTION_1 = [
 const SECTION_2 = [
   {
     Icon: FileEdit,
-    meta: "Week 1",
+    meta: "First",
     title: "Start read-only",
     body:
-      "Point the agent at the cube and ask it questions. Nothing it does in this mode can change a number, so the only thing being tested is whether the answers match what you already know. Most teams find their own data problems here first.",
+      "Point the agent at the cube and ask it questions. Nothing it does in this mode can change a number, so the only thing being tested is whether the answers match what you already know. Expect to find your own data problems here first.",
   },
   {
     Icon: Activity,
-    meta: "Week 2–3",
+    meta: "Next",
     title: "Let it draft, you post",
     body:
       "Turn on the write path and every change arrives as a draft card a human posts. Review each one. The point of this phase is calibration — you learn which asks the agent handles cleanly and which ones you would rather specify yourself.",
@@ -120,7 +120,7 @@ export const Route = createFileRoute("/ai-agents-for-finance")({
   head: () =>
     seo({
       title: "AI Agents for Finance | Automate Finance Tasks – NashOS",
-      description: "AI agents for finance automate planning, forecasting, reporting and finance tasks with 45 tools, human approvals, permissions and audit-ready workflows.",
+      description: "AI agents for finance automate planning, forecasting, reporting and finance tasks with 45 tools, human approvals, permissions and an audit trail.",
       path: "/ai-agents-for-finance",
       faq: FAQ,
       breadcrumbs: CRUMBS,
@@ -166,7 +166,7 @@ function Page() {
 
       <Section>
         <SectionHeader
-          title={"How teams actually roll it out"}
+          title={"How to roll it out"}
           caption={"Write access without guardrails is a liability. Every write Nash proposes is gated by the same primitives, whether the request is a single question or a chained task."}
         />
         <CardGrid items={SECTION_2} cols={4} />

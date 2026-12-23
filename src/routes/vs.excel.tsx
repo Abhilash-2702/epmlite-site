@@ -28,13 +28,13 @@ export const Route = createFileRoute("/vs/excel")({
 });
 
 const ROWS: ComparisonRow[] = [
-  { label: "Setup time", nashos: "Hours", rival: "0 (already there)", winner: "rival" },
+  { label: "Setup time", nashos: "Guided set-up from your own file", rival: "0 (already there)", winner: "rival" },
   { label: "Commercial model", nashos: "Quoted to your entity count and volume", rival: "$0–$22 (M365)", winner: "rival" },
   { label: "AI agent", nashos: "45 tools · plain-English reads, drafted writes", rival: "Copilot bolt-on (read-only on data)", winner: "nashos" },
   { label: "Forecast algorithms", nashos: "15 · one-click compare", rival: "Manual / add-in", winner: "nashos" },
   { label: "Audit trail", nashos: "Per-save log · before/after on most draft edits", rival: "OneDrive version history", winner: "draw" },
   { label: "Multi-entity consolidation", nashos: "Automated (10-dim cube)", rival: "Manual cross-sheet rebuilds", winner: "nashos" },
-  { label: "Variance investigation", nashos: "Seconds via chat", rival: "Hours of manual drill-down", winner: "nashos" },
+  { label: "Variance investigation", nashos: "Ask in chat, ranked by impact", rival: "Manual drill-down", winner: "nashos" },
   { label: "What-if scenarios", nashos: "Live slider · saves stack", rival: "Copy sheet, change inputs, hope", winner: "nashos" },
   { label: "Multi-user collaboration", nashos: "Concurrent · roles + dimension scopes", rival: "Sequential edits, conflict files", winner: "nashos" },
   { label: "Best fit", nashos: "FP&A teams · multi-entity", rival: "Solo bookkeeper · simple co", winner: "draw" },
@@ -57,7 +57,7 @@ const CARDS = [
       'Excel Copilot can summarize a range. The NashOS agent reads the plan and drafts changes to it — "hire 3 engineers and show the impact" previews the change on the plan, and saving it is a draft you confirm before commit. No silent edits. Every committed draft is recorded with who posted it and when, and an administrator can revert a figure edit posted from a Nash fact draft card.',
   },
   {
-    title: "Variance investigation in 30 seconds",
+    title: "Variance investigation from one question",
     body:
       "EBITDA off this month? Ask the chat. It pulls the top contributors ranked by financial impact, drills down, and gives you the answer with one click to drill further. The hours-of-VLOOKUPs ritual is over.",
   },

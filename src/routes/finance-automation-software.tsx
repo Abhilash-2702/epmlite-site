@@ -22,7 +22,7 @@ const PROSE = [
   "More of the close is automatable than most teams assume. Connector pulls from REST APIs and SFTP run on a schedule — hourly, nightly or weekly — so trial balance lands without anyone exporting it by hand, and Excel and CSV uploads land in the same cube. The SAP S/4HANA, NetSuite, QuickBooks Online and Stripe engines are built and covered by automated tests, and we set those up with you. Consolidation runs as computation — intercompany matching, non-controlling interests, dated ownership, period-average FX translation under IAS 21 — with a consolidation bridge and board pack as outputs. Variance movers are ranked by financial impact rather than eyeballed in a pivot. Reports export to CSV, Excel, or PDF from any view. Forecasting compares 15 algorithms on holdout windows using R², RMSE, MAE, and MAPE, and saves the winner's forecast into a forecast scenario.",
   "The agentic difference shows up when something changes. An RPA bot that scripts your ERP's export screen fails the day the export moves; a macro embeds its logic in a workbook nobody dares reopen. A NashOS agent reads and writes through the same computation path as the rest of the system — 45 tools covering the day-to-day work, across Read, Plan, Forecast, and Decide categories — so there is no screen to break. Change a driver and member formulas recompute the downstream lines through OPEX, EBITDA, and net income. Nothing gets re-recorded or re-scripted.",
   "Automation that writes to financial data has to be safe by construction, not by policy. Every write Nash proposes produces a draft card a human must Post, and the backend re-validates before commit — the model never auto-mutates the database. Tool calls run with the calling user's permissions, enforced at the API layer; the LLM never holds a session token or a stored connector secret. Edits committed from a draft card land in the audit trail with actor and timestamp, most with before/after JSON, and grid saves and bulk loads are logged per save. And the agent streams its work live, step by step, with a per-agent kill switch and an audit mode above that.",
-  "All of it runs on one data foundation — the 10-dimension cube described at /system — so automations compound instead of fragmenting into bots that each hold their own copy of the truth. That is how NashOS collapses an 11-day close cycle to 1 day and a 40-hour variance pack to 90 minutes. For the close specifically, see /financial-close-software; for the agent layer, /inside-nash; for the platform design, /agentic-fpa-platform. A pilot takes days, not months — and a walkthrough on your data happens within one business day.",
+  "All of it runs on one data foundation, the 10-dimension cube described at /system, so automations compound instead of fragmenting into bots that each hold their own copy of the truth. For the close specifically, see /financial-close-software; for the agent layer, /inside-nash; for the platform design, /agentic-fpa-platform. We offer a free pilot on your own numbers, with no commitment, and a walkthrough on your data happens within one business day.",
 ];
 
 const SECTION_1 = [
@@ -42,17 +42,17 @@ const SECTION_1 = [
   },
   {
     Icon: ShieldCheck,
-    meta: "40 hours → 90 minutes",
+    meta: "From the cube",
     title: "Variance movers",
     body:
       "Top movers ranked by financial impact, not raw percentage. The pack assembles from the cube instead of being rebuilt in slides each period. Auto-drafted paragraph commentary is on the near-term roadmap.",
   },
   {
     Icon: Zap,
-    meta: "11 days → 1 day",
+    meta: "On every load",
     title: "Close tasks",
     body:
-      "Continuous reconciliation replaces the month-end sprint, and consolidation — intercompany matching, NCI, period-average FX under IAS 21 — runs as computation.",
+      "Continuous reconciliation replaces the month-end sprint, and consolidation (intercompany matching, NCI, period-average FX under IAS 21) runs as computation.",
   },
 ];
 
@@ -101,7 +101,7 @@ const FAQ = [
   {
     question: "Which finance processes should we automate first?",
     answer:
-      "Start with scheduled connector syncs and on-demand report exports — low-risk, immediate payback. Then variance: NashOS ranks top movers by financial impact, collapsing a 40-hour variance pack to 90 minutes. Then the close itself — scheduled full-close runs that reconcile every new load, plus a consolidation engine with intercompany matching, NCI, and period-average FX under IAS 21 takes the close cycle from 11 days to 1. Planning automation — driver-based recomputes and forecast comparison across 15 algorithms — compounds from there.",
+      "Start with scheduled connector syncs and on-demand report exports: low-risk, immediate payback. Then variance: NashOS ranks top movers by financial impact, and the pack is assembled from the cube. Then the close itself: scheduled full-close runs that reconcile every new load, plus a consolidation engine with intercompany matching, NCI, and period-average FX under IAS 21. Planning automation (driver-based recomputes and forecast comparison across 15 algorithms) compounds from there.",
   },
   {
     question: "Is it safe to automate writes to financial data?",
@@ -111,7 +111,7 @@ const FAQ = [
   {
     question: "How long does finance automation software take to implement?",
     answer:
-      "A pilot takes days, not months. Upload a P&L or GL through the onboarding wizard and it auto-maps your accounts and lands you in a live workspace; scheduled REST and SFTP connectors come next. Ask at /try and we'll run a walkthrough on your own data within one business day.",
+      "It depends on your data and systems. Upload a P&L or GL through the onboarding wizard and it auto-maps your accounts and lands you in a live workspace; scheduled REST and SFTP connectors come next. Ask at /try and we'll run a walkthrough on your own data within one business day.",
   },
 ];
 
