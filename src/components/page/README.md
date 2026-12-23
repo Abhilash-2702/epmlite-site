@@ -56,14 +56,31 @@ Read the header of `figure.tsx`. In short: draw in a 480 × 360 box with `Line`,
 hero's line picks it up. A figure shows the page's main fact with words and numbers that already
 stand on that page. It has to be complete without motion.
 
+Another height is fine (`<Figure h={420}>`, then everything ends at `(0, 420)`); keep the width.
+
+## The line down the page
+
+`Band` draws it. Where it runs is set once, in `.pg` in `pages.css`: `--pg-out` is how far left of the
+text it is, `--pg-node` how big a node on it is, `--pg-tick` how long the short line from the node to
+the text is. On a phone it runs in the page's margin, from 768 px in a column of its own. A head hangs
+on it by itself; anything else that should (a step, a date) uses these three.
+
+## Motion
+
+- `usePlayOnce()` (`play-once.ts`) runs a small sequence once, when it comes into view.
+- Things that go on moving are allowed in figures only. The pause button in the top bar stops them
+  (`src/lib/motion.ts`): CSS animations by themselves; script asks `still()` and listens with
+  `onStillChange()`.
+
 ## Rules
 
 - Words are the owner's. Layout may split a paragraph at a sentence end when it lists things; it may
   not change, add or reorder words.
 - No em dashes, no sparkle marks, no pills, no glow, no gradient text, no floating cards.
 - Colours only through the `--hp-*` tokens, so every part works on navy and on light.
-- Styles used by several pages stay in `src/styles/pages.css`; what belongs to one group of pages is in
-  `src/styles/pages/<group>.css`.
+- Styles used by several pages stay in `src/styles/pages.css`. What belongs to one group of pages is in
+  `src/styles/pages/<group>.css` and is imported by the component that needs it. Never import it in a
+  route file or in `styles.css`: then every page on the site has to load it.
 - Two texts next to each other in a headline (`title` and `highlight`) get their space inside the first
   string. A space of its own is dropped from the name that screen readers get.
 - Classes start with `pg-`. No Tailwind utilities on these pages: the rules here are unlayered and
