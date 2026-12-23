@@ -3,7 +3,12 @@ import { Band } from "@/components/home/band";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { RecordFigure } from "@/components/page/figures/cfo-ai-tools";
 import { Checklist, Gains, Lens, type Gain } from "@/components/page/landing/cfo";
-import { ConsolidationDrawing, RunwayDrawing } from "@/components/page/landing/drawings";
+import {
+  ConsolidationDrawing,
+  LoadsDrawing,
+  PackDrawing,
+  RunwayDrawing,
+} from "@/components/page/landing/drawings";
 import { Cols, type Said } from "@/components/page/landing/parts";
 import { Page, PageHero } from "@/components/page/page";
 import { StickyCta } from "@/components/sticky-cta";
@@ -19,7 +24,7 @@ const ANSWERS: Said[] = [
   },
   {
     lead: "What that buys the CFO personally is speed without asterisks.",
-    rest: "The close collapses from 11 days to 1 because trial balance lands on a schedule and, with the schedule set to run the full close, reconciliation runs on every new load instead of as a month-end sprint (the close story in full is at /financial-close-software). The variance pack drops from 40 hours to 90 minutes, with movers ranked by financial impact rather than raw percentages. The board pack and consolidation bridge come out of the same multi-entity, multi-currency system that ran the close: one set of numbers, no slide rebuild.",
+    rest: "Trial balance lands on a schedule and, with the schedule set to run the full close, reconciliation runs on every new load instead of as a month-end sprint; the close story in full is at /financial-close-software. The variance pack is assembled from the cube, with movers ranked by financial impact rather than raw percentages. The board pack and consolidation bridge come out of the same multi-entity, multi-currency system that ran the close: one set of numbers, no slide rebuild.",
   },
   {
     lead: "The same holds mid-meeting.",
@@ -27,7 +32,7 @@ const ANSWERS: Said[] = [
   },
   {
     lead: "Start where the payback is measurable.",
-    rest: "Put your close length and variance-pack hours into the ROI calculator at /calculator, read the leadership case at /for-leaders, and go deeper on the agent architecture at /inside-nash. Pricing is quoted to your entity count and volume (details at /pricing). A pilot takes days, not months, and a walkthrough on your own data happens within one business day.",
+    rest: "Put your close length and variance-pack hours into the ROI calculator at /calculator, read the leadership case at /for-leaders, and go deeper on the agent architecture at /inside-nash. Pricing is quoted to your entity count and volume, with details at /pricing. We offer a free pilot on your own numbers, with no commitment, and a walkthrough on your own data happens within one business day.",
   },
 ];
 
@@ -62,8 +67,9 @@ const GAINS: Gain[] = [
     body: "Multi-entity, multi-currency consolidation with intercompany matching, NCI, and period-average FX translation (IAS 21). The consolidation bridge and board pack come from the same cube that ran the close.",
   },
   {
-    change: { from: "11 days", to: "1", of: 11, on: 1 },
-    title: "Close in 1 day, not 11",
+    drawing: <LoadsDrawing />,
+    meta: "On every load",
+    title: "Reconciliation on every load",
     body: "Connectors for REST APIs and SFTP sync on schedule, so trial balance is already in the cube when close starts. Set the schedule to run the full close and reconciliation runs on every new load, not as a sprint.",
   },
   {
@@ -73,8 +79,8 @@ const GAINS: Gain[] = [
     body: "'Hire 3 engineers and show the runway impact' runs a what-if on the headcount driver that recomputes salaries and shows the runway before and after, and saving it as a scenario is a card you confirm. Answers come from the live cube, not last week's export.",
   },
   {
-    // 90 minutes are 1.5 of 40 hours.
-    change: { from: "40 hours", to: "90 min", of: 40, on: 1.5 },
+    drawing: <PackDrawing />,
+    meta: "From the cube",
     title: "Variance movers ranked by impact",
     body: "Top movers ranked by financial impact, not raw percentages, assembled from the cube instead of rebuilt in slides each period. Auto-drafted paragraph commentary is on the near-term roadmap.",
   },
@@ -95,17 +101,17 @@ const FAQ = [
   {
     question: "Will AI replace finance teams?",
     answer:
-      "No. AI removes the assembly work (the 40-hour variance pack drops to 90 minutes, the 11-day close to 1), but judgment, approvals, and accountability stay human. NashOS enforces that by design: the agent drafts, a person posts, and the audit trail records who decided what. The realistic outcome is a smaller share of the month spent building reports and a larger share spent deciding.",
+      "No. AI removes the assembly work, but judgment, approvals, and accountability stay human. NashOS enforces that by design: the agent drafts, a person posts, and the audit trail records who decided what. The realistic outcome is a smaller share of the month spent building reports and a larger share spent deciding.",
   },
   {
     question: "Where should a CFO start with AI?",
     answer:
-      "Start with a bottleneck you can measure: close length and variance-pack hours are the usual two. Put your current numbers into the ROI calculator at /calculator to size the payback, then run a pilot on your own data: days, not months. The leadership-level case is at /for-leaders.",
+      "Start with a bottleneck you can measure: close length and variance-pack hours are the usual two. Put your current numbers into the ROI calculator at /calculator to size the payback, then run a free pilot on your own numbers, with no commitment. The leadership-level case is at /for-leaders.",
   },
   {
     question: "What does implementation look like?",
     answer:
-      "A walkthrough on your own data happens within one business day, and a pilot runs in days, not months. The onboarding wizard uploads a P&L or GL, auto-maps accounts, and lands you in a live workspace; REST and SFTP connectors then sync on schedule. Pricing is quoted to your entity count and volume: see /pricing.",
+      "A walkthrough on your own data happens within one business day, and the pilot is free, on your own numbers, with no commitment. The onboarding wizard uploads a P&L or GL, auto-maps accounts, and lands you in a live workspace; REST and SFTP connectors then sync on schedule. Pricing is quoted to your entity count and volume; see /pricing.",
   },
 ];
 
@@ -130,7 +136,7 @@ function CfoPage() {
         eyebrow="The CFO's lens"
         title="CFO AI tools"
         subtitle="Tools that record every figure saved, and who saved it."
-        lede="CFO AI tools should be judged on what they can prove, not what they can generate. The four questions that matter: is there an audit trail, does a human approve every write the AI proposes, whose permissions does the AI run on, and can you reconstruct what happened. NashOS was built to answer yes to all four, and to close the books in 1 day instead of 11."
+        lede="CFO AI tools should be judged on what they can prove, not what they can generate. The four questions that matter: is there an audit trail, does a human approve every write the AI proposes, whose permissions does the AI run on, and can you reconstruct what happened. NashOS was built to answer yes to all four."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<RecordFigure />}

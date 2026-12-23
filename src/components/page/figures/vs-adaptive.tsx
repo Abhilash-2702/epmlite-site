@@ -23,7 +23,7 @@ export function AdaptiveFigure() {
   return (
     <Figure
       h={H}
-      className="pg-vf pg-vf-mid"
+      className="pg-vf"
       labels={
         <>
           <FigLabel x={X0} y={52}>

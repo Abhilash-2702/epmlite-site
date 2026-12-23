@@ -1,10 +1,10 @@
 import "@/styles/pages/act.css";
-import type { ReactNode } from "react";
-import { Beat, Dot, FigLabel, Figure, Line } from "../figure";
+import type { CSSProperties, ReactNode } from "react";
+import { Beat, FigLabel, Figure, Line, Ring, Sheet } from "../figure";
 
 // /demo: four small drawings, one for each thing to try, each in the form its
-// sentence describes; and the closing one, a trial balance that becomes three
-// things in fifteen minutes. All of it is drawn with the band's tokens.
+// sentence describes; and the closing one, a file whose rows become a workspace.
+// All of it is drawn with the band's tokens.
 
 function Small({ children, labels }: { children: ReactNode; labels?: ReactNode }) {
   return (
@@ -13,6 +13,9 @@ function Small({ children, labels }: { children: ReactNode; labels?: ReactNode }
     </Figure>
   );
 }
+
+/** Where bars, tracks and the forecasts start: the same line down all the rows. */
+const FROM = 120;
 
 /** "Revenue, Gross Profit, EBITDA, Net Income with variance vs budget": bars against a budget mark. */
 export function KpiFigure({ names }: { names: [string, string, string, string] }) {
@@ -25,15 +28,15 @@ export function KpiFigure({ names }: { names: [string, string, string, string] }
   return (
     <Small
       labels={names.map((n, i) => (
-        <FigLabel key={n} x={0} y={7 + i * 25} i={i * 2}>
+        <FigLabel key={n} x={0} y={13.5 + i * 25} level i={i * 2}>
           {n}
         </FigLabel>
       ))}
     >
       {bars.map(([actual, budget], i) => (
         <g key={i}>
-          <rect className="pg-fill" x={104} y={8 + i * 25} width={actual} height={11} rx={2} />
-          <path className="pg-mark" d={`M ${104 + budget} ${3 + i * 25} v 21`} />
+          <rect className="pg-fill" x={FROM} y={8 + i * 25} width={actual} height={11} rx={2} />
+          <path className="pg-mark" d={`M ${FROM + budget} ${3 + i * 25} v 21`} />
         </g>
       ))}
     </Small>
@@ -46,7 +49,7 @@ export function ToolsFigure({ tools }: { tools: number }) {
   const used = [4, 13, 26, 37];
   return (
     <Small>
-      <path className="pg-l pg-l-soft" d="M 0 82 H 300" />
+      <path className="pg-l pg-l-mid" d="M 0 82 H 300" />
       {Array.from({ length: tools }, (_, i) =>
         used.includes(i) ? (
           <g key={i}>
@@ -54,7 +57,7 @@ export function ToolsFigure({ tools }: { tools: number }) {
             <circle className="pg-d pg-d-strong" cx={x(i)} cy={28} r={4} />
           </g>
         ) : (
-          <path key={i} className="pg-l pg-l-soft" d={`M ${x(i)} 82 V 62`} />
+          <path key={i} className="pg-l pg-l-mid" d={`M ${x(i)} 82 V 62`} />
         ),
       )}
       <Beat d="M 0 82 H 300" at={[0.4, 3]} />
@@ -62,39 +65,53 @@ export function ToolsFigure({ tools }: { tools: number }) {
   );
 }
 
-/** "Drag the revenue / hiring sliders, see EBITDA + runway recompute": a knob, and what it added. */
-export function KnobFigure({ results }: { results: [string, string] }) {
+/** "Drag the revenue / hiring sliders, see EBITDA + runway recompute": two knobs, and what they added. */
+export function KnobFigure({
+  sliders,
+  results,
+}: {
+  sliders: [string, string];
+  results: [string, string];
+}) {
+  const knobs = [248, 162];
   const bars = [
-    [104, 150],
-    [88, 118],
+    [104, 46],
+    [88, 30],
   ];
   return (
     <Small
-      labels={results.map((r, i) => (
-        <FigLabel key={r} x={0} y={55 + i * 27} i={i * 2}>
-          {r}
+      labels={[...sliders, ...results].map((n, i) => (
+        <FigLabel key={n} x={0} y={13.5 + i * 25} level i={i * 2}>
+          {n}
         </FigLabel>
       ))}
     >
-      <path className="pg-l pg-l-soft" d="M 2 22 H 298" />
-      <path className="pg-l pg-l-strong pg-thick" d="M 2 22 H 176" />
-      <circle className="pg-knob" cx={176} cy={22} r={10} />
-      {bars.map(([before, after], i) => (
-        <g key={i}>
+      {knobs.map((x, i) => (
+        <g key={x}>
+          <path className="pg-l pg-l-soft" d={`M ${FROM} ${13.5 + i * 25} H 296`} />
+          <path
+            className="pg-l pg-l-strong pg-thick"
+            d={`M ${FROM + 1.5} ${13.5 + i * 25} H ${x}`}
+          />
+          <circle className="pg-knob" cx={x} cy={13.5 + i * 25} r={8} />
+        </g>
+      ))}
+      {bars.map(([before, more], i) => (
+        <g key={before}>
           <rect
             className="pg-fill pg-fill-soft"
-            x={104}
-            y={55 + i * 27}
+            x={FROM}
+            y={58 + i * 25}
             width={before}
-            height={12}
+            height={11}
             rx={2}
           />
           <rect
             className="pg-fill"
-            x={104 + before}
-            y={55 + i * 27}
-            width={after - before}
-            height={12}
+            x={FROM + before}
+            y={58 + i * 25}
+            width={more}
+            height={11}
             rx={2}
           />
         </g>
@@ -108,79 +125,87 @@ export function FiveFigure() {
   const ends = [10, 26, 40, 62, 84];
   return (
     <Small>
-      <path className="pg-l pg-l-soft" d="M 112 4 V 100" />
+      <path className="pg-l pg-l-soft" d={`M ${FROM} 4 V 100`} />
       {ends.map((y) => (
         <path
           key={y}
-          className={`pg-l ${y === 40 ? "pg-l-strong pg-thick" : "pg-l-soft"}`}
-          d={`M 112 46 C 170 46 220 ${y} 288 ${y}`}
+          className={`pg-l ${y === 40 ? "pg-l-strong pg-thick" : "pg-l-mid"}`}
+          d={`M ${FROM} 46 C 174 46 222 ${y} 288 ${y}`}
         />
       ))}
-      <path className="pg-l pg-l-strong" d="M 0 74 L 22 66 L 44 71 L 66 56 L 88 61 L 112 46" />
+      <path
+        className="pg-l pg-l-strong"
+        d={`M 0 74 L 24 66 L 47 71 L 71 56 L 94 61 L ${FROM} 46`}
+      />
       <circle className="pg-d pg-d-strong" cx={290} cy={40} r={5} />
     </Small>
   );
 }
 
-const START = 20;
-const MINUTE = 20;
-const MINUTES = 15;
-const END = START + MINUTE * MINUTES;
-const Y = 95;
+/** The rows of the file: their names, their amounts, and which account each one belongs to. */
+const ROWS = [
+  { name: 38, amount: 26, to: 1 },
+  { name: 28, amount: 34, to: 0 },
+  { name: 44, amount: 20, to: 2 },
+  { name: 32, amount: 30, to: 4 },
+  { name: 40, amount: 23, to: 3 },
+];
+/** What is built from each account: how far its bar reaches. */
+const BUILT = [136, 98, 120, 64, 82];
+const FILE = 106;
+const ACCOUNT = 292;
+const SPACE = 344;
+const row = (i: number) => 46 + i * 20;
 
-/** One line in, a ruler of fifteen minutes, three lines out. */
-export function FifteenFigure({
-  from,
-  after,
-  results,
+/**
+ * "A guided set-up takes your file, maps your accounts and builds your workspace":
+ * the rows of a sheet, each led to its account, and from there into the workspace.
+ */
+export function SetUpFigure({
+  parts,
 }: {
-  from: string;
-  after: string;
-  results: [string, string, string];
+  parts: [file: string, accounts: string, workspace: string];
 }) {
-  const ends = [28, Y, 162];
-  const out = (y: number) => `M ${END} ${Y} C ${END + 34} ${Y} 366 ${y} 398 ${y}`;
   return (
     <Figure
       w={520}
-      h={190}
+      h={184}
       labels={
         <>
-          <FigLabel x={0} y={Y + 24}>
-            {from}
+          <FigLabel x={0} y={156} tone="accent">
+            {parts[0]}
           </FigLabel>
-          <FigLabel x={END} y={Y - 38} align="end" tone="accent" i={10}>
-            {after}
+          <FigLabel x={(FILE + SPACE) / 2} y={156} align="middle" tone="accent" i={6}>
+            {parts[1]}
           </FigLabel>
-          {results.map((r, i) => (
-            <FigLabel key={r} x={410} y={ends[i] - 7} i={14 + i}>
-              {r}
-            </FigLabel>
-          ))}
+          <FigLabel x={520} y={156} align="end" tone="accent" i={14}>
+            {parts[2]}
+          </FigLabel>
         </>
       }
     >
-      <Line d={`M 0 ${Y} H ${END}`} weight="strong" />
-      {Array.from({ length: MINUTES }, (_, i) => {
-        const x = START + MINUTE * (i + 1);
-        const long = (i + 1) % 5 === 0;
+      <Sheet x={1} y={26} w={FILE - 1} h={118} weight="mid" />
+      <Sheet x={SPACE} y={6} w={175} h={138} r={8} weight="strong" i={12} />
+      <Line d={`M ${SPACE} 26 H 519`} weight="mid" i={12} />
+      {ROWS.map(({ name, amount, to }, i) => {
+        const [y, z] = [row(i), row(to)];
+        const map = `M ${FILE} ${y} C 194 ${y} 204 ${z} ${ACCOUNT} ${z}`;
         return (
-          <path
-            key={x}
-            className={`pg-l ${long ? "pg-l-strong" : "pg-l-mid"} pg-l-fade`}
-            d={`M ${x} ${Y - (long ? 12 : 6)} V ${Y + (long ? 12 : 6)}`}
-          />
+          <g key={to}>
+            <Line d={`M 12 ${y} h ${name} M ${FILE - 11} ${y} h ${-amount}`} weight="mid" i={i} />
+            <Line d={map} weight="mid" i={4 + i} />
+            <Line d={`M ${ACCOUNT} ${z} H ${SPACE + 16}`} weight="mid" i={10 + to} />
+            <path
+              className="pg-l pg-l-strong pg-l-draw pg-thick"
+              d={`M ${SPACE + 16} ${z} h ${BUILT[to]}`}
+              pathLength={1}
+              style={{ "--i": 22 + to } as CSSProperties}
+            />
+            <Ring x={ACCOUNT} y={z} r={4.5} i={9 + to} />
+            <Beat d={`${map} H ${SPACE + 16 + BUILT[to]}`} at={[0.6 + i * 0.3, 2.8 + i * 0.3]} />
+          </g>
         );
       })}
-      {ends.map((y, i) => (
-        <g key={y}>
-          <Line d={out(y)} weight="strong" i={12 + i} />
-          <Dot x={398} y={y} r={4} i={14 + i} />
-          <Beat d={out(y)} at={[3.2, 4]} />
-        </g>
-      ))}
-      <Dot x={4} y={Y} r={5} />
-      <Beat d={`M 0 ${Y} H ${END}`} at={[0.6, 3.1]} />
     </Figure>
   );
 }

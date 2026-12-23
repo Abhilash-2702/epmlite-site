@@ -50,17 +50,8 @@ export function Note({ children }: { children: ReactNode }) {
   return <p className="pg-note">{children}</p>;
 }
 
-/**
- * A ruler with `of` divisions, the first `on` of them marked. A fraction marks
- * its last tick at that share of the height, so 1.5 of 40 is drawn as 1.5.
- */
-export function Ruler({ of, on = of }: { of: number; on?: number }) {
-  const full = Math.floor(on);
-  const part = on - full;
-  const x = (i: number) => i + 0.5;
-  const tick = (i: number, top: number) => `M${x(i)} ${top}V10`;
-  const lit = Array.from({ length: full }, (_, i) => tick(i, 0)).join("");
-  const rest = Array.from({ length: of - full }, (_, k) => tick(full + k, 3)).join("");
+/** A number as a ruler with that many marks. */
+export function Ruler({ of }: { of: number }) {
   return (
     <svg
       className="pg-ruler"
@@ -69,8 +60,7 @@ export function Ruler({ of, on = of }: { of: number; on?: number }) {
       aria-hidden="true"
       focusable="false"
     >
-      {rest ? <path className="pg-off" d={rest} /> : null}
-      <path className="pg-on" d={lit + (part ? tick(full, 10 - 10 * part) : "")} />
+      <path d={Array.from({ length: of }, (_, i) => `M${i + 0.5} 0V10`).join("")} />
     </svg>
   );
 }
@@ -78,19 +68,20 @@ export function Ruler({ of, on = of }: { of: number; on?: number }) {
 export type Tally = {
   num: string;
   label: ReactNode;
-  /** The scale the number stands on, taken from the number or its label. */
+  /** A count stands under a ruler with that many marks ... */
   of?: number;
-  on?: number;
+  /** ... a statement under a drawing of what it says, as high as the rulers beside it. */
+  mark?: ReactNode;
 };
 
-/** Key figures, each on its own ruler: 1 day of 12 looks like 1 of 12. */
+/** Key figures and key statements side by side: 45 tools under 45 marks. */
 export function Tallies({ items }: { items: Tally[] }) {
   const vars: CssVars = { "--cols": items.length };
   return (
     <div className="pg-tallies" style={vars}>
       {items.map((t) => (
         <div className="pg-tally" key={t.num + String(t.label)}>
-          {t.of ? <Ruler of={t.of} on={t.on} /> : null}
+          {t.of ? <Ruler of={t.of} /> : t.mark}
           <span className="pg-tally-num">{t.num}</span>
           <span className="pg-tally-lab">{noBreak(t.label)}</span>
         </div>

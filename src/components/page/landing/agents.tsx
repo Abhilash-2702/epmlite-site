@@ -4,7 +4,7 @@ import { RunwayDrawing } from "./drawings";
 import { Chain, Lead, Meta, State, T, Text, Was, type ChainStep, type Said } from "./parts";
 
 // The blocks of /ai-agents-for-finance. Its text is a definition, a request on its way
-// through the agent, the gates around it and a roll-out over time: each is drawn as that.
+// through the agent, the gates around it and a roll-out in order: each is drawn as that.
 
 /** What an agent is, in one paragraph: the sentence, its point, the detail. */
 export function Definition({
@@ -152,13 +152,13 @@ export function UsedToBe({ items }: { items: Work[] }) {
   );
 }
 
-/** A roll-out as bars of time: first weeks, next weeks, open end, and one that runs under all of them. */
+/** A roll-out in its order: first, next, an open end, and what runs under all of them. */
 export function Timeline({ items }: { items: { meta: string; title: string; body: string }[] }) {
   return (
     <div className="pg-ln-time">
       {items.map((it) => (
         <article key={it.title}>
-          {/* The heading comes first for a screen reader; the week stands above it on the page. */}
+          {/* The heading comes first for a screen reader; the small line stands above it on the page. */}
           <div className="pg-ln-titled">
             <h3>{noBreak(it.title)}</h3>
             <Meta>{it.meta}</Meta>

@@ -1,7 +1,7 @@
 import "@/styles/pages/automation.css";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { Dot, FigLabel, Figure, Line, Ring, Sheet } from "../figure";
-import { Lead, Meta, Pair, State, T, Text, Was } from "../landing/parts";
+import { Lead, Meta, State, T, Text, Was } from "../landing/parts";
 
 // The parts of /finance-automation-software. The page says one thing in four
 // ways: automation can sit on the screen or on the data. So the two layers lie on
@@ -294,10 +294,7 @@ export function Guards({ items }: { items: string[] }) {
 
 export type FirstJob = {
   title: string;
-  /** Where the job stands, or `from` what `to` what it goes. */
-  meta?: string;
-  from?: string;
-  to?: string;
+  meta: string;
   body: string;
   /** What is announced, not shipped: it hangs on an open node of its own. */
   planned?: string;
@@ -310,8 +307,7 @@ export function PaybackLine({ items }: { items: FirstJob[] }) {
       {items.map((it) => (
         <li key={it.title}>
           <h3>{it.title}</h3>
-          {it.meta ? <Meta>{it.meta}</Meta> : null}
-          {it.from && it.to ? <Pair text from={it.from} to={it.to} /> : null}
+          <Meta>{it.meta}</Meta>
           <p className="pg-ln-t">
             <T>{it.body}</T>
             {it.planned ? (

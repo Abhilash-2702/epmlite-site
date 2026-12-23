@@ -12,7 +12,7 @@ pages speak the same language at every size:
 | What the page says      | How it is shown                                                                                    | Part                                   |
 | ----------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | The page's main fact    | A line drawing in the hero; its last line becomes the spine                                        | `Figure` + `figures/`                  |
-| A number                | On a ruler, to scale: "1 day (vs 12)" is 1 mark of 12                                              | `Tallies`, `Ruler`                     |
+| A number                | On a ruler with as many marks; a statement has a small drawing in that place                       | `Tallies`, `Ruler`                     |
 | A range                 | A bar on a common scale                                                                            | `ScaleTable`                           |
 | Us against one other    | The side that is ahead gets the filled cell, whichever it is                                       | `VerdictTable`, `TwoEnds` (`compare/`) |
 | One thing after another | Nodes on a line                                                                                    | `Sequence`                             |

@@ -49,16 +49,16 @@ function track(at: number[], i: number) {
   );
 }
 
-/** Cell text: a middle dot stays with the word before it, so no line starts with one. */
+/** Cell text in its parts ("Copy sheet," "change inputs," "hope"): in a narrow cell a
+ *  line ends after a part before it ends inside one, and none starts with a dot. A bare
+ *  "15 ·" stays with what it counts. */
 const cell = (text: string) =>
-  text.split(/(\S+ ·)/).map((piece, i) =>
-    i % 2 ? (
-      <span className="pg-nb" key={i}>
-        {piece}
+  sentence(
+    (text.match(/\S.{4,}?(?: ·|,|\/)(?= )|\S.*$/g) ?? []).map((part) => (
+      <span className="pg-vs-part" key={part}>
+        {noBreak(part)}
       </span>
-    ) : (
-      <Fragment key={i}>{noBreak(piece)}</Fragment>
-    ),
+    )),
   );
 
 /** The leading value is <strong>: the fill is not the only thing that says so. */
@@ -177,7 +177,8 @@ export function Drawing({ w, h, children }: { w: number; h: number; children: Re
   );
 }
 
-export type Stroke = "line" | "heavy" | "soft" | "dash" | "alarm" | "alarm-soft" | "alarm-dash";
+export type Stroke =
+  "line" | "heavy" | "soft" | "dash" | "grey-line" | "alarm" | "alarm-soft" | "alarm-dash";
 
 export const P = ({ d, c = "line" }: { d: string; c?: Stroke }) => (
   <path d={d} className={`pg-vd-${c}`} />
@@ -206,7 +207,7 @@ export const Bar = ({
   y: number;
   w: number;
   h: number;
-  c?: "fill" | "tint" | "grey" | "soft";
+  c?: "fill" | "tint" | "grey" | "grey-tint" | "soft";
 }) => <rect x={x} y={y} width={w} height={h} className={`pg-vd-${c}`} />;
 
 export const Label = ({ x, y, children }: { x: number; y: number; children: string }) => (

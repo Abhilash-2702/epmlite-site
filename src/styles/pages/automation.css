@@ -239,10 +239,6 @@
 .pg-fa-seq .pg-ln-meta {
   margin-top: 8px;
 }
-.pg-fa-seq .pg-ln-to {
-  font-size: clamp(1.8rem, 2.75vw, 2.45rem);
-  line-height: 1;
-}
 .pg-fa-seq .pg-ln-t {
   max-width: 40rem;
   margin-top: 12px;
@@ -874,12 +870,6 @@
 .pg-cf-done > i {
   display: none;
 }
-.pg-cf-done .pg-ln-num {
-  display: block;
-  margin-top: 4px;
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
-  line-height: 1.1;
-}
 @media (min-width: 701px) {
   .pg-cf-done {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 46%);
@@ -1182,6 +1172,21 @@
 
 /* ===== /financial-close-software ===== */
 
+/* ---------- where the statement is no number: one run, one cube ---------- */
+.pg-cl-mark {
+  overflow: visible;
+}
+.pg-cl-mark :is(line, circle) {
+  stroke: var(--hp-accent);
+  stroke-width: 2;
+}
+.pg-cl-mark circle {
+  fill: var(--hp-accent);
+}
+.pg-cl-mark > .pg-cl-person {
+  fill: var(--hp-bg);
+}
+
 /* ---------- three waits, each with what took its place ---------- */
 .pg-cl-waits > li {
   display: grid;
@@ -1241,68 +1246,11 @@
   height: 104px;
   margin-bottom: 20px;
 }
-.pg-cl-big {
-  font: 600 2.1rem/1 var(--font-mono);
-  letter-spacing: -0.045em;
-  word-spacing: -0.18em;
-  color: var(--hp-accent);
+.pg-cl-drawn {
+  height: auto;
 }
-.pg-cl-old {
-  font: 400 13px/1 var(--font-mono);
-  color: var(--hp-muted);
-  text-decoration: line-through;
-}
-/* day 1 of 5 */
-.pg-cl-days {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-}
-.pg-cl-days > i {
-  width: 1.5px;
-  height: 30px;
-  background: var(--hp-line-2);
-}
-.pg-cl-days > i:first-child {
-  width: 3px;
-  height: 44px;
-  background: var(--hp-accent);
-}
-.pg-cl-days > .pg-cl-big {
-  position: absolute;
-  left: 14px;
-  top: 24px;
-}
-.pg-cl-days > .pg-cl-old {
-  position: absolute;
-  right: 0;
-  top: 44px;
-}
-/* 90 minutes of 40 hours, to scale */
-.pg-cl-hours {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 9px;
-}
-.pg-cl-hours > i {
-  width: 100%;
-  height: 6px;
-  background: var(--hp-line-2);
-}
-.pg-cl-hours > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-}
-.pg-cl-hours > div > i {
-  flex: none;
-  width: 3.75%;
-  height: 6px;
-  background: var(--hp-accent);
+.pg-cl-viz > .pg-fig {
+  max-width: 500px;
 }
 /* what the trail keeps, by kind of save */
 .pg-cl-log {
@@ -1341,8 +1289,10 @@
   display: flex;
   align-items: flex-end;
 }
-.pg-cl-drill > .pg-fig {
-  max-width: 500px;
+@media (max-width: 700px) {
+  .pg-cl-drill {
+    height: auto;
+  }
 }
 /* The name of a statement stands on its line. */
 .pg-cl-drill .pg-fl {
@@ -1350,11 +1300,6 @@
   letter-spacing: 0;
   background: var(--hp-panel);
   translate: 0 -50%;
-}
-@media (max-width: 700px) {
-  .pg-cl-drill {
-    height: auto;
-  }
 }
 
 /* ---------- the comparison: every close starts on day 0 ---------- */
@@ -1377,12 +1322,10 @@
   bottom: 3px;
   background: repeating-linear-gradient(90deg, var(--hp-line-2) 0 2px, transparent 2px 5px);
 }
-.pg-cl-table .pg-scale-us .pg-bar::after {
-  top: 0;
-  bottom: 0;
-  background: var(--hp-accent);
+/* We state no number of days, so our row has no bar. It stands on its own ground. */
+.pg-cl-table .pg-scale-us .pg-bar {
+  display: none;
 }
-/* Our row stands on its own ground, its value as large as the claim. */
 .pg-cl-table .pg-scale-us > * {
   background: var(--hp-panel);
 }
@@ -1396,9 +1339,8 @@
   color: var(--hp-fg-2);
 }
 .pg-cl-table .pg-scale-us .pg-bar + span {
-  font: 600 1.55rem/1.1 var(--font-mono);
-  letter-spacing: -0.045em;
-  word-spacing: -0.18em;
+  font: 600 1.3rem/1.25 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--hp-accent);
 }
 @media (min-width: 768px) {
@@ -1411,7 +1353,7 @@
   }
 }
 @media (max-width: 767px) {
-  /* All rows are set in by the same measure, or a day would be longer in some than in ours. */
+  /* All rows are set in by the same measure, so that every line of the table starts at one edge. */
   .pg-cl-table .pg-scale tbody tr {
     padding-inline: 16px;
   }

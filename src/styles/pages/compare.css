@@ -21,17 +21,19 @@
   margin-top: -1.2em;
 }
 .pg-vf .pg-fl-small {
-  font-size: 12px;
+  font-size: 14px;
+  letter-spacing: 0;
 }
+.pg-vf .pg-fl-muted {
+  color: var(--hp-fg-2);
+}
+/* At 14px the longest of them still stands on one line at 320 px. */
 .pg-vf .pg-fl-big {
   margin-top: -1em;
-  font-size: max(1.6rem, 9.6cqw);
+  font-size: max(14px, 5.1cqw);
 }
 .pg-vf .pg-fl-big.pg-fl-muted {
   color: var(--hp-fg);
-}
-.pg-vf-mid .pg-fl-big {
-  font-size: max(15px, 5.1cqw);
 }
 /* In the middle of its cell. */
 .pg-vf .pg-fl-alarm {
@@ -40,9 +42,13 @@
   font-weight: 600;
   letter-spacing: 0;
 }
-.pg-vf-tint {
+/* a cell for each month, dashed where it may take longer */
+.pg-vf-month {
   fill: var(--hp-accent);
-  fill-opacity: 0.16;
+  fill-opacity: 0.3;
+}
+.pg-vf-maybe {
+  fill-opacity: 0.1;
 }
 .pg-vf-box,
 .pg-vf-sum {
@@ -139,6 +145,9 @@
 }
 .pg-vs-win strong {
   font-weight: 600;
+}
+.pg-vs-part {
+  display: inline-block;
 }
 .pg-vs .pg-vs-mid {
   position: relative;
@@ -409,7 +418,7 @@
 .pg-head + .pg-vs-lead {
   margin-top: clamp(20px, 2.6vw, 34px);
 }
-/* a question and its two answers */
+/* a question and its two answers; one that names none has the row to itself */
 .pg-forks {
   margin-top: clamp(20px, 2.4vw, 30px);
   border-top: 1px solid var(--hp-line-2);
@@ -426,6 +435,9 @@
   text-wrap: balance;
   font: 600 clamp(1.2rem, 1.7vw, 1.5rem) / 1.25 var(--font-display);
   letter-spacing: -0.025em;
+}
+.pg-fork-q:only-child {
+  grid-column: 1 / -1;
 }
 .pg-fork svg {
   grid-area: s;
@@ -567,7 +579,8 @@
     top: -6.4px;
   }
 }
-/* two remarks of equal weight */
+/* A pointer to more, and the case in which Anaplan is the right answer. A reader who
+   doubts this page looks for that one, so it is the larger of the two. */
 .pg-aside2 {
   display: grid;
   border-top: 1px solid var(--hp-line-2);
@@ -581,6 +594,10 @@
 .pg-aside2 p + p {
   margin-top: 22px;
   border-top: 1px solid var(--hp-line);
+  text-wrap: balance;
+  font: 600 clamp(1.2rem, 1.75vw, 1.5rem) / 1.4 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--hp-fg);
 }
 @media (min-width: 768px) {
   .pg-aside2 {
@@ -610,14 +627,6 @@
   font-size: clamp(1.45rem, 2.6vw, 2.15rem);
   line-height: 1.12;
   letter-spacing: -0.035em;
-}
-.pg-voice-big {
-  display: block;
-  /* the sign's own side bearing: its stroke stands on the text's left edge */
-  margin: 4px 0 0 -0.06em;
-  font: 800 clamp(4.4rem, 8.6vw, 7.25rem) / 0.95 var(--font-display);
-  letter-spacing: -0.05em;
-  color: var(--hp-accent);
 }
 .pg-voice > div {
   display: grid;
@@ -693,6 +702,7 @@
 .pg-vd-heavy,
 .pg-vd-soft,
 .pg-vd-dash,
+.pg-vd-grey-line,
 .pg-vd-alarm,
 .pg-vd-alarm-soft,
 .pg-vd-alarm-dash {
@@ -712,6 +722,10 @@
   stroke-width: 1.25;
   stroke-opacity: 0.62;
   stroke-dasharray: 3 4;
+}
+.pg-vd-grey-line {
+  stroke: var(--hp-muted);
+  stroke-width: 2.25;
 }
 .pg-vd-alarm,
 .pg-vd-alarm-soft,
@@ -733,8 +747,12 @@
   fill: var(--hp-accent);
   fill-opacity: 0.4;
 }
-.pg-vd-grey {
+.pg-vd-grey,
+.pg-vd-grey-tint {
   fill: var(--hp-muted);
+}
+.pg-vd-grey-tint {
+  fill-opacity: 0.2;
 }
 .pg-vd-ring {
   fill: var(--hp-bg);
@@ -749,6 +767,9 @@
   letter-spacing: -0.01em;
   fill: var(--hp-fg-2);
 }
+.pg-vd-lab-us {
+  fill: var(--hp-accent);
+}
 .pg-vd-num {
   font: 600 30px/1 var(--font-mono);
   letter-spacing: -0.05em;
@@ -759,26 +780,26 @@
 }
 
 /* ---------- /vs/adaptive: a statement beside the drawing of it ---------- */
-.pg-drawn {
+.pg-vs-drawn {
   border-top: 1px solid var(--hp-line-2);
 }
-.pg-drawn > article {
+.pg-vs-drawn > article {
   display: grid;
   gap: 22px 56px;
   align-items: center;
   padding: clamp(26px, 2.9vw, 38px) 0;
   border-bottom: 1px solid var(--hp-line);
 }
-.pg-drawn .pg-vd {
-  max-width: 320px;
+.pg-vs-drawn .pg-vd {
+  max-width: 380px;
 }
-.pg-drawn h3 {
+.pg-vs-drawn h3 {
   text-wrap: balance;
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   line-height: 1.14;
   letter-spacing: -0.035em;
 }
-.pg-drawn p {
+.pg-vs-drawn p {
   margin-top: 12px;
   max-width: 62ch;
   font-size: 1.0625rem;
@@ -786,7 +807,7 @@
   color: var(--hp-fg-2);
 }
 @media (min-width: 768px) {
-  .pg-drawn > article {
+  .pg-vs-drawn > article {
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
   }
 }
@@ -839,7 +860,7 @@
     column-gap: clamp(36px, 4.2vw, 60px);
   }
 }
-.pg-say {
+.pg-vs-say {
   padding: 13px 16px;
   border: 1px solid var(--hp-line);
   border-radius: 10px;
@@ -847,7 +868,7 @@
   font-size: 15.5px;
   line-height: 1.45;
 }
-.pg-say + .pg-vd {
+.pg-vs-say + .pg-vd {
   margin-top: 20px;
 }
 /* A draft (dashed) is confirmed, and only then it counts (filled). */
@@ -942,7 +963,7 @@
 }
 
 /* The last one closes with the band, not with a line and more air. */
-:is(.pg-voices, .pg-drawn, .pg-splits) > :last-child {
+:is(.pg-voices, .pg-vs-drawn, .pg-splits) > :last-child {
   padding-bottom: 0;
   border-bottom: 0;
 }
@@ -969,7 +990,7 @@
   }
 }
 @media (max-width: 359px) {
-  .pg-drawn .pg-vd-lab {
+  .pg-vs-drawn .pg-vd-lab {
     font-size: 13.8px;
     letter-spacing: -0.04em;
   }

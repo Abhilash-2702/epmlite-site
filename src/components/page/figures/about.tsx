@@ -6,7 +6,7 @@ import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 // Three lines that hold at one place and break at two, and a fourth that is
 // whole: it turns down, passes the three things that were wanted, and leaves.
 // The places on the tools' lines have no names, because the page does not say
-// which tool fixed what.
+// which tool fixed what. Those on ours carry the names the text above gives them.
 const TOOLS = [
   { name: "Excel", y: 28 },
   { name: "Anaplan", y: 66 },
@@ -17,9 +17,9 @@ const GAP = 13;
 // The names end here, so each stands right at its line however small the figure gets.
 const NAME_END = 194;
 const WANTED = [
-  { y: 262, what: "the close", how: "in days" },
-  { y: 342, what: "the variance pack", how: "in minutes" },
-  { y: 422, what: "an AI agent that read", how: "AND wrote the cube safely" },
+  { y: 262, what: ["the close"] },
+  { y: 342, what: ["the variance pack"] },
+  { y: 422, what: ["an AI agent that read", "AND wrote the cube safely"] },
 ];
 const OURS = "M510 180H112Q84 180 84 208V490Q84 520 54 520H0";
 
@@ -68,10 +68,10 @@ export function AboutFigure() {
             </FigLabel>
           ))}
           {WANTED.map((w, k) => (
-            <FigLabel key={w.what} x={112} y={w.y} i={19 + k * 4}>
-              {w.what}
-              <br />
-              <b>{w.how}</b>
+            <FigLabel key={w.y} x={112} y={w.y} tone="accent" i={19 + k * 4}>
+              {w.what[0]}
+              {w.what[1] ? <br /> : null}
+              {w.what[1]}
             </FigLabel>
           ))}
         </>

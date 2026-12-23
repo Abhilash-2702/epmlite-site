@@ -1,46 +1,95 @@
-import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
+import { Dot, FigLabel, Figure, Line, Pulse, Ring, Sheet } from "../figure";
+import { range } from "./shapes";
 
-// /financial-close-software: an 11-day month-end close, collapsed to one.
-// Eleven day marks along the top, the last on the edge of the page; ten of them fall into the first.
-const DAYS = 11;
-const X0 = 80;
-const STEP = 40;
-const NODE_Y = 292;
-const OUT = `V 330 Q ${X0} 360 ${X0 - 30} 360 L 0 360`;
+// /financial-close-software: the month-end close, run as a system. One line passes the five
+// stations of a close run, and at each of them it takes the shape of the work: many sources
+// become one line, two sides are matched, leaves roll up, a person looks, a report leaves.
+const W = 480;
+const H = 420;
+const X = W / 2;
+/** Where the stations stand, and the column of their names. */
+const [COLLECT, RECONCILE, CALCULATE, REVIEW, REPORT] = range(5, 124, 60);
+const NAMES = X + 46;
 
-const fall = (i: number) => {
-  const x = X0 + i * STEP;
-  return i === 0
-    ? `M ${x} 92 V ${NODE_Y}`
-    : `M ${x} 92 V 118 C ${x} ${218 + i * 3} ${X0} ${176 + i * 4} ${X0} ${NODE_Y}`;
-};
+const SOURCES = range(9, 8, 58);
+const fall = (x: number) =>
+  x === X ? `M ${x} 20 V ${COLLECT}` : `M ${x} 20 V 32 C ${x} 90 ${X} 78 ${X} ${COLLECT}`;
+
+/** One of the two sides that are reconciled: left (-1) or right (1). */
+const SIDE = 20;
+const side = (k: number) =>
+  `V ${COLLECT + 14} C ${X} ${COLLECT + 30} ${X + k * SIDE} ${COLLECT + 22} ${X + k * SIDE} ${COLLECT + 38}` +
+  ` V ${RECONCILE + 22} C ${X + k * SIDE} ${RECONCILE + 38} ${X} ${RECONCILE + 30} ${X} ${RECONCILE + 46}`;
+const OUT = `V ${H - 24} Q ${X} ${H} ${X - 24} ${H} L 0 ${H}`;
 
 export function CloseFigure() {
   return (
     <Figure
+      w={W}
+      h={H}
       labels={
         <>
-          <FigLabel x={X0 - 1} y={18}>
-            11-day month-end close
-          </FigLabel>
-          <FigLabel x={X0 + 28} y={NODE_Y - 14} size="big" tone="accent" i={24}>
-            1 day
+          {["collect", "reconcile", "calculate", "review", "report"].map((name, i) => (
+            <FigLabel key={name} x={NAMES} y={COLLECT + i * 60} level i={10 + i * 4}>
+              {name}
+            </FigLabel>
+          ))}
+          <FigLabel x={0} y={H - 56} size="big" tone="accent" i={30}>
+            One run
           </FigLabel>
         </>
       }
     >
-      {Array.from({ length: DAYS }, (_, i) => (
-        <g key={i}>
-          <Line d={`M ${X0 + i * STEP} 50 V 84`} weight={i === 0 ? "strong" : "mid"} i={i} />
-          <Line d={fall(i)} weight={i === 0 ? "strong" : "soft"} i={8 + i} />
+      {SOURCES.map((x, i) => (
+        <g key={x}>
+          <Dot x={x} y={20} r={2.5} weight="mid" i={i} />
+          <Line d={fall(x)} weight={x === X ? "strong" : "soft"} i={i} />
         </g>
       ))}
-      <Line d={`M ${X0} ${NODE_Y} ${OUT}`} weight="strong" i={22} />
-      <Pulse d={`${fall(3)} ${OUT}`} dur={8} begin={1} />
-      <Pulse d={`${fall(7)} ${OUT}`} dur={9} begin={5} />
-      <Pulse d={`${fall(10)} ${OUT}`} dur={10} begin={8} />
-      <Ring x={X0} y={NODE_Y} i={22} />
-      <Dot x={X0} y={84} r={3} i={6} />
+
+      {[-1, 1].map((k) => (
+        <Line key={k} d={`M ${X} ${COLLECT} ${side(k)}`} weight="strong" i={11} />
+      ))}
+      {range(5, RECONCILE - 22, 11).map((y, i) => (
+        <g key={y}>
+          <Line d={`M ${X - SIDE} ${y} H ${X + SIDE}`} weight="mid" i={13 + i} />
+          <Dot x={X - SIDE} y={y} r={2.2} i={13 + i} />
+          <Dot x={X + SIDE} y={y} r={2.2} i={13 + i} />
+        </g>
+      ))}
+
+      <Line
+        d={`M ${X} ${RECONCILE + 46} V ${REVIEW - 14} M ${X} ${REVIEW + 14} V ${REPORT - 22} M ${X} ${REPORT + 22} ${OUT}`}
+        weight="strong"
+        i={18}
+      />
+      {[-21, 7].map((dy) => (
+        <Line
+          key={dy}
+          d={`M ${X - 100} ${CALCULATE + dy} H ${X - 68} V ${CALCULATE + dy + 14} H ${X - 100}`}
+          weight="mid"
+          i={18}
+        />
+      ))}
+      <Line
+        d={`M ${X - 68} ${CALCULATE - 14} H ${X - 36} V ${CALCULATE + 14} H ${X - 68} M ${X - 36} ${CALCULATE} H ${X}`}
+        weight="mid"
+        i={20}
+      />
+
+      <Pulse d={`${fall(SOURCES[1])} ${side(-1)} ${OUT}`} dur={9} begin={1} />
+      <Pulse d={`${fall(SOURCES[5])} ${side(1)} ${OUT}`} dur={10} begin={5} />
+      <Pulse d={`${fall(SOURCES[7])} ${side(-1)} ${OUT}`} dur={11} begin={9} />
+
+      <Dot x={X} y={COLLECT} r={5} i={10} />
+      <Dot x={X} y={CALCULATE} r={5} i={22} />
+      <Ring x={X} y={REVIEW} r={14} i={24} />
+      <Sheet x={X - 27} y={REPORT - 22} w={54} h={44} r={4} weight="strong" i={26} />
+      <Line
+        d={`M ${X - 16} ${REPORT - 10} h 20 M ${X - 16} ${REPORT} h 32 M ${X - 16} ${REPORT + 10} h 26`}
+        weight="mid"
+        i={27}
+      />
     </Figure>
   );
 }

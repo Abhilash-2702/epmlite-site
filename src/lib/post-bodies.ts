@@ -42,7 +42,7 @@ In NashOS, you mark an account as a driver by setting ~isDriver=true~ and giving
 
   SALARIES_ENG = HEADCOUNT_ENG × −10000
 
-(Negative because we store expenses as negative numbers: sign convention.) When you change ~HEADCOUNT_ENG~ from 12 to 15, the formula recomputes ~SALARIES_ENG~, which rolls up into OPEX, which rolls into EBITDA, which rolls into Net Income. Three days of model-rework collapses to a single edit.
+(Negative because we store expenses as negative numbers: sign convention.) When you change ~HEADCOUNT_ENG~ from 12 to 15, the formula recomputes ~SALARIES_ENG~, which rolls up into OPEX, which rolls into EBITDA, which rolls into Net Income. What used to be a model rework collapses to a single edit.
 
 [The pattern compounds.] Stack drivers: ~HEADCOUNT_ENG × LOADED_COST × INFLATION_FACTOR~. Add scenario-specific overrides: one formula for ~SALARIES_ENG~ under ~scenario=BUDGET~, another under ~scenario=STRETCH~. Mix in time-shifts: ~PRIOR(REV_ACTUAL) × 1.05~ for a 5% growth plan.
 
@@ -136,7 +136,7 @@ Step 4: Pick the algorithm empirically, then keep the winner. The argument about
 Then save the winner's forecast into the forecast scenario and keep that algorithm for the next cycle instead of re-litigating the choice. Revisit when the business changes shape (a new product line, a pricing change, an acquisition), not every month.
 
 Step 5: Reforecast on cadence, not annually. A forecast is a perishable good. The annual budget set in November is asked to be right about a December thirteen months away, and every month that passes adds information the plan never absorbs. The teams with accurate forecasts aren't better at predicting December from the previous November; they re-predict it in March, June, and September, and each pass is shorter-range and better-informed. Shortening the horizon is the single highest-leverage way to improve forecast accuracy, and it costs nothing statistically, only operationally.
-That's the usual objection: if a reforecast costs two weeks of model rebuilding, quarterly is your ceiling. Which is exactly why steps 3 and 4 come first. In a driver-based cube with the algorithm already chosen, a reforecast is an update, not a rebuild. In NashOS the model-rework loop goes from 14 days -> 1 minute: change the assumption, the cube recomputes, and you rerun the chosen algorithm. Cadence is only affordable when the mechanical cost is near zero.
+That's the usual objection: if a reforecast costs two weeks of model rebuilding, quarterly is your ceiling. Which is exactly why steps 3 and 4 come first. In a driver-based cube with the algorithm already chosen, a reforecast is an update, not a rebuild. In NashOS you change the assumption, the cube recomputes, and you rerun the chosen algorithm. Cadence is only affordable when the mechanical cost is near zero.
 
 Step 6: Run an error post-mortem every cycle. When actuals land, score the last forecast against them line by line, then classify every material miss into one of four buckets.
 -**Data problem:** a one-off leaked into the series or calendarization slipped. Fix it at the source so it can't recur.

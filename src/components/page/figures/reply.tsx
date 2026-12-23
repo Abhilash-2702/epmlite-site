@@ -5,16 +5,18 @@ import { Beat, Dot, FigLabel, Figure, Line, Ring } from "../figure";
 // both stand between two day marks. What comes back lands before the second one.
 const H = 400;
 const YOU = 70;
-const BACK = 388;
 const NEXT = 472;
-const NASH = 226;
 const TOP = 52;
 const BASE = 226;
 const DIM = 316;
+/** The day in eight steps. It is with us after three of them, and back after six. */
 const HOURS = 8;
+const hour = (i: number) => YOU + ((NEXT - YOU) * i) / HOURS;
+const NASH = hour(3);
+const BACK = hour(6);
 
-const out = `M 0 ${H} H ${YOU - 22} Q ${YOU} ${H} ${YOU} ${H - 22} V ${BASE} C ${YOU} 92 128 ${TOP} ${NASH} ${TOP}`;
-const back = `M ${NASH} ${TOP} C 316 ${TOP} ${BACK} 92 ${BACK} ${BASE}`;
+const out = `M 0 ${H} H ${YOU - 22} Q ${YOU} ${H} ${YOU} ${H - 22} V ${BASE} C ${YOU} 92 126 ${TOP} ${NASH} ${TOP}`;
+const back = `M ${NASH} ${TOP} C ${YOU + BACK - 126} ${TOP} ${BACK} 92 ${BACK} ${BASE}`;
 
 export function ReplyFigure({
   you,
@@ -50,10 +52,9 @@ export function ReplyFigure({
     >
       {/* The day: even steps from one mark to the next, and its length measured below. */}
       <Line d={`M ${YOU} ${BASE} H 520`} weight="faint" still />
-      {Array.from({ length: HOURS - 1 }, (_, i) => {
-        const x = YOU + ((NEXT - YOU) * (i + 1)) / HOURS;
-        return <Line key={i} d={`M ${x} ${BASE - 5} v 10`} weight="soft" still />;
-      })}
+      {Array.from({ length: HOURS - 1 }, (_, i) => (
+        <Line key={i} d={`M ${hour(i + 1)} ${BASE - 5} v 10`} weight="soft" still />
+      ))}
       <Line d={`M ${NEXT} ${TOP - 8} V ${DIM + 10}`} weight="mid" i={18} />
       <Line d={`M ${YOU} ${DIM} H ${NEXT}`} weight="mid" i={18} />
       {[YOU, NEXT].map((x) => (

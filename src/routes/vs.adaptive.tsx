@@ -27,7 +27,12 @@ export const Route = createFileRoute("/vs/adaptive")({
 });
 
 const ROWS: VerdictRow[] = [
-  { label: "Setup time", nashos: "Hours", rival: "3–6 months", winner: "nashos" },
+  {
+    label: "Setup time",
+    nashos: "Guided set-up from your own file",
+    rival: "3–6 months",
+    winner: "draw",
+  },
   {
     label: "Commercial model",
     nashos: "Quoted to your entity count and volume",
@@ -77,7 +82,7 @@ function VsAdaptivePage() {
           </>
         }
         highlight="Workday tax."
-        lede="Workday Adaptive Planning is a great fit if you're already a Workday HCM customer. If you're not, you're paying an enterprise tax for a tool that wasn't designed around modern AI. NashOS is the alternative: AI-first, mid-market price, ready in hours."
+        lede="Workday Adaptive Planning is a great fit if you're already a Workday HCM customer. If you're not, you're paying an enterprise tax for a tool that wasn't designed around modern AI. NashOS is the alternative: AI-first, mid-market price."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<AdaptiveFigure />}
@@ -100,7 +105,7 @@ function VsAdaptivePage() {
               parts: [
                 "You want a planning tool that's AI-native, not retrofitted.",
                 "You're not on Workday HCM (or don't care about that integration).",
-                "You want to be live this quarter, not next year.",
+                "You want to start with a free pilot on your own numbers, with no commitment.",
               ],
             },
             {

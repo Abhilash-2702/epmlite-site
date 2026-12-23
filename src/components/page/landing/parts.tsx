@@ -11,16 +11,16 @@ import { usePlayOnce } from "../play-once";
 // without changing it: its first sentence large, the rest beside or under it. The
 // paragraph stays ONE <p>, its words stay in order.
 
-// A number stays on the line of its unit, and a week on the line of its number.
+// A number stays on the line of its unit, and a step on the line of its number.
 const UNIT =
   /(\d[\d.,]*(?:[–-]\d+)?\+?%?) (?=(?:forecast|days?|hours?|minutes?|min|months|engineers|algorithms|tools|typed|EPM|modules|systems|data)\b)/g;
-const KEEP = /\b(IAS|Step|Week|Fifteen|MAPE|under|above) (?=\d)|\b(to) (?=1\b)/g;
+const KEEP = /\b(IAS|Step|Fifteen|MAPE|under|above) (?=\d)/g;
 
 const NBSP = "\u00a0";
 
 /** Running text: page addresses become links, numbers stay with their unit. */
 export function T({ children }: { children: string }) {
-  return <Linkified text={children.replace(UNIT, `$1${NBSP}`).replace(KEEP, `$1$2${NBSP}`)} />;
+  return <Linkified text={children.replace(UNIT, `$1${NBSP}`).replace(KEEP, `$1${NBSP}`)} />;
 }
 
 const node = (c: ReactNode) => (typeof c === "string" ? <T>{c}</T> : c);
@@ -45,7 +45,7 @@ export function Text({ children }: { children: ReactNode }) {
   return <p className="pg-ln-t">{node(children)}</p>;
 }
 
-/** The small line above or under a headline: "Week 1", "Draft-before-commit". `ip-meta` */
+/** The small line above or under a headline: "On every load", "Draft-before-commit". `ip-meta` */
 export function Meta({ children }: { children: ReactNode }) {
   return <p className="pg-ln-meta">{node(children)}</p>;
 }
@@ -85,24 +85,10 @@ export function Panels({ children }: { children: ReactNode }) {
 }
 
 /**
- * From what, to what. As a drawing (default) it repeats words of the text beside it, so
- * screen readers and the wording check pass over it. With `text` it IS the text
- * ("40 hours → 90 min") and the arrow is part of it. `ip-pair`
+ * From what, to what. It repeats words of the text beside it, so screen readers and the
+ * wording check pass over it. `ip-pair`
  */
-export function Pair({ from, to, text = false }: { from: string; to: string; text?: boolean }) {
-  if (text) {
-    return (
-      <p className="pg-ln-pair pg-ln-pair-row">
-        <span className="pg-ln-from">
-          <T>{from}</T>
-        </span>{" "}
-        <span className="pg-ln-ar">→</span>{" "}
-        <span className="pg-ln-to">
-          <T>{to}</T>
-        </span>
-      </p>
-    );
-  }
+export function Pair({ from, to }: { from: string; to: string }) {
   return (
     <div className="pg-ln-pair" aria-hidden="true" data-words-skip>
       <span className="pg-ln-from">{from}</span>

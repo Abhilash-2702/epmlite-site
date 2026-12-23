@@ -27,7 +27,8 @@ const FAQ = [
   { question: "How quickly do you respond?", answer: "Within one business day. Usually faster." },
   {
     question: "Do you offer free trials?",
-    answer: "Yes: 14 days, no credit card. Mention it in your note and we'll set you up.",
+    answer:
+      "We offer a free pilot on your own numbers, with no commitment. Mention it in your note and we'll set you up.",
   },
   {
     question: "Can I see a live demo first?",
@@ -45,9 +46,9 @@ function ContactPage() {
         highlight="trying to do."
         lede={
           <>
-            Drop your email: we'll send a 15-minute walkthrough invite within one business day. Or
-            skip the form and write directly to <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>
-            .
+            Drop your email: we'll send a <span className="pg-nb">15-minute</span> walkthrough
+            invite within one business day. Or skip the form and write directly to{" "}
+            <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>.
           </>
         }
         figure={
@@ -68,8 +69,8 @@ function ContactPage() {
           {/* There is no scheduler yet: this opens a demo request addressed for the
               visitor, and its words say so. Swap in the scheduler link when one exists. */}
           <a className="pg-write-demo" href="mailto:admin@nashos.ai?subject=Demo%20request">
-            <Ruler of={15} />
-            <h2>Book a 15-min demo</h2> <p>We'll line up a walkthrough on your data.</p>{" "}
+            <h2>Book a 15-min demo</h2> <Ruler of={15} />
+            <p>We'll line up a walkthrough on your data.</p>{" "}
             <p>Tell us your timezone and we'll send times that suit.</p>
           </a>
         </div>

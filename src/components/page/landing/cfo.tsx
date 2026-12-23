@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Ruler } from "../blocks";
 import { noBreak } from "../no-break";
 import { usePlayOnce } from "../play-once";
-import { Meta, State, T, Text } from "./parts";
+import { Meta, State, Text } from "./parts";
 
 // The blocks of /cfo-ai-tools.
 
@@ -55,14 +54,12 @@ export function Checklist({ items }: { items: { title: string; meta: string; bod
 export type Gain = {
   title: string;
   body: string;
-  /** The short line above the title ... */
-  meta?: string;
-  /** ... or, where it is a change in time, the two values and the ruler they stand on. */
-  change?: { from: string; to: string; of: number; on: number };
-  drawing?: ReactNode;
+  /** The short line above the title. */
+  meta: string;
+  drawing: ReactNode;
 };
 
-/** What changes: a number on its ruler, or a drawing of what the text describes. */
+/** What changes, each under a drawing of what the text describes. */
 export function Gains({ items }: { items: Gain[] }) {
   return (
     <div className="pg-ln-gains">
@@ -71,25 +68,9 @@ export function Gains({ items }: { items: Gain[] }) {
           {/* The heading comes first for a screen reader; the figure stands above it on the page. */}
           <div className="pg-ln-gain-title pg-ln-titled">
             <h3>{noBreak(it.title)}</h3>
-            {it.meta ? <Meta>{it.meta}</Meta> : null}
+            <Meta>{it.meta}</Meta>
           </div>
-          <div className="pg-ln-gain-top">
-            {it.drawing}
-            {it.change ? (
-              <>
-                <p className="pg-ln-change">
-                  <span className="pg-ln-from">
-                    <T>{it.change.from}</T>
-                  </span>{" "}
-                  <span className="pg-ln-ar">→</span>{" "}
-                  <span>
-                    <T>{it.change.to}</T>
-                  </span>
-                </p>
-                <Ruler of={it.change.of} on={it.change.on} />
-              </>
-            ) : null}
-          </div>
+          <div className="pg-ln-gain-top">{it.drawing}</div>
           <Text>{it.body}</Text>
         </article>
       ))}

@@ -2,8 +2,9 @@ import "@/styles/pages/compare.css";
 import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 
 // /vs/excel: "one bad =SUM() ruins the variance pack". Five cells feed one formula,
-// and every cell that depends on it goes with it. Under the sheet the line of
-// NashOS runs on without a break. Nothing in the sheet moves: it is broken.
+// and every cell that depends on it goes with it. Under the sheet the same on the
+// line of NashOS: five go into the cube, and five come out. Nothing in the sheet
+// moves: it is broken.
 const H = 416;
 const ROW = 38;
 const col = (c: number) => 24 + 55 * c;
@@ -12,6 +13,9 @@ const mid = (c: number, r: number) => [col(c) + 27.5, row(r) + ROW / 2] as const
 const SUM = row(3) + ROW / 2;
 const N = 352;
 const HUB = 79;
+const CUBE = col(4);
+/** Five on each side of the cube, at the same distance. */
+const FIVE = [45, 69, 93, 117, 141];
 const OUT = `H 52 Q 24 ${N} 24 ${N + 28} V ${H - 24} Q 24 ${H} 0 ${H}`;
 const FEEDS = [mid(1, 1), mid(1, 2), mid(2, 4), mid(1, 5), mid(2, 6)];
 const GONE = [
@@ -87,14 +91,28 @@ export function ExcelFigure() {
         width={110}
         height={ROW}
       />
-      <Line d={`M 480 ${N} H ${HUB}`} weight="strong" i={4} />
-      {Array.from({ length: 6 }, (_, i) => (
-        <Dot key={i} x={mid(i + 2, 0)[0]} y={N} i={6 + i} />
+      <Line d={`M ${HUB} ${N} H 480`} weight="strong" i={4} />
+      {FIVE.map((dx, i) => (
+        <g key={dx}>
+          <Dot x={CUBE - dx} y={N} r={3} i={9 - i} />
+          <Dot x={CUBE + dx} y={N} r={4.5} i={12 + i} />
+        </g>
       ))}
+      <g className="pg-l-fade" style={{ animationDelay: "0.6s" }}>
+        <path
+          className="pg-l pg-l-strong pg-vf-box"
+          d={`M ${CUBE} ${N - 17} l 15 8.5 v 17 l -15 8.5 l -15 -8.5 v -17 z`}
+        />
+        <path
+          className="pg-l pg-l-strong"
+          d={`M ${CUBE - 15} ${N - 8.5} l 15 8.5 l 15 -8.5 M ${CUBE} ${N} v 17`}
+        />
+      </g>
       <Line d={`M ${HUB} ${N} ${OUT}`} weight="mid" i={14} />
-      <Pulse d={`M 480 ${N} ${OUT}`} dur={11} />
-      <Pulse d={`M 480 ${N} ${OUT}`} dur={11} begin={5.5} />
-      <Ring x={HUB} y={N} i={14} />
+      <Pulse d={`M ${HUB} ${N} H 480`} dur={11} stay />
+      <Pulse d={`M ${HUB} ${N} H 480`} dur={11} begin={5.5} stay />
+      <Pulse d={`M ${HUB} ${N} ${OUT}`} dur={11} begin={2} />
+      <Ring x={HUB} y={N} i={4} />
     </Figure>
   );
 }

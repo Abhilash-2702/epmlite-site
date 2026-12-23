@@ -1,6 +1,6 @@
 import "@/styles/pages/act.css";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import type { InputHTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import { PageHero } from "./page";
 
 // Form parts of /try and /sign-in. The label wraps its field, so no ids are
@@ -25,6 +25,20 @@ const FIELD_HINTS: Record<string, InputHTMLAttributes<HTMLInputElement>> = {
   entities: { inputMode: "numeric", enterKeyHint: "next" },
 };
 
+/**
+ * The key of a phone's keyboard that says "next" goes to the next field. Left to
+ * itself an iPhone sends the form with it, half filled. With a mouse and a real
+ * keyboard Enter still sends.
+ */
+function toNext(e: KeyboardEvent<HTMLInputElement>) {
+  const field = e.currentTarget;
+  if (e.key !== "Enter" || field.enterKeyHint !== "next" || !field.form) return;
+  if (!window.matchMedia("(pointer: coarse)").matches) return;
+  e.preventDefault();
+  const all = [...field.form.elements] as HTMLElement[];
+  all[all.indexOf(field) + 1]?.focus();
+}
+
 export function Field({
   label,
   ...rest
@@ -36,19 +50,7 @@ export function Field({
         {/* The input's own `required` says it to a screen reader. */}
         {rest.required ? <small aria-hidden="true"> required</small> : null}
       </span>
-      <input {...(rest.name ? FIELD_HINTS[rest.name] : undefined)} {...rest} />
-    </label>
-  );
-}
-
-export function TextField({
-  label,
-  ...rest
-}: { label: string } & TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return (
-    <label className="pg-field">
-      <span>{label}</span>
-      <textarea {...rest} />
+      <input onKeyDown={toNext} {...(rest.name ? FIELD_HINTS[rest.name] : undefined)} {...rest} />
     </label>
   );
 }
@@ -149,7 +151,12 @@ export function Message({ text }: { text: string }) {
  */
 export function FormDone({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => ref.current?.focus(), []);
+  useEffect(() => {
+    ref.current?.focus();
+    // On /sign-in the message goes on from the headline above it. A phone's keyboard may
+    // have scrolled that away, so the whole column comes back into view.
+    ref.current?.closest(".pg-hero-text")?.scrollIntoView({ block: "nearest" });
+  }, []);
   return (
     <div className="hp-light pg-form pg-form-done" ref={ref} tabIndex={-1} role="status">
       {children}

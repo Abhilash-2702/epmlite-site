@@ -1,16 +1,18 @@
 import { Beat, Dot, FigLabel, Figure, Line, Ring } from "../figure";
 
-// /pricing: one entity, then many. One line, three lines, nine lines, and every
-// one of them starts in the first. Read from left to right it is the rollout the
-// page sells: a pilot on a single entity, then Operate, then Enterprise.
+// /pricing: "Pilot on your own numbers. Scale with confidence." Your numbers stand on
+// the line, and the line takes them into the pilot. From there it goes on as three
+// lines, then nine, and every one of them starts in the first.
 const H = 420;
 const STEP = 46;
 const R = 14;
-const PILOT = 92;
+const PILOT = 78;
 const OPERATE = 270;
 const ENTERPRISE = 506;
 const FIRST = 158;
 const SECOND = 338;
+/** Your numbers: how high each one stands, 8 apart. */
+const NUMBERS = [12, 20, 15, 26, 18, 30, 23];
 
 const row = (k: number) => H - k * STEP;
 /** A square turn: along `from` to the riser at x, up to `to`, on to `end`. */
@@ -21,10 +23,11 @@ const THREE = [0, 3, 6];
 const NINE = THREE.flatMap((k) => [0, 1, 2].map((m) => [k, k + m] as const));
 
 export function HarnessFigure({
-  first,
+  start,
   stages,
 }: {
-  first: string;
+  /** What the pilot starts from, in two lines: it has to fit before the first turn at 320 px. */
+  start: [string, string];
   stages: [string, string, string];
 }) {
   return (
@@ -33,8 +36,10 @@ export function HarnessFigure({
       h={H}
       labels={
         <>
-          <FigLabel x={PILOT} y={H - 38} align="middle" i={4}>
-            {first}
+          <FigLabel x={6} y={H - 66} level i={2}>
+            {start[0]}
+            <br />
+            {start[1]}
           </FigLabel>
           <FigLabel x={PILOT} y={H + 15} align="middle" tone="accent" i={4}>
             {stages[0]}
@@ -49,6 +54,9 @@ export function HarnessFigure({
       }
     >
       <Line d={`M 0 ${H} H ${ENTERPRISE}`} weight="strong" i={0} />
+      {NUMBERS.map((n, k) => (
+        <Line key={k} d={`M ${6 + k * 8} ${H} v ${-n}`} weight="strong" i={1 + k * 0.4} />
+      ))}
       {[3, 6].map((k) => (
         <Line
           key={k}

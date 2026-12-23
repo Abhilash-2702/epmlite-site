@@ -8,15 +8,17 @@ import {
 } from "../figures/industry";
 import { Drawn, Drivers, Factors, Keep, Num, Request, type Metric } from "./blocks";
 import {
+  BoardToCube,
   Breakdown,
-  ElevenDaysToOne,
+  CloseToPack,
   HiringYear,
   InvoiceToPeriods,
-  Log,
   MakersAndSkus,
   PlantToCube,
   PriceHike,
   PriceHikeInOneUnit,
+  RankedMovers,
+  Recorded,
   Regions,
   RevenueMix,
   SignedToRevenue,
@@ -24,9 +26,37 @@ import {
   StressTest,
   TenFromOnePoint,
   TenInARow,
-  TwoDaysToHalfAnHour,
+  Trail,
 } from "./drawings";
 import type { IndustryKey } from "./industries";
+import { ArrPlan, MarginPlan, RunPlan, SkuPlan, type Plan } from "./plans";
+import {
+  BacklogAndBookings,
+  BatchOnTheBench,
+  BenchCost,
+  BomBySupplier,
+  BoxesOnHand,
+  CashCycle,
+  CashOfOneRun,
+  CoverageAndBookToBill,
+  MarginByChannel,
+  MarginBySku,
+  MarginThreeWays,
+  MixByMonth,
+  PartsToSuppliers,
+  Payback,
+  PeopleAndEquipment,
+  Realization,
+  RecurringRevenue,
+  RetentionByCohort,
+  RuleOfForty,
+  RunwayUnderStress,
+  StockTurns,
+  UtilizationByPractice,
+  WaterfallByPhase,
+  WorkingCapital,
+  YieldAndScrap,
+} from "./plots";
 
 // The words of the five industry pages, each with the drawing that shows it.
 
@@ -50,17 +80,18 @@ const saas: Content = {
   lede: "Most SaaS finance stacks split between an FP&A tool, a BI tool, and a Stripe export. NashOS collapses them: driver-based ARR projections, cohort retention curves, and a runway calculator that updates when you toggle hiring.",
   figure: <SaasFigure />,
   metrics: [
-    { main: "MRR / ARR", note: "(committed, ramped, ending)" },
-    { main: "Net + gross dollar retention", note: "by cohort" },
+    { plot: <RecurringRevenue />, main: "MRR / ARR", note: "(committed, ramped, ending)" },
+    { plot: <RetentionByCohort />, main: "Net + gross dollar retention", note: "by cohort" },
     {
+      plot: <Payback />,
       main: (
         <>
           Magic Number, CAC payback, <Keep>LTV / CAC</Keep>
         </>
       ),
     },
-    { main: "Burn multiple, runway", note: "under stress" },
-    { main: "Rule of 40, ARR per FTE" },
+    { plot: <RunwayUnderStress />, main: "Burn multiple, runway", note: "under stress" },
+    { plot: <RuleOfForty />, main: "Rule of 40, ARR per FTE" },
   ],
   reasons: (
     <>
@@ -72,6 +103,7 @@ const saas: Content = {
           ["CHURN_RATE", 22],
           ["EXPANSION_RATE", 72],
         ]}
+        plan={ArrPlan}
         text="recompute the plan when any of these moves."
       />
       <Request
@@ -83,10 +115,10 @@ const saas: Content = {
       />
       <Drawn
         drawing={<InvoiceToPeriods />}
-        text="The Stripe connector loads invoices as monthly billing by product and customer country, with revenue recognised over each service period. CRM data, for example from HubSpot or Salesforce, loads as a CSV or Excel file."
+        text="The Stripe connector (shown so far with a test account) loads invoices as monthly billing by product and customer country, with revenue recognised over each service period. CRM data, for example from HubSpot or Salesforce, loads as a CSV or Excel file."
       />
       <Drawn
-        drawing={<Log lines={["save", "scenario", "fact", "rate"]} />}
+        drawing={<Recorded />}
         text="Every figure saved is recorded with who saved it and when, every load is recorded as a run, and most edits committed from a Nash draft card carry before/after values."
       />
     </>
@@ -97,19 +129,11 @@ const saas: Content = {
       <Keep>
         <Num>11-day</Num> close.
       </Keep>{" "}
-      Move to a{" "}
-      <Keep>
-        <Num>1-day</Num> close,
-      </Keep>{" "}
-      run weekly <Keep>re-forecasts,</Keep> and surface <Keep>board-ready</Keep> variance commentary
-      in{" "}
-      <Keep>
-        <Num>90</Num> minutes
-      </Keep>{" "}
-      <Keep>per cycle.</Keep>
+      Run the close as one close run, <Keep>re-forecast</Keep> weekly, and build the variance pack
+      from the cube instead of <Keep>from slides.</Keep>
     </>
   ),
-  scale: <ElevenDaysToOne />,
+  scale: <CloseToPack />,
 };
 
 const services: Content = {
@@ -135,11 +159,11 @@ const services: Content = {
   ),
   figure: <ServicesFigure />,
   metrics: [
-    { main: "Revenue mix:", note: "recurring vs project vs ad-hoc" },
-    { main: "Backlog and bookings" },
-    { main: "Project profitability", note: "(waterfall by phase)" },
-    { main: "Capacity utilization", note: "(people + equipment)" },
-    { main: "Cash conversion cycle" },
+    { plot: <MixByMonth />, main: "Revenue mix:", note: "recurring vs project vs ad-hoc" },
+    { plot: <BacklogAndBookings />, main: "Backlog and bookings" },
+    { plot: <WaterfallByPhase />, main: "Project profitability", note: "(waterfall by phase)" },
+    { plot: <PeopleAndEquipment />, main: "Capacity utilization", note: "(people + equipment)" },
+    { plot: <CashCycle />, main: "Cash conversion cycle" },
   ],
   reasons: (
     <>
@@ -153,11 +177,15 @@ const services: Content = {
       />
       <Factors
         title="What-if scenarios stack:"
-        factors={["capacity change", "pricing change", "backlog conversion"]}
+        factors={[
+          ["capacity change", 46, 60],
+          ["pricing change", 60, 73],
+          ["backlog conversion", 73, 100],
+        ]}
         text="all in one view."
       />
       <Drawn
-        drawing={<Log lines={["save", "account", "scenario", "fact"]} />}
+        drawing={<Trail />}
         text="When a client asks about a change, the audit trail shows who saved each plan and load, and when, with before/after values on most edits committed from a Nash draft card."
       />
     </>
@@ -176,12 +204,8 @@ const services: Content = {
       <Keep>
         <Num>10%</Num> one-off.
       </Keep>{" "}
-      Close in{" "}
-      <Keep>
-        <Num>1</Num> day,
-      </Keep>{" "}
-      weekly <Keep>cash-conversion</Keep> forecast, and <Keep>project-margin</Keep> investigation{" "}
-      <Keep>in seconds.</Keep>
+      One close run across all three revenue streams, a weekly <Keep>cash-conversion</Keep>{" "}
+      forecast, and <Keep>project-margin</Keep> questions answered from <Keep>the cube.</Keep>
     </>
   ),
   scale: <RevenueMix />,
@@ -202,11 +226,25 @@ const consulting: Content = {
   lede: "Consulting finance is two problems: forecasting utilization (which is people math) and forecasting project margin (which is ratio math). Most stacks give you one or the other. NashOS gives you both, with the agent computing realization and recovery on every project on demand.",
   figure: <ConsultingFigure />,
   metrics: [
-    { main: "Utilization %", note: "(target vs actual, by practice and by consultant)" },
-    { main: "Realization rate", note: "(billable / standard)", rest: "and recovery rate" },
-    { main: "Project margin:", note: "gross by client, by practice, by partner" },
-    { main: "Bench cost", note: "as % of revenue" },
     {
+      plot: <UtilizationByPractice />,
+      main: "Utilization %",
+      note: "(target vs actual, by practice and by consultant)",
+    },
+    {
+      plot: <Realization />,
+      main: "Realization rate",
+      note: "(billable / standard)",
+      rest: "and recovery rate",
+    },
+    {
+      plot: <MarginThreeWays />,
+      main: "Project margin:",
+      note: "gross by client, by practice, by partner",
+    },
+    { plot: <BenchCost />, main: "Bench cost", note: "as % of revenue" },
+    {
+      plot: <CoverageAndBookToBill />,
       main: (
         <>
           Pipeline coverage and <Keep>book-to-bill</Keep>
@@ -224,6 +262,7 @@ const consulting: Content = {
           ["CONSULTANT_COUNT", 52],
           ["BENCH_DAYS", 18],
         ]}
+        plan={MarginPlan}
         text="change the slider, see margin react."
       />
       <Request
@@ -253,18 +292,12 @@ const consulting: Content = {
       <Keep>
         <Num>4</Num> practices,
       </Keep>{" "}
-      mixed T&M and <Keep>fixed-fee.</Keep> Cut variance investigation from{" "}
-      <Keep>
-        <Num>2</Num> days
-      </Keep>{" "}
-      to{" "}
-      <Keep>
-        <Num>30</Num> minutes;
-      </Keep>{" "}
-      weekly <Keep>re-forecast</Keep> on utilization that ties to gross <Keep>margin live.</Keep>
+      mixed T&M and <Keep>fixed-fee.</Keep> Variance investigation starts from movers ranked by
+      financial impact; weekly <Keep>re-forecast</Keep> on utilization that ties to gross{" "}
+      <Keep>margin live.</Keep>
     </>
   ),
-  scale: <TwoDaysToHalfAnHour />,
+  scale: <RankedMovers />,
 };
 
 // Manufacturing and hardware say almost the same. What differs is the drawings:
@@ -272,25 +305,32 @@ const consulting: Content = {
 const made = ({
   name,
   company,
+  plots,
+  plan,
   hike,
   dimensions,
+  loads,
   ...rest
 }: {
   name: string;
   company: ReactNode;
+  /** One for each of the five metrics. */
+  plots: [ReactNode, ReactNode, ReactNode, ReactNode, ReactNode];
+  plan: Plan;
   hike: ReactNode;
   dimensions: ReactNode;
-} & Pick<Content, "inline" | "figure">): Content => ({
+  loads: ReactNode;
+} & Pick<Content, "inline" | "figure" | "scale">): Content => ({
   ...rest,
   title: "Unit economics, BOM, COGS:",
   highlight: "drilled all the way down.",
   lede: `${name} finance lives at the intersection of unit economics, supply chain, and capacity planning. NashOS holds all three in one cube: BOM × supplier prices × yield × volume, with what-if at every layer.`,
   metrics: [
-    { main: "Gross margin", note: "per unit, per SKU, per channel" },
-    { main: "BOM cost trends and supplier concentration" },
-    { main: "Inventory turns, days of inventory on hand" },
-    { main: "Manufacturing yield and scrap rates" },
-    { main: "Working capital, days payable outstanding" },
+    { plot: plots[0], main: "Gross margin", note: "per unit, per SKU, per channel" },
+    { plot: plots[1], main: "BOM cost trends and supplier concentration" },
+    { plot: plots[2], main: "Inventory turns, days of inventory on hand" },
+    { plot: plots[3], main: "Manufacturing yield and scrap rates" },
+    { plot: plots[4], main: "Working capital, days payable outstanding" },
   ],
   reasons: (
     <>
@@ -302,6 +342,7 @@ const made = ({
           ["YIELD_PCT", 82],
           ["VOLUME", 66],
         ]}
+        plan={plan}
         text="the plan is built on real unit economics."
       />
       <Drawn
@@ -313,8 +354,8 @@ const made = ({
         text="10-dim cube tracks Entity × Product × Period, perfect fit for SKU-level reporting."
       />
       <Drawn
-        drawing={<PlantToCube />}
-        text="Connector to your ERP / MES pulls actual cost, yield, and volume; the cube handles the rest."
+        drawing={loads}
+        text="Actual cost, yield, and volume load from your ERP or MES by CSV or Excel file, or through an ERP connector we set up with you; the cube handles the rest."
       />
     </>
   ),
@@ -331,7 +372,6 @@ const made = ({
       <Keep>supplier-price-shock</Keep> scenarios run weekly during sourcing season.
     </>
   ),
-  scale: <MakersAndSkus />,
 });
 
 export const CONTENT: Record<IndustryKey, Content> = {
@@ -347,8 +387,18 @@ export const CONTENT: Record<IndustryKey, Content> = {
         <Keep>Mid-stage</Keep> manufacturer,
       </>
     ),
+    plots: [
+      <MarginBySku />,
+      <BomBySupplier />,
+      <StockTurns />,
+      <YieldAndScrap />,
+      <WorkingCapital />,
+    ],
+    plan: SkuPlan,
     hike: <PriceHike />,
     dimensions: <TenInARow />,
+    loads: <PlantToCube />,
+    scale: <MakersAndSkus />,
   }),
   hardware: made({
     name: "Hardware",
@@ -359,7 +409,17 @@ export const CONTENT: Record<IndustryKey, Content> = {
         <Keep>Mid-stage</Keep> hardware company,
       </>
     ),
+    plots: [
+      <MarginByChannel />,
+      <PartsToSuppliers />,
+      <BoxesOnHand />,
+      <BatchOnTheBench />,
+      <CashOfOneRun />,
+    ],
+    plan: RunPlan,
     hike: <PriceHikeInOneUnit />,
     dimensions: <TenFromOnePoint />,
+    loads: <BoardToCube />,
+    scale: <MakersAndSkus devices />,
   }),
 };

@@ -49,7 +49,7 @@ const NEXT: Item[] = [
   },
   {
     title: "SSO (SAML / OIDC)",
-    body: "Required by every enterprise procurement workflow. Ships with the multi-tenant release.",
+    body: "Not available today. Required by every enterprise procurement workflow, and planned with the multi-tenant release.",
   },
   {
     title: "Substitution variables",

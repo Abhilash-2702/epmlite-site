@@ -50,15 +50,6 @@ span.pg-ln-state {
 .pg-ln-titled .pg-ln-meta {
   order: -1;
 }
-.pg-ln-num {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  word-spacing: -0.18em;
-  font-variant-numeric: tabular-nums;
-  color: var(--hp-accent);
-}
 /* Links in the text carry a line under them: colour alone does not tell them apart. */
 [class^="pg-ln-"] a:not(.hp-btn),
 .pg-ln a:not(.hp-btn) {
@@ -173,12 +164,9 @@ span.pg-ln-state {
   align-content: start;
   gap: 8px;
 }
-.pg-ln-from,
-.pg-ln-ar {
+.pg-ln-from {
   font: 400 15px/1.25 var(--font-mono);
   color: var(--hp-muted);
-}
-.pg-ln-from {
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
@@ -187,14 +175,6 @@ span.pg-ln-state {
   letter-spacing: -0.045em;
   word-spacing: -0.18em;
   color: var(--hp-accent);
-}
-.pg-ln-pair-row {
-  grid-template-columns: auto 1fr;
-  gap: 6px 10px;
-  margin-top: 10px;
-}
-.pg-ln-pair-row .pg-ln-to {
-  grid-column: 1 / -1;
 }
 
 /* ---------- shared: a sentence as steps on a line ---------- */
@@ -325,6 +305,10 @@ span.pg-ln-state {
 }
 .pg-ln-plain > .pg-fl {
   color: var(--hp-fg);
+}
+/* what it used to be */
+.pg-ln-old > .pg-fl {
+  text-decoration: line-through;
 }
 @media (max-width: 400px) {
   .pg-hero-fig :is(.pg-ln-above, .pg-ln-below, .pg-ln-beside) > .pg-fl,
@@ -751,7 +735,7 @@ span.pg-ln-state {
   display: block;
 }
 
-/* The roll-out: three stretches of time one after the other, a fourth that is always there. */
+/* The roll-out: three equal stretches one after the other, a fourth that is always there. */
 .pg-ln-time {
   position: relative;
   display: grid;
@@ -809,7 +793,7 @@ span.pg-ln-state {
 }
 @media (min-width: 701px) {
   .pg-ln-time {
-    grid-template-columns: 1fr 1fr 1.15fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     padding-left: 0;
   }
   .pg-ln-time > article {
@@ -843,7 +827,7 @@ span.pg-ln-state {
     position: relative;
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1fr 2.15fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     margin-top: 34px;
     padding: 30px 0 0;
     border-top: 0;
@@ -863,15 +847,6 @@ span.pg-ln-state {
     margin-top: 0;
   }
 }
-@media (min-width: 1100px) {
-  .pg-ln-time {
-    grid-template-columns: 3fr 4fr 5fr;
-  }
-  .pg-ln-time > article:nth-child(4) {
-    grid-template-columns: 3fr 9fr;
-  }
-}
-
 /* ---------- /cfo-ai-tools ---------- */
 /* In the hero: a figure whose digits are covered. */
 .pg-ln-digits {
@@ -970,7 +945,7 @@ span.pg-ln-state {
   animation: pg-draw 0.5s ease-out calc(var(--i) * 0.45s + 0.2s) both;
 }
 
-/* What changes: each with its number on a ruler, or a drawing. */
+/* What changes: each under a drawing. */
 .pg-ln-gains {
   display: grid;
   gap: 0 56px;
@@ -992,7 +967,7 @@ span.pg-ln-state {
   order: -1;
   margin-bottom: 18px;
 }
-/* As wide as the column, like the rulers beside them. */
+/* As wide as the column. */
 .pg-ln-gain-top .pg-ln-drawing {
   max-width: 540px;
 }
@@ -1003,28 +978,6 @@ span.pg-ln-state {
 }
 .pg-ln-gains .pg-ln-meta {
   margin-bottom: 8px;
-}
-.pg-ln-change {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.28em;
-  font: 600 clamp(2.5rem, 5vw, 4.1rem) / 1 var(--font-mono);
-  letter-spacing: -0.055em;
-  word-spacing: -0.2em;
-  color: var(--hp-accent);
-}
-.pg-ln-change .pg-ln-from {
-  font-size: 0.42em;
-  letter-spacing: -0.02em;
-  word-spacing: 0;
-}
-.pg-ln-change .pg-ln-ar {
-  font-size: 0.5em;
-}
-.pg-ln-gain-top .pg-ruler {
-  height: 26px;
-  margin-top: 18px;
 }
 @media (min-width: 701px) {
   .pg-ln-gains {

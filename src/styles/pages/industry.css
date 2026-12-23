@@ -111,6 +111,14 @@
   .pg-ind-fig .pg-fl-small {
     letter-spacing: 0;
   }
+  /* The lines come close here: a name stays clear of the one above it, and of the name before it. */
+  .pg-ind-above {
+    transform: translateY(calc(-100% - 1px));
+  }
+  .pg-ind-late {
+    position: relative;
+    left: 11px;
+  }
   /* "supplier prices" in two lines, centred on its layer: there is no room beside it. */
   .pg-ind-layer {
     display: block;
@@ -128,15 +136,62 @@
   list-style: none;
 }
 .pg-ind-metrics li {
-  padding: clamp(14px, 1.5vw, 20px) 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+  padding: 13px 0;
   border-bottom: 1px solid var(--hp-line);
   font: 700 clamp(1.25rem, 2.1vw, 1.8rem) / 1.2 var(--font-display);
   letter-spacing: -0.03em;
 }
+/* The note goes to the next line as a whole, close under the name. */
 .pg-ind-metrics small {
+  display: inline-block;
   font: 500 clamp(0.875rem, 1.05vw, 0.95rem) / 1.5 var(--font-mono);
   letter-spacing: -0.01em;
   color: var(--hp-muted);
+}
+
+@media (min-width: 901px) {
+  .pg-duo.pg-ind-track {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+/* The plots of the metrics: heavier than a figure, they stand beside bold type. */
+.pg-ind-plot .pg-l-strong {
+  stroke-width: 2;
+}
+.pg-ind-plot .pg-l-alarm {
+  stroke-width: 2.25;
+}
+.pg-ind-plot .pg-ring {
+  fill: var(--hp-bg);
+}
+.pg-ind-busy .pg-ring,
+.pg-ind-busy .pg-l {
+  fill: var(--hp-accent);
+  stroke-dasharray: none;
+}
+.pg-ind-under .pg-l {
+  stroke: none;
+  fill: var(--hp-accent);
+  fill-opacity: 0.16;
+}
+.pg-ind-under.pg-ind-solid .pg-l {
+  fill-opacity: 1;
+}
+.pg-ind-failed .pg-l {
+  stroke: var(--hp-alarm);
+}
+@media (max-width: 600px) {
+  .pg-ind-metrics li {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .pg-ind-plot .pg-l-strong {
+    stroke-width: 2.8;
+  }
 }
 
 /* ---------- why it fits: one frame, four reasons ---------- */
@@ -184,32 +239,66 @@
 .pg-ind-draw .pg-ring {
   fill: var(--hp-panel);
 }
+.pg-ind-draw .pg-ind-busy .pg-ring {
+  fill: var(--hp-accent);
+}
+/* A block is a line as thick as it is high, whatever the lines around it measure. */
+.pg-ind-draw .pg-ind-block .pg-l,
 .pg-ind-block .pg-l {
   stroke: var(--hp-accent);
   stroke-width: inherit;
+  stroke-opacity: 1;
   stroke-linecap: butt;
 }
+.pg-ind-draw .pg-ind-tint .pg-l,
 .pg-ind-tint .pg-l {
   stroke-opacity: 0.34;
+}
+.pg-ind-alarm .pg-l {
+  stroke: var(--hp-alarm);
 }
 .pg-ind-planned .pg-l {
   fill: var(--hp-accent);
   fill-opacity: 0.09;
 }
 
-/* drivers, each on its slider */
 /* The rows take the height of the cell beside them, so no hole opens under them. */
 .pg-ind-drivers,
 .pg-ind-factors {
   display: grid;
   flex: 1;
   grid-auto-rows: 1fr;
-  max-height: 290px;
+}
+/* drivers, each on its slider, and the plan they drive: above them, where a thumb
+   does not cover it, and beside them as soon as there is room */
+.pg-ind-live {
+  display: grid;
+  flex: 1;
+  gap: 20px;
+}
+.pg-ind-plan {
+  order: -1;
+  display: block;
+  height: 104px;
+  /* It has room to rise in, so it can start right under the title. */
+  margin-top: -10px;
+}
+@media (min-width: 640px) {
+  .pg-ind-live {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 34px;
+    max-height: 290px;
+  }
+  .pg-ind-plan {
+    order: 0;
+    height: auto;
+    margin-top: 0;
+  }
 }
 .pg-ind-drivers > span {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 11.6rem) minmax(0, 1fr);
   align-items: center;
   gap: 18px;
   min-height: 46px;
@@ -221,43 +310,173 @@
 .pg-ind-drivers > span:last-child {
   border-bottom: 1px solid var(--hp-line);
 }
-.pg-ind-drivers i {
-  position: relative;
-  height: 2px;
-  background: var(--hp-track);
+/* The browser's own slider: its background is the rail. What a finger can take hold of
+   is 44 px wide, and the slider is half of that longer than its rail at both ends, so
+   the knob stands right at 0 and at 100. */
+.pg-ind-slide {
+  --grip: 44px;
+  --rest: var(--hp-track);
+  --in: 10px;
+  --out: 11.5px;
+  --halo: transparent;
+  --knob: radial-gradient(
+    circle,
+    var(--hp-fg) 7.5px,
+    var(--hp-panel) 8.5px calc(var(--in) - 0.5px),
+    var(--hp-accent) calc(var(--in) + 0.5px) calc(var(--out) - 0.5px),
+    var(--halo) calc(var(--out) + 0.5px) 18.5px,
+    transparent 19.5px
+  );
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(100% + var(--grip));
+  height: 100%;
+  min-height: 45px;
+  margin: 0 calc(var(--grip) / -2);
+  background:
+    linear-gradient(var(--hp-accent), var(--hp-accent)) calc(var(--grip) / 2) 50% /
+      calc((100% - var(--grip)) * var(--at) / 100) 2px no-repeat,
+    linear-gradient(var(--rest), var(--rest)) 50% 50% / calc(100% - var(--grip)) 2px no-repeat;
+  cursor: pointer;
+  /* A finger that moves up or down scrolls the page, sideways it moves the knob. */
+  touch-action: pan-y;
 }
-.pg-ind-drivers i::before {
+.pg-ind-slide::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--grip);
+  height: var(--grip);
+  background: var(--knob);
+}
+.pg-ind-slide::-moz-range-thumb {
+  width: var(--grip);
+  height: var(--grip);
+  border: 0;
+  border-radius: 0;
+  background: var(--knob);
+}
+.pg-ind-slide:is(:hover, :active) {
+  --halo: var(--hp-tint);
+}
+/* The knob carries the ring. */
+.pg-ind-slide:focus-visible {
+  --rest: var(--hp-muted);
+  --in: 12px;
+  --out: 15px;
+  outline: none;
+}
+/* Where the system sets the colours, both are drawn in them. */
+@media (forced-colors: active) {
+  .pg-ind-slide,
+  .pg-ind-plan {
+    --hp-fg: CanvasText;
+    --hp-panel: Canvas;
+    --hp-accent: Highlight;
+    --hp-muted: CanvasText;
+    --hp-track: GrayText;
+    forced-color-adjust: none;
+  }
+}
+
+/* twelve months */
+.pg-ind-months {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  height: 100%;
+  border-bottom: 1px solid var(--hp-line-2);
+}
+.pg-ind-months > span {
+  position: relative;
+}
+.pg-ind-plan :is(i, b, s, u) {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+}
+/* What it costs is tinted. What follows it, the margin, is solid. */
+.pg-ind-plan i::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--hp-accent);
-  transform: scaleX(calc(var(--at) / 100));
-  transform-origin: left;
+  opacity: 0.34;
 }
-.pg-ind-drivers i::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--at) * 1%);
-  top: -7px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  border: 2px solid var(--hp-accent);
-  border-radius: 50%;
-  background: var(--hp-panel);
+.pg-ind-plan i + i::before {
+  opacity: 1;
 }
-/* Once: every knob is pushed from the start to its place, one after the other. */
-.pg-ind-drivers[data-play="wait"] i::before {
-  transform: scaleX(0);
+.pg-ind-months i {
+  border-top: 2px solid var(--hp-accent);
 }
-.pg-ind-drivers[data-play="wait"] i::after {
-  left: 0;
+/* a loss */
+.pg-ind-plan s {
+  background: var(--hp-alarm);
 }
-.pg-ind-drivers[data-play="run"] i::before {
-  transition: transform 0.9s ease-in-out calc(var(--i) * 0.28s);
+/* Before the change. The gaps between the dashes are dark, so that it can be seen
+   on the lit margin as well as beside it. */
+.pg-ind-plan b {
+  border: 1.5px solid var(--hp-accent);
+  border-image: repeating-linear-gradient(135deg, var(--hp-accent) 0 3px, var(--hp-panel) 3px 6px) 1;
+  opacity: 0;
 }
-.pg-ind-drivers[data-play="run"] i::after {
-  transition: left 0.9s ease-in-out calc(var(--i) * 0.28s);
+.pg-ind-months b {
+  border-width: 1.5px 0 0;
+  border-image-source: repeating-linear-gradient(
+    90deg,
+    var(--hp-panel) 0 3px,
+    var(--hp-accent) 3px 6px
+  );
+}
+.pg-ind-plan[data-moved] b {
+  opacity: 1;
+}
+.pg-ind-fees i {
+  border-top: 0;
+}
+/* what the people cost */
+.pg-ind-plan u {
+  border-top: 1.25px solid var(--hp-fg);
+}
+/* one SKU: price by volume */
+.pg-ind-sku {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-bottom: 1px solid var(--hp-line-2);
+}
+.pg-ind-sku u {
+  border-top: 1px solid var(--hp-line-2);
+}
+/* a run of devices */
+.pg-ind-run {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  height: 100%;
+}
+.pg-ind-run > span {
+  position: relative;
+  border: 1px solid var(--hp-line);
+}
+.pg-ind-run > .pg-ind-ok {
+  border: 0;
+}
+.pg-ind-run > .pg-ind-lost {
+  border: 1.5px solid var(--hp-alarm);
+}
+@media (max-width: 639px) {
+  /* The only plan that is always as high as its place: keep it off the title. */
+  .pg-ind-run {
+    box-sizing: border-box;
+    padding-top: 10px;
+  }
+}
+@media (min-width: 640px) {
+  .pg-ind-run {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 /* a request, as it is typed */
@@ -274,63 +493,84 @@
   color: var(--hp-accent);
 }
 
-/* A × B × C */
+/* A × B × C, each with a bar: as long as the one before (tinted), and what it adds (solid) */
 .pg-ind-factors {
+  grid-template-columns: max-content minmax(0, 1fr);
   max-height: 210px;
 }
 .pg-ind-factors > span {
-  align-content: center;
-  padding: 12px 0;
+  display: grid;
+  align-items: center;
+  padding: 12px 22px 12px 0;
   border-top: 1px solid var(--hp-line);
   font: 600 clamp(1.125rem, 1.6vw, 1.35rem) / 1.3 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--hp-accent);
 }
-.pg-ind-factors > span:last-child {
+.pg-ind-factors > span:nth-child(2n) {
+  padding-right: 0;
+}
+.pg-ind-factors > span:nth-last-child(-n + 2) {
   border-bottom: 1px solid var(--hp-line);
 }
 .pg-ind-factors b {
   font-weight: 500;
   color: var(--hp-fg);
 }
-
-/* the audit log */
-.pg-ind-log {
-  margin-block: auto;
-  padding: 6px 18px;
-  border: 1px solid var(--hp-line);
-  border-radius: 10px;
-  background: var(--hp-bg);
-  font: 400 12.5px/1.45 var(--font-mono);
-  color: var(--hp-fg-2);
+.pg-ind-factors > span:nth-child(2n + 1) {
+  display: block;
+  align-content: center;
 }
-.pg-ind-log > div {
-  display: grid;
-  grid-template-columns: auto 5.6rem minmax(0, 1fr);
-  gap: 1px 12px;
-  padding: 9px 0;
+.pg-ind-factors i {
+  position: relative;
+  display: block;
+  height: 22px;
 }
-.pg-ind-log > div + div {
-  border-top: 1px solid var(--hp-line);
+.pg-ind-factors i::before,
+.pg-ind-factors i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hp-accent);
 }
-.pg-ind-log span:first-child {
-  color: var(--hp-muted);
+.pg-ind-factors i::before {
+  right: calc(100% - var(--before));
+  opacity: 0.34;
 }
-.pg-ind-log b {
-  font-weight: 500;
-  color: var(--hp-accent);
+.pg-ind-factors i::after {
+  left: var(--before);
 }
-
-@media (min-width: 768px) {
-  .pg .pg-ind-fit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Once: one factor after the other makes the bar longer. */
+.pg-ind-factors[data-play="wait"] i {
+  clip-path: inset(0 100% 0 0);
+}
+.pg-ind-factors[data-play="run"] i {
+  animation: pg-ind-open 0.6s ease-out calc(var(--i) * 0.5s) backwards;
+}
+@keyframes pg-ind-open {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
-/* 7 and 5, then 5 and 7: the broad cells hold what needs the length. */
-@media (min-width: 1024px) {
+
+/* The first and the last cell hold what needs the length: they are the broad ones,
+   a whole row each on a tablet, then 7 and 5 above 5 and 7. */
+@media (min-width: 640px) {
   .pg .pg-ind-fit {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+  .pg-ind-fit > li {
+    grid-column: span 12;
+  }
+  .pg-ind-fit > li:nth-child(2),
+  .pg-ind-fit > li:nth-child(3) {
+    grid-column: span 6;
+  }
+}
+@media (min-width: 1024px) {
   .pg-ind-fit > li {
     grid-column: span 7;
   }
@@ -339,23 +579,16 @@
     grid-column: span 5;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1279px) {
   .pg-ind-drivers > span {
-    grid-template-columns: minmax(0, 11.4rem) minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
     font-size: 13px;
   }
-  .pg-ind-log > div {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .pg-ind-log span:last-child {
-    grid-column: 1 / -1;
-  }
+}
+@media (max-width: 639px) {
   .pg-ind-draw-wide .pg-l {
     stroke-width: 1.9;
   }
-}
-@media (max-width: 767px) {
   .pg-ind-draw .pg-fl-small {
     letter-spacing: 0;
   }
@@ -363,11 +596,32 @@
     stroke-width: 2;
   }
 }
-@media (max-width: 374px) {
+/* No room for a name beside its slider, or for a bar that shows anything beside its
+   name: the name above it. */
+@media (max-width: 343px) {
   .pg-ind-drivers > span {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 12px 8px 18px 0;
+    gap: 0;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 479px) {
+  .pg-ind-factors {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    max-height: none;
+  }
+  .pg-ind-factors > span:nth-child(2n + 1) {
+    padding: 11px 0 8px;
+    border-bottom: 0;
+  }
+  .pg-ind-factors > span:nth-child(2n) {
+    padding-bottom: 15px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .pg-ind-factors i {
+    height: 16px;
   }
 }
 
@@ -380,6 +634,8 @@
   text-wrap: balance;
 }
 .pg-ind-num {
+  /* The spacing also pulls what follows the last figure: give that back. */
+  margin-right: 0.07em;
   font-family: var(--font-mono);
   font-weight: 600;
   letter-spacing: -0.07em;
@@ -394,86 +650,106 @@
   flex: 1 1 20rem;
 }
 
-/* two lengths on one scale */
-.pg-ind-scale {
+/* A drawing under its name; from 768 px the name stands beside it. */
+.pg-ind-scale,
+.pg-ind-chain {
   display: grid;
   gap: 8px;
   font: 500 13px/1.35 var(--font-mono);
   color: var(--hp-muted);
 }
-.pg-ind-scale > div + span {
-  margin-top: 10px;
-}
-.pg-ind-was {
-  display: grid;
-  gap: 8px;
-}
-.pg-ind-was i,
-.pg-ind-now i {
-  display: block;
-  height: 28px;
-}
-.pg-ind-was i {
-  border: 1px dashed var(--hp-accent);
-}
-.pg-ind-now {
-  background: linear-gradient(var(--hp-line-2), var(--hp-line-2)) 0 50% / 100% 1px no-repeat;
-}
-.pg-ind-now i {
-  background: var(--hp-accent);
-}
-.pg-ind-days .pg-ind-was {
-  grid-template-columns: repeat(11, minmax(0, 1fr));
-}
-.pg-ind-days .pg-ind-now i {
-  width: calc((100% - 10 * 8px) / 11);
-}
-/* Two days of sixteen half hours: two rows on a phone, one from 768 px. */
-.pg-ind-was > span {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  gap: 5px;
-}
-.pg-ind-halves .pg-ind-was i {
-  height: 22px;
-}
-.pg-ind-halves .pg-ind-now i {
-  width: calc((100% - 15 * 5px) / 16);
-  height: 22px;
-}
 @media (min-width: 768px) {
   .pg-ind-scale {
     grid-template-columns: 8.4rem minmax(0, 1fr);
     align-items: center;
-    gap: 16px 20px;
-  }
-  .pg-ind-scale > div + span {
-    margin-top: 0;
-  }
-  .pg-ind-halves .pg-ind-was {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .pg-ind-halves .pg-ind-now i {
-    /* one of 16 in half the row less its gap */
-    width: calc(((100% - 16px) / 2 - 15 * 5px) / 16);
-    height: 28px;
-  }
-  .pg-ind-halves .pg-ind-was i {
-    height: 28px;
+    gap: 0 20px;
   }
 }
-/* Once: the solid bar starts as long as the row above and closes to its real length. */
-@keyframes pg-ind-shrink {
-  from {
-    width: 100%;
+
+/* one line through three drawings: edge to edge, and on a phone one under the other */
+.pg-ind-chain {
+  gap: 14px;
+}
+.pg-ind-chain > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.pg-ind-chain span {
+  order: -1;
+}
+@media (min-width: 640px) {
+  .pg-ind-chain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .pg-ind-chain > div {
+    display: block;
+  }
+  .pg-ind-chain span {
+    display: block;
   }
 }
-.pg-ind-scale[data-play="wait"] .pg-ind-now i {
-  width: 100%;
+
+/* the movers, each as long as its impact, on the line that starts at the first */
+.pg-ind-movers > div {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding-left: 28px;
 }
-.pg-ind-scale[data-play="run"] .pg-ind-now i {
-  animation: pg-ind-shrink 1.5s cubic-bezier(0.6, 0, 0.2, 1) 0.35s backwards;
+.pg-ind-movers > div::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  border-left: 1px solid var(--hp-line-2);
+}
+.pg-ind-movers i {
+  position: relative;
+  height: 20px;
+}
+.pg-ind-movers i::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border: 1.5px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-bg);
+}
+.pg-ind-movers i::after {
+  content: "";
+  display: block;
+  width: var(--w);
+  height: 100%;
+  background: var(--hp-accent);
+  opacity: 0.34;
+  transform-origin: left;
+}
+.pg-ind-movers i:first-child::before {
+  background: var(--hp-accent);
+}
+.pg-ind-movers i:first-child::after {
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .pg-ind-movers > span {
+    align-self: start;
+  }
+}
+/* Once: one after the other, the largest first. */
+.pg-ind-movers[data-play="wait"] i::after {
+  transform: scaleX(0);
+}
+.pg-ind-movers[data-play="run"] i::after {
+  animation: pg-ind-grow 0.6s ease-out calc(var(--i) * 0.22s) backwards;
 }
 
 /* one bar cut in three */
@@ -547,52 +823,74 @@
   animation-delay: 0.9s;
 }
 
-/* three makers on one line, fourteen units under it */
-.pg-ind-makers,
-.pg-ind-units {
-  position: relative;
-  display: grid;
-}
+/* three makers on one line, and from it a stem to each of the fourteen SKUs */
 .pg-ind-makers {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: 44px;
+  justify-items: center;
   border-bottom: 1.5px solid var(--hp-accent);
 }
+.pg-ind-makers svg {
+  display: block;
+  width: clamp(52px, 5vw, 64px);
+}
+.pg-ind-makers path {
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 1.75;
+}
 .pg-ind-units {
+  display: grid;
   grid-template-columns: repeat(14, minmax(0, 1fr));
-}
-.pg-ind-makers i,
-.pg-ind-units i {
-  position: relative;
-  justify-self: center;
-}
-.pg-ind-makers i {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--hp-accent);
-  border-radius: 50%;
+  height: clamp(100px, 9vw, 126px);
+  border-bottom: 1px solid var(--hp-line-2);
 }
 .pg-ind-units i {
-  width: clamp(14px, 1.7vw, 22px);
-  height: clamp(14px, 1.7vw, 22px);
-  margin-top: 26px;
-  background: var(--hp-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.pg-ind-makers i::after,
 .pg-ind-units i::before {
   content: "";
-  position: absolute;
-  left: calc(50% - 0.75px);
+  flex: 1;
   /* A border, not a filled box: borders are snapped to whole pixels, so all are alike. */
-  border-left: 1.5px solid var(--hp-accent);
+  border-left: 1px solid var(--hp-accent);
 }
-.pg-ind-makers i::after {
-  top: 100%;
-  height: 25px;
+/* One SKU: tinted what it costs, solid what is margin. */
+.pg-ind-units b {
+  position: relative;
+  height: calc(var(--h) * 0.84%);
 }
-.pg-ind-units i::before {
-  bottom: 100%;
-  height: 26px;
+.pg-ind-units b::before,
+.pg-ind-units b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hp-accent);
+}
+.pg-ind-units b::before {
+  opacity: 0.34;
+}
+.pg-ind-units b::after {
+  bottom: auto;
+  height: var(--margin);
+  transform-origin: bottom;
+}
+.pg-ind-devices .pg-ind-units b {
+  overflow: hidden;
+  border-radius: clamp(2px, 0.35vw, 5px);
+}
+/* Once: the margins are worked out, one SKU after the other. */
+.pg-ind-skus[data-play="wait"] .pg-ind-units b::after {
+  transform: scaleY(0);
+}
+.pg-ind-skus[data-play="run"] .pg-ind-units b::after {
+  animation: pg-ind-rise 0.45s ease-out calc(var(--i) * 0.08s + 0.3s) backwards;
+}
+@keyframes pg-ind-rise {
+  from {
+    transform: scaleY(0);
+  }
 }
 /* The makers' line and the units' stems touch: no gap between the two rows. */
 .pg-ind-skus {
@@ -603,7 +901,22 @@
 }
 .pg-ind-skus > span:nth-of-type(2) {
   order: 1;
+  display: flex;
+  flex-flow: row-reverse wrap;
+  justify-content: space-between;
   margin-top: 10px;
+}
+.pg-ind-skus > span b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: inherit;
+}
+.pg-ind-skus > span b::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--hp-accent);
 }
 @media (min-width: 768px) {
   .pg-ind-skus > span:first-child {
@@ -613,6 +926,8 @@
   .pg-ind-skus > span:nth-of-type(2) {
     order: 0;
     align-self: end;
+    display: grid;
+    gap: 6px;
     margin: 0;
   }
 }

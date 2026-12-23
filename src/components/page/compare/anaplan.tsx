@@ -5,19 +5,20 @@ import { noBreak } from "../no-break";
 import { usePlayOnce } from "../play-once";
 import { ASIDE, sentence } from "./parts";
 
-// /vs/anaplan. The page asks four questions with two answers each, gives its own
-// answer to all four, and then says for four things what Anaplan does and what
-// NashOS does. Each of the three has the form of its sentence.
+// /vs/anaplan. The page asks four questions, three of them with two answers to choose
+// from, gives its own answer to all four, and then says for four things what Anaplan
+// does and what NashOS does. Each of the three has the form of its sentence.
 
-/* ---------- four questions, two answers each ---------- */
+/* ---------- four questions ---------- */
 
-const QUESTIONS: [question: string, first: string, second: string][] = [
+/** A question that names no answers stands alone: the page answers it on the rail below. */
+const QUESTIONS: [question: string, first?: string, second?: string][] = [
   [
     "Who operates the model day to day:",
     "a trained model builder,",
     "or the finance lead who owns the numbers?",
   ],
-  ["How long until the first real report:", "a quarter,", "or the same week?"],
+  ["How long until the first real report?"],
   [
     "What is the commercial model:",
     "a six-figure annual contract,",
@@ -37,17 +38,22 @@ function Forks() {
     <div className="pg-forks" ref={ref} data-play={play}>
       {QUESTIONS.map(([question, first, second]) => (
         <p className="pg-fork" key={question}>
-          <span className="pg-fork-q">{question}</span>{" "}
-          <svg viewBox="0 0 92 100" preserveAspectRatio="none" focusable="false" {...ASIDE}>
-            <path className="pg-fork-off" d="M0 50C46 50 46 25 92 25" />
-            <path className="pg-fork-on" d="M0 50C46 50 46 75 92 75" />
-          </svg>
-          <span className="pg-fork-a">
-            <span>{noBreak(first)}</span>
-          </span>{" "}
-          <span className="pg-fork-b">
-            <span>{noBreak(second)}</span>
-          </span>
+          <span className="pg-fork-q">{question}</span>
+          {first && second ? (
+            <>
+              {" "}
+              <svg viewBox="0 0 92 100" preserveAspectRatio="none" focusable="false" {...ASIDE}>
+                <path className="pg-fork-off" d="M0 50C46 50 46 25 92 25" />
+                <path className="pg-fork-on" d="M0 50C46 50 46 75 92 75" />
+              </svg>
+              <span className="pg-fork-a">
+                <span>{noBreak(first)}</span>
+              </span>{" "}
+              <span className="pg-fork-b">
+                <span>{noBreak(second)}</span>
+              </span>
+            </>
+          ) : null}
         </p>
       ))}
     </div>
@@ -57,7 +63,7 @@ function Forks() {
 /* ---------- the answer to all four, on one rail ---------- */
 
 const ANSWERS = [
-  "a finance lead can have a live workspace in hours and a pilot running in days rather than a quarter;",
+  "a finance lead can start from a guided set-up on the company's own file, with our team alongside;",
   "planning, reporting and consolidation sit on one 10-dimension cube rather than separate builds;",
   "pricing is quoted to your scale;",
   "and the agent drafts writes that a person approves.",
@@ -101,8 +107,9 @@ export function HowToEvaluate() {
           .
         </p>
         <p>
-          Anaplan remains the right answer for a Fortune 500 with a {noBreak("20-person")} FP&amp;A
-          team and a dedicated model builder; the table above is where the two diverge.
+          Anaplan remains the right answer for a <span className="pg-nb">Fortune 500</span> with a{" "}
+          {noBreak("20-person")} FP&amp;A team and a dedicated model builder; the table above is
+          where the two diverge.
         </p>
       </div>
     </>
@@ -114,19 +121,14 @@ export function HowToEvaluate() {
 /** Theirs: open node, grey, dashed line. Ours: filled, full strength. In the text's own order. */
 function Voices({
   title,
-  display,
   lines,
 }: {
   title: string;
-  display?: string;
   lines: [who: "them" | "us", text: ReactNode][];
 }) {
   return (
     <article className="pg-voice">
-      <h3>
-        {display ? `${title} ` : noBreak(title)}
-        {display ? <span className="pg-voice-big">{display}</span> : null}
-      </h3>
+      <h3>{noBreak(title)}</h3>
       <div>
         {lines.map(([who, text], i) => (
           <p className={`pg-voice-${who}`} key={i}>
@@ -157,12 +159,13 @@ export function DayToDay() {
           ]}
         />
         <Voices
-          title="Implementation tax"
-          display="= 0"
+          title="No model-builder team"
           lines={[
             ["them", "Anaplan needs trained model builders and 6+ months."],
-            ["us", "NashOS is set up by your finance lead in an afternoon."],
-            ["us", "The same week you sign, you have variance reporting."],
+            [
+              "us",
+              "NashOS starts from a guided set-up that takes your own file, maps your accounts and builds your workspace, with our team alongside.",
+            ],
           ]}
         />
         <Voices

@@ -220,10 +220,6 @@
 .pg-mk-fill {
   fill: var(--hp-tint);
 }
-.pg-mk-label {
-  fill: var(--hp-panel);
-  stroke-dasharray: 3 5;
-}
 
 /* ---------- names in the opening figures ---------- */
 /* Level with their line or node, however small the figure gets. */
@@ -233,10 +229,6 @@
 /* Or standing on their line. */
 .pg-fig-above .pg-fl {
   translate: 0 -100%;
-}
-.pg-fig-about .pg-fl b {
-  font-weight: 500;
-  color: var(--hp-accent);
 }
 @media (min-width: 1100px) {
   .pg-fig-about .pg-fl {

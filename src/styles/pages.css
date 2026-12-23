@@ -750,15 +750,9 @@ a .pg-nb {
 }
 .pg-ruler path {
   fill: none;
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-.pg-ruler .pg-off {
-  stroke: var(--hp-line-2);
-}
-.pg-ruler .pg-on {
   stroke: var(--hp-accent);
   stroke-width: 2;
+  vector-effect: non-scaling-stroke;
 }
 .pg-tally-num {
   display: block;
@@ -769,6 +763,11 @@ a .pg-nb {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--hp-accent);
+}
+@media (max-width: 359px) {
+  .pg-tally-num {
+    font-size: 1.85rem;
+  }
 }
 .pg-tally-lab {
   display: block;

@@ -55,7 +55,7 @@ export const POSTS: Post[] = [
     slug: "what-driver-based-planning-actually-means",
     title: "What driver-based planning actually means",
     description:
-      "Beyond the buzzword: a worked example of why marking HEADCOUNT_ENG as a driver and writing one formula collapses 3 days of model-rework into 30 seconds.",
+      "Beyond the buzzword: a worked example of why marking HEADCOUNT_ENG as a driver and writing one formula turns a model rework into a single edit.",
     date: "2026-04-15",
     readingTimeMin: 6,
     category: "concepts",

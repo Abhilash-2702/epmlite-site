@@ -1,12 +1,44 @@
 import "@/styles/pages/automation.css";
 import type { ReactNode } from "react";
 import { Beat, Dot, FigLabel, Figure, Line } from "../figure";
+import { LoadsDrawing, PackDrawing } from "../landing/drawings";
 import { Lead, Pair, Panels, T, Text } from "../landing/parts";
 import { ScaleTable, type ScaleRow } from "../tables";
 
-// The parts of /financial-close-software. The page is about days that go away, so
-// every block shows what there was and what takes its place, to scale where the
-// text gives a number.
+// The parts of /financial-close-software. The page is about work that goes away, so
+// every block shows what there was and what takes its place.
+
+/** "One run": five steps on one line. At the fourth, the review, a person decides. */
+export function RunMark() {
+  return (
+    <svg className="pg-ruler pg-cl-mark" aria-hidden="true" focusable="false">
+      <line x1="4" x2="98%" y1="11" y2="11" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <circle
+          key={i}
+          cx={`${i * 25}%`}
+          cy="11"
+          r="4"
+          transform={`translate(${4 - 2 * i} 0)`}
+          className={i === 3 ? "pg-cl-person" : undefined}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** "One cube", and the pack that is assembled from it: its movers in order of size. */
+export function CubeMark() {
+  return (
+    <svg className="pg-ruler pg-cl-mark" aria-hidden="true" focusable="false">
+      <path d="M10 1 L19 6 V16 L10 21 L1 16 V6 Z M1 6 L10 11 L19 6 M10 11 V21" />
+      <path d="M19 11 H36 M36 1 V21" />
+      {["100%", "74%", "54%", "40%"].map((end, i) => (
+        <line key={end} x1="36" x2={end} y1={2 + i * 6} y2={2 + i * 6} />
+      ))}
+    </svg>
+  );
+}
 
 export type Wait = { lead: string; rest: string; from: string; to: string };
 
@@ -41,32 +73,17 @@ export function Record({ children }: { children: [first: ReactNode, second: Reac
 
 // ---------- the four savings, a drawing over each ----------
 
-/** The trial balance on day 1 of 5. */
-function Days() {
-  return (
-    <div className="pg-cl-viz pg-cl-days" aria-hidden="true" data-words-skip>
-      {[1, 2, 3, 4, 5].map((d) => (
-        <i key={d} />
-      ))}
-      <span className="pg-cl-big">day 1</span>
-      <span className="pg-cl-old">day 5</span>
-    </div>
-  );
-}
+const Loads = () => (
+  <div className="pg-cl-viz pg-cl-drawn">
+    <LoadsDrawing named />
+  </div>
+);
 
-/** 90 minutes next to 40 hours, on the same scale. */
-function Hours() {
-  return (
-    <div className="pg-cl-viz pg-cl-hours" aria-hidden="true" data-words-skip>
-      <span className="pg-cl-old">40-hour</span>
-      <i />
-      <div>
-        <i />
-        <span className="pg-cl-big">90 minutes</span>
-      </div>
-    </div>
-  );
-}
+const Pack = () => (
+  <div className="pg-cl-viz pg-cl-drawn">
+    <PackDrawing named />
+  </div>
+);
 
 /** What is kept of each kind of save: always (full), mostly (open), not (a dash). */
 const KEPT = ["who", "when", "before-after JSON", "rows"];
@@ -129,7 +146,7 @@ function Tree() {
   );
 }
 
-const DRAWINGS = [Days, Hours, Trail, Tree];
+const DRAWINGS = [Loads, Pack, Trail, Tree];
 
 export type Saving = { title: string; body: string };
 
@@ -155,6 +172,7 @@ export function Savings({ items }: { items: [Saving, Saving, Saving, Saving] }) 
 /**
  * The kit's scale table with bars that start on day 0: how long a close takes, not
  * only where its range lies. The shortest usual close is solid, the rest is open.
+ * Our own row says what the close is and claims no days: it has words and no bar.
  */
 export function CloseTable(props: {
   label: string;

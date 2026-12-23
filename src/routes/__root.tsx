@@ -145,7 +145,7 @@ const SOFTWARE_JSON_LD = {
   url: "https://nashos.ai/",
   publisher: { "@id": "https://nashos.ai/#organization" },
   description:
-    "Agentic FP&A software that runs planning, forecasting and close as one continuously computed system across a single data foundation - multi-entity, multi-currency, audit-ready.",
+    "Agentic FP&A software that runs planning, forecasting and close as one continuously computed system across a single data foundation - multi-entity, multi-currency, with an audit trail.",
   featureList: [
     "Driver-based continuous planning",
     "Multi-entity, multi-currency consolidation",
@@ -189,7 +189,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "NashOS runs your finance as one continuously computed system: multi-entity, multi-currency, audit-ready from day one.",
+          "NashOS runs your finance as one continuously computed system: multi-entity, multi-currency, with an audit trail.",
       },
       { name: "author", content: "NashOS" },
       { property: "og:title", content: "NashOS | Agentic Finance" },

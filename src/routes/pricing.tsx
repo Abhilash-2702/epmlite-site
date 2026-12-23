@@ -25,9 +25,14 @@ export const Route = createFileRoute("/pricing")({
 const PLANS: Plan[] = [
   {
     name: "Pilot",
-    price: "On request",
-    blurb: "Stand up NashOS on a single entity in days.",
-    features: ["1 entity", "Connectors to your ERP", "Audit-ready ledger", "Onboarding squad"],
+    price: "Free",
+    blurb: "A free pilot on your own numbers, with no commitment.",
+    features: [
+      "Your own numbers",
+      "Excel and CSV loads, ERP connectors set up with you",
+      "Audit log of changes",
+      "Onboarding squad",
+    ],
     cta: "Start a pilot",
     to: "/try",
     lines: 1,
@@ -64,11 +69,16 @@ function PricingPage() {
       <PageHero
         crumbs={CRUMBS}
         eyebrow="Pricing"
-        title="Pilot in days."
+        title="Pilot on your own numbers."
         highlight="Scale with confidence."
         long
         lede="Plans are tailored to your entity count, data volume and rollout pace."
-        figure={<HarnessFigure first="1 entity" stages={["Pilot", "Operate", "Enterprise"]} />}
+        figure={
+          <HarnessFigure
+            start={["your own", "numbers"]}
+            stages={["Pilot", "Operate", "Enterprise"]}
+          />
+        }
       />
 
       <Band tone="light">

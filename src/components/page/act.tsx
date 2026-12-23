@@ -14,7 +14,7 @@ export function DrawnRows({ items }: { items: DrawnRow[] }) {
     <ul className="pg-drawn" role="list">
       {items.map((it) => (
         <li key={it.title}>
-          <h3>{noBreak(it.title)}</h3> <p>{it.body}</p>
+          <h3>{noBreak(it.title)}</h3> <p>{noBreak(it.body)}</p>
           {it.figure}
         </li>
       ))}

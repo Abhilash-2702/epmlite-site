@@ -72,19 +72,36 @@ const Connectors = () => (
   </Drawing>
 );
 
-/** A 30-person company. */
-const ThirtyPeople = () => (
-  <Drawing w={320} h={100}>
+/** Two prices. Adaptive's starts up there; a quote from NashOS rises in steps with
+ *  entity count and data volume, and thirty people stand on the first one. */
+const TwoPrices = () => (
+  <Drawing w={320} h={150}>
+    <Bar x={0} y={0} w={320} h={26} c="grey-tint" />
+    <P d="M0 26H320" c="grey-line" />
+    <Label x={10} y={17}>
+      Adaptive
+    </Label>
+    <text x={310} y={17} textAnchor="end" className="pg-vd-lab">
+      six figures
+    </text>
+    <path d="M0 126V114H188V104H232V94H276V84H320V126Z" className="pg-vd-tint" />
+    <P d="M0 114H188V104H232V94H276V84H320" />
+    <text x={320} y={75} textAnchor="end" className="pg-vd-lab pg-vd-lab-us">
+      NashOS
+    </text>
     {times(30, (i) => {
-      const x = 14 + (i % 10) * 32.4;
-      const y = 8 + Math.floor(i / 10) * 34;
+      const x = 9 + (i % 10) * 18.6;
+      const y = 77 + Math.floor(i / 10) * 17.5;
       return (
         <g key={i}>
-          <Node x={x} y={y} r={5.5} open />
-          <P d={`M${x - 10} ${y + 19}q10 -15 20 0`} />
+          <Node x={x} y={y - 10} r={3.2} />
+          <path d={`M${x - 6} ${y}q0 -6.5 6 -6.5t6 6.5z`} className="pg-vd-fill" />
         </g>
       );
     })}
+    <Label x={0} y={145}>
+      entity count and data volume
+    </Label>
   </Drawing>
 );
 
@@ -105,7 +122,7 @@ const STATEMENTS: { drawing: ReactNode; title: string; body: string }[] = [
     body: "If you're not on Workday HCM, Adaptive's biggest integration advantage doesn't apply. NashOS stays integration-agnostic: REST/SFTP/Excel/CSV self-serve today, with the SAP S/4HANA, NetSuite, QuickBooks Online and Stripe engines built and set up with you.",
   },
   {
-    drawing: <ThirtyPeople />,
+    drawing: <TwoPrices />,
     title: "Pricing that lets a 30-person company actually buy it",
     body: "Adaptive's mid-market pricing starts in six figures. NashOS is quoted against your entity count and data volume, for the same core capabilities, at a number the CFO who'd never get budget for Adaptive can actually approve.",
   },
@@ -115,7 +132,7 @@ export function WhatYouGet() {
   return (
     <>
       <Head title="What you get with NashOS that you don't with Adaptive" />
-      <div className="pg-drawn">
+      <div className="pg-vs-drawn">
         {STATEMENTS.map((s) => (
           <article key={s.title}>
             {s.drawing}

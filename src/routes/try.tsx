@@ -55,7 +55,7 @@ function Try() {
         eyebrow="Pilot intake"
         title="See NashOS run on"
         highlight="your numbers."
-        lede="Tell us about your finance stack. We'll line up a pilot in days."
+        lede="Tell us about your finance stack. The pilot is free, on your own numbers, with no commitment."
         long
         lined
       >

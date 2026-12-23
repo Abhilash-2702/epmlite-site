@@ -1,6 +1,7 @@
 import "@/styles/pages/act.css";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { noBreak, noBreakDeep } from "./no-break";
 
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -13,7 +14,7 @@ export type Plan = {
   to: string;
   /** How many lines run over the plan: its share of the hero's figure. */
   lines: number;
-  /** The plan most teams take: it stands on navy and carries `badge`. */
+  /** The plan with a badge stands on navy. */
   badge?: string;
 };
 
@@ -39,7 +40,9 @@ export function Plans({ items }: { items: Plan[] }) {
             <p className="pg-plan-price">{p.price}</p>
             <ul className="hp-checks" role="list">
               {p.features.map((f) => (
-                <li key={f}>{f}</li>
+                <li key={f}>
+                  <span>{noBreak(f)}</span>
+                </li>
               ))}
             </ul>
             <Link to={p.to} className={`hp-btn ${button}`}>
@@ -65,7 +68,7 @@ export function Statement({
   return (
     <div className="pg-say">
       <p className="pg-say-text">
-        {children}
+        {noBreakDeep(children)}
         {after ? <span className="pg-say-after">{after}</span> : null}
       </p>
       {figure}

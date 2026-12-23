@@ -28,7 +28,12 @@ export const Route = createFileRoute("/vs/anaplan")({
 });
 
 const ROWS: VerdictRow[] = [
-  { label: "Setup time", nashos: "Hours", rival: "6–9 months", winner: "nashos" },
+  {
+    label: "Setup time",
+    nashos: "Guided set-up from your own file",
+    rival: "6–9 months",
+    winner: "draw",
+  },
   {
     label: "Commercial model",
     nashos: "Quoted to your entity count and volume",
@@ -67,7 +72,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "Implementation team needed",
-    nashos: "1 finance lead",
+    nashos: "Your finance lead, with our team",
     rival: "Anaplan model builder team",
     winner: "nashos",
   },
@@ -111,7 +116,7 @@ function VsAnaplanPage() {
         eyebrow="NashOS vs Anaplan"
         title="Anaplan Alternatives"
         subtitle="The Anaplan model, without the 6-month implementation."
-        lede="Anaplan is excellent for Fortune 500s with full BPM teams. For everyone else, the implementation tax is the killer. Among Anaplan alternatives, NashOS gives you AI-native planning, drivers, and forecasting at mid-market price, live in your environment in hours."
+        lede="Anaplan is excellent for Fortune 500s with full BPM teams. For everyone else, the implementation tax is the killer. Among Anaplan alternatives, NashOS gives you AI-native planning, drivers, and forecasting at mid-market price."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<AnaplanFigure />}
@@ -156,8 +161,8 @@ function VsAnaplanPage() {
       <Band tone="light">
         <Questions eyebrow="FAQ" title="Common questions" items={FAQ} />
         <CtaStrip
-          title="See it on your data in"
-          highlight="15 minutes."
+          title="See it on"
+          highlight="your own data."
           primaryCta={{ label: "Try with your data", to: "/try" }}
           secondaryCta={{ label: "Book a demo", to: "/demo" }}
         />

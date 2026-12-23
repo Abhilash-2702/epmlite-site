@@ -1,12 +1,14 @@
 import "@/styles/pages/industry.css";
-import type { ReactNode } from "react";
-import { Dot, FigLabel, Figure, Line, Ring } from "../figure";
+import type { CSSProperties, ReactNode } from "react";
+import { Dot, FigLabel, Figure, Line, Ring, Ticks } from "../figure";
 import { usePlayOnce } from "../play-once";
 
 // The small drawings inside the bands of the industry pages. Each one shows what
 // the sentence beside it says; the labels are words of that sentence. They are
 // drawn with the kit's own parts, so they draw themselves when they come into
 // view and stand still for everyone who asked for no motion.
+
+type CssVars = CSSProperties & Record<`--${string}`, string | number>;
 
 const range = (n: number, from = 0) => Array.from({ length: n }, (_, i) => i + from);
 
@@ -226,19 +228,28 @@ export function Breakdown() {
   );
 }
 
-/** Regions that bill together run into one cube. */
+/** Three regions work on one bill: each one's part runs into the cube, and it leaves as one. */
 export function Regions() {
+  const parts = [
+    { y: 22, w: 44, out: 460 },
+    { y: 88, w: 26, out: 507 },
+    { y: 154, w: 18, out: 536 },
+  ];
   return (
-    <Drawing h={120} wide>
-      {[18, 60, 102].map((y) => (
-        <Line key={y} d={`M24 ${y}H150C250 ${y} 250 60 356 60`} weight="strong" i={2} />
+    <Drawing h={176} wide>
+      {parts.map(({ y }) => (
+        <Line key={y} d={`M28 ${y}H140C250 ${y} 236 88 340 88`} weight="strong" i={2} />
       ))}
-      <Line d="M16 26V52M16 68V94" weight="mid" dashed i={0} />
-      {[18, 60, 102].map((y) => (
-        <Ring key={y} x={16} y={y} r={8} i={0} />
+      <Line d="M16 34V76M16 100V142" weight="mid" dashed i={0} />
+      <Line d="M448 88H560" weight="strong" i={20} />
+      {parts.map(({ y, w, out }, k) => (
+        <g key={y}>
+          <Ring x={16} y={y} r={11} i={0} />
+          <Block x={52} y={y - 10} w={w} h={20} i={6 + k} />
+          <Block x={out} y={78} w={w} h={20} i={22 + k * 2} />
+        </g>
       ))}
-      <Cube x={400} y={60} s={50} i={12} />
-      <Line d="M444 60H560" weight="strong" i={20} />
+      <Cube x={394} y={88} s={62} i={12} />
     </Drawing>
   );
 }
@@ -249,24 +260,24 @@ export function Regions() {
 export function PriceHike() {
   return (
     <Drawing
-      h={128}
+      h={168}
       labels={
-        <FigLabel x={0} y={98} i={6}>
+        <FigLabel x={0} y={136} i={6}>
           gross margin
         </FigLabel>
       }
     >
-      {[260, 200, 140].map((w, k) => (
+      {[320, 240, 170].map((w, k) => (
         <g key={w}>
-          <Block x={0} y={4 + k * 22} w={w} h={13} tint i={k * 2} />
-          <Block x={w} y={4 + k * 22} w={w * 0.05} h={13} i={12 + k * 2} />
-          <Line d={`M${w * 1.05} ${k * 22}v21`} weight="strong" i={14 + k * 2} />
+          <Block x={0} y={4 + k * 34} w={w} h={22} tint i={k * 2} />
+          <Block x={w} y={4 + k * 34} w={w * 0.05} h={22} i={12 + k * 2} />
+          <Line d={`M${w * 1.05} ${k * 34}v30`} weight="strong" i={14 + k * 2} />
         </g>
       ))}
-      <Line d="M240 86H420" weight="mid" dashed i={20} />
-      <Line d="M0 86H240C270 86 270 112 300 112H420" weight="strong" i={18} />
-      <Ring x={240} y={86} r={4} i={20} />
-      <Dot x={300} y={112} r={4} i={28} />
+      <Line d="M240 124H420" weight="mid" dashed i={20} />
+      <Line d="M0 124H240C274 124 274 162 308 162H420" weight="strong" i={18} />
+      <Ring x={240} y={124} r={5} i={20} />
+      <Dot x={308} y={162} r={5} i={28} />
     </Drawing>
   );
 }
@@ -303,31 +314,84 @@ export function TenInARow() {
   );
 }
 
-/** Actual cost, yield and volume run from the factory's own system into the cube. */
-export function PlantToCube() {
+/** The two ways of a load, each at its height: a file (y 50), or a connector (y 130). */
+const FILE = 50;
+const CONNECTOR = 130;
+
+/**
+ * Actual cost, yield and volume on their way into the cube: in a file, or through a
+ * connector, dashed because it is there only once it has been set up. `source` is where
+ * they come from; `runs` are the lines from it, and from the two ways on into the cube.
+ */
+function TwoWays({
+  source,
+  runs,
+}: {
+  source: ReactNode;
+  runs: { file: string; connector: string };
+}) {
+  const rows = [
+    { name: "cost", y: 17, value: 26 },
+    { name: "yield", y: FILE, value: 15 },
+    { name: "volume", y: 83, value: 21 },
+  ];
   return (
     <Drawing
-      h={140}
+      h={148}
       wide
-      labels={["cost", "yield", "volume"].map((name, k) => (
-        <FigLabel key={name} x={96} y={24 + k * 47} i={4 + k * 2}>
-          <span className="pg-ind-above">{name}</span>
-        </FigLabel>
-      ))}
+      labels={
+        <>
+          {rows.map(({ name, y }, k) => (
+            <FigLabel key={name} x={154} y={y} i={6 + k * 2}>
+              <span className="pg-ind-mid">{name}</span>
+            </FigLabel>
+          ))}
+          <FigLabel x={230} y={CONNECTOR} align="middle" i={14}>
+            <span className="pg-ind-mid">connector</span>
+          </FigLabel>
+        </>
+      }
     >
-      <Line d="M7 2H69Q75 2 75 8V132Q75 138 69 138H7Q1 138 1 132V8Q1 2 7 2Z" weight="mid" i={0} />
-      <Line d="M14 24H62M14 55H62M14 87H62M14 118H62" weight="soft" i={2} />
-      {[24, 71, 118].map((y) => (
-        <g key={y}>
-          <Line d={`M76 ${y}H200C296 ${y} 286 71 366 71`} weight="strong" i={4} />
-          <Dot x={76} y={y} r={4} i={2} />
-        </g>
+      {source}
+      <Line d={runs.file} weight="strong" i={4} />
+      <Line d="M142 1H302L318 17V99H142Z" weight="strong" i={5} />
+      <Line d="M302 1V17H318" weight="mid" i={5} />
+      <Line d="M142 33.5H318M142 66.5H318" weight="soft" i={6} />
+      {rows.map(({ y, value }, k) => (
+        <Block key={y} x={272} y={y - 6} w={value} h={12} tint i={8 + k * 2} />
       ))}
-      <Cube x={410} y={71} s={50} i={14} />
-      <Line d="M454 71H560" weight="strong" i={22} />
+      <Line d={runs.connector} weight="strong" dashed i={12} />
+      <Line
+        d="M147 113H313Q318 113 318 118V142Q318 147 313 147H147Q142 147 142 142V118Q142 113 147 113Z"
+        weight="strong"
+        dashed
+        i={12}
+      />
+      <Cube x={431} y={86} s={50} i={16} />
+      <Line d="M475 86H560" weight="strong" i={24} />
     </Drawing>
   );
 }
+
+/** From the plant. */
+export const PlantToCube = () => (
+  <TwoWays
+    source={
+      <>
+        <Line d="M1 147V16L33 40V16L65 40V16L97 40V147Z" weight="strong" i={0} />
+        <Line d="M15 56H27V68H15ZM43 56H55V68H43ZM71 56H83V68H71Z" weight="mid" i={3} />
+        <Line d="M15 84H27V96H15ZM43 84H55V96H43ZM71 84H83V96H71Z" weight="mid" i={4} />
+        <Line d="M37 147V114H61V147" weight="mid" i={5} />
+        <Dot x={97} y={FILE} r={4} i={3} />
+        <Dot x={97} y={CONNECTOR} r={4} i={11} />
+      </>
+    }
+    runs={{
+      file: `M98 ${FILE}H142M318 ${FILE}C356 ${FILE} 350 86 387 86`,
+      connector: `M98 ${CONNECTOR}H142M318 ${CONNECTOR}C356 ${CONNECTOR} 350 86 387 86`,
+    }}
+  />
+);
 
 /* ---------- /for/hardware: the same facts, drawn as one product ---------- */
 
@@ -344,8 +408,8 @@ export function PriceHikeInOneUnit() {
       x += p * by;
       return (
         <g key={p}>
-          <Block x={from + 1} y={y} w={p - 2} h={26} tint i={i + k * 2} />
-          {by > 1 ? <Block x={from + p - 1} y={y} w={p * (by - 1)} h={26} i={i + 6} /> : null}
+          <Block x={from + 1} y={y} w={p - 2} h={40} tint i={i + k * 2} />
+          {by > 1 ? <Block x={from + p - 1} y={y} w={p * (by - 1)} h={40} i={i + 6} /> : null}
         </g>
       );
     });
@@ -354,7 +418,7 @@ export function PriceHikeInOneUnit() {
   const ends = [parts[0], parts[0] + parts[1], sum];
   return (
     <Drawing
-      h={112}
+      h={156}
       labels={
         <FigLabel x={420} y={24} align="end" i={6}>
           <span className="pg-ind-above">gross margin</span>
@@ -362,15 +426,41 @@ export function PriceHikeInOneUnit() {
       }
     >
       {row(24, 1, 0)}
-      <Line d={`M${sum + 1} 24.5H419V49.5H${sum + 1}Z`} weight="strong" i={6} />
+      <Line d={`M${sum + 1} 25H419V63H${sum + 1}Z`} weight="strong" i={6} />
       {ends.map((x) => (
-        <Line key={x} d={`M${x} 53L${x * 1.05} 81`} weight="mid" i={10} />
+        <Line key={x} d={`M${x} 68L${x * 1.05} 110`} weight="mid" i={10} />
       ))}
-      {row(84, 1.05, 12)}
-      <Line d={`M${sum * 1.05 + 1} 84.5H419V109.5H${sum * 1.05 + 1}Z`} weight="strong" i={18} />
+      {row(114, 1.05, 12)}
+      <Line d={`M${sum * 1.05 + 1} 115H419V153H${sum * 1.05 + 1}Z`} weight="strong" i={18} />
     </Drawing>
   );
 }
+
+/** From a chip, on the traces of its board: every bend of them is 45 degrees. */
+export const BoardToCube = () => (
+  <TwoWays
+    source={
+      <>
+        <Line d="M17 16H81V147H17Z" weight="strong" i={0} />
+        <Line d="M34 65H64V97H34Z" weight="mid" i={3} />
+        <Ring x={27} y={27} r={3.5} weight="mid" i={3} />
+        <Line
+          d={range(5)
+            .map((k) => `M1 ${43 + k * 19}H17M81 ${43 + k * 19}H97`)
+            .join("")}
+          weight="strong"
+          i={2}
+        />
+        <Dot x={97} y={62} r={4} i={3} />
+        <Dot x={97} y={100} r={4} i={11} />
+      </>
+    }
+    runs={{
+      file: `M97 62H110L122 ${FILE}H142M318 ${FILE}H336L364 78H388`,
+      connector: `M97 100H106L136 ${CONNECTOR}H142M318 ${CONNECTOR}H336L372 94H388`,
+    }}
+  />
+);
 
 /** Ten directions out of one point, the three of this sentence standing out. */
 export function TenFromOnePoint() {
@@ -418,85 +508,229 @@ export function TenFromOnePoint() {
   );
 }
 
-/* ---------- the audit log ---------- */
+/* ---------- the audit trail ---------- */
 
-// The lines of the homepage's own audit log (components/home/for-leaders.tsx).
-const LOG = {
-  save: ["11:42:18", "BULK_SAVE", "plan_action · forecast FY27 · admin"],
-  account: ["12:01:09", "INSERT", "dim_account · OPEX_RND"],
-  scenario: ["12:04:31", "INSERT", "dim_scenario · WHATIF_MH2K7Q9"],
-  fact: ["12:06:18", "UPDATE", "fact_data · $4.2M → $6.3M"],
-  rate: ["12:08:42", "UPDATE", "exchange_rates · JPY 150 → 152"],
-} as const;
+/** Somebody who saved something. `y` is where the shoulders end. */
+const Somebody = ({ x, y, i, asked }: { x: number; y: number; i: number; asked?: boolean }) => (
+  <g className={asked ? "pg-ind-busy" : undefined}>
+    <Ring x={x} y={y - 32} r={7.5} i={i} />
+    <Line d={`M${x - 15} ${y}v-5a15 15 0 0 1 30 0v5Z`} weight="strong" dashed={asked} i={i} />
+  </g>
+);
 
-export function Log({ lines }: { lines: (keyof typeof LOG)[] }) {
+/** The line on which every record has its place: when. */
+const When = ({ y }: { y: number }) => (
+  <>
+    <Line d={`M0 ${y}H560`} weight="strong" i={0} />
+    <Ticks d={`M0 ${y}H560`} n={28} size={9} weight="mid" i={2} />
+  </>
+);
+
+const Under = ({ x, y, i, children }: { x: number; y: number; i: number; children: ReactNode }) => (
+  <FigLabel x={x} y={y} align={x ? "middle" : "start"} i={i}>
+    {children}
+  </FigLabel>
+);
+
+/** /for/saas: one figure and who saved it, one load as one run, one edit with its before and after. */
+export function Recorded() {
   return (
-    <div className="pg-ind-log" aria-hidden="true" data-words-skip>
-      {lines.map((l) => (
-        <div key={l}>
-          <span>{LOG[l][0]}</span>
-          <b>{LOG[l][1]}</b>
-          <span>{LOG[l][2]}</span>
-        </div>
+    <Drawing
+      h={152}
+      wide
+      labels={
+        <>
+          <Under x={0} y={132} i={4}>
+            when
+          </Under>
+          <FigLabel x={158} y={70} i={8}>
+            <span className="pg-ind-mid">who</span>
+          </FigLabel>
+          <Under x={290} y={132} i={14}>
+            run
+          </Under>
+          <Under x={466} y={132} i={24}>
+            before/after
+          </Under>
+        </>
+      }
+    >
+      <When y={116} />
+      <Line d="M96 34V110" weight="strong" i={4} />
+      <Block x={82} y={4} w={28} h={28} i={4} />
+      <Somebody x={136} y={92} i={8} />
+      <Line d="M290 58V110" weight="strong" i={14} />
+      <Line
+        d="M227 1H353Q358 1 358 6V52Q358 57 353 57H227Q222 57 222 52V6Q222 1 227 1Z"
+        weight="mid"
+        i={10}
+      />
+      {range(3).map((row) =>
+        range(8).map((k) => (
+          <Block
+            key={`${row}${k}`}
+            x={231 + k * 15.2}
+            y={9 + row * 14.5}
+            w={11}
+            h={11}
+            tint
+            i={11 + k / 2}
+          />
+        )),
+      )}
+      <Line d="M466 76V110" weight="strong" i={26} />
+      <Line
+        d="M409 1H523Q528 1 528 6V70Q528 75 523 75H409Q404 75 404 70V6Q404 1 409 1Z"
+        weight="strong"
+        dashed
+        i={18}
+      />
+      <Block x={422} y={42} w={26} h={22} tint i={20} />
+      <Line d="M457 46H475M469 40L475 46L469 52" weight="strong" i={21} />
+      <Block x={484} y={14} w={26} h={50} i={23} />
+      {[96, 290, 466].map((x, k) => (
+        <Ring key={x} x={x} y={116} r={6} i={6 + k * 10} />
       ))}
+    </Drawing>
+  );
+}
+
+/**
+ * /for/services: the plan as a line that changed three times. On every step stands
+ * who made it; the one the client asks about is lit, with its before and its after.
+ */
+export function Trail() {
+  return (
+    <Drawing
+      h={172}
+      wide
+      labels={
+        <>
+          <Under x={0} y={152} i={4}>
+            when
+          </Under>
+          <Under x={130} y={152} i={8}>
+            plan
+          </Under>
+          <Under x={270} y={152} i={14}>
+            load
+          </Under>
+          <Under x={424} y={152} i={22}>
+            <span className="pg-ind-late">before/after</span>
+          </Under>
+          <FigLabel x={519} y={24} i={24}>
+            <span className="pg-ind-mid">who</span>
+          </FigLabel>
+        </>
+      }
+    >
+      <When y={136} />
+      <Line d="M0 104H130V80H270V92H424V46H560" weight="strong" i={2} />
+      <Line d="M130 104V136M270 92V136" weight="mid" dashed i={8} />
+      <Block x={390} y={94} w={30} h={42} tint i={18} />
+      <Block x={428} y={48} w={30} h={88} i={20} />
+      <Somebody x={160} y={79} i={8} />
+      <Somebody x={300} y={91} i={14} />
+      <Somebody x={494} y={45} i={22} asked />
+      {[130, 270, 424].map((x, k) => (
+        <Ring key={x} x={x} y={136} r={6} i={8 + k * 6} />
+      ))}
+    </Drawing>
+  );
+}
+
+/* ---------- the scenario ---------- */
+
+/** One of the three parts of the drawing below. Its line is at mid-height, beside its name. */
+const Part = ({ name, children }: { name: string; children: ReactNode }) => (
+  <div>
+    <Figure w={360} h={96} className="pg-ind-plot">
+      {children}
+    </Figure>
+    <span>{name}</span>
+  </div>
+);
+
+/**
+ * /for/saas: one line through all that the scenario does. The steps of the close in one
+ * run, a new forecast every week (dashed: it is still ahead), and the cube, out of which
+ * the pages of the variance pack come. It shows an order, not how long anything takes.
+ */
+export function CloseToPack() {
+  const forecasts = [12, 22, 2, 16, 6];
+  const pages = [149, 227, 305];
+  return (
+    <div className="pg-ind-chain" aria-hidden="true" data-words-skip>
+      <Part name="one close run">
+        <Line
+          d="M6 16H303Q308 16 308 21V75Q308 80 303 80H6Q1 80 1 75V21Q1 16 6 16Z"
+          weight="mid"
+          i={0}
+        />
+        <Line d="M34 48H360" weight="strong" i={2} />
+        {range(5).map((k) => (
+          <Dot key={k} x={34 + k * 60} y={48} r={7} i={2 + k * 2} />
+        ))}
+      </Part>
+      <Part name="re-forecast weekly">
+        <Line d="M0 48H360" weight="strong" i={12} />
+        {forecasts.map((y, k) => {
+          const x = 7 + k * 64;
+          return (
+            <g key={y}>
+              <Line
+                d={`M${x} 48C${x + 30} 48 ${x + 36} ${y} ${x + 84} ${y}`}
+                weight="strong"
+                dashed
+                i={14 + k * 2}
+              />
+              <Ring x={x} y={48} r={6} i={13 + k * 2} />
+            </g>
+          );
+        })}
+      </Part>
+      <Part name="variance pack from the cube">
+        <Cube x={29} y={48} s={32} i={24} />
+        <Line d="M57 48H149M203 48H227M281 48H305" weight="strong" i={29} />
+        {pages.map((x, k) => (
+          <Line key={x} d={`M${x} 14H${x + 42}L${x + 54} 26V82H${x}Z`} weight="strong" i={30 + k} />
+        ))}
+        <Line d="M158 50H194" weight="soft" i={33} />
+        <Block x={160} y={33} w={8} h={17} i={34} />
+        <Block x={172} y={50} w={8} h={21} tint i={34} />
+        <Block x={184} y={41} w={8} h={9} i={34} />
+        <Block x={236} y={37} w={36} h={8} i={35} />
+        <Block x={236} y={50} w={22} h={8} tint i={35} />
+        <Block x={236} y={63} w={13} h={8} tint i={35} />
+        <Line d="M314 39H350M314 52H350M314 65H338" weight="mid" i={36} />
+      </Part>
     </div>
   );
 }
 
-/* ---------- the scenario, to scale ---------- */
-
-/** Two rows on one scale: how long it took, how long it takes. The second starts as long as the first. */
-function Shrink({
-  before,
-  after,
-  children,
-  kind,
-}: {
-  before: string;
-  after: string;
-  children: ReactNode;
-  kind: "days" | "halves";
-}) {
+/**
+ * /for/consulting: the movers, the one with the largest impact first. The investigation
+ * starts at that one, so it is lit. Lengths only: the page gives no values.
+ */
+export function RankedMovers() {
   const [ref, play] = usePlayOnce<HTMLDivElement>();
   return (
     <div
       ref={ref}
-      className={`pg-ind-scale pg-ind-${kind}`}
+      className="pg-ind-scale pg-ind-movers"
       data-play={play}
       aria-hidden="true"
       data-words-skip
     >
-      <span>{before}</span>
-      <div className="pg-ind-was">{children}</div>
-      <span>{after}</span>
-      <div className="pg-ind-now">
-        <i />
+      <span>movers ranked by financial impact</span>
+      <div>
+        {[100, 62, 39, 24, 13].map((w, k) => (
+          <i key={w} style={{ "--w": `${w}%`, "--i": k } as CssVars} />
+        ))}
       </div>
     </div>
   );
 }
-
-/** /for/saas: eleven days, and one. */
-export const ElevenDaysToOne = () => (
-  <Shrink before="11-day close" after="1-day close" kind="days">
-    {range(11).map((k) => (
-      <i key={k} />
-    ))}
-  </Shrink>
-);
-
-/** /for/consulting: two working days of eight hours in half hours, and 30 minutes. */
-export const TwoDaysToHalfAnHour = () => (
-  <Shrink before="2 days" after="30 minutes" kind="halves">
-    {range(2).map((day) => (
-      <span key={day}>
-        {range(16).map((k) => (
-          <i key={k} />
-        ))}
-      </span>
-    ))}
-  </Shrink>
-);
 
 /** /for/services: one year's revenue, cut 50, 40 and 10. */
 export function RevenueMix() {
@@ -518,20 +752,80 @@ export function RevenueMix() {
   );
 }
 
-/** Three contract manufacturers on one line, fourteen SKUs under it. Nothing says which makes what. */
-export const MakersAndSkus = () => (
-  <div className="pg-ind-scale pg-ind-skus" aria-hidden="true" data-words-skip>
-    <span>3 contract manufacturers</span>
-    <div className="pg-ind-makers">
-      {range(3).map((k) => (
-        <i key={k} />
-      ))}
+// Fourteen SKUs: width and height as they stand on the line, and the share of the
+// price that is margin. In percent; the page gives no values, so none is printed.
+const PARTS = [
+  [80, 62, 38],
+  [80, 84, 46],
+  [80, 48, 30],
+  [80, 72, 22],
+  [80, 100, 44],
+  [80, 58, 34],
+  [80, 80, 28],
+  [80, 44, 42],
+  [80, 92, 36],
+  [80, 66, 26],
+  [80, 76, 48],
+  [80, 52, 20],
+  [80, 88, 32],
+  [80, 70, 42],
+];
+const DEVICES = [
+  [46, 74, 40],
+  [96, 54, 34],
+  [62, 96, 46],
+  [40, 36, 28],
+  [100, 68, 38],
+  [54, 56, 24],
+  [76, 78, 44],
+  [40, 88, 36],
+  [100, 46, 30],
+  [66, 66, 48],
+  [36, 50, 26],
+  [84, 84, 40],
+  [58, 42, 22],
+  [72, 100, 42],
+];
+
+/**
+ * Three contract manufacturers on one line, and under it the fourteen SKUs, each
+ * with its own margin. Nothing says which maker makes what.
+ */
+export function MakersAndSkus({ devices = false }: { devices?: boolean }) {
+  const [ref, play] = usePlayOnce<HTMLDivElement>();
+  return (
+    <div
+      ref={ref}
+      className={`pg-ind-scale pg-ind-skus${devices ? " pg-ind-devices" : ""}`}
+      data-play={play}
+      aria-hidden="true"
+      data-words-skip
+    >
+      <span>3 contract manufacturers</span>
+      <div className="pg-ind-makers">
+        {range(3).map((k) => (
+          <svg key={k} viewBox="0 0 64 36">
+            <path
+              d={
+                devices
+                  ? "M1 36V12H63V36M10 12V4H26V12M10 21H16V26H10ZM24 21H30V26H24ZM38 21H44V26H38ZM52 21H54V26H52Z"
+                  : "M1 36V4L21.7 17V4L42.3 17V4L63 17V36M12 25H22M32 25H42"
+              }
+            />
+          </svg>
+        ))}
+      </div>
+      <span>
+        <b>gross margin</b>
+        14 SKUs
+      </span>
+      <div className="pg-ind-units">
+        {(devices ? DEVICES : PARTS).map(([w, h, margin], k) => (
+          <i key={k} style={{ "--h": h, "--i": k } as CssVars}>
+            <b style={{ width: `${w}%`, "--margin": `${margin}%` } as CssVars} />
+          </i>
+        ))}
+      </div>
     </div>
-    <span>14 SKUs</span>
-    <div className="pg-ind-units">
-      {range(14).map((k) => (
-        <i key={k} />
-      ))}
-    </div>
-  </div>
-);
+  );
+}

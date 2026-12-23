@@ -477,11 +477,13 @@ export function Operations() {
                 {"The SAP S/4HANA, "}
                 <span className="pg-nb">NetSuite (SuiteQL),</span>{" "}
                 <span className="pg-nb">QuickBooks Online,</span>
-                {" Stripe, Oracle and ODBC "}
+                {" Stripe and Oracle database "}
               </span>
               <span className="pg-pr-text">
-                engines are built and covered by automated tests, and we set those up with you (ask
-                if you need one). NetSuite, QuickBooks Online and Stripe are inbound.
+                engines are built and covered by automated tests, and we set those up with you. Ask
+                if you need one. NetSuite, QuickBooks Online and Stripe are inbound, and QuickBooks
+                Online and Stripe have been shown with test accounts so far. ODBC is not available
+                on our standard hosting today.
               </span>
             </span>
           </span>

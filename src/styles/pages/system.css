@@ -671,11 +671,7 @@ strong.pg-sys-state {
     overflow: hidden;
   }
   .pg .hp-impact-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: center;
-    align-items: baseline;
-    gap: 0 10px;
+    justify-content: center;
     padding: 18px;
     border: 0;
     border-radius: 0;
@@ -684,12 +680,8 @@ strong.pg-sys-state {
   .pg .hp-impact-card + .hp-impact-card {
     border-top: 1px solid var(--hp-line);
   }
-  .pg .hp-impact-card > :is(.hp-mini, .hp-note) {
-    grid-column: 1 / -1;
-  }
   .pg .hp-impact-card .hp-to {
     gap: 8px;
-    margin-top: 14px;
   }
   .pg .hp-impact-card .hp-to b {
     font-size: 1.65rem;
@@ -697,19 +689,5 @@ strong.pg-sys-state {
   .pg .hp-impact-card .hp-note {
     margin-top: 0;
     padding-top: 12px;
-  }
-}
-/* "Continuous" is the longest of the four: at 375 and 360 px it ran past its row. */
-@media (min-width: 360px) and (max-width: 389px) {
-  .pg .hp-impact-card .hp-to b {
-    font-size: 1.4rem;
-  }
-}
-@media (max-width: 359px) {
-  .pg .hp-impact-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .pg .hp-impact-card .hp-to {
-    margin-top: 6px;
   }
 }

@@ -3,9 +3,9 @@ import { Beat, FigLabel, Figure, Line } from "../figure";
 
 // /pricing: "Every plan runs on its own dedicated environment". Three plans,
 // three frames with the same three layers in each, and no line between them.
-const LABELS = 176;
-const FRAME = 106;
-const GAP = 13;
+const LABELS = 136;
+const FRAME = 120;
+const GAP = 12;
 const TOP = 34;
 const LAYER = 48;
 const SPACE = 18;
@@ -26,7 +26,7 @@ export function EnvironmentsFigure({
       labels={
         <>
           {layers.map((l, i) => (
-            <FigLabel key={l} x={0} y={y(i) + LAYER / 2 - 7} i={i}>
+            <FigLabel key={l} x={0} y={y(i) + LAYER / 2} level i={i}>
               {l}
             </FigLabel>
           ))}
@@ -34,7 +34,7 @@ export function EnvironmentsFigure({
             <FigLabel
               key={p}
               x={LABELS + k * (FRAME + GAP) + FRAME / 2}
-              y={6}
+              y={TOP - 8}
               align="middle"
               tone="accent"
               i={k * 3}

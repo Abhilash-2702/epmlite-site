@@ -6,7 +6,9 @@ import type { ScaleRow } from "@/components/page/tables";
 import {
   CloseTable,
   CloseWaits,
+  CubeMark,
   Record,
+  RunMark,
   Savings,
   type Saving,
   type Wait,
@@ -31,8 +33,16 @@ export const Route = createFileRoute("/financial-close-software")({
 });
 
 const STAT: Tally[] = [
-  { num: "1 day", label: "Close cycle (vs 12 industry average)", of: 12, on: 1 },
-  { num: "90 min", label: "Variance pack (vs 40 hours)", of: 40, on: 1.5 },
+  {
+    num: "One run",
+    label: "Collect, reconcile, calculate, review and report in a single close run",
+    mark: <RunMark />,
+  },
+  {
+    num: "One cube",
+    label: "The variance pack is assembled from it, not rebuilt in slides",
+    mark: <CubeMark />,
+  },
   { num: "45", label: "AI agent tools covering the day-to-day work", of: 45 },
   { num: "15", label: "Forecast algorithms compared side-by-side", of: 15 },
 ];
@@ -42,9 +52,9 @@ const STAT: Tally[] = [
 const WAITS: Wait[] = [
   {
     lead: "The first wait is for data.",
-    rest: "Connectors pull the trial balance on a schedule (hourly, nightly or weekly), so it is in the cube on day one rather than day five.",
-    from: "day five",
-    to: "day one",
+    rest: "Connectors pull the trial balance on a schedule (hourly, nightly or weekly), so it is already in the cube when close starts.",
+    from: "wait for data",
+    to: "already in the cube",
   },
   {
     lead: "The second is reconciliation across entities and currencies,",
@@ -63,11 +73,11 @@ const WAITS: Wait[] = [
 const PILLARS: [Saving, Saving, Saving, Saving] = [
   {
     title: "Reconciliation on every load, not a month-end sprint",
-    body: "Connectors run on schedule, not on a deadline, and a schedule set to run the full close reconciles every new load. Trial balance lands in the cube on day 1 of close, not day 5. Reconciliation lives in queryable tables, not a Slack thread.",
+    body: "Connectors run on schedule, not on a deadline, and a schedule set to run the full close reconciles every new load. Trial balance is already in the cube when close starts. Reconciliation lives in queryable tables, not a Slack thread.",
   },
   {
     title: "The variance pack, assembled from the cube",
-    body: "Top movers ranked by financial impact, not raw %. The pack is assembled from the cube instead of rebuilt in slides each period, so the 40-hour board pack collapses to 90 minutes. Auto-drafted, board-ready paragraph commentary is on the near-term roadmap.",
+    body: "Top movers ranked by financial impact, not raw %. The pack is assembled from the cube instead of rebuilt in slides each period. Auto-drafted, board-ready paragraph commentary is on the near-term roadmap.",
   },
   {
     title: "An audit trail, not version control",
@@ -79,13 +89,14 @@ const PILLARS: [Saving, Saving, Saving, Saving] = [
   },
 ];
 
-// `from` and `to` draw the typical close on a scale of days, from day 0.
+// `from` and `to` draw the typical close on a scale of days, from day 0. We state no number of
+// days for NashOS, so its row has no bar.
 const COMPARISON: ScaleRow[] = [
   {
     name: "NashOS",
     from: 0,
-    to: 1,
-    cells: ["1 day", "Hours, not months", "On request"],
+    to: 0,
+    cells: ["Runs as one close run", "A pilot on your own numbers", "On request"],
     highlight: true,
   },
   {
@@ -104,17 +115,17 @@ const FAQ = [
   {
     question: "What is financial close software?",
     answer:
-      "Financial close software automates the month-end and quarter-end close. Financial close automation covers pulling trial balance from your ERP, reconciling across entities, generating P&L / Balance Sheet / Cash Flow, and assembling the variance pack for the board. NashOS adds an agentic AI layer that ranks the top movers, runs forecasts, and answers plain-English questions about the cube, cutting an 11-day close to 1.",
+      "Financial close software automates the month-end and quarter-end close. Financial close automation covers pulling trial balance from your ERP, reconciling across entities, generating P&L / Balance Sheet / Cash Flow, and assembling the variance pack for the board. NashOS adds an agentic AI layer that ranks the top movers, runs forecasts, and answers plain-English questions about the cube.",
   },
   {
     question: "How can I close my books faster?",
     answer:
-      "CFO AI tools only help if they attack the right bottleneck. The 11-day close has three: (1) waiting for trial balance and reconciliation, (2) building the variance pack from scratch every period, (3) hand-writing commentary on the top movers. NashOS collapses each: continuous connectors land trial balance on day one, the agent ranks top movers by financial impact so commentary starts from a ranked list rather than a blank page (auto-drafted paragraphs are on the near-term roadmap), and the audit trail replaces the 'who changed what' Slack thread. Result: 1-day close cycle, 90-minute variance pack.",
+      "CFO AI tools only help if they attack the right bottleneck. A slow close has three: (1) waiting for trial balance and reconciliation, (2) building the variance pack from scratch every period, (3) hand-writing commentary on the top movers. NashOS collapses each: scheduled connectors land trial balance before close starts, the agent ranks top movers by financial impact so commentary starts from a ranked list rather than a blank page (auto-drafted paragraphs are on the near-term roadmap), and the audit trail replaces the 'who changed what' Slack thread.",
   },
   {
     question: "Is NashOS an alternative to Anaplan, Adaptive, or Oracle EPM?",
     answer:
-      "Yes. NashOS is built for finance teams that want the planning + close + reporting capability of Anaplan or Workday Adaptive Planning without the $150k+ ACV and 6-month rollout. Implementation is days, not months. Pricing is quoted against your entity count, data volume and rollout pace. Side-by-side comparisons available at /vs/anaplan, /vs/adaptive, and /vs/excel.",
+      "Yes. NashOS is built for finance teams that want the planning + close + reporting capability of Anaplan or Workday Adaptive Planning without the $150k+ ACV and 6-month rollout. Pricing is quoted against your entity count, data volume and rollout pace. Side-by-side comparisons available at /vs/anaplan, /vs/adaptive, and /vs/excel.",
   },
   {
     question: "Does it integrate with NetSuite or QuickBooks?",
@@ -124,7 +135,7 @@ const FAQ = [
   {
     question: "How long does finance automation software take to set up?",
     answer:
-      "Hours, not months. Connect your trial balance (REST, SFTP, Excel, or CSV, or just paste it in), and the 10-dimension cube absorbs it. Most teams have a working Executive Summary the same day. A full driver-based plan with custom formulas is typically a 2-week onboarding with our team.",
+      "It depends on your data and systems. Connect your trial balance (REST, SFTP, Excel, or CSV), and the 10-dimension cube absorbs it. A guided set-up takes your file, maps your accounts and builds your workspace, and a full driver-based plan with custom formulas is built with our team during onboarding.",
   },
   {
     question: "Are CFO AI tools safe? Can the agent auto-write to my financial data?",
@@ -140,12 +151,12 @@ function FinancialCloseSoftwarePage() {
         crumbs={CRUMBS}
         eyebrow="Month-end close"
         title="Financial Close Automation"
-        subtitle={"An 11-day month-end close, collapsed\u00a0to\u00a0one."}
+        subtitle="The month-end close, run as a system."
         lede={
           <>
             Multi-entity, multi-currency consolidation with an audit trail by construction, not a
             monthly fire drill. Financial close automation means the close runs as a system rather
-            than a deadline: NashOS collapses an 11-day month-end close to 1 day.
+            than a deadline.
           </>
         }
         primaryCta={{ label: "Try with your data", to: "/try" }}
@@ -157,9 +168,7 @@ function FinancialCloseSoftwarePage() {
         <Tallies items={STAT} />
         <Head
           title="What financial close automation changes, week by week"
-          caption={
-            "It is not one feature. It is the removal of the wait states that make a close take\u00a0eleven\u00a0days."
-          }
+          caption="It is not one feature. It is the removal of the wait states that make a close slow."
         />
         <CloseWaits items={WAITS} />
         <Record>
@@ -180,8 +189,8 @@ function FinancialCloseSoftwarePage() {
 
       <Band tone="navy">
         <Head
-          title="Where financial close automation actually saves the days"
-          caption="Most close-cycle pain isn't the journal entries. It's the 7 days of human reconciliation either side. Finance automation software earns its place by removing those days, not by adding dashboards."
+          title="Where financial close automation actually removes the work"
+          caption="Most close-cycle pain isn't the journal entries. It's the days of human reconciliation either side. Finance automation software earns its place by removing that work, not by adding dashboards."
         />
         <Savings items={PILLARS} />
       </Band>
@@ -194,7 +203,10 @@ function FinancialCloseSoftwarePage() {
           rows={COMPARISON}
           max={14}
         />
-        <Note>Approximate ranges from public reviews + sales data. Your mileage will vary.</Note>
+        <Note>
+          Approximate ranges for the other tools, from public reviews + sales data. Your mileage
+          will vary.
+        </Note>
       </Band>
 
       <Band tone="navy">

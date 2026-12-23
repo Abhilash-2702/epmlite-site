@@ -1,7 +1,7 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 
 /**
- * Keeps hyphenated words and ranges on one line ("11-day", "driver-based", "15–30%").
+ * Keeps hyphenated words and ranges on one line ("month-end", "driver-based", "15–30%").
  * The text itself is unchanged, so the h1 a search engine reads stays the same.
  * Only strings are treated; very long words may still break on a phone.
  *

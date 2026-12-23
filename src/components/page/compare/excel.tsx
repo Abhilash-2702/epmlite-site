@@ -111,7 +111,7 @@ const Records = () => (
 /** The request on the plan: its line runs on, the three hires lift it, dashed until they count. */
 const DraftToCommit = () => (
   <>
-    <div className="pg-say">&quot;hire 3 engineers and show the impact&quot;</div>
+    <div className="pg-vs-say">&quot;hire 3 engineers and show the impact&quot;</div>
     <Drawing w={420} h={78}>
       <P d="M0 68H420" c="soft" />
       <P d="M0 56H420" />
@@ -132,12 +132,13 @@ const DraftToCommit = () => (
   </>
 );
 
-/* ---------- "Variance investigation in 30 seconds" ---------- */
+/* ---------- "Variance investigation from one question" ---------- */
 
-/** Contributors ranked by size. The first is opened: its parts add up to it. The others can be. */
+/** The question, and what comes back: contributors ranked by size. The first is opened: its
+ *  parts add up to it. The others can be. */
 const Drill = () => (
   <>
-    <div className="pg-say">EBITDA off this month?</div>
+    <div className="pg-vs-say">EBITDA off this month?</div>
     <Drawing w={420} h={172}>
       <P d="M7 12V24Q7 42 25 42H36M7 24V46Q7 64 25 64H36M7 46V68Q7 86 25 86H36" c="soft" />
       <Bar x={24} y={5} w={390} h={14} />
@@ -189,7 +190,7 @@ const STATEMENTS: { title: [Half, Half]; body: string; shows: ReactNode }[] = [
   {
     title: [
       ["was", "Variance investigation"],
-      ["now", "in 30 seconds"],
+      ["now", "from one question"],
     ],
     body: "EBITDA off this month? Ask the chat. It pulls the top contributors ranked by financial impact, drills down, and gives you the answer with one click to drill further. The hours-of-VLOOKUPs ritual is over.",
     shows: <Drill />,

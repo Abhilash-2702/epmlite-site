@@ -56,28 +56,25 @@ export function Waits({
   );
 }
 
-/** The waits taken away: the cause, a short line, the result and its number. */
+/** The waits taken away: the cause, a short line, the result. */
 export function NoWaits({
   state,
   items,
 }: {
   state: string;
-  items: { when: string; then: string; num: string }[];
+  items: { when: string; then: string }[];
 }) {
   return (
     <p className="pg-cf-gone">
       <State as="span">{state}</State>{" "}
       {items.map((it) => (
-        <span className="pg-cf-done" key={it.num}>
+        <span className="pg-cf-done" key={it.when}>
           <span>
             <T>{`${it.when} `}</T>
           </span>
           <i aria-hidden="true" />
           <span>
             <T>{`${it.then} `}</T>
-            <span className="pg-ln-num">
-              <T>{`${it.num} `}</T>
-            </span>
           </span>
         </span>
       ))}

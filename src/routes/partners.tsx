@@ -37,9 +37,9 @@ const tracks = [
   },
   {
     title: "Resellers & MSPs",
-    drawing: TRACK_DRAWINGS.label,
+    drawing: TRACK_DRAWINGS.volume,
     who: "Managed service providers in finance and accounting.",
-    what: "White-label option available on the Enterprise tier; volume pricing on request.",
+    what: "Volume pricing on request.",
   },
 ];
 

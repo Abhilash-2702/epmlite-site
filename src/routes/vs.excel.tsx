@@ -27,7 +27,12 @@ export const Route = createFileRoute("/vs/excel")({
 });
 
 const ROWS: VerdictRow[] = [
-  { label: "Setup time", nashos: "Hours", rival: "0 (already there)", winner: "rival" },
+  {
+    label: "Setup time",
+    nashos: "Guided set-up from your own file",
+    rival: "0 (already there)",
+    winner: "rival",
+  },
   {
     label: "Commercial model",
     nashos: "Quoted to your entity count and volume",
@@ -60,8 +65,8 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "Variance investigation",
-    nashos: "Seconds via chat",
-    rival: "Hours of manual drill-down",
+    nashos: "Ask in chat, ranked by impact",
+    rival: "Manual drill-down",
     winner: "nashos",
   },
   {

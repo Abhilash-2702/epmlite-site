@@ -91,6 +91,110 @@ export function RunwayDrawing({ month = 28 }: { month?: number }) {
   );
 }
 
+/**
+ * "Reconciliation on every load, not a month-end sprint": the same marks twice, all of them
+ * pressed together at the end of the month, and three with each load. `named` puts the words
+ * for the new way into the drawing, where the line under it does not begin with them.
+ */
+export function LoadsDrawing({ named = false }: { named?: boolean }) {
+  const [w, h, loads, each] = [540, 132, 6, 3];
+  const [then, now] = [38, h - 8];
+  const mark = (x: number, y: number) => `M ${x} ${y} v -18`;
+  const marks = (n: number, end: number, y: number) =>
+    Array.from({ length: n }, (_, i) => mark(end - i * 7, y)).join(" ");
+  const load = (i: number) => 22 + i * 102;
+  return (
+    <Drawing
+      w={w}
+      h={h}
+      labels={
+        <>
+          <span className="pg-ln-above pg-ln-old">
+            <FigLabel x={0} y={then}>
+              month-end sprint
+            </FigLabel>
+          </span>
+          {named ? (
+            <span className="pg-ln-above">
+              <FigLabel x={0} y={now - 20} tone="accent" i={6}>
+                every load
+              </FigLabel>
+            </span>
+          ) : null}
+        </>
+      }
+    >
+      <Line d={`M 0 ${then} H ${w}`} weight="soft" />
+      <Line d={marks(loads * each, w - 1, then)} weight="mid" i={2} />
+      <Line d={`M 0 ${now} H ${w}`} weight="strong" i={6} />
+      {Array.from({ length: loads }, (_, i) => (
+        <g key={i}>
+          <Line d={marks(each, load(i) - 6, now)} weight="mid" i={8 + i * 2} />
+          <Dot x={load(i)} y={now} r={4} i={9 + i * 2} />
+        </g>
+      ))}
+    </Drawing>
+  );
+}
+
+/**
+ * "The variance pack, assembled from the cube", its movers "ranked by financial impact": a line
+ * from the cube to every bar, and the bars in order of size. `named` as above.
+ */
+export function PackDrawing({ named = false }: { named?: boolean }) {
+  const [w, h, start] = [540, 132, 176];
+  const mid = h / 2;
+  const bar = (i: number) => 9 + i * 38;
+  return (
+    <Drawing
+      w={w}
+      h={h}
+      labels={
+        <>
+          {named ? (
+            <span className="pg-ln-beside">
+              <FigLabel x={w} y={bar(2)} align="end" tone="accent" i={14}>
+                from the cube
+              </FigLabel>
+            </span>
+          ) : null}
+          <span className="pg-ln-beside pg-ln-old">
+            <FigLabel x={w} y={bar(3)} align="end" i={14}>
+              rebuilt in slides
+            </FigLabel>
+          </span>
+        </>
+      }
+    >
+      {/* The cube from a corner, each side cut in half. */}
+      <Line
+        d="M 46 14 l 45 26 v 52 l -45 26 l -45 -26 v -52 Z M 1 40 l 45 26 l 45 -26 M 46 66 v 52"
+        weight="strong"
+      />
+      <Line
+        d="M 23.5 27 l 45 26 v 52 M 68.5 27 l -45 26 v 52 M 1 66 l 45 26 l 45 -26"
+        weight="soft"
+        i={3}
+      />
+      {[w, 390, 296, 232].map((end, i) => (
+        <g key={end}>
+          <Line
+            d={`M 91 ${mid} C 146 ${mid} 115 ${bar(i)} ${start} ${bar(i)}`}
+            weight="mid"
+            i={6}
+          />
+          <path
+            d={`M ${start} ${bar(i)} H ${end}`}
+            className={`pg-ln-bar pg-l-draw pg-l-${i ? "mid" : "strong"}`}
+            pathLength={1}
+            style={{ "--i": 12 + i * 3 } as CSSProperties}
+          />
+        </g>
+      ))}
+    </Drawing>
+  );
+}
+
 /** "ranks the movers by financial impact": bars in order of size. */
 export function MoversDrawing() {
   return (

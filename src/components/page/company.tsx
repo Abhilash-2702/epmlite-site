@@ -309,9 +309,8 @@ export function OpenPlaces({
 // line runs through all of them at the same height, y = 84 of 124. `from` and
 // `to` are where the ink starts and ends, for phones, where they stand apart.
 const TEAMS = [8, 23, 38, 53, 68];
-const CLIENTS = [66, 75, 84, 93, 102];
 type TrackDrawing = { from: number; to: number; art: ReactNode };
-export const TRACK_DRAWINGS: Record<"rollout" | "layer" | "label", TrackDrawing> = {
+export const TRACK_DRAWINGS: Record<"rollout" | "layer" | "volume", TrackDrawing> = {
   /** A consultant stands on the line, and from there it is rolled out to the teams. */
   rollout: {
     from: 0,
@@ -342,17 +341,18 @@ export const TRACK_DRAWINGS: Record<"rollout" | "layer" | "label", TrackDrawing>
       </Drawing>
     ),
   },
-  /** The same line under another name, a white label, on to many clients. */
-  label: {
-    from: 56,
-    to: 110,
+  /** One provider, and behind it client after client: the volume grows along the line. */
+  volume: {
+    from: 4,
+    to: 92,
     art: (
       <Drawing w={360} h={124}>
-        <P on d={`M-160 84H1${CLIENTS.map((y) => `M84 ${y}H286`).join("")}`} />
-        <rect className="pg-mk pg-mk-label" x={1} y={58} width={84} height={52} rx={3} />
-        {CLIENTS.map((y) => (
-          <N key={y} x={290} y={y} />
-        ))}
+        <P d={TEAMS.map((y, i) => `M${282 - i * 54} 84V${y}`).join("")} />
+        <P on d="M-160 84H282" />
+        {TEAMS.flatMap((_, i) =>
+          TEAMS.slice(i).map((y) => <N key={`${i} ${y}`} x={282 - i * 54} y={y} />),
+        )}
+        <N x={8} y={84} r={7} open />
       </Drawing>
     ),
   },
