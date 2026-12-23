@@ -22,7 +22,7 @@ export const Route = createFileRoute("/demo")({
       title: "AI Finance Software Demo | Practical Demo of Finance AI Agent",
       description:
         "Experience the NashOS AI finance software demo with AI agents, financial forecasting, what-if scenarios, planning and executive financial insights.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/demo",
     }),
   component: DemoPage,

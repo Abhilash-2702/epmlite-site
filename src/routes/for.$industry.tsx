@@ -23,7 +23,12 @@ export const Route = createFileRoute("/for/$industry")({
   head: ({ params: { industry: key } }) => {
     if (!isIndustry(key)) return {};
     const { title, description } = industry(key);
-    return seo({ title, description, path: `/for/${key}`, breadcrumbs: crumbs(key) });
+    return seo({
+      title,
+      description,
+      path: `/for/${key}`,
+      breadcrumbs: import.meta.env.SSR ? crumbs(key) : undefined,
+    });
   },
   component: IndustryPage,
 });

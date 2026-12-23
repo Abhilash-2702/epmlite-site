@@ -106,8 +106,8 @@ export const Route = createFileRoute("/agentic-fpa-platform")({
       title: "AI for FP&A | Agentic FP&A Platform | Agentic AI for Finance - NashOS",
       description:
         "Discover AI for FP&A with NashOS. Automate planning, forecasting, scenarios and finance decisions with AI agents built for modern FP&A teams.",
-      breadcrumbs: CRUMBS,
-      faq: FAQ,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
+      faq: import.meta.env.SSR ? FAQ : undefined,
       path: "/agentic-fpa-platform",
     }),
   component: AgenticFpaPlatformPage,

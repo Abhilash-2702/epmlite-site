@@ -15,9 +15,9 @@ starts there.
 | What NashOS is                                  | `what-nashos-is.tsx`                                              |
 | FAQ                                             | `faq.tsx`, `faq-data.ts`                                          |
 
-Only the homepage uses these. The inner pages `/system`, `/inside-nash` and
-`/for-leaders` still use the older components in `src/components/sections/`,
-which keep their earlier look until those pages are redesigned.
+Only the homepage uses these, with one exception: the stepper (`system-steps.tsx`)
+also stands on `/system`. The inner pages have their own kit in
+`src/components/page/` (see its README).
 
 There is no separate closing call-to-action band: the mock-up's closing block
 ("Run finance as one system.") is part of the footer, `src/components/site-footer.tsx`.

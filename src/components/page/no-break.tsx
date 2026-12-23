@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 
 /**
  * Keeps hyphenated words of a headline on one line ("11-day", "driver-based").
@@ -19,4 +19,16 @@ export function noBreak(node: ReactNode): ReactNode {
       piece
     ),
   );
+}
+
+/** The same for a whole passage: every string inside it, however deep. */
+export function noBreakDeep(node: ReactNode): ReactNode {
+  return Children.map(node, (child) => {
+    if (typeof child === "string") return noBreak(child);
+    if (!isValidElement(child)) return child;
+    const el = child as ReactElement<{ children?: ReactNode }>;
+    const inner = el.props.children;
+    if (inner === undefined || typeof inner === "function") return el;
+    return cloneElement(el, undefined, noBreakDeep(inner));
+  });
 }

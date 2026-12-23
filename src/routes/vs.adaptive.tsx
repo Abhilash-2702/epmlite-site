@@ -20,7 +20,7 @@ export const Route = createFileRoute("/vs/adaptive")({
       title: "Adaptive Planning Alternatives | AI FP&A Software – NashOS",
       description:
         "Explore Adaptive Planning alternatives for modern FP&A teams. Compare NashOS for AI-powered planning, forecasting, automation and faster financial decisions.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/vs/adaptive",
     }),
   component: VsAdaptivePage,

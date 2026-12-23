@@ -148,7 +148,12 @@ export function Savings({ items }: { items: [Saving, Saving, Saving, Saving] }) 
  * The kit's scale table with bars that start on day 0: how long a close takes, not
  * only where its range lies. The shortest usual close is solid, the rest is open.
  */
-export function CloseTable(props: { heads: string[]; rows: ScaleRow[]; max: number }) {
+export function CloseTable(props: {
+  label: string;
+  heads: string[];
+  rows: ScaleRow[];
+  max: number;
+}) {
   return (
     <div className="pg-cl-table">
       <ScaleTable {...props} />

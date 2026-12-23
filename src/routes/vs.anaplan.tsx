@@ -20,8 +20,8 @@ export const Route = createFileRoute("/vs/anaplan")({
       title: "Anaplan Alternatives | Best Anaplan Competitors & Alternatives – NashOS",
       description:
         "Explore Anaplan alternatives for modern finance teams. Compare NashOS vs Anaplan for AI-powered planning, forecasting, automation and faster implementation.",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/vs/anaplan",
     }),
   component: VsAnaplanPage,

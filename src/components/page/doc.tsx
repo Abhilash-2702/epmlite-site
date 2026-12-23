@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { noBreakDeep } from "./no-break";
 
 export type DocEntry = { id: string; label: string };
 
@@ -96,7 +97,7 @@ export function DocSection({
   return (
     <section id={id} className="pg-doc-sec">
       <h2>{heading}</h2>
-      {children}
+      {noBreakDeep(children)}
     </section>
   );
 }
@@ -106,7 +107,7 @@ export function Facts({ items }: { items: ReactNode[] }) {
   return (
     <ul className="pg-facts" role="list">
       {items.map((it, i) => (
-        <li key={i}>{it}</li>
+        <li key={i}>{noBreakDeep(it)}</li>
       ))}
     </ul>
   );

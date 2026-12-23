@@ -18,7 +18,7 @@ export const Route = createFileRoute("/security/")({
       description:
         "Security controls running in NashOS as deployed at app.nashos.ai: sign-in, sessions, access control, audit trail, AI safeguards, and how to report a vulnerability.",
       path: "/security",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       webPage: true,
     }),
   component: SecurityPage,

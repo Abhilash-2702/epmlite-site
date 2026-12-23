@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Linkified } from "@/components/linkified";
-import { noBreak } from "./no-break";
+import { noBreak, noBreakDeep } from "./no-break";
 import { Cta, type CtaLink } from "./page";
 
 // The content blocks of the inner pages. Each one shows a structure the copy
@@ -116,7 +116,11 @@ export function Rows({
       {items.map((it, i) => (
         <div className="pg-row" key={i}>
           <Heading>{noBreak(it.title)}</Heading>
-          {typeof it.body === "string" ? <p>{it.body}</p> : <div>{it.body}</div>}
+          {typeof it.body === "string" ? (
+            <p>{noBreak(it.body)}</p>
+          ) : (
+            <div>{noBreakDeep(it.body)}</div>
+          )}
         </div>
       ))}
     </div>
@@ -224,26 +228,6 @@ export function CtaStrip({
       <div className="pg-strip-cta">
         {primaryCta ? <Cta {...primaryCta} /> : null}
         {secondaryCta ? <Cta {...secondaryCta} variant="ghost" /> : null}
-      </div>
-    </div>
-  );
-}
-
-/**
- * Two readers side by side: who NashOS is for and who the other tool is for.
- * The first cell is ours. Both get the same size and weight of text: the page
- * says plainly when the other tool is the better choice.
- */
-export function Fit({ us, them }: { us: Item; them: Item }) {
-  return (
-    <div className="pg-fit">
-      <div className="pg-fit-us">
-        <h3>{noBreak(us.title)}</h3>
-        <p>{us.body}</p>
-      </div>
-      <div>
-        <h3>{noBreak(them.title)}</h3>
-        <p>{them.body}</p>
       </div>
     </div>
   );

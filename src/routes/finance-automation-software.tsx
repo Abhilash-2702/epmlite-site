@@ -166,8 +166,8 @@ export const Route = createFileRoute("/finance-automation-software")({
       description:
         "Finance automation software by NashOS automates close, consolidation, reporting, variance analysis and planning with AI agents and human-reviewed workflows.",
       path: "/finance-automation-software",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
     }),
   component: FinanceAutomationPage,
 });

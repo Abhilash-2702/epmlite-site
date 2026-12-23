@@ -20,7 +20,7 @@ export const Route = createFileRoute("/vs/excel")({
       title: "Excel Alternatives for FP&A | AI Finance Software – NashOS",
       description:
         "Explore Excel alternatives for FP&A teams. Compare NashOS with Excel for financial planning, forecasting, automation, collaboration and smarter decisions.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/vs/excel",
     }),
   component: VsExcelPage,

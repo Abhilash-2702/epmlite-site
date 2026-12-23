@@ -41,8 +41,8 @@ export const Route = createFileRoute("/inside-nash")({
       description:
         "Discover how NashOS uses agentic AI in finance for continuous planning, forecasting, financial insights, automation, audit controls and execution.",
       path: "/inside-nash",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       webPage: true,
     }),
   component: InsideNashPage,

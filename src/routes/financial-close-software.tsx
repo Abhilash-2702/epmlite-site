@@ -23,9 +23,9 @@ export const Route = createFileRoute("/financial-close-software")({
       title: "Financial Close Automation | AI Financial Close Software – NashOS",
       description:
         "Financial Close Automation with NashOS. Speed up reconciliation, consolidation, reporting and variance analysis with AI-powered financial close automation.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/financial-close-software",
-      faq: FAQ,
+      faq: import.meta.env.SSR ? FAQ : undefined,
     }),
   component: FinancialCloseSoftwarePage,
 });
@@ -186,6 +186,7 @@ function FinancialCloseSoftwarePage() {
       <Band tone="light">
         <Head title="Versus the alternatives" />
         <CloseTable
+          label="Versus the alternatives"
           heads={["Tool", "Typical close", "Time-to-live", "Starting price"]}
           rows={COMPARISON}
           max={14}

@@ -17,10 +17,6 @@ span.pg-ln-state {
 span.pg-ln-state {
   display: block;
 }
-/* The kit asks for this too, but home.css (.hp-home p) wins over a single class. */
-.pg-hero .pg-hero-sub {
-  text-wrap: balance;
-}
 .pg-ln-lead {
   font: 600 clamp(1.2rem, 1.75vw, 1.5rem) / 1.28 var(--font-display);
   letter-spacing: -0.022em;
@@ -77,12 +73,6 @@ span.pg-ln-state {
 [class^="pg-ln-"] a:not(.hp-btn):hover,
 .pg-ln a:not(.hp-btn):hover {
   text-decoration-color: currentColor;
-}
-
-/* A page address goes to the next line in one piece, unless it is wider than the line. */
-[class^="pg-ln-"] a.text-gold,
-.pg-ln a.text-gold {
-  display: inline-block;
 }
 
 /* ---------- shared: a rule above a block ---------- */

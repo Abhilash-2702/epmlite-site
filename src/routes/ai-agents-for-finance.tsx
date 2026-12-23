@@ -179,8 +179,8 @@ export const Route = createFileRoute("/ai-agents-for-finance")({
       description:
         "AI agents for finance automate planning, forecasting, reporting and finance tasks with 45 tools, human approvals, permissions and audit-ready workflows.",
       path: "/ai-agents-for-finance",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
     }),
   component: AgentsPage,
 });

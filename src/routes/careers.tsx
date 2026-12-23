@@ -15,7 +15,7 @@ export const Route = createFileRoute("/careers")({
       title: "Careers at NashOS | Join the AI Finance Team",
       description:
         "Explore careers at NashOS and join a team building AI-powered finance automation, planning, forecasting and agentic AI solutions for modern businesses.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/careers",
     }),
   component: CareersPage,

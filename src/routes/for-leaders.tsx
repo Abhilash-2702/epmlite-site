@@ -43,8 +43,8 @@ export const Route = createFileRoute("/for-leaders")({
       description:
         "Empower CFOs and FP&A leaders with AI finance software for planning, forecasting, real-time insights, financial automation and better decisions.",
       path: "/for-leaders",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       // audienceType per the SEO package's /for-leaders WebPage node.
       webPage: "CFOs",
     }),

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/calculator")({
       title: "Finance Automation ROI Calculator | AI Automation ROI Calculator",
       description:
         "Calculate the potential ROI of finance automation with NashOS. Estimate time savings, efficiency gains and value from automating finance workflows.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/calculator",
     }),
   component: CalculatorPage,

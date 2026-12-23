@@ -9,20 +9,20 @@ line that runs down the left side of the page. Styles are in `src/styles/pages.c
 The homepage has one picture: many lines merge into one, and that line runs down the page. Inner
 pages speak the same language at every size:
 
-| What the page says      | How it is shown                                             | Part                  |
-| ----------------------- | ----------------------------------------------------------- | --------------------- |
-| The page's main fact    | A line drawing in the hero; its last line becomes the spine | `Figure` + `figures/` |
-| A number                | On a ruler, to scale: "1 day (vs 12)" is 1 mark of 12       | `Tallies`, `Ruler`    |
-| A range                 | A bar on a common scale                                     | `ScaleTable`          |
-| Us against one other    | A balance line that leans to the side that is ahead         | `Compare`, `Fit`      |
-| One thing after another | Nodes on a line                                             | `Sequence`            |
-| A statement and why     | Headline left, explanation right, a hairline between        | `Rows`                |
-| A group of equals       | One shared frame with hairlines inside                      | `Frame`               |
-| Places to go            | Rows; the title is the link                                 | `LinkRows`            |
-| Something to be read    | Contents on the left, text on the right                     | `Doc`, `ArticleBody`  |
-| Things you can try      | One frame, a small drawing at the end of each row           | `DrawnRows`           |
-| A few short answers     | All of them in sight, nothing to open                       | `Answers`             |
-| What happens next       | Words and buttons left, the path drawn on the right         | `Outro`               |
+| What the page says      | How it is shown                                              | Part                                   |
+| ----------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| The page's main fact    | A line drawing in the hero; its last line becomes the spine  | `Figure` + `figures/`                  |
+| A number                | On a ruler, to scale: "1 day (vs 12)" is 1 mark of 12        | `Tallies`, `Ruler`                     |
+| A range                 | A bar on a common scale                                      | `ScaleTable`                           |
+| Us against one other    | The side that is ahead gets the filled cell, whichever it is | `VerdictTable`, `TwoEnds` (`compare/`) |
+| One thing after another | Nodes on a line                                              | `Sequence`                             |
+| A statement and why     | Headline left, explanation right, a hairline between         | `Rows`                                 |
+| A group of equals       | One shared frame with hairlines inside                       | `Frame`                                |
+| Places to go            | Rows; the title is the link                                  | `LinkRows`                             |
+| Something to be read    | Contents on the left, text on the right                      | `Doc`, `ArticleBody`                   |
+| Things you can try      | One frame, a small drawing at the end of each row            | `DrawnRows`                            |
+| A few short answers     | All of them in sight, nothing to open                        | `Answers`                              |
+| What happens next       | Words and buttons left, the path drawn on the right          | `Outro`                                |
 
 Pick the part that matches what the text already says. Do not use the same part twice in a row.
 The first eleven and `Outro`, `Answers`, `DrawnRows` (`act.tsx`) serve any page. Parts written for one

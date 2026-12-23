@@ -15,7 +15,7 @@ export const Route = createFileRoute("/changelog")({
       title: "NashOS Changelog | Product Updates & Improvements – NashOS",
       description:
         "Stay updated with NashOS product releases, new AI finance features, platform improvements, integrations and enhancements for finance teams.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/changelog",
     }),
   component: ChangelogPage,

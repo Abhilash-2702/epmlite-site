@@ -21,7 +21,7 @@ export const Route = createFileRoute("/products")({
       title: "AI Finance Products | AI Tools for Finance & Financial Analysis",
       description:
         "Explore NashOS AI finance products for planning, forecasting, financial close, reporting and automation, built to transform modern finance teams.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/products",
     }),
   component: ProductsPage,

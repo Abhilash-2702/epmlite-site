@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
       description:
         "Discover finance automation software with AI forecasting and AI agents for finance. Automate planning, forecasting and decisions with NashOS.",
       path: "/",
-      faq: HOME_FAQ,
+      faq: import.meta.env.SSR ? HOME_FAQ : undefined,
     }),
   component: Index,
 });

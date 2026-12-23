@@ -20,7 +20,7 @@ export function PartnersFigure() {
       labels={
         <>
           {TRACKS.map((t, k) => (
-            <FigLabel key={t.label} x={X + t.r + 6} y={t.y - 34} i={6 + k * 4}>
+            <FigLabel key={t.label} x={124} y={t.y - 34} i={6 + k * 4}>
               {t.label}
             </FigLabel>
           ))}

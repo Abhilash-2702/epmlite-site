@@ -116,8 +116,8 @@ export const Route = createFileRoute("/cfo-ai-tools")({
       description:
         "Explore CFO AI tools for finance planning, forecasting, reporting and automation with human approvals, audit trails, permissions and AI-powered workflows.",
       path: "/cfo-ai-tools",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
     }),
   component: CfoPage,
 });

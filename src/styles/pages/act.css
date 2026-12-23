@@ -717,17 +717,26 @@
   font-size: 15.5px;
   color: var(--hp-muted);
 }
-.pg-pair .pg-social {
+.pg-social {
+  display: flex;
+  align-items: center;
   gap: 12px;
   margin-top: 20px;
   padding: 0;
   list-style: none;
 }
 .pg-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 48px;
   height: 48px;
-  border-color: var(--hp-line-2);
+  border: 1px solid var(--hp-line-2);
+  border-radius: 10px;
   color: var(--hp-fg-2);
+  transition:
+    color 0.24s ease-out,
+    border-color 0.24s ease-out;
 }
 .pg-social a:hover {
   border-color: var(--hp-accent);

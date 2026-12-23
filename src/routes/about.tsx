@@ -16,7 +16,7 @@ export const Route = createFileRoute("/about")({
       title: "About NashOS | AI-Powered Finance Automation Platform",
       description:
         "Learn about NashOS and our mission to transform finance with AI-powered automation, continuous planning, forecasting and intelligent financial decision-making.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/about",
     });
     // seo() covers FAQ and breadcrumbs; Person entries are appended here.

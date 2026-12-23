@@ -17,7 +17,7 @@ export const Route = createFileRoute("/blog/")({
       title: "NashOS Latest Blogs | AI Finance, FP&A & Automation Insights",
       description:
         "Read the NashOS blog for insights on AI in finance, FP&A, financial automation, forecasting, planning and the future of finance technology.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/blog",
     }),
   component: BlogIndexPage,

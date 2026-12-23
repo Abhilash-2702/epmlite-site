@@ -23,7 +23,7 @@ export const Route = createFileRoute("/security/subprocessors")({
       title: "Sub-processors | NashOS Security",
       description: `The third parties that process customer data for the NashOS application: what each one does and the data it receives. Updated ${LAST_UPDATED}.`,
       path: "/security/subprocessors",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       webPage: true,
     }),
   component: SubprocessorsPage,

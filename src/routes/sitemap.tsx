@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { Head } from "@/components/page/blocks";
+import { noBreak } from "@/components/page/no-break";
 import { EveryPageFigure } from "@/components/page/figures/every-page";
 import { PAGE_GROUPS } from "@/lib/pages";
 import { seo } from "@/lib/seo";
@@ -35,9 +36,9 @@ function SitemapPage() {
         figure={<EveryPageFigure groups={PAGE_GROUPS.map((g) => g.pages.length)} />}
       />
 
-      <Band tone="light">
-        {PAGE_GROUPS.map((g) => (
-          <section className="pg-index" key={g.heading}>
+      {PAGE_GROUPS.map((g, i) => (
+        <Band tone={i % 2 ? "navy" : "light"} key={g.heading}>
+          <div className="pg-index">
             <Head title={g.heading} caption={g.caption} />
             <ul>
               {g.pages.map((p) => (
@@ -46,16 +47,16 @@ function SitemapPage() {
                     {/* Widened on purpose: SitePath already checked the paths; Link's
                         generics reject the /blog/* and /for/* template types even
                         though the concrete paths resolve at runtime. */}
-                    <Link to={p.to as string}>{p.title}</Link>
+                    <Link to={p.to as string}>{noBreak(p.title)}</Link>
                   </h3>
-                  <p>{p.blurb}</p>
+                  <p>{noBreak(p.blurb)}</p>
                   <span className="pg-index-path">{p.to}</span>
                 </li>
               ))}
             </ul>
-          </section>
-        ))}
-      </Band>
+          </div>
+        </Band>
+      ))}
     </Page>
   );
 }

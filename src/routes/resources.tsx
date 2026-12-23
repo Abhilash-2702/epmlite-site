@@ -16,7 +16,7 @@ export const Route = createFileRoute("/resources")({
       title: "Finance Resources | AI, FP&A & Finance Automation – NashOS",
       description:
         "Explore NashOS resources covering AI in finance, FP&A, financial planning, forecasting, automation and insights to help modern finance teams.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/resources",
     }),
   component: ResourcesPage,

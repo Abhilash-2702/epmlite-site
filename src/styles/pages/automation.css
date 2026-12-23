@@ -1220,11 +1220,3 @@
     background: var(--hp-panel);
   }
 }
-
-/* ===== the three pages whose text names addresses ===== */
-
-/* An address keeps to one line and holds on to the full stop or bracket after it. */
-.pg:has(.pg-fa-fig, .pg-fc-window, .pg-cf-rows) [class^="pg-"] > a.text-gold {
-  display: inline;
-  white-space: nowrap;
-}

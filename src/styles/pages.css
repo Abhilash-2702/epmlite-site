@@ -92,6 +92,10 @@ main {
   /* It moves to the next line as a whole, and breaks only if it is wider than that. */
   display: inline-block;
 }
+/* An inline-block does not take over the underline of the link around it. */
+a .pg-nb {
+  text-decoration: inherit;
+}
 
 /* ---------- hero ---------- */
 .pg-hero {
@@ -624,6 +628,13 @@ main {
 .pg-prose a:hover {
   text-decoration-color: currentColor;
 }
+.pg-link {
+  overflow-wrap: anywhere;
+}
+/* A short page address goes to the next line in one piece and holds on to the full stop or bracket after it. */
+.pg-link-one {
+  white-space: nowrap;
+}
 .pg-note {
   margin-top: 16px;
   max-width: 44rem;
@@ -896,13 +907,11 @@ main {
 }
 
 /* ---------- tables ---------- */
-.pg-cmp,
 .pg-scale {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
-.pg-cmp thead th,
 .pg-scale thead th {
   padding: 14px 0;
   border-bottom: 1px solid var(--hp-line-2);
@@ -910,143 +919,22 @@ main {
   letter-spacing: 0.08em;
   color: var(--hp-muted);
 }
-.pg-cmp thead .pg-cmp-us {
-  color: var(--hp-accent);
-}
-.pg-cmp tbody th,
-.pg-cmp tbody td,
 .pg-scale tbody th,
 .pg-scale tbody td {
   padding: 20px 32px 20px 0;
   border-bottom: 1px solid var(--hp-line);
   vertical-align: middle;
 }
-.pg-cmp tbody th,
 .pg-scale tbody th {
   font: 600 1.0625rem/1.35 var(--font-display);
   letter-spacing: -0.01em;
 }
-.pg-cmp tbody td,
 .pg-scale tbody td {
   font-size: 1.0625rem;
   line-height: 1.45;
   color: var(--hp-muted);
 }
-.pg-cmp strong {
-  font-weight: 700;
-  color: var(--hp-fg);
-}
 /* balance line */
-.pg-cmp thead th:last-child,
-.pg-cmp tbody td:last-child {
-  position: relative;
-  padding-left: 132px;
-  padding-right: 0;
-}
-.pg-lean {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: -1px;
-  width: 84px;
-}
-.pg-lean svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.pg-lean path {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-.pg-lean-mid {
-  stroke: var(--hp-line-2);
-  stroke-width: 1;
-  stroke-dasharray: 2 5;
-}
-.pg-lean-line {
-  stroke: var(--hp-accent);
-  stroke-width: 1.75;
-  stroke-linejoin: round;
-}
-.pg-lean i {
-  position: absolute;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  margin: -5.5px 0 0 -5.5px;
-  border: 1.5px solid var(--hp-accent);
-  border-radius: 50%;
-  background: var(--hp-accent);
-}
-[data-winner="draw"] .pg-lean i {
-  background: var(--hp-bg);
-}
-@media (min-width: 768px) {
-  .pg-cmp th:first-child {
-    width: 25%;
-  }
-  .pg-cmp thead th:nth-child(2) {
-    width: 32%;
-  }
-}
-@media (max-width: 767px) {
-  .pg-cmp,
-  .pg-cmp thead,
-  .pg-cmp tbody {
-    display: block;
-  }
-  .pg-cmp thead {
-    position: sticky;
-    top: var(--hp-header-h);
-    z-index: 2;
-    background: var(--hp-bg);
-  }
-  .pg-cmp tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
-  }
-  .pg-cmp thead th:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .pg-cmp tbody tr {
-    border-bottom: 1px solid var(--hp-line);
-  }
-  .pg-cmp tbody th {
-    grid-column: 1 / -1;
-    padding: 18px 0 0;
-    border: 0;
-    font: 500 12px/1.4 var(--font-mono);
-    letter-spacing: 0.04em;
-    color: var(--hp-muted);
-  }
-  .pg-cmp tbody th span {
-    position: relative;
-    z-index: 1;
-    padding-right: 8px;
-    background: var(--hp-bg);
-  }
-  .pg-cmp tbody td {
-    padding: 8px 0 20px;
-    border: 0;
-    font-size: 15.5px;
-    line-height: 1.4;
-  }
-  .pg-cmp thead th:last-child,
-  .pg-cmp tbody td:last-child {
-    padding-left: 62px;
-  }
-  .pg-lean {
-    left: 12px;
-    top: -36px;
-    width: 38px;
-  }
-}
 /* a value drawn on a common scale */
 .pg-scale .pg-scale-us th,
 .pg-scale .pg-scale-us td {
@@ -1132,44 +1020,6 @@ main {
   }
 }
 
-/* ---------- who it is for ---------- */
-.pg-fit {
-  display: grid;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--hp-line-2);
-  border-radius: 14px;
-  background: var(--hp-line-2);
-}
-.pg-fit > div {
-  padding: clamp(24px, 3vw, 40px);
-  background: var(--hp-panel);
-}
-.pg-fit h3 {
-  font: 600 1.0625rem/1.35 var(--font-display);
-  letter-spacing: -0.01em;
-  color: var(--hp-muted);
-}
-.pg-fit p {
-  margin-top: 14px;
-  font: 500 clamp(1.15rem, 1.7vw, 1.4rem) / 1.45 var(--font-display);
-  letter-spacing: -0.015em;
-  color: var(--hp-fg-2);
-}
-.pg-fit > .pg-fit-us {
-  background: #194071;
-}
-.pg-fit > .pg-fit-us h3 {
-  color: #b5d4f8;
-}
-.pg-fit > .pg-fit-us p {
-  color: #ffffff;
-}
-@media (min-width: 768px) {
-  .pg-fit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 /* Blocks stacked inside the right column of a Duo. */
 .pg-duo > div:not(.hp-faq-list, .pg-head) > * + :not(p) {
   margin-top: 30px;
@@ -1254,6 +1104,19 @@ main {
     margin-bottom: 3px;
     font: 500 12px/1.3 var(--font-mono);
     letter-spacing: 0.04em;
+  }
+}
+/* Where there is room, the label stands in the margin and the answer beside it. */
+@media (min-width: 640px) and (max-width: 900px) {
+  .pg-table tbody td {
+    position: relative;
+    padding-left: 13rem;
+  }
+  .pg-table-lab {
+    position: absolute;
+    top: 0.42em;
+    left: 0;
+    margin: 0;
   }
 }
 
@@ -2118,7 +1981,7 @@ main {
   background: var(--hp-line-2);
 }
 
-/* ---------- small repairs in the kit (belong in pages.css) ---------- */
+/* ---------- headlines and table heads ---------- */
 /* The second colour of a headline is balanced for itself: no lonely last word. */
 .pg-hero h1 .hp-em:not(.pg-em-in) {
   display: block;

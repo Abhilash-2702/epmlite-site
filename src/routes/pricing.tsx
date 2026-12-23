@@ -15,7 +15,7 @@ export const Route = createFileRoute("/pricing")({
       title: "Finance Automation Software Pricing | AI Finance Platforms Pricing",
       description:
         "Explore NashOS pricing for finance automation, planning, forecasting and agentic finance. Choose the right solution for your finance transformation.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/pricing",
     }),
   component: PricingPage,

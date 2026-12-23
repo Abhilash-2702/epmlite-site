@@ -16,7 +16,7 @@ import roboto400 from "../assets/fonts/roboto-400.woff2?url";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { LinkRows } from "@/components/page/links";
-import { LostFigure } from "@/components/page/figures/lost";
+import { NotFoundFigure } from "@/components/page/figures/not-found";
 import { SOCIAL_SAME_AS } from "@/lib/social";
 import { ORG_POSTAL_ADDRESS } from "@/lib/org";
 import { MOTION_KEY } from "@/lib/motion";
@@ -43,7 +43,7 @@ function NotFoundComponent() {
         title="That page isn't here."
         highlight="Here's what is."
         lede="The link may be out of date, or the page may have moved as the site was rebuilt. Nothing is lost: pick up from one of these."
-        figure={<LostFigure />}
+        figure={<NotFoundFigure paths={NOT_FOUND_LINKS.map((l) => l.to)} />}
       />
       <Band tone="light">
         <LinkRows

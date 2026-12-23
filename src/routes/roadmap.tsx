@@ -15,7 +15,7 @@ export const Route = createFileRoute("/roadmap")({
       title: "NashOS Product Roadmap | AI Finance Platform – NashOS",
       description:
         "Explore the NashOS product roadmap and see upcoming innovations across AI finance automation, planning, forecasting, agents and financial operations.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/roadmap",
     }),
   component: RoadmapPage,

@@ -172,8 +172,8 @@ export const Route = createFileRoute("/ai-forecasting-software")({
       description:
         "AI forecasting software from NashOS compares 15 algorithms on holdout data to select reliable forecasts for financial planning, reporting, and decision-making.",
       path: "/ai-forecasting-software",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
     }),
   component: AiForecastingPage,
 });

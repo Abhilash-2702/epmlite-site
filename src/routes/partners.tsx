@@ -15,7 +15,7 @@ export const Route = createFileRoute("/partners")({
       title: "NashOS Partners | Finance Technology & AI Partnerships",
       description:
         "Partner with NashOS to deliver AI-powered finance automation, planning, forecasting and agentic finance solutions to modern finance teams.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/partners",
     }),
   component: PartnersPage,

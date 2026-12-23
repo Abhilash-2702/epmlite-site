@@ -17,7 +17,7 @@ export const Route = createFileRoute("/contact")({
       title: "Contact NashOS | AI Finance & Automation Platform",
       description:
         "Contact NashOS to learn how AI-powered finance automation, planning, forecasting and agentic AI can transform your finance operations.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/contact",
     }),
   component: ContactPage,
@@ -80,7 +80,7 @@ function ContactPage() {
           <div>
             <h2>Follow along</h2>
             <p>Product updates, FP&amp;A patterns, and what we ship each week.</p>
-            <SocialLinks className="pg-social" />
+            <SocialLinks />
           </div>
           <div>
             <h2>Registered office</h2>

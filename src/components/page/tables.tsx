@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { noBreakDeep } from "./no-break";
 
 // Tables of the inner pages. Each stays a real table (rows, column heads, row
 // heads), so it reads correctly to a search engine and a screen reader; on a
@@ -6,65 +7,6 @@ import type { CSSProperties, ReactNode } from "react";
 // some browsers, so the roles are written out.
 
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
-
-export type CompareRow = {
-  label: string;
-  nashos: string;
-  rival: string;
-  winner: "nashos" | "rival" | "draw";
-};
-
-const LEAN = { nashos: 14, draw: 50, rival: 86 } as const;
-
-/**
- * NashOS against one rival. The balance line between the two columns leans to
- * the side that is ahead on that row and runs down the middle on a draw, so the
- * verdict is visible before a word is read, including where the rival is level.
- */
-export function Compare({ rival, rows }: { rival: string; rows: CompareRow[] }) {
-  return (
-    <table className="pg-cmp" role="table">
-      <thead role="rowgroup">
-        <tr role="row">
-          <th scope="col" role="columnheader">
-            Capability
-          </th>
-          <th scope="col" role="columnheader" className="pg-cmp-us">
-            NashOS
-          </th>
-          <th scope="col" role="columnheader">
-            {rival}
-          </th>
-        </tr>
-      </thead>
-      <tbody role="rowgroup">
-        {rows.map((r, i) => {
-          const x = LEAN[r.winner];
-          const from = i ? (LEAN[rows[i - 1].winner] + x) / 2 : x;
-          const to = i < rows.length - 1 ? (LEAN[rows[i + 1].winner] + x) / 2 : x;
-          return (
-            <tr key={r.label} role="row" data-winner={r.winner}>
-              <th scope="row" role="rowheader">
-                <span>{r.label}</span>
-              </th>
-              <td role="cell">{r.winner === "nashos" ? <strong>{r.nashos}</strong> : r.nashos}</td>
-              <td role="cell">
-                <span className="pg-lean" aria-hidden="true">
-                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                    <path d="M50 0V100" className="pg-lean-mid" />
-                    <path d={`M${from} 0L${x} 50L${to} 100`} className="pg-lean-line" />
-                  </svg>
-                  <i style={{ left: `${x}%` }} />
-                </span>
-                {r.winner === "rival" ? <strong>{r.rival}</strong> : r.rival}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
-}
 
 export type ScaleRow = {
   name: string;
@@ -93,12 +35,7 @@ export function ScaleTable({
   max: number;
 }) {
   return (
-    <table
-      className="pg-scale"
-      role="table"
-      aria-label={label}
-      style={{ "--max": max } as CssVars}
-    >
+    <table className="pg-scale" role="table" aria-label={label} style={{ "--max": max } as CssVars}>
       <thead role="rowgroup">
         <tr role="row">
           {heads.map((h) => (
@@ -174,7 +111,7 @@ export function DataTable({
                   <span className="pg-table-lab" aria-hidden="true">
                     {heads[i]}
                   </span>
-                  {c}
+                  {noBreakDeep(c)}
                 </td>
               ),
             )}

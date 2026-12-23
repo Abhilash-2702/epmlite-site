@@ -100,7 +100,7 @@ export function Stands({ items }: { items: Stand[] }) {
               {it.title.slice(0, it.title.length - it.side.length)}
               <span>{it.side}</span>
             </h3>
-            <p>{it.body}</p>
+            <p>{noBreak(it.body)}</p>
           </div>
         </article>
       ))}

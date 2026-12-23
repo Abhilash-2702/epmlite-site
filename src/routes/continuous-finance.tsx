@@ -144,8 +144,8 @@ export const Route = createFileRoute("/continuous-finance")({
       description:
         "Continuous finance connects planning, forecasting and financial close in one always-computed system, helping finance teams reduce manual work and close faster.",
       path: "/continuous-finance",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
     }),
   component: ContinuousFinancePage,
 });
