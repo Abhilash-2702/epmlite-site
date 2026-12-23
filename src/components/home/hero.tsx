@@ -234,7 +234,7 @@ export function HomeHero() {
         style={signal ? { top: signal.labelA.top, left: signal.labelA.left } : undefined}
       >
         <i />
-        Audit-ready
+        Audit trail
       </span>
       <span
         className="hp-hero-label hp-b"
@@ -258,7 +258,7 @@ export function HomeHero() {
         </h1>
         <div className="hp-hero-row">
           <p className="hp-hero-sub">
-            One continuously computed system for finance: multi-entity, multi-currency, audit-ready.
+            One continuously computed system for finance: multi-entity, multi-currency, with an audit trail.
           </p>
           <div className="hp-hero-cta">
             <HashLink hash="system" className="hp-btn hp-btn-primary">

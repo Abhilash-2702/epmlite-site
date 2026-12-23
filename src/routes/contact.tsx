@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Calendar, MapPin } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section, FaqList } from "@/components/page-sections";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { Ruler } from "@/components/page/blocks";
+import { Answers } from "@/components/page/act";
+import { ReplyFigure } from "@/components/page/figures/reply";
+import { SocialLinks } from "@/components/social-links";
+import { ORG_ADDRESS_LINES } from "@/lib/org";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
 const CRUMBS = [{ name: "Contact", path: "/contact" }];
-import { SocialLinks } from "@/components/social-links";
-import { ORG_ADDRESS_LINES } from "@/lib/org";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/contact")({
       title: "Contact NashOS | AI Finance & Automation Platform",
       description:
         "Contact NashOS to learn how AI-powered finance automation, planning, forecasting and agentic AI can transform your finance operations.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/contact",
     }),
   component: ContactPage,
@@ -26,110 +28,79 @@ const FAQ = [
   {
     question: "Do you offer free trials?",
     answer:
-      "Yes — 14 days, no credit card. Mention it in your note and we'll set you up.",
+      "We offer a free pilot on your own numbers, with no commitment. Mention it in your note and we'll set you up.",
   },
   {
     question: "Can I see a live demo first?",
-    answer:
-      "Absolutely. 15 minutes on your data, no slides, no sales script.",
+    answer: "Absolutely. 15 minutes on your data, no slides, no sales script.",
   },
 ];
 
 function ContactPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Contact"
         title="Tell us what you're"
         highlight="trying to do."
         lede={
           <>
-            Drop your email — we'll send a 15-minute walkthrough invite within one business day.
-            Or skip the form and write directly to{" "}
-            <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
-              admin@nashos.ai
-            </a>
-            .
+            Drop your email: we'll send a <span className="pg-nb">15-minute</span> walkthrough
+            invite within one business day. Or skip the form and write directly to{" "}
+            <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>.
           </>
+        }
+        figure={
+          <ReplyFigure
+            you={["Drop your", "email"]}
+            answer={["walkthrough", "invite"]}
+            span="one business day"
+          />
         }
       />
 
-      <Section>
-        <div className="grid lg:grid-cols-2 gap-6">
-          <a
-            href="mailto:admin@nashos.ai"
-            className="surface-card p-7 flex items-start gap-4 hover:border-gold/40 transition-colors"
-          >
-            <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gold/10 text-gold shrink-0">
-              <Mail className="w-6 h-6" />
-            </span>
-            <div>
-              <h3 className="font-semibold text-lg">Email us directly</h3>
-              <p className="mt-1 text-sm text-muted-foreground">admin@nashos.ai</p>
-              <p className="mt-3 text-xs text-muted-foreground/80">
-                Response in one business day.
-              </p>
-            </div>
+      <Band tone="light">
+        <div className="pg-write">
+          <a className="pg-write-mail" href="mailto:admin@nashos.ai">
+            <h2>Email us directly</h2> <p className="pg-write-addr">admin@nashos.ai</p>{" "}
+            <p>Response in one business day.</p>
           </a>
-          <a
-            href="mailto:admin@nashos.ai?subject=Demo%20request"
-            className="surface-card p-7 flex items-start gap-4 hover:border-gold/40 transition-colors"
-          >
-            <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gold/10 text-gold shrink-0">
-              <Calendar className="w-6 h-6" />
-            </span>
-            <div>
-              <h3 className="font-semibold text-lg">Book a 15-min demo</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                We'll line up a walkthrough on your data.
-              </p>
-              {/* This line used to read "Calendar link goes here once Calendly
-                  is set up." — a note to ourselves, published on a live page
-                  (2026-09 audit). The card has always opened a pre-addressed
-                  demo-request email, so it now says what actually happens.
-                  Swap in the scheduler link when one exists. */}
-              <p className="mt-3 text-xs text-muted-foreground/80">
-                Tell us your timezone and we'll send times that suit.
-              </p>
-            </div>
+          {/* There is no scheduler yet: this opens a demo request addressed for the
+              visitor, and its words say so. Swap in the scheduler link when one exists. */}
+          <a className="pg-write-demo" href="mailto:admin@nashos.ai?subject=Demo%20request">
+            <h2>Book a 15-min demo</h2> <Ruler of={15} />
+            <p>We'll line up a walkthrough on your data.</p>{" "}
+            <p>Tell us your timezone and we'll send times that suit.</p>
           </a>
         </div>
-      </Section>
+      </Band>
 
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold mb-3">Follow along</h2>
-          <p className="text-sm text-muted-foreground">
-            Product updates, FP&amp;A patterns, and what we ship each week.
-          </p>
-          <SocialLinks className="mt-5" />
-        </div>
-      </Section>
-
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold mb-3">Registered office</h2>
-          <address className="not-italic flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
-            <span>
+      <Band tone="navy">
+        <div className="pg-pair">
+          <div>
+            <h2>Follow along</h2>
+            <p>Product updates, FP&amp;A patterns, and what we ship each week.</p>
+            <SocialLinks />
+          </div>
+          <div>
+            <h2>Registered office</h2>
+            <address>
               {ORG_ADDRESS_LINES[0]}
               <br />
               {ORG_ADDRESS_LINES[1]}
-            </span>
-          </address>
-          <p className="mt-3 text-xs text-muted-foreground/80">
-            Registered agent address, not a staffed office. For anything that needs a reply, email is fastest.
-          </p>
+            </address>
+            <p>
+              Registered agent address, not a staffed office. For anything that needs a reply, email
+              is fastest.
+            </p>
+          </div>
         </div>
-      </Section>
+      </Band>
 
-      <Section>
-        <div className="max-w-3xl">
-          <h2 className="text-2xl font-semibold mb-6">Quick FAQ</h2>
-          <FaqList items={FAQ} />
-        </div>
-      </Section>
-    </PageShell>
+      <Band tone="light">
+        <Answers title="Quick FAQ" items={FAQ} />
+      </Band>
+    </Page>
   );
 }

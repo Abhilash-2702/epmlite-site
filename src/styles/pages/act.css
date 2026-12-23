@@ -1,0 +1,1200 @@
+/* The pages where a visitor acts: /pricing, /calculator, /demo, /try, /contact, /sign-in.
+   Imported by the components that need it, loaded after pages.css and written by the same rules: every class starts with pg-, colours
+   only through the --ns-* tokens, complete without motion. */
+
+/* ---------- /pricing: plans in one frame ---------- */
+.pg-plans {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-panel);
+}
+.pg-plan {
+  --pg-pad: clamp(20px, 2.5vw, 36px);
+  display: grid;
+  align-content: start;
+  padding: 0 var(--pg-pad) var(--pg-pad);
+}
+.pg-plan + .pg-plan {
+  border-top: 1px solid var(--ns-line);
+}
+.pg-plan-on {
+  background: var(--ns-bg);
+  color: var(--ns-fg);
+}
+/* One, three, nine lines: the plan's share of the figure in the hero. */
+.pg-plan-lines {
+  height: calc((var(--n) - 1) * 5px + 1px);
+  margin: 22px calc(-1 * var(--pg-pad)) 0;
+  background: repeating-linear-gradient(to bottom, var(--ns-accent) 0 1px, transparent 1px 5px);
+}
+/* They come off the line down the page: on a phone at every plan, one, three, nine of them. */
+@media (max-width: 759px) {
+  .pg-plan-lines {
+    position: relative;
+  }
+  .pg-plan-lines::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 calc(var(--pg-out) - 1px);
+    background: repeating-linear-gradient(to bottom, var(--ns-navy) 0 1px, transparent 1px 5px);
+  }
+}
+.pg-plan-name {
+  display: flex;
+  /* The names stand level, each right above its text. Where the badge needs a row of its own
+     it goes above the name, into the room under the lines. */
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.pg-plan-name h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.pg-plan-name .ns-badge {
+  position: static;
+}
+.pg-plan .pg-plan-blurb {
+  text-wrap: balance;
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ns-muted);
+}
+.pg-plan-price {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ns-line);
+  font: 600 clamp(1.6rem, 2.3vw, 2rem) / 1.1 var(--font-mono);
+  letter-spacing: -0.05em;
+  word-spacing: -0.2em;
+  color: var(--ns-accent);
+}
+.pg-plan .ns-checks {
+  margin-top: 18px;
+  color: var(--ns-fg-2);
+}
+.pg-plan > .ns-btn {
+  margin-top: 28px;
+}
+.pg-btn-bone {
+  background: var(--ns-bone);
+  color: var(--ns-ink);
+}
+.pg-btn-bone:hover {
+  background: #ffffff;
+}
+@media (min-width: 760px) {
+  .pg-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto 1fr auto;
+  }
+  .pg-plan {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .pg-plan + .pg-plan {
+    border-top: 0;
+    border-left: 1px solid var(--ns-line);
+  }
+  .pg-plan-lines {
+    height: 41px;
+    background: repeating-linear-gradient(to bottom, var(--ns-accent) 0 1px, transparent 1px 5px)
+      top / 100% calc((var(--n) - 1) * 5px + 1px) no-repeat;
+  }
+  /* Side by side the line turns in once and runs through: it is the pilot's one line, and
+     the first of three, and of nine. */
+  .pg-plans::before,
+  .pg-plans::after {
+    content: "";
+    position: absolute;
+  }
+  .pg-plans::before {
+    left: calc(var(--pg-out) - 1px);
+    right: 100%;
+    top: 22px;
+    height: 1px;
+    background: var(--ns-accent);
+  }
+  /* The open node of everything that hangs on the line. */
+  .pg-plans::after {
+    left: calc(var(--pg-out) - 1px - var(--pg-node) / 2 + 0.5px);
+    top: calc(22.5px - var(--pg-node) / 2);
+    width: var(--pg-node);
+    height: var(--pg-node);
+    border: 1.5px solid var(--ns-accent);
+    border-radius: 50%;
+    background: var(--ns-bg);
+  }
+}
+
+/* A sentence that carries a band. */
+.pg-say {
+  display: grid;
+  gap: 34px;
+  align-items: center;
+}
+.pg-say-text {
+  font: 600 clamp(1.35rem, 2.35vw, 2rem) / 1.32 var(--font-display);
+  letter-spacing: -0.022em;
+}
+.pg-say-after {
+  display: block;
+  margin-top: 20px;
+  font: 400 1.0625rem/1.6 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ns-muted);
+}
+.pg-say .pg-link {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+/* A plan's name stands right above its frame at every size of the drawing. On a phone the
+   layers' names take two lines. */
+.pg-envs .pg-fl-accent {
+  transform: translate(-50%, -100%);
+}
+@media (max-width: 480px) {
+  .pg-envs .pg-fl-small {
+    letter-spacing: 0;
+  }
+  .pg-envs .pg-fl-muted {
+    width: min-content;
+    white-space: normal;
+  }
+}
+.pg-env {
+  fill: none;
+  stroke: var(--ns-line-2);
+}
+.pg-env-layer {
+  fill: var(--ns-panel-2);
+  stroke: var(--ns-accent);
+  stroke-opacity: 0.5;
+}
+@media (min-width: 1000px) {
+  .pg-say {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 520px);
+    column-gap: 64px;
+  }
+}
+
+/* ---------- /calculator: four lines, one number ---------- */
+.pg-roi {
+  --row: 84px;
+  --pg-left: var(--pg-gutter);
+  position: relative;
+  margin-top: clamp(10px, 2.2vw, 30px);
+}
+.pg-roi-tracks {
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  padding-right: 26px;
+}
+/* On /calculator and /try a line of the page's part runs on into the page's line. It has that
+   line's weight and brightness on this screen: the steps are those of .pg-hero-line. */
+.pg-hero:has(.pg-roi),
+.pg-hero:has(.pg-lined) {
+  --line: var(--ns-accent);
+  --ink: var(--line);
+  --pen: 1.5px;
+  --half: 0.75px;
+}
+@media (max-resolution: 1.4dppx) {
+  .pg-hero:has(.pg-roi),
+  .pg-hero:has(.pg-lined) {
+    --pen: 2px;
+    --half: 0.8px;
+  }
+}
+@media (max-resolution: 1.1dppx) {
+  .pg-hero:has(.pg-roi),
+  .pg-hero:has(.pg-lined) {
+    --ink: color-mix(in srgb, var(--line) 75%, transparent);
+    --half: 1px;
+  }
+}
+/* The line runs 22 px above the foot of a row: the middle of the 44 px input. */
+.pg-track {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: var(--row);
+  cursor: pointer;
+}
+.pg-track-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pg-track-name {
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: var(--ns-fg-2);
+}
+.pg-track-val {
+  flex: none;
+  /* As wide as "80 hours": the label beside it breaks in one place, whatever the value is. */
+  min-width: 4.3em;
+  text-align: right;
+  font: 600 1.3rem/1 var(--font-mono);
+  letter-spacing: -0.04em;
+  word-spacing: -0.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ns-accent);
+}
+.pg-range {
+  --pg-rail: rgba(181, 212, 248, 0.55);
+  --knob: 24px;
+  --fill: calc(var(--knob) / 2 + var(--v) * (100% - var(--knob)));
+  --rail:
+    linear-gradient(var(--ns-accent), var(--ns-accent)) 0 50% / var(--fill) 3px no-repeat,
+    linear-gradient(var(--pg-rail), var(--pg-rail)) 0 50% / 100% 1.5px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  /* A finger that moves up or down scrolls the page, sideways it moves the knob. */
+  touch-action: pan-y;
+}
+.pg-range::-webkit-slider-runnable-track {
+  height: var(--knob);
+  background: var(--rail);
+}
+.pg-range::-moz-range-track {
+  height: var(--knob);
+  background: var(--rail);
+}
+.pg-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  border: 2px solid #0d1729;
+  border-radius: 50%;
+  background: var(--ns-fg);
+  box-shadow: 0 0 0 1.5px var(--ns-accent);
+}
+.pg-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--knob);
+  height: var(--knob);
+  border: 2px solid #0d1729;
+  border-radius: 50%;
+  background: var(--ns-fg);
+  box-shadow: 0 0 0 1.5px var(--ns-accent);
+}
+.pg-range:hover::-webkit-slider-thumb,
+.pg-range:active::-webkit-slider-thumb {
+  transition: box-shadow 0.2s ease-out;
+  box-shadow:
+    0 0 0 1.5px var(--ns-accent),
+    0 0 0 9px var(--ns-tint);
+}
+/* The knob carries the focus ring. It comes and goes at once, like every other ring. The
+   transparent outline shows in forced-colour modes. */
+.pg-range:focus-visible {
+  outline: 2px solid transparent;
+}
+.pg-range:focus-visible::-webkit-slider-thumb {
+  transition: none;
+  box-shadow:
+    0 0 0 2px #0d1729,
+    0 0 0 5px var(--ns-accent);
+}
+.pg-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 2px #0d1729,
+    0 0 0 5px var(--ns-accent);
+}
+.pg-merge {
+  overflow: visible;
+}
+.pg-merge path {
+  fill: none;
+  stroke: var(--ns-accent);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-opacity 0.24s ease-out;
+}
+.pg-merge .pg-hot {
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+/* Phones and tablets: every line turns down at the right edge, into one. */
+.pg-track::after,
+.pg-roi-tracks::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 26px;
+  border: solid var(--ns-accent);
+  border-width: 1.5px 1.5px 0 0;
+  border-top-right-radius: 14px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.pg-track::after {
+  right: -26px;
+  bottom: 8.75px;
+  height: 14px;
+}
+.pg-track:first-child::after {
+  display: none;
+}
+.pg-roi-tracks::after {
+  top: calc(100% / var(--n) - 22.75px);
+  bottom: 0;
+}
+.pg-track:has(:focus-visible, :active)::after {
+  opacity: 1;
+}
+.pg-roi .pg-merge-side {
+  display: none;
+}
+/* Phones and tablets: the number is the foot of the drawing. It stays at the bottom of the
+   window while the sliders are in view, so the number moves where the thumb can see it. */
+.pg-roi-out {
+  display: contents;
+}
+.pg-roi-head {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 calc(-1 * var(--pg-gutter)) 0 calc(-1 * var(--pg-left));
+  padding: 12px var(--pg-gutter) calc(12px + env(safe-area-inset-bottom, 0px)) var(--pg-left);
+  border-top: 1.5px solid var(--ns-accent);
+  background: #132846;
+}
+.pg-roi-head .ns-mini {
+  line-height: 1.45;
+  color: var(--ns-fg-2);
+}
+.pg-roi-num {
+  font: 600 3.1rem/1 var(--font-mono);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ns-accent);
+}
+.pg-roi-note {
+  margin-top: 20px;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ns-fg-2);
+}
+@media (min-width: 1000px) {
+  /* Where the page has no margin to spare, the number gets it: it has to stay whole when a
+     reader widens the letter spacing. */
+  .pg-hero:has(.pg-roi) {
+    --num: 424px;
+    --merge: 98px;
+  }
+  .pg-roi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--merge) minmax(0, var(--num));
+  }
+  .pg-roi-tracks {
+    padding-right: 0;
+  }
+  .pg-track::after,
+  .pg-roi-tracks::after {
+    display: none;
+  }
+  .pg-roi .pg-merge-side {
+    display: block;
+    width: 100%;
+    height: 336px;
+  }
+  .pg-roi-out {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    height: 336px;
+  }
+  .pg-roi-out::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 183px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ns-accent);
+  }
+  /* The number's own line goes on: down, along the foot of the hero, into the spine. */
+  .pg-roi-out::after {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 193px;
+    box-sizing: content-box;
+    width: calc(28px - var(--half));
+    height: calc(100% - 163px - var(--half));
+    border: solid var(--ink);
+    border-width: 0 var(--pen) var(--pen) 0;
+    border-bottom-right-radius: 28px;
+  }
+  .pg-hero:has(.pg-roi) .pg-hero-line {
+    right: calc(max(20px, env(safe-area-inset-right, 0px)) + var(--num) + 28px);
+  }
+  .pg-roi-head {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .pg-roi-head .ns-mini {
+    position: absolute;
+    left: 22px;
+    top: 94px;
+  }
+  .pg-roi-num {
+    position: absolute;
+    left: 18px;
+    top: 188px;
+    transform: translateY(-50%);
+    font-size: min(7.4rem, calc((100cqi - 20px) / (var(--chars) * 0.56)));
+  }
+  .pg-roi-note {
+    position: absolute;
+    left: 22px;
+    right: 0;
+    top: 262px;
+    margin: 0;
+    font-size: 15.5px;
+  }
+}
+@media (min-width: 1310px) {
+  .pg-hero:has(.pg-roi) {
+    --num: 390px;
+    --merge: 132px;
+  }
+}
+/* On a phone all four sliders and the number stand on the first screen: a label may lean
+   5 px into its slider's 44, where there is nothing but room above the knob. The small gap
+   keeps the longest label at two lines down to 320 px. */
+@media (max-width: 600px) {
+  .pg-roi {
+    --row: 72px;
+  }
+  .pg-track-top {
+    gap: 8px;
+    margin-bottom: -5px;
+  }
+  .pg-roi-head .ns-mini {
+    max-width: 9rem;
+  }
+}
+/* Here the first label takes two lines as well: it keeps its distance from the text above. */
+@media (max-width: 339px) {
+  .pg-roi {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 768px) {
+  .pg-roi {
+    --pg-left: calc(var(--pg-gutter) - var(--pg-out));
+  }
+}
+@media (max-width: 999px) {
+  /* Below the number the one line goes on: down beside the note, round the corner, into the spine. */
+  .pg-roi-note {
+    position: relative;
+    max-width: none;
+    padding-right: max(26px, 100% - 34rem);
+  }
+  .pg-roi-note::after {
+    content: "";
+    position: absolute;
+    left: calc(100% - 28px);
+    top: -20px;
+    box-sizing: content-box;
+    width: calc(28px - 2 * var(--half));
+    height: calc(100% + 50px - var(--half));
+    border: solid var(--ink);
+    border-width: 0 var(--pen) var(--pen) 0;
+    border-bottom-right-radius: 28px;
+  }
+  .pg-hero:has(.pg-roi) .pg-hero-line {
+    right: calc(max(20px, env(safe-area-inset-right, 0px)) + 28px);
+  }
+}
+/* Two full lines instead of two and a bit. */
+.pg-hero:has(.pg-roi) .pg-hero-lede {
+  max-width: 44rem;
+}
+/* A laptop's low window: the headline makes room, so that the number stands on the first screen. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .pg-hero:has(.pg-roi) .ns-eyebrow {
+    margin-top: 4px;
+  }
+  .pg-hero:has(.pg-roi) h1 {
+    margin-top: 12px;
+    font-size: clamp(2.35rem, 3.4vw, 3rem);
+  }
+  .pg-hero:has(.pg-roi) .pg-hero-lede {
+    margin-top: 12px;
+  }
+  .pg-roi {
+    margin-top: clamp(2px, 100vh - 700px, 16px);
+  }
+}
+/* The total as a bar, split to scale, over its ledger. */
+.pg-sum {
+  display: grid;
+  gap: 30px;
+}
+.pg-sum-bar {
+  display: flex;
+  gap: 3px;
+  height: 44px;
+}
+.pg-sum-bar i {
+  min-width: 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--ns-accent);
+  opacity: 0.55;
+  flex: calc(1 - var(--share)) 1 0;
+  transition: flex-grow 0.35s ease-out;
+}
+.pg-sum-bar i:first-child {
+  border-radius: 6px 0 0 6px;
+  opacity: 1;
+  flex-grow: var(--share);
+}
+.pg-sum dl {
+  margin: 18px 0 0;
+}
+.pg-sum dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 0;
+}
+.pg-sum dt {
+  position: relative;
+  padding-left: 24px;
+  font-size: 1.0625rem;
+  color: var(--ns-fg-2);
+}
+.pg-sum dt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.38em;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--ns-accent);
+}
+.pg-sum dl > :nth-child(2) dt::before {
+  opacity: 0.55;
+}
+.pg-sum dd {
+  margin: 0;
+  font: 600 1.5rem/1 var(--font-mono);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.pg-sum .pg-sum-total {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 3px double var(--ns-fg);
+}
+.pg-sum-total dt {
+  padding-left: 0;
+  font: 600 1.15rem/1.3 var(--font-display);
+  color: var(--ns-fg);
+}
+.pg-sum .pg-sum-total dt::before {
+  display: none;
+}
+.pg-sum-total dd {
+  font-size: 2.4rem;
+  color: var(--ns-accent);
+}
+.pg-sum-note {
+  max-width: 44rem;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ns-muted);
+}
+@media (min-width: 1000px) {
+  .pg-sum {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 72px;
+    align-items: end;
+  }
+}
+
+/* ---------- /demo ---------- */
+/* The hero's line forks into the two tracks: the inputs lie on the figure's lowest lines. */
+.pg-whatif {
+  position: relative;
+}
+.pg-whatif > .pg-range {
+  --knob: 32px;
+  /* The short mark on the track is where the knob stood before. */
+  --rail:
+    linear-gradient(var(--ns-accent), var(--ns-accent)) 0 50% / var(--fill) 3px no-repeat,
+    linear-gradient(var(--pg-rail), var(--pg-rail)) 0 50% / 100% 1.5px no-repeat,
+    linear-gradient(var(--ns-accent), var(--ns-accent))
+      calc(var(--knob) / 2 + var(--before) * (100% - var(--knob))) 50% / 1.5px 15px no-repeat;
+  position: absolute;
+  left: calc(24 / 520 * 100%);
+  bottom: -22px;
+  width: calc(364 / 520 * 100%);
+}
+.pg-whatif > .pg-range:nth-of-type(1) {
+  bottom: calc(92 / 420 * 100% - 22px);
+}
+.pg-whatif .pg-fig .pg-fl {
+  animation: none;
+}
+/* On the narrowest phones a label may take a second line where a reader has widened the text,
+   and the small drawings below keep their names clear of the bars. */
+@media (max-width: 359px) {
+  .pg-whatif .pg-fig .pg-fl {
+    white-space: normal;
+  }
+  .pg-drawn .pg-fl,
+  .pg-outro .pg-fl {
+    letter-spacing: 0;
+  }
+}
+.pg-before {
+  stroke-dasharray: 2 6;
+}
+.pg-whatif-by {
+  fill: var(--ns-accent);
+  fill-opacity: 0.14;
+}
+/* Rows with a drawing each. */
+.pg-drawn {
+  padding: 0;
+  overflow: clip;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-panel);
+  list-style: none;
+}
+.pg-drawn > li {
+  display: grid;
+  gap: 12px clamp(24px, 3.4vw, 52px);
+  padding: 26px clamp(22px, 2.8vw, 40px) 30px;
+}
+.pg-drawn > li + li {
+  border-top: 1px solid var(--ns-line);
+}
+.pg-drawn h3 {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pg-drawn p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ns-muted);
+}
+.pg-small {
+  max-width: 360px;
+  margin-top: 12px;
+}
+.pg-drawn .pg-fl {
+  color: var(--ns-fg-2);
+}
+.pg-fill {
+  fill: var(--ns-accent);
+}
+.pg-fill-soft {
+  fill-opacity: 0.34;
+}
+.pg-mark {
+  stroke: var(--ns-fg);
+  stroke-width: 2;
+}
+.pg-knob {
+  fill: var(--ns-panel);
+  stroke: var(--ns-accent);
+  stroke-width: 2.5;
+}
+.pg-l.pg-thick {
+  stroke-width: 3;
+}
+@media (min-width: 760px) {
+  .pg-drawn > li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 300px);
+    align-items: center;
+    padding-block: 30px;
+  }
+  .pg-small {
+    margin-top: 0;
+  }
+}
+/* The band that ends the page. */
+.pg-outro {
+  display: grid;
+  gap: 34px 64px;
+  align-items: center;
+}
+.pg-outro h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pg-outro p {
+  margin-top: clamp(16px, 1.7vw, 22px);
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.1875rem);
+  line-height: 1.58;
+  color: var(--ns-fg-2);
+}
+.pg-outro .ns-hero-cta {
+  margin-top: clamp(24px, 2.4vw, 32px);
+}
+@media (min-width: 1000px) {
+  .pg-outro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  }
+}
+
+/* ---------- /contact ---------- */
+/* Two ways to write, in one frame, built alike: a head, the thing itself, the terms. The
+   address is the first thing you see; the fifteen minutes beside it are as tall. */
+.pg-write {
+  --big: clamp(1.72rem, 8.9vw, 4.2rem);
+  display: grid;
+  overflow: clip;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-panel);
+}
+.pg-write > a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: clamp(26px, 3.4vw, 48px) clamp(20px, 3.2vw, 46px);
+  text-decoration: none;
+  transition: background 0.24s ease-out;
+}
+.pg-write > a + a {
+  border-top: 1px solid var(--ns-line);
+}
+.pg-write > a:hover {
+  background: var(--ns-tint);
+}
+.pg-write > a:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+.pg-write h2 {
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.pg-write p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ns-muted);
+}
+.pg-write .pg-write-addr {
+  margin: 6px 0 4px;
+  font: 600 var(--big) / 1.1 var(--font-mono);
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  color: var(--ns-accent);
+}
+/* Each half is one link, and its underline says so. */
+.pg-write .pg-write-addr,
+.pg-write-demo h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--ns-line-2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.24s ease-out;
+}
+.pg-write-mail:hover .pg-write-addr,
+.pg-write-demo:hover h2 {
+  text-decoration-color: currentColor;
+}
+.pg-write .pg-ruler {
+  height: calc(var(--big) * 0.72);
+  margin: calc(var(--big) * 0.3 + 6px) 0 calc(var(--big) * 0.08 + 4px);
+}
+@media (min-width: 760px) {
+  .pg-write {
+    --big: clamp(1.72rem, 4.9vw, 4.2rem);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .pg-write > a + a {
+    border-top: 0;
+    border-left: 1px solid var(--ns-line);
+  }
+}
+/* Two short statements side by side, a hairline between them. */
+.pg-pair {
+  display: grid;
+  gap: 36px;
+}
+.pg-pair h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+.pg-pair p,
+.pg-pair address {
+  margin-top: 12px;
+  max-width: 32rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ns-fg-2);
+}
+.pg-pair address {
+  font-style: normal;
+  color: var(--ns-fg);
+}
+.pg-pair address + p {
+  font-size: 15.5px;
+  color: var(--ns-muted);
+}
+.pg-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+.pg-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 10px;
+  color: var(--ns-fg-2);
+  transition:
+    color 0.24s ease-out,
+    border-color 0.24s ease-out;
+}
+.pg-social a:hover {
+  border-color: var(--ns-accent);
+  color: var(--ns-accent);
+}
+.pg-social svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 759px) {
+  .pg-pair > * + * {
+    padding-top: 34px;
+    border-top: 1px solid var(--ns-line-2);
+  }
+}
+@media (min-width: 760px) {
+  .pg-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+  .pg-pair > :first-child {
+    padding-right: clamp(28px, 4vw, 64px);
+  }
+  .pg-pair > * + * {
+    padding-left: clamp(28px, 4vw, 64px);
+    border-left: 1px solid var(--ns-line-2);
+  }
+}
+.pg-answers {
+  margin: 0;
+}
+.pg-answers > div {
+  display: grid;
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--ns-line);
+}
+.pg-answers > :first-child {
+  border-top-color: var(--ns-line-2);
+}
+.pg-answers > :last-child {
+  border-bottom: 1px solid var(--ns-line);
+}
+.pg-answers dt {
+  font: 600 1.2rem/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.pg-answers dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ns-muted);
+}
+
+/* ---------- /try and /sign-in ---------- */
+/* The edge of a field has to be seen: 3:1 against the panel. */
+.pg-field input:hover,
+.pg-field textarea:hover {
+  border-color: var(--ns-fg-2);
+}
+.pg-form-error a {
+  color: var(--ns-accent);
+  font-weight: 600;
+}
+.pg-form-note a:hover,
+.pg-form-done p a:hover {
+  text-decoration: underline;
+}
+.pg-form .ns-btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+/* Not ready yet is not "switched off": it looks the same, it only does nothing. */
+.pg-form .ns-btn[disabled] {
+  opacity: 1;
+  cursor: progress;
+}
+/* The place of the bot check (src/lib/turnstile.ts). Until it asks the visitor something it
+   is out of the way, but as wide as a field: the script picks the size of the box by it. */
+.pg-form-check:not([data-asks]) {
+  position: absolute;
+  inset-inline: var(--pad);
+}
+.pg-form {
+  position: relative;
+}
+/* A page without a trail or an eyebrow: the headline keeps the same distance from the header. */
+.pg-hero-text > h1:first-child {
+  margin-top: clamp(20px, 3.6vw, 52px);
+}
+.pg-hero-lede {
+  text-wrap: pretty;
+}
+/* Two short sentences over a form: a line each. */
+.pg-hero:has(.pg-form) .pg-hero-lede,
+.pg-field > span {
+  text-wrap: balance;
+}
+/* Just too narrow for the headline's first line, on a small phone and on a small tablet. */
+@media (max-width: 339px), (min-width: 760px) and (max-width: 799px) {
+  .pg-hero:has(.pg-lined) .pg-h1-long {
+    font-size: 1.9rem;
+  }
+}
+/* Where a browser scrolls to a field, its label comes along from under the header. */
+.pg-field input,
+.pg-field textarea {
+  scroll-margin-top: 36px;
+}
+/* A form under the words, beside a figure. */
+.pg-form-under {
+  max-width: 30rem;
+  margin-top: clamp(24px, 2.6vw, 34px);
+}
+
+/* A form on the page's line. Every field is a node; a filled field lights its node; once
+   everything that is asked for is there, the line runs on into the page. */
+.pg-lined {
+  --out: calc(var(--pg-gutter) / 2);
+  --from: 82px;
+  position: relative;
+}
+.pg-lined::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--out));
+  top: var(--from);
+  height: calc(100% - var(--from));
+  border: solid var(--ink);
+  border-width: 0 0 0 var(--pen);
+}
+/* Here the page's line waits too: both light up when the form is complete. */
+.pg-hero:has(.pg-lined) {
+  --line: rgba(181, 212, 248, 0.62);
+}
+.pg-hero:has(.pg-lined .pg-form:valid),
+.pg-hero:has(.pg-lined .pg-form-done) {
+  --line: #b5d4f8;
+}
+.pg-hero:has(.pg-lined) .pg-hero-line {
+  border-color: var(--ink);
+}
+.pg-lined .pg-field::before,
+.pg-lined .pg-form-foot::before,
+.pg-lined .pg-form-done::before {
+  --node: #0d1729;
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--out) - 7px);
+  width: calc(var(--out) + 6px);
+  height: 12px;
+  margin-top: 47px;
+  background:
+    radial-gradient(circle at 6px 6px, var(--node) 0 4px, #b5d4f8 4.5px 5.5px, transparent 6px),
+    linear-gradient(rgba(181, 212, 248, 0.62), rgba(181, 212, 248, 0.62)) 12px 5.5px / 100% 1px
+      no-repeat;
+}
+/* The button's middle, also where "Back home" has gone to a second row. */
+.pg-lined .pg-form-foot::before {
+  align-self: flex-start;
+  margin-top: 18px;
+}
+.pg-lined .pg-form-foot {
+  column-gap: 12px;
+}
+/* Sent: one node, beside the message's first line, and the line starts there. */
+.pg-lined:has(.pg-form-done) {
+  --first: calc(clamp(22px, 3vw, 36px) + 0.55 * clamp(1.5rem, 2.4vw, 2rem));
+  --from: calc(var(--first) + 7px);
+}
+.pg-lined .pg-form-done::before {
+  --node: #b5d4f8;
+  top: var(--first);
+  margin-top: 0;
+}
+.pg-lined .pg-field:has(:not(:placeholder-shown):valid)::before,
+.pg-lined .pg-form:valid .pg-form-foot::before {
+  --node: #b5d4f8;
+}
+
+/* It did not go out. The one place on the page where terracotta means what it says. */
+.pg-lined .pg-form:has(.pg-form-error) .pg-form-foot::before {
+  --node: var(--ns-alarm-dark, #ec6552);
+}
+@media (max-width: 759px) {
+  .pg-hero:has(.pg-lined) .pg-hero-line {
+    width: 0;
+    height: var(--pg-exit);
+    border-top: 0;
+    border-radius: 0;
+  }
+}
+@media (min-width: 760px) {
+  .pg-lined {
+    --out: 26px;
+  }
+  /* Down along the fields, round the corner, and out to the left: into the spine. */
+  .pg-lined::before {
+    left: calc(-1 * var(--out) - 27px);
+    box-sizing: content-box;
+    width: calc(27px - var(--half));
+    height: calc(100% - var(--from) - 34px);
+    border-width: 0 var(--pen) var(--pen) 0;
+    border-bottom-right-radius: 28px;
+  }
+  .pg-hero:has(.pg-lined) .pg-hero-line {
+    right: calc(max(20px, env(safe-area-inset-right, 0px)) + var(--pg-fig) + 26px + 27px);
+  }
+}
+/* Two fields side by side share a node, and it lights when both are filled. On a phone that
+   is the short pair, the company and its entities: so the whole form stands on one screen. */
+.pg-hero-panel {
+  container-type: inline-size;
+}
+@container (min-width: 480px) {
+  .pg-lined .pg-form > .grid > .pg-field:nth-child(even)::before {
+    display: none;
+  }
+  .pg-lined
+    .pg-form
+    > .grid
+    > .pg-field:nth-child(odd):not(:has(+ .pg-field :not(:placeholder-shown):valid))::before {
+    --node: #0d1729;
+  }
+}
+@container (max-width: 479.98px) {
+  .pg-lined .pg-form > .grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 12px;
+  }
+  .pg-lined .pg-form > .grid > .pg-field:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+  .pg-lined .pg-form > .grid > .pg-field:nth-child(4)::before {
+    display: none;
+  }
+  .pg-lined
+    .pg-form
+    > .grid
+    > .pg-field:nth-child(3):not(:has(+ .pg-field :not(:placeholder-shown):valid))::before {
+    --node: #0d1729;
+  }
+}
+/* On its way: a point runs out along the line until the answer is in. */
+@keyframes pg-send {
+  from {
+    right: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    right: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+  .pg-hero:has(.pg-lined [aria-busy="true"]) .pg-hero-line::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: pg-send 1.3s linear infinite;
+  }
+}
+/* On a phone it runs down, from the button to the foot of the page's first part. */
+@keyframes pg-send-down {
+  92% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(88px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 759px) {
+  .pg-lined [aria-busy="true"] .pg-form-foot::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--out) - 3px);
+    align-self: flex-start;
+    margin-top: 21.5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: pg-send-down 1.3s linear infinite;
+  }
+}

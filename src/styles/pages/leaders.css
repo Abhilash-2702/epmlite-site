@@ -1,0 +1,572 @@
+/* /for-leaders. Loaded after pages.css; same rules: pg- classes, colours only through --ns-*. */
+
+/* ---------- the hero's figure ---------- */
+.pg-ld-fig .pg-fl {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 400px) {
+  .pg-ld-fig .pg-fl {
+    letter-spacing: -0.01em;
+  }
+  .pg-ld-three .pg-ld-v {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---------- three seats, one screen ---------- */
+/* No frame around it all: the navy is one piece from the sentence at its head to its
+   foot, the texts are white sheets at its side. Each piece brings its own edge. */
+.pg-ld-seats {
+  --p: clamp(22px, 2.9vw, 40px);
+}
+.pg-ld-seats > h2 {
+  max-width: none;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.pg-ld-same {
+  margin-top: 22px;
+  padding: 20px var(--p);
+  border-radius: 14px 14px 0 0;
+  font: 500 1rem/1.5 var(--font-display);
+  letter-spacing: -0.012em;
+}
+.pg-ld-seats > .pg-ld-same {
+  text-wrap: balance;
+}
+.pg-ld-claim,
+.pg-ld-screen {
+  min-width: 0;
+  padding: var(--p);
+}
+.pg-ld-claim,
+.pg-ld-more {
+  border: solid var(--ns-line-2);
+  border-width: 0 1px;
+  background: var(--ns-panel);
+}
+.pg-ld-seat + .pg-ld-seat > .pg-ld-claim {
+  border-top-width: 1px;
+}
+.pg-ld-seat:last-child > .pg-ld-more {
+  border-bottom-width: 1px;
+  border-radius: 0 0 14px 14px;
+}
+.pg-ld-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pg-ld-who .ns-lens-mark {
+  flex: none;
+}
+.pg-ld-who h3 {
+  display: inline;
+  font: 700 1.5rem/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.pg-ld-label {
+  display: inline-block;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--ns-line-2);
+  font: 500 12px/1.5 var(--font-mono);
+  color: var(--ns-accent);
+}
+.pg-ld-who p {
+  margin-top: 5px;
+  font: 500 12.5px/1.3 var(--font-mono);
+  color: var(--ns-muted);
+}
+.pg-ld-line {
+  margin-top: 22px;
+  font: 600 clamp(1.35rem, 2vw, 1.75rem) / 1.2 var(--font-display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.pg-ld-more {
+  padding: var(--p) var(--p) calc(var(--p) - 12px);
+}
+.pg .pg-ld-more ul {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ns-muted);
+}
+.pg-ld-more li {
+  display: flex;
+  gap: 10px;
+}
+.pg-ld-more li::before {
+  content: "\2713";
+  color: var(--ns-accent);
+}
+.pg-ld-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  font: 600 15px/1.2 var(--font-display);
+  text-decoration: none;
+  color: var(--ns-accent);
+}
+.pg-ld-more a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+@media (min-width: 901px) {
+  .pg-ld-seats,
+  .pg-ld-seat {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .pg-ld-seats > .ns-eyebrow {
+    justify-self: start;
+  }
+  .pg-ld-seats > h2 {
+    padding: 0 var(--p) 28px 0;
+  }
+  .pg-ld-same {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-content: end;
+    margin: 0;
+    padding: 0 var(--p) 27px;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.36;
+  }
+  .pg-ld-seat {
+    grid-column: 1 / -1;
+    grid-template-rows: auto 1fr;
+  }
+  .pg-ld-claim,
+  .pg-ld-more {
+    border-width: 0 0 0 1px;
+  }
+  .pg-ld-claim {
+    padding-bottom: 0;
+  }
+  .pg-ld-more {
+    padding-top: 22px;
+  }
+  .pg-ld-same + .pg-ld-seat > .pg-ld-claim {
+    border-top-width: 1px;
+    border-top-left-radius: 14px;
+  }
+  .pg-ld-seat:last-child > .pg-ld-more {
+    border-radius: 0 0 0 14px;
+  }
+  .pg-ld-seat:last-child > .pg-ld-screen {
+    border-bottom-right-radius: 14px;
+  }
+  .pg-ld-screen {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pg-ld-screen {
+    border-top: 1px solid var(--ns-line);
+  }
+  .pg-ld-seat + .pg-ld-seat > .pg-ld-claim {
+    border-top-color: var(--ns-line);
+  }
+}
+
+/* what stands on the screen */
+.pg-ld-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  font: 500 12.5px/1.4 var(--font-mono);
+  color: var(--ns-fg-2);
+}
+.pg-ld-on {
+  color: var(--ns-accent);
+}
+.pg-ld-k {
+  font: 500 12.5px/1.2 var(--font-mono);
+  color: var(--ns-fg-2);
+}
+.pg-ld-v {
+  font: 600 1.15rem/1 var(--font-mono);
+  letter-spacing: -0.03em;
+  color: var(--ns-fg);
+}
+
+.pg-ld-log {
+  font: 400 14px/1.45 var(--font-mono);
+}
+.pg-ld-log > div {
+  display: grid;
+  grid-template-columns: 4.6rem 5.2rem minmax(0, 1fr);
+  gap: 0 18px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ns-line);
+  color: var(--ns-fg);
+}
+.pg-ld-log > div > :first-child {
+  color: var(--ns-fg-2);
+}
+.pg-ld-log > div > .pg-ld-op {
+  color: var(--ns-accent);
+}
+.pg-ld-log > div > :last-child {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* The narrowest screen beside a text: every entry still on one line. */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .pg-ld-log {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+  .pg-ld-log > div {
+    grid-template-columns: 8ch 9ch minmax(0, 1fr);
+    column-gap: 12px;
+  }
+}
+
+/* The bar ends at the handle, at 58% of its length; the three lines start there too. */
+.pg-ld-pace {
+  --at: 58%;
+  position: relative;
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: var(--ns-track);
+}
+.pg-ld-pace i {
+  position: absolute;
+  inset: 0 calc(100% - var(--at)) 0 0;
+  border-radius: 4px;
+  background: var(--ns-accent);
+}
+.pg-ld-pace b {
+  position: absolute;
+  z-index: 1;
+  left: var(--at);
+  top: -8px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border: 3px solid var(--ns-accent);
+  border-radius: 50%;
+  background: var(--ns-bg);
+}
+.pg-ld-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font: 400 12.5px/1 var(--font-mono);
+  color: var(--ns-fg-2);
+}
+.pg-ld-split {
+  display: block;
+  width: 100%;
+  height: 84px;
+  margin-top: -18px;
+  overflow: visible;
+}
+.pg-ld-split path,
+.pg-ld-fall path {
+  fill: none;
+  stroke: var(--ns-accent);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.pg-ld-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pg-ld-three > div {
+  position: relative;
+  padding-top: 20px;
+}
+.pg-ld-three > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ns-accent);
+}
+.pg-ld-three .pg-ld-v {
+  margin-top: 9px;
+  font-size: clamp(1.25rem, 2.7vw, 2.3rem);
+  letter-spacing: -0.05em;
+  color: var(--ns-accent);
+}
+
+.pg-ld-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.pg-ld-big {
+  font: 600 clamp(4rem, 8vw, 6.6rem) / 0.95 var(--font-mono);
+  letter-spacing: -0.07em;
+  color: var(--ns-accent);
+}
+.pg-ld-unit {
+  font: 600 1.35rem/1 var(--font-display);
+  color: var(--ns-fg-2);
+}
+.pg-ld-trend {
+  margin-left: auto;
+  font: 500 13px/1 var(--font-mono);
+  color: var(--ns-accent);
+}
+.pg-ld-fall {
+  position: relative;
+  height: 72px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--ns-line-2);
+}
+.pg-ld-fall svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pg-ld-fall i {
+  position: absolute;
+  left: calc(520 / 560 * 100%);
+  bottom: -5.5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: 1.5px solid var(--ns-accent);
+  border-radius: 50%;
+  background: var(--ns-bg);
+}
+.pg-ld-two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 40px;
+  margin-top: 20px;
+}
+.pg-ld-two .pg-ld-v {
+  margin-left: 8px;
+}
+@media (max-width: 600px) {
+  .pg-ld-bar {
+    column-gap: 10px;
+    font-size: 12px;
+  }
+  .pg-ld-log {
+    font-size: 13px;
+  }
+  .pg-ld-log > div {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 3px 12px;
+  }
+  .pg-ld-log > div > :last-child {
+    grid-column: 1 / -1;
+  }
+  .pg-ld-trend {
+    flex-basis: 100%;
+    margin: 10px 0 0;
+  }
+}
+
+/* Each screen does its one thing once, when it comes into view: the entries arrive in
+   order, the handle moves and three figures follow, the runway runs down to zero. The
+   rows and the names are there from the start, so no screen ever stands empty. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-play="wait"] :is(.pg-ld-log > div > span, .pg-ld-three .pg-ld-v, .pg-ld-fall i) {
+    opacity: 0;
+  }
+  [data-play="wait"] .pg-ld-pace b {
+    left: 0;
+  }
+  [data-play="wait"] :is(.pg-ld-pace i, .pg-ld-fall svg) {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  [data-play="wait"] .pg-ld-split {
+    clip-path: inset(0 0 100% 0);
+  }
+  [data-play="run"] .pg-ld-log > div > span {
+    animation: pg-fade 0.4s ease-out both;
+  }
+  [data-play="run"] .pg-ld-log > div:nth-child(2) > span {
+    animation-delay: 0.3s;
+  }
+  [data-play="run"] .pg-ld-log > div:nth-child(3) > span {
+    animation-delay: 0.6s;
+  }
+  [data-play="run"] .pg-ld-log > div:nth-child(4) > span {
+    animation-delay: 0.9s;
+  }
+  [data-play="run"] .pg-ld-log > div:nth-child(5) > span {
+    animation-delay: 1.2s;
+  }
+  [data-play="run"] .pg-ld-pace i {
+    animation: pg-ld-across 1.1s ease-in-out both;
+  }
+  [data-play="run"] .pg-ld-pace b {
+    animation: pg-ld-slide 1.1s ease-in-out both;
+  }
+  [data-play="run"] .pg-ld-split {
+    animation: pg-ld-down 0.7s ease-out 1.1s both;
+  }
+  [data-play="run"] .pg-ld-three .pg-ld-v {
+    animation: pg-fade 0.4s ease-out 1.6s both;
+  }
+  [data-play="run"] .pg-ld-fall svg {
+    animation: pg-ld-across 1.6s ease-in-out both;
+  }
+  [data-play="run"] .pg-ld-fall i {
+    animation: pg-fade 0.3s ease-out 1.45s both;
+  }
+}
+@keyframes pg-ld-across {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0 -4px 0);
+  }
+}
+@keyframes pg-ld-down {
+  from {
+    clip-path: inset(0 -4px 100% -4px);
+  }
+  to {
+    clip-path: inset(0 -4px 0 -4px);
+  }
+}
+@keyframes pg-ld-slide {
+  from {
+    left: 0;
+  }
+  to {
+    left: var(--at);
+  }
+}
+
+/* ---------- one line, three questions ---------- */
+.pg-ld-asks {
+  --bend: 28px;
+  --gap: clamp(28px, 3.9vw, 48px);
+  position: relative;
+  display: grid;
+  gap: 38px var(--gap);
+}
+.pg-ld-asks article {
+  position: relative;
+}
+.pg-ld-asks h3 {
+  position: relative;
+  font: 500 14px/1.3 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--ns-accent);
+}
+.pg-ld-asks strong {
+  display: block;
+  margin-top: 12px;
+  font: 600 clamp(1.35rem, 1.95vw, 1.7rem) / 1.24 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ns-fg);
+  text-wrap: balance;
+}
+.pg-ld-asks p > span {
+  display: block;
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ns-muted);
+}
+.pg-ld-asks h3::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--pg-out) - var(--pg-node) / 2 + 0.5px);
+  top: 50%;
+  width: var(--pg-node);
+  height: var(--pg-node);
+  margin-top: calc(var(--pg-node) / -2);
+  border: 1.5px solid var(--ns-accent);
+  border-radius: 50%;
+  background: var(--ns-bg);
+}
+/* On a phone and a narrow tablet all three hang on the line down the page. */
+@media (max-width: 899px) {
+  .pg-ld-asks h3::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--pg-out) + 8px);
+    top: 50%;
+    width: var(--pg-tick);
+    height: 1px;
+    background: var(--ns-line-2);
+  }
+}
+/* Side by side, the line sends out a branch that comes down at each of them. */
+@media (min-width: 900px) {
+  .pg-ld-asks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 84px;
+  }
+  .pg-ld-asks::before {
+    content: "";
+    position: absolute;
+    left: var(--pg-out);
+    /* it ends where the bend of the third branch begins */
+    right: calc((100% - 2 * var(--gap)) / 3 + var(--bend));
+    top: 0;
+    height: 1.25px;
+    background: var(--ns-accent);
+  }
+  .pg-ld-asks article::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--bend) * -1);
+    top: -84px;
+    width: var(--bend);
+    height: 60px;
+    border: solid var(--ns-accent);
+    border-width: 1.25px 1.25px 0 0;
+    border-top-right-radius: var(--bend);
+  }
+  .pg-ld-asks h3::before {
+    left: calc(var(--pg-node) / -2 - 0.5px);
+    top: -20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .pg-ld-asks[data-play="wait"]::before {
+    clip-path: inset(0 100% 0 0);
+  }
+  .pg-ld-asks[data-play="wait"] :is(article, h3)::before {
+    opacity: 0;
+  }
+  .pg-ld-asks[data-play="run"]::before {
+    animation: pg-ld-across 1.2s ease-in-out both;
+  }
+  .pg-ld-asks[data-play="run"] :is(article, h3)::before {
+    animation: pg-fade 0.4s ease-out 0.15s both;
+  }
+  .pg-ld-asks[data-play="run"] article:nth-child(2) h3::before,
+  .pg-ld-asks[data-play="run"] article:nth-child(2)::before {
+    animation-delay: 0.55s;
+  }
+  .pg-ld-asks[data-play="run"] article:nth-child(3) h3::before,
+  .pg-ld-asks[data-play="run"] article:nth-child(3)::before {
+    animation-delay: 1.05s;
+  }
+}

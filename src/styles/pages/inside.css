@@ -1,0 +1,568 @@
+/* /inside-nash. Loaded by the parts of that page only (components/page/inside,
+   figures/inside-nash.tsx). */
+
+/* ---------- hero: three threads through six systems ---------- */
+.pg-ins-fig .pg-fl {
+  font: 500 clamp(12px, 0.95vw, 13.5px) / 1.2 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ns-fg);
+  translate: 0 -50%;
+}
+.pg-ins-fig .pg-fl-accent {
+  color: var(--ns-accent);
+}
+/* the name of a thread, always the same way above its beginning */
+.pg-ins-fig .pg-fl-middle {
+  translate: 0 calc(-100% - 4px);
+}
+
+/* ---------- the head that repeats the h1 ---------- */
+.pg-ins-head {
+  display: grid;
+  gap: 22px 32px;
+  justify-items: start;
+}
+.pg-ins-head h2 {
+  max-width: none;
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+}
+.pg-ins-head .ns-btn {
+  min-height: 44px;
+  margin: 0;
+}
+.pg .pg-ins-head + * {
+  margin-top: clamp(24px, 2.6vw, 34px);
+}
+@media (min-width: 768px) {
+  .pg-ins-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+/* ---------- six plates, one object ---------- */
+.pg-ins-plates {
+  display: grid;
+  /* solid, because the hairlines of two plates lie on each other */
+  --rule: color-mix(in srgb, var(--ns-fg) 34%, var(--ns-bg));
+  view-timeline: --pg-ins-plates block;
+}
+.pg-ins-plate {
+  --x: 0px;
+  --y: 0px;
+  padding: clamp(22px, 2.6vw, 36px);
+  background: var(--ns-panel);
+  /* The hairline is a shadow, so two plates that touch share one. */
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.pg-ins-plate:first-child {
+  border-radius: 13px 13px 0 0;
+}
+.pg-ins-plate:last-child {
+  border-radius: 0 0 13px 13px;
+}
+.pg-ins-name {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pg-ins-name .ns-fig {
+  flex: none;
+  width: 72px;
+  height: 40px;
+  stroke-width: 1.5;
+  color: var(--ns-accent);
+}
+.pg-ins-name h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.pg-ins-plate p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ns-muted);
+}
+.pg-ins-plate p b {
+  display: block;
+  margin: 16px 0 6px;
+  font: 600 clamp(1.35rem, 1.7vw, 1.6rem) / 1.2 var(--font-display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--ns-fg);
+}
+.pg-ins-plate p span {
+  display: block;
+}
+/* A block of its own, because a browser does not balance lines around words that are kept together. */
+.pg-ins-plate p .ns-nb {
+  display: inline-block;
+}
+.pg-ins-plate p > span {
+  text-wrap: balance;
+}
+.pg-ins-plate:nth-child(4) {
+  background: var(--ns-panel-2);
+}
+/* It holds the others together: the one solid plate. */
+.pg-ins-plate:nth-child(5) {
+  --ns-fg: #ffffff;
+  --ns-muted: rgba(237, 234, 226, 0.86);
+  --ns-accent: #b5d4f8;
+  background: var(--ns-navy);
+  color: var(--ns-fg);
+}
+.pg-ins-plate:nth-child(6) {
+  background: var(--ns-bg-2);
+  --ns-muted: rgba(11, 11, 13, 0.7);
+}
+@media (min-width: 768px) {
+  .pg-ins-plates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg-ins-plate:nth-child(-n + 3) .pg-ins-name {
+    display: block;
+  }
+  .pg-ins-plate:nth-child(-n + 3) h3 {
+    margin-top: 18px;
+  }
+  .pg-ins-plate:first-child {
+    border-radius: 13px 0 0;
+  }
+  .pg-ins-plate:nth-child(3) {
+    border-radius: 0 13px 0 0;
+  }
+  .pg-ins-plate:nth-child(n + 4) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding-block: clamp(20px, 2.2vw, 30px);
+  }
+  .pg-ins-plate:nth-child(n + 4) p {
+    grid-column: 2 / -1;
+    padding-left: clamp(22px, 2.6vw, 36px);
+  }
+  .pg-ins-plate:nth-child(n + 4) p b {
+    margin-top: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pg-ins-name h3 {
+    font-size: 1.06rem;
+  }
+  .pg-ins-name .ns-fig {
+    width: 58px;
+    height: auto;
+  }
+}
+/* What it does and how it does it stand under the texts of the plates above. */
+@media (min-width: 1024px) {
+  .pg-ins-plate:nth-child(n + 4) p {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 0;
+  }
+  .pg-ins-plate:nth-child(n + 4) p > * {
+    margin: 0;
+    padding-left: clamp(22px, 2.6vw, 36px);
+  }
+}
+@media (max-width: 359px) {
+  .pg-ins-name .ns-fig {
+    width: 54px;
+    height: auto;
+  }
+  .pg-ins-name h3 {
+    font-size: 1.1rem;
+  }
+}
+/* The stack is the clock for all six, so they close together: open when it comes
+   in, one object by the middle of the window. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pg-ins-plate {
+      animation: pg-ins-close linear both;
+      animation-timeline: --pg-ins-plates;
+      animation-range: entry 10% cover 42%;
+    }
+    [data-motion="paused"] .pg-ins-plate {
+      animation: none;
+    }
+  }
+}
+@keyframes pg-ins-close {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
+}
+.pg-ins-plate:nth-child(2) {
+  --y: 9px;
+}
+.pg-ins-plate:nth-child(3) {
+  --y: 18px;
+}
+.pg-ins-plate:nth-child(4) {
+  --y: 27px;
+}
+.pg-ins-plate:nth-child(5) {
+  --y: 36px;
+}
+.pg-ins-plate:nth-child(6) {
+  --y: 45px;
+}
+@media (min-width: 768px) {
+  .pg-ins-plate:nth-child(-n + 3) {
+    --y: -16px;
+  }
+  .pg-ins-plate:nth-child(1) {
+    --x: -14px;
+  }
+  .pg-ins-plate:nth-child(3) {
+    --x: 14px;
+  }
+  .pg-ins-plate:nth-child(4) {
+    --y: -2px;
+  }
+  .pg-ins-plate:nth-child(5) {
+    --y: 12px;
+  }
+  .pg-ins-plate:nth-child(6) {
+    --y: 26px;
+  }
+}
+
+/* ---------- what they are together ---------- */
+.pg-ins-sum {
+  display: grid;
+  gap: 24px 48px;
+}
+.pg-ins-sum p {
+  display: grid;
+  gap: 18px 48px;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ns-fg-2);
+}
+.pg-ins-sum strong {
+  font: 700 clamp(1.7rem, 2.9vw, 2.5rem) / 1.12 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--ns-accent);
+}
+.pg-ins-sum strong span {
+  display: block;
+}
+@media (min-width: 600px) {
+  .pg-ins-sum {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+@media (min-width: 1024px) {
+  /* on the plates' own columns, so the three lines stand under the statements */
+  .pg-ins-sum {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0;
+  }
+  .pg-ins-sum p {
+    grid-column: span 2;
+    grid-template-columns: subgrid;
+    align-items: end;
+    column-gap: 0;
+    max-width: none;
+  }
+  .pg-ins-sum p > span {
+    padding-right: 32px;
+  }
+  .pg-ins-sum strong {
+    padding-left: clamp(22px, 2.6vw, 36px);
+  }
+  .pg-ins-sum .ns-btn {
+    justify-self: end;
+  }
+}
+
+/* ---------- how they fit: four layers ---------- */
+.pg-ins-fit {
+  overflow: hidden;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-panel);
+}
+.pg-ins-fit > * {
+  padding: clamp(22px, 3.2vw, 44px);
+}
+.pg-ins-fit > * + * {
+  border-top: 1px solid var(--ns-line);
+}
+.pg-ins-two {
+  display: grid;
+  gap: 38px clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.pg-ins-two p,
+.pg-ins-lead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ns-fg-2);
+}
+.pg-ins-two .pg-fig {
+  max-width: 420px;
+}
+.pg-ins-two .pg-fig + p {
+  margin-top: 24px;
+}
+.pg-ins-two .pg-fl {
+  font: 500 13.5px/1.2 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ns-fg);
+  translate: 0 -50%;
+}
+.pg-ins-two .pg-fl-accent {
+  color: var(--ns-accent);
+}
+.pg-ins-base {
+  background: var(--ns-bg-2);
+}
+@media (min-width: 768px) {
+  .pg-ins-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-ins-two:not(:has(.pg-ins-rec)) {
+    align-items: start;
+  }
+}
+@media (max-width: 359px) {
+  .pg-ins-two .pg-fl {
+    font-size: 12px;
+  }
+}
+
+/* The gate. */
+.pg-ins-gate {
+  background: var(--ns-panel-2);
+}
+.pg-ins-lead,
+.pg-ins-state {
+  display: block;
+}
+.pg-ins-state {
+  max-width: 44rem;
+  margin-top: 16px;
+  font: 600 clamp(1.35rem, 2.3vw, 2rem) / 1.22 var(--font-display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--ns-fg);
+}
+/* Phones: the line runs down at the left, the words beside their stations. */
+.pg-ins-run {
+  --at: 9px;
+  display: grid;
+  margin-top: 26px;
+}
+.pg-ins-run strong {
+  position: relative;
+  padding: 0 0 26px 38px;
+  font: 700 clamp(1.6rem, 2.9vw, 2.5rem) / 1.1 var(--font-display);
+  letter-spacing: -0.035em;
+  color: var(--ns-accent);
+}
+.pg-ins-run strong:last-child {
+  padding-bottom: 0;
+}
+.pg-ins-run strong::before {
+  content: "";
+  position: absolute;
+  top: var(--at);
+  bottom: calc(var(--at) * -1);
+  left: 9px;
+  width: 1px;
+  background: var(--ns-accent);
+}
+.pg-ins-run strong:last-child::before {
+  display: none;
+}
+.pg-ins-run strong::after {
+  content: "";
+  position: absolute;
+  top: var(--at);
+  left: 0;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid var(--ns-accent);
+  border-radius: 4px;
+  background: var(--ns-panel-2);
+}
+.pg-ins-run strong:last-child::after {
+  background: var(--ns-accent);
+}
+/* Two lines in, one line on. */
+.pg-ins-both {
+  position: relative;
+  height: 68px;
+}
+.pg-ins-both b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 500 13.5px/1.2 var(--font-sans);
+  color: var(--ns-fg);
+}
+.pg-ins-both b:last-child {
+  left: 128px;
+}
+.pg-ins-both::before,
+.pg-ins-both::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 9px;
+  border: solid var(--ns-accent);
+}
+.pg-ins-both::before {
+  bottom: -9px;
+  border-width: 0 0 0 1px;
+}
+.pg-ins-both::after {
+  width: 148px;
+  height: 22px;
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: 14px;
+}
+@media (min-width: 768px) {
+  .pg-ins-run {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr);
+    margin-top: 34px;
+  }
+  .pg-ins-run strong {
+    padding: 58px 12px 0 0;
+  }
+  .pg-ins-run strong::before {
+    top: 31px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
+  .pg-ins-run strong::after {
+    top: 22px;
+  }
+  .pg-ins-both {
+    height: 63px;
+  }
+  .pg-ins-both b,
+  .pg-ins-both b:last-child {
+    top: 1px;
+    left: 0;
+  }
+  .pg-ins-both b:last-child {
+    top: 46px;
+  }
+  .pg-ins-both::before,
+  .pg-ins-both::after {
+    right: 26px;
+    bottom: auto;
+    left: 78px;
+    width: auto;
+    height: 23px;
+  }
+  .pg-ins-both::before {
+    top: 9px;
+    border-width: 1px 1px 0 0;
+    border-top-right-radius: 18px;
+  }
+  .pg-ins-both::after {
+    top: 31px;
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 18px;
+  }
+  .pg-ins-run strong:first-of-type::before {
+    left: -26px;
+  }
+}
+/* The draft stands at each station in turn; the last one keeps it. */
+[data-play="wait"].pg-ins-run strong:last-child::after {
+  background: var(--ns-panel-2);
+}
+[data-play="run"].pg-ins-run strong::after {
+  animation: pg-ins-stand 0.9s ease-out 0.4s;
+}
+[data-play="run"].pg-ins-run strong:nth-of-type(2)::after {
+  animation-delay: 1.3s;
+}
+[data-play="run"].pg-ins-run strong:last-child::after {
+  animation: pg-ins-keep 0.4s ease-out 2.3s both;
+}
+@keyframes pg-ins-stand {
+  15%,
+  80% {
+    background: var(--ns-accent);
+  }
+}
+@keyframes pg-ins-keep {
+  from {
+    background: var(--ns-panel-2);
+  }
+}
+
+/* What is stored of an edit: one row is one edit, so all four stand side by side. */
+.pg-ins-rec {
+  --p: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 10px;
+  background: var(--ns-bg);
+}
+.pg-ins-rec > div {
+  padding: 14px var(--p) 6px;
+}
+.pg-ins-rec b {
+  display: block;
+  margin-bottom: 12px;
+  font: 500 13px/1.2 var(--font-sans);
+  white-space: nowrap;
+  color: var(--ns-accent);
+}
+/* The rules between the rows run through the whole table. */
+.pg-ins-rec i {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  margin-inline: calc(var(--p) * -1);
+  padding-inline: var(--p);
+  border-top: 1px solid var(--ns-line);
+}
+.pg-ins-rec i::before {
+  content: "";
+  width: var(--len);
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(153, 153, 153, 0.5);
+}
+.pg-ins-rec > div:nth-child(2) i::before {
+  background: var(--ns-accent);
+}
+/* Narrow: "before value" in two lines, and more room for the longest name. */
+@media (max-width: 1023px) {
+  .pg-ins-rec {
+    --p: clamp(6px, 2.2vw, 10px);
+    grid-template-columns: 5fr 5fr 4fr 6fr;
+  }
+  .pg-ins-rec b {
+    display: flex;
+    align-items: end;
+    height: 2.4em;
+    white-space: normal;
+  }
+}
+@media (max-width: 359px) {
+  .pg-ins-rec b {
+    font-size: 12px;
+  }
+}

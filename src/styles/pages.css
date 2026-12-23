@@ -1,0 +1,2325 @@
+/* Every page except the homepage (2026-12): what the pages add to base.css.
+
+   Loaded after base.css and built on it: the tokens (--ns-*), the navy and
+   light bands, the spine, the buttons and the eyebrows come from there. What is
+   added here is the hero with its line figure and the content blocks.
+
+   - Every class is prefixed pg-, every rule is scoped to it. No Tailwind
+     utilities in the pages: these rules are unlayered and would win anyway.
+   - Colours only through the tokens, so a block works on navy and on light.
+   - Components: src/components/page (see the README there). */
+
+.pg {
+  /* The left margin column that lists and articles share. */
+  --pg-margin: 24.6%;
+  --pg-gap: clamp(26px, 3.6vw, 46px);
+  --pg-gutter: max(20px, env(safe-area-inset-left, 0px));
+  /* The line down the page, seen from the text's left edge: how far out it is,
+     how big a node on it is, how long the tick from the node to the text is.
+     Phones: in the gutter. Tablets and up: in a column of its own. */
+  --pg-out: calc(var(--pg-gutter) / -2);
+  --pg-node: 7px;
+  --pg-tick: 0px;
+}
+@media (min-width: 768px) {
+  .pg {
+    --pg-out: -40px;
+    --pg-node: 9px;
+    --pg-tick: 22px;
+  }
+}
+@media (min-width: 1100px) {
+  .pg {
+    --pg-out: -64px;
+    --pg-tick: 44px;
+  }
+}
+.pg main:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+.pg main,
+main.pg {
+  overflow-wrap: break-word;
+}
+/* Blocks inside a band: one gap between blocks, a wider one before a new head.
+   Zero specificity on purpose, so a block can set its own distance. */
+:where(.pg .ns-band > .ns-wrap) > * + :not(p) {
+  margin-top: var(--pg-gap);
+}
+:where(.pg .ns-band > .ns-wrap) > * + .pg-head {
+  margin-top: clamp(52px, 6vw, 84px);
+}
+.pg .ns-spine + * {
+  margin-top: 0;
+}
+
+/* What gets the focus must not end up behind a bar at the foot of the window: the
+   contents of a long text, the call to action of a phone, the calculator's number.
+   <html> carries a plain mark on every page but the homepage (routes/__root.tsx).
+   Never ask with html:has(...) which bar there is: one such rule in this file makes
+   the browser restyle the whole page at every change in it, on every page that loads
+   the file, the homepage included. */
+@media (max-width: 999px) {
+  html[data-inner] {
+    scroll-padding-bottom: 110px;
+  }
+}
+
+/* No single word left alone on a paragraph's last line. */
+.pg :where(p, li, dd, td) {
+  text-wrap: pretty;
+}
+
+/* From one page to the next: the header stays, the page fades. */
+.ns-site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root) {
+  animation: 0.12s ease-out both pg-out;
+}
+::view-transition-new(root) {
+  animation: 0.24s ease-out 0.04s both pg-fade;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes pg-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* The next page is on its way (components/loading-line.tsx). The line never reaches the end by itself: the
+   page that follows does that. Without motion it stands there, whole. */
+.pg-loading {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #b5d4f8;
+  transform-origin: 0 50%;
+  animation: pg-loading 9s cubic-bezier(0.08, 0.72, 0.2, 1) 0.2s both;
+}
+@keyframes pg-loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-loading {
+    animation-duration: 1ms;
+  }
+}
+/* The pause button takes the delay out of every animation (base.css). This one needs it. */
+[data-motion="paused"] .pg-loading {
+  animation-delay: 0.2s !important;
+}
+
+/* A hyphenated word in a headline stays on one line. */
+.pg-nb {
+  /* It moves to the next line as a whole, and breaks only if it is wider than that. */
+  display: inline-block;
+}
+/* An inline-block does not take over the underline of the link around it. */
+a .pg-nb {
+  text-decoration: inherit;
+}
+
+/* ---------- hero ---------- */
+.pg-hero {
+  --pg-exit: 44px;
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(180deg, #0b0b0d 0%, #0d1729 44%, #15335f 100%);
+}
+.pg-hero-in {
+  z-index: 1;
+  padding-top: calc(var(--ns-header-h) + 14px);
+}
+.pg-hero-text {
+  position: relative;
+  z-index: 1;
+}
+.pg-crumbs {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ns-muted);
+}
+.pg-crumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.pg-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pg-crumbs li,
+.pg-crumbs a {
+  min-height: 44px;
+  padding-inline: 4px;
+  margin-inline: -4px;
+}
+.pg-crumbs li {
+  flex: none;
+}
+/* A long page name takes a second line on a narrow phone; both fit in the 44px. */
+.pg-crumbs li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.pg-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: color 0.24s ease-out;
+}
+.pg-crumbs a:hover {
+  color: var(--ns-accent);
+}
+.pg-crumbs span {
+  color: var(--ns-fg-2);
+}
+.pg-crumbs .ns-ic {
+  font-size: 13px;
+  opacity: 0.6;
+}
+.pg-hero-text > .ns-eyebrow {
+  margin-top: clamp(14px, 2vw, 26px);
+}
+.pg-hero h1 {
+  margin-top: clamp(16px, 1.8vw, 22px);
+  font-size: clamp(2.35rem, 4.9vw, 4.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+.pg-hero h1.pg-h1-long {
+  font-size: clamp(2.05rem, 3.8vw, 3.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 639px) {
+  .pg-hero h1.pg-h1-long {
+    font-size: clamp(1.9rem, 8vw, 2.05rem);
+  }
+}
+/* Under 390 px the headline shrinks with the screen, so that it breaks where it breaks at 390. */
+@media (max-width: 389px) {
+  .pg-hero h1 {
+    font-size: min(2.35rem, 10vw);
+  }
+  .pg-hero h1.pg-h1-long {
+    font-size: min(1.95rem, 8vw);
+  }
+}
+.pg-hero .pg-hero-sub {
+  margin-top: 14px;
+  font: 600 clamp(1.3rem, 2.35vw, 2rem) / 1.18 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ns-accent);
+}
+.pg-hero-lede {
+  margin-top: clamp(18px, 1.8vw, 24px);
+  max-width: 38rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.1875rem);
+  line-height: 1.58;
+  color: var(--ns-fg-2);
+}
+/* No scrap of a last line under the headline. Two class names, because the pages' general rule for text is stronger. */
+@media (min-width: 640px) {
+  .pg-hero .pg-hero-lede {
+    text-wrap: balance;
+  }
+}
+.pg-hero-lede strong {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+.pg-hero-lede a {
+  color: var(--ns-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--ns-accent);
+}
+.pg-hero .ns-hero-cta {
+  margin-top: clamp(24px, 2.4vw, 32px);
+}
+.pg-hero .ns-btn .ns-ic {
+  font-size: 17px;
+  stroke-width: 2;
+}
+.pg-hero-fig {
+  max-width: 460px;
+  margin: 34px 0 0 28px;
+  padding-bottom: var(--pg-exit);
+}
+/* The line that leaves the figure and turns down into the spine. */
+.pg-hero-line {
+  position: absolute;
+  left: calc(var(--pg-gutter) / 2);
+  bottom: 0;
+  width: calc(var(--pg-gutter) / 2 + 28px);
+  /* colour and weight of the drawing's own line, which it takes over */
+  height: calc(var(--pg-exit) + 0.75px);
+  border: solid var(--ns-accent);
+  border-width: 1.5px 0 0 1.5px;
+  border-top-left-radius: 28px;
+  pointer-events: none;
+}
+/* An ordinary screen draws a border of 1.5px one pixel wide, but the drawing's own line as two at three
+   quarters. Without this the line changes its weight where the drawing takes over. */
+@media (max-resolution: 1.4dppx) {
+  .pg-hero-line {
+    height: calc(var(--pg-exit) + 0.8px);
+    border-width: 2px 0 0 2px;
+  }
+}
+@media (max-resolution: 1.1dppx) {
+  .pg-hero-line {
+    height: calc(var(--pg-exit) + 1px);
+    border-color: color-mix(in srgb, var(--ns-accent) 75%, transparent);
+  }
+}
+.pg-hero-plain .pg-hero-text {
+  padding-bottom: calc(var(--pg-exit) + 30px);
+}
+/* No figure: the line comes in from the edge of the window. */
+.pg-hero-plain .pg-hero-line {
+  right: -50vw;
+  width: auto;
+}
+/* Tablets and up: the figure stands beside the text, its foot on the line. */
+@media (min-width: 760px) {
+  .pg-hero {
+    --pg-exit: 52px;
+    --pg-fig: min(480px, 38vw);
+  }
+  .pg-hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pg-fig);
+    column-gap: clamp(32px, 4vw, 56px);
+  }
+  .pg-hero-plain .pg-hero-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-hero-text {
+    padding-bottom: calc(var(--pg-exit) + clamp(34px, 3.4vw, 46px));
+  }
+  .pg-hero-fig {
+    align-self: end;
+    max-width: none;
+    margin: 0;
+  }
+  .pg-hero-line {
+    right: calc(max(20px, env(safe-area-inset-right, 0px)) + var(--pg-fig));
+    width: auto;
+  }
+  .pg-hero-plain .pg-hero-line {
+    right: -50vw;
+  }
+}
+@media (min-width: 768px) {
+  .pg-hero-in {
+    padding-left: calc(var(--pg-gutter) - var(--pg-out));
+  }
+  .pg-hero-line {
+    left: var(--pg-gutter);
+  }
+}
+@media (min-width: 1100px) {
+  .pg-hero {
+    --pg-exit: 60px;
+  }
+}
+
+/* Something to use in the figure's place: a form on a light panel. The line
+   comes out of the panel's side, near its foot. */
+.pg-hero-panel {
+  position: relative;
+  z-index: 1;
+  margin-top: 30px;
+  padding-bottom: var(--pg-exit);
+}
+.pg-hero-with .pg-hero-line {
+  width: calc(var(--pg-gutter) / 2);
+  height: calc(var(--pg-exit) + 34px);
+  border-top-left-radius: 10px;
+}
+@media (min-width: 760px) {
+  .pg-hero-with {
+    --pg-fig: min(580px, 48vw);
+  }
+  .pg-hero-with .pg-hero-in {
+    align-items: end;
+  }
+  .pg-hero-with .pg-hero-text {
+    align-self: start;
+  }
+  .pg-hero-with .pg-hero-text > :first-child {
+    margin-top: clamp(26px, 4.4vw, 64px);
+  }
+  .pg-hero-panel {
+    margin-top: clamp(26px, 3.6vw, 52px);
+    padding-bottom: calc(var(--pg-exit) - 34px);
+  }
+  .pg-hero-with .pg-hero-line {
+    width: auto;
+    height: var(--pg-exit);
+    border-top-left-radius: 28px;
+  }
+}
+
+/* The page that says a page failed. */
+.pg-oops {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px max(20px, env(safe-area-inset-right, 0px)) 40px var(--pg-gutter);
+}
+.pg-oops h1 {
+  font-size: clamp(2.05rem, 3.8vw, 3.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+.pg-oops p {
+  font-size: 1.125rem;
+  color: var(--ns-fg-2);
+}
+.pg-oops .ns-hero-cta {
+  margin-top: 12px;
+}
+
+/* ---------- line figures ---------- */
+.pg-fig {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--w) / var(--h);
+}
+.pg-fig svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* On an ordinary screen the drawing in the hero is a whole number of pixels high, so that its line and the page's
+   line stand on the same row of pixels. */
+@media (max-resolution: 1.4dppx) {
+  .pg-hero-fig {
+    container-type: inline-size;
+  }
+  .pg-hero-fig .pg-fig {
+    height: round(calc(100cqi * var(--h) / var(--w)), 1px);
+  }
+}
+.pg-l {
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pg-l-faint {
+  stroke: rgba(181, 212, 248, 0.2);
+}
+.pg-l-soft {
+  stroke: rgba(181, 212, 248, 0.38);
+}
+.pg-l-mid {
+  stroke: rgba(181, 212, 248, 0.62);
+}
+.pg-l-strong {
+  stroke: #b5d4f8;
+  stroke-width: 1.5;
+}
+.pg-l-alarm {
+  stroke: var(--ns-alarm);
+  stroke-width: 1.75;
+}
+.pg-l-dash {
+  stroke-dasharray: 3 5;
+}
+.pg-l-dot {
+  stroke-width: 2.2;
+  stroke-dasharray: 0.1 7;
+}
+.pg-sheet {
+  fill: #101d35;
+}
+.pg-d-faint {
+  fill: rgba(181, 212, 248, 0.34);
+}
+.pg-d-soft {
+  fill: rgba(181, 212, 248, 0.6);
+}
+.pg-d-mid {
+  fill: rgba(181, 212, 248, 0.8);
+}
+.pg-d-strong {
+  fill: #b5d4f8;
+}
+.pg-d-alarm {
+  fill: var(--ns-alarm);
+}
+.pg-ring {
+  fill: #0d1729;
+  stroke-width: 1.5;
+}
+/* An open place is empty: the ground shows through. */
+.pg-ring.pg-l-dash {
+  fill: none;
+}
+.pg-pulse {
+  fill: #b5d4f8;
+  filter: drop-shadow(0 0 5px #b5d4f8);
+}
+.pg-fl {
+  position: absolute;
+  left: calc(var(--x) / var(--w) * 100%);
+  top: calc(var(--y) / var(--h) * 100%);
+  white-space: nowrap;
+}
+/* Centred on its line. A label keeps its height while the drawing scales, so no fixed offset fits every width. */
+.pg-fl-level {
+  translate: 0 -50%;
+}
+.pg-fl-small {
+  font: 500 12px/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.pg-fl-big {
+  font: 600 clamp(1.7rem, 2.7vw, 2.35rem) / 1 var(--font-mono);
+  letter-spacing: -0.045em;
+  word-spacing: -0.22em;
+  font-variant-numeric: tabular-nums;
+}
+/* Rather a second line than words past the edge of a narrow phone, or where a reader has widened the text. */
+.pg-fl-big.pg-fl-start {
+  white-space: normal;
+}
+@media (max-width: 359px) {
+  .pg-fl-big {
+    font-size: 1.5rem; /* 24 px: large text, so the red of 404 is strong enough */
+  }
+}
+.pg-fl-middle {
+  transform: translateX(-50%);
+  text-align: center;
+}
+.pg-fl-end {
+  transform: translateX(-100%);
+}
+.pg-fl-muted {
+  /* a little lighter than the muted text: the ground is brighter down here */
+  color: rgba(237, 234, 226, 0.66);
+}
+.pg-fl-accent {
+  color: var(--ns-accent);
+}
+.pg-fl-alarm {
+  color: var(--ns-alarm);
+}
+@keyframes pg-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pg-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pg-l-draw {
+    /* the pause is longer than the line, or a round end shows a dot at the far end before the line is there */
+    stroke-dasharray: 1 2;
+    animation: pg-draw 0.9s ease-out both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  .pg-l-fade,
+  .pg-fig .pg-fl {
+    animation: pg-fade 0.5s ease-out both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  .pg-pulse {
+    animation: pg-fade 0.6s ease-out 1.9s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-pulse {
+    display: none;
+  }
+}
+/* A Beat is a Pulse that runs once (figure.tsx). No glow: many of them move at once. */
+.pg-beat {
+  fill: #ffffff;
+}
+.ns-light .pg-beat {
+  fill: var(--ns-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-beat {
+    display: none;
+  }
+}
+[data-motion="paused"] .pg-beat {
+  display: none;
+}
+/* A figure further down draws itself when it comes into view, not while nobody sees it. */
+@media (scripting: enabled) {
+  .ns-band .pg-fig:not(.pg-in) :is(.pg-l-draw, .pg-l-fade, .pg-fl) {
+    animation-play-state: paused;
+  }
+}
+/* The figure strokes were written for navy only. In tokens they work on a light band too. */
+.ns-light .pg-l-faint {
+  stroke: var(--ns-accent);
+  stroke-opacity: 0.2;
+}
+.ns-light .pg-l-soft {
+  stroke: var(--ns-accent);
+  stroke-opacity: 0.38;
+}
+.ns-light .pg-l-mid {
+  stroke: var(--ns-accent);
+  stroke-opacity: 0.62;
+}
+.ns-light .pg-l-strong {
+  stroke: var(--ns-accent);
+}
+.ns-light .pg-d-strong {
+  fill: var(--ns-accent);
+}
+.ns-light .pg-fl-muted {
+  color: var(--ns-muted);
+}
+
+/* ---------- section heads ---------- */
+.pg-head {
+  position: relative;
+}
+.pg-head h2 {
+  position: relative;
+  max-width: 19em;
+  font-size: clamp(1.85rem, 3.7vw, 3rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+.pg-head .ns-eyebrow + h2 {
+  margin-top: 20px;
+}
+.pg-cap {
+  margin-top: clamp(14px, 1.4vw, 20px);
+  max-width: 42rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--ns-muted);
+}
+.pg-head + * {
+  margin-top: var(--pg-gap);
+}
+/* What hangs on the line has an open node there and a short tick to the text: a
+   head (at its eyebrow or, without one, at the first line of the headline), a
+   step of an article, a release. --at is the height of the node. */
+.pg-head > .ns-eyebrow::before,
+.pg-head > h2:first-child::before,
+.pg-art-no::before,
+.pg-links-nodes .pg-lr-meta::before,
+.pg-log-when::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pg-out) - var(--pg-node) / 2 + 0.5px);
+  top: var(--at, 50%);
+  width: var(--pg-node);
+  height: var(--pg-node);
+  margin-top: calc(var(--pg-node) / -2);
+  border: 1.5px solid var(--ns-accent);
+  border-radius: 50%;
+  background: var(--ns-bg);
+}
+.pg-head > .ns-eyebrow::after,
+.pg-head > h2:first-child::after,
+.pg-art-no::after,
+.pg-links-nodes .pg-lr-meta::after,
+.pg-log-when::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--pg-out) + 8px);
+  top: var(--at, 50%);
+  width: var(--pg-tick);
+  height: 1px;
+  background: var(--ns-line-2);
+}
+.pg-head > h2:first-child {
+  --at: 0.56em;
+}
+.pg-links-nodes .pg-lr-meta {
+  position: relative;
+  --at: 0.8em;
+}
+@media (min-width: 901px) {
+  .pg-links-nodes .pg-lr-meta {
+    --at: calc(7px + 0.8em);
+  }
+}
+
+/* A head on the left that stays in view, its content on the right. */
+.pg-duo {
+  display: grid;
+  gap: 30px 64px;
+}
+@media (min-width: 901px) {
+  .pg-duo {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  .pg-duo > .pg-head {
+    position: sticky;
+    top: calc(var(--ns-header-h) + 32px);
+  }
+  .pg-duo > .pg-head h2 {
+    font-size: clamp(1.85rem, 3.1vw, 2.6rem);
+  }
+}
+.pg-duo > .pg-head + * {
+  margin-top: 0;
+}
+/* The first rule of the questions continues the short line beside the label. */
+@media (min-width: 901px) {
+  .pg-duo > .pg-head:has(.ns-eyebrow) + .ns-faq-list {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- running text ---------- */
+.pg-prose {
+  max-width: 44rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.66;
+  color: var(--ns-fg-2);
+}
+.pg-prose > * + * {
+  margin-top: 1.15em;
+}
+.pg-prose strong {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+.pg-link,
+.pg-row a,
+.pg-prose a {
+  color: var(--ns-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ns-line-2);
+  transition: text-decoration-color 0.24s ease-out;
+}
+.pg-link:hover,
+.pg-row a:hover,
+.pg-prose a:hover {
+  text-decoration-color: currentColor;
+}
+.pg-link {
+  overflow-wrap: anywhere;
+}
+/* A short page address goes to the next line in one piece and holds on to the full stop or bracket after it. */
+.pg-link-one {
+  white-space: nowrap;
+}
+.pg-note {
+  margin-top: 16px;
+  max-width: 44rem;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ns-muted);
+}
+
+/* ---------- numbers on a ruler ---------- */
+.pg-tallies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 24px;
+}
+.pg-tally {
+  min-width: 0;
+}
+.pg-ruler {
+  display: block;
+  width: 100%;
+  height: 22px;
+  overflow: visible;
+}
+.pg-ruler path {
+  fill: none;
+  stroke: var(--ns-accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.pg-tally-num {
+  display: block;
+  margin-top: 16px;
+  font: 600 clamp(2rem, 4.1vw, 3.3rem) / 1 var(--font-mono);
+  letter-spacing: -0.055em;
+  word-spacing: -0.22em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ns-accent);
+}
+@media (max-width: 359px) {
+  .pg-tally-num {
+    font-size: 1.85rem;
+  }
+}
+.pg-tally-lab {
+  display: block;
+  margin-top: 12px;
+  max-width: 24ch;
+  font-size: 15px;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: var(--ns-muted);
+}
+@media (min-width: 901px) {
+  .pg-tallies {
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    gap: 40px 48px;
+  }
+}
+
+/* ---------- statements: headline left, explanation right ---------- */
+.pg-rows {
+  border-top: 1px solid var(--ns-line-2);
+}
+.pg-row {
+  display: grid;
+  gap: 10px 64px;
+  padding: clamp(24px, 2.6vw, 34px) 0;
+  border-bottom: 1px solid var(--ns-line);
+}
+.pg-row h2,
+.pg-row h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-row p,
+.pg-row li {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ns-muted);
+}
+.pg-row p + p {
+  margin-top: 0.8em;
+}
+.pg-row strong {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+.pg-row .ns-ic {
+  font-size: 26px;
+  stroke-width: 1.5;
+  color: var(--ns-accent);
+}
+@media (min-width: 901px) {
+  .pg-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+/* ---------- one frame, hairlines inside ---------- */
+.pg-frame {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-line);
+}
+.pg-cell {
+  min-width: 0;
+  padding: clamp(22px, 2.6vw, 36px);
+  background: var(--ns-panel);
+}
+.pg-cell .ns-ic {
+  font-size: 30px;
+  stroke-width: 1.5;
+  color: var(--ns-accent);
+}
+.pg-cell .ns-ic + h3 {
+  margin-top: 22px;
+}
+.pg-cell h3 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.pg-cell p {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ns-muted);
+}
+@media (min-width: 640px) {
+  .pg-frame-2,
+  .pg-frame-3,
+  .pg-frame-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .pg-frame-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg-frame-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- a sequence: nodes on one line ---------- */
+.pg-seq {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  list-style: none;
+}
+.pg-seq > li {
+  position: relative;
+  padding: 0 0 30px 34px;
+}
+.pg-seq > li::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: -6px;
+  width: 1px;
+  background: var(--ns-line-2);
+}
+.pg-seq > li:last-child {
+  padding-bottom: 0;
+}
+.pg-seq > li:last-child::before {
+  display: none;
+}
+.pg-seq > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--ns-accent);
+  border-radius: 50%;
+  background: var(--ns-bg);
+}
+.pg-seq h3 {
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.pg-seq p {
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--ns-muted);
+}
+.pg-seq h3 + p {
+  margin-top: 10px;
+}
+@media (min-width: 901px) {
+  .pg-seq-wide {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    column-gap: 0;
+  }
+  .pg-seq-wide > li,
+  .pg-seq-wide > li:last-child {
+    padding: 34px 40px 0 0;
+  }
+  .pg-seq-wide > li::before {
+    left: 0;
+    right: 0;
+    top: 5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .pg-seq-wide > li::after {
+    top: 0;
+  }
+}
+
+/* ---------- questions ---------- */
+.pg-faq .ns-faq-list a {
+  color: var(--ns-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+/* The rule under the last question is the one that opens the call to action: one line, not two. */
+.pg-faq:has(+ .pg-strip) .ns-faq-list details:last-child {
+  border-bottom: 0;
+}
+@supports selector(:has(a)) {
+  .pg-faq + .pg-strip {
+    margin-top: clamp(12px, 2vw, 28px);
+  }
+}
+
+/* ---------- the page's own call to action ---------- */
+.pg-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(28px, 3.2vw, 40px);
+  border-top: 1px solid var(--ns-line-2);
+}
+.pg-strip h2 {
+  max-width: 24em;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.pg-strip p {
+  margin-top: 10px;
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ns-muted);
+}
+.pg-strip-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pg-strip .ns-btn .ns-ic {
+  font-size: 17px;
+  stroke-width: 2;
+}
+@media (max-width: 600px) {
+  .pg-strip-cta {
+    width: 100%;
+  }
+  .pg-strip-cta .ns-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- tables ---------- */
+.pg-scale {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.pg-scale thead th {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ns-line-2);
+  font: 500 12px/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ns-muted);
+}
+.pg-scale tbody th,
+.pg-scale tbody td {
+  padding: 20px 32px 20px 0;
+  border-bottom: 1px solid var(--ns-line);
+  vertical-align: middle;
+}
+.pg-scale tbody th {
+  font: 600 1.0625rem/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.pg-scale tbody td {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--ns-muted);
+}
+/* balance line */
+/* a value drawn on a common scale */
+.pg-scale .pg-scale-us th,
+.pg-scale .pg-scale-us td {
+  font-weight: 700;
+  color: var(--ns-accent);
+}
+.pg-bar {
+  position: relative;
+  display: block;
+  height: 9px;
+  margin-bottom: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ns-line-2) 0 1px,
+    transparent 1px calc((100% - 1px) / var(--max))
+  );
+}
+.pg-bar i {
+  position: absolute;
+  left: calc(var(--from) / var(--max) * 100%);
+  right: calc(100% - var(--to) / var(--max) * 100%);
+  top: 2px;
+  bottom: 2px;
+  min-width: 5px;
+  background: var(--ns-line-2);
+}
+.pg-scale-us .pg-bar i {
+  left: 0;
+  background: var(--ns-accent);
+}
+@media (min-width: 768px) {
+  .pg-scale thead th:first-child {
+    width: 21%;
+  }
+  .pg-scale thead th:nth-child(2) {
+    width: 38%;
+  }
+  .pg-scale tbody td:nth-child(2) {
+    padding-right: 56px;
+  }
+}
+@media (max-width: 767px) {
+  .pg-scale,
+  .pg-scale tbody {
+    display: block;
+  }
+  .pg-scale thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pg-scale tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ns-line);
+  }
+  .pg-scale tbody tr:first-child {
+    border-top: 1px solid var(--ns-line-2);
+  }
+  .pg-scale tbody th,
+  .pg-scale tbody td {
+    padding: 0;
+    border: 0;
+  }
+  .pg-scale tbody th,
+  .pg-scale tbody td:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .pg-scale tbody td {
+    font-size: 15.5px;
+  }
+  .pg-scale tbody td:not(:nth-child(2))::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font: 500 12px/1.3 var(--font-mono);
+    letter-spacing: 0.04em;
+    color: var(--ns-muted);
+  }
+}
+
+/* Blocks stacked inside the right column of a Duo. */
+.pg-duo > div:not(.ns-faq-list, .pg-head) > * + :not(p) {
+  margin-top: 30px;
+}
+
+/* ---------- any other table ---------- */
+.pg-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.pg-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pg-table thead th {
+  padding: 0 28px 14px 0;
+  border-bottom: 1px solid var(--ns-line-2);
+  font: 500 12px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ns-muted);
+}
+.pg-table tbody th,
+.pg-table tbody td {
+  padding: 20px 28px 20px 0;
+  border-bottom: 1px solid var(--ns-line);
+  vertical-align: top;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.pg-table tr > :last-child {
+  padding-right: 0;
+}
+.pg-table tbody th {
+  font: 600 1.0625rem/1.4 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.pg-table tbody td {
+  color: var(--ns-fg-2);
+}
+.pg-table tbody p + p {
+  margin-top: 0.7em;
+}
+.pg-table strong {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+.pg-table-lab {
+  display: none;
+}
+@media (max-width: 900px) {
+  .pg-table colgroup {
+    display: none;
+  }
+  .pg-table,
+  .pg-table tbody,
+  .pg-table tr,
+  .pg-table tbody th,
+  .pg-table tbody td {
+    display: block;
+  }
+  .pg-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pg-table tbody tr {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--ns-line);
+  }
+  .pg-table tbody tr:first-child {
+    border-top: 1px solid var(--ns-line-2);
+  }
+  .pg-table tbody th,
+  .pg-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+  .pg-table tbody td {
+    margin-top: 14px;
+  }
+  .pg-table-lab {
+    display: block;
+    margin-bottom: 3px;
+    font: 500 12px/1.3 var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+}
+/* Where there is room, the label stands in the margin and the answer beside it. */
+@media (min-width: 640px) and (max-width: 900px) {
+  .pg-table tbody td {
+    position: relative;
+    padding-left: 13rem;
+  }
+  .pg-table-lab {
+    position: absolute;
+    top: 0.42em;
+    left: 0;
+    margin: 0;
+  }
+}
+
+/* ---------- a list of places to go ---------- */
+.pg-links {
+  padding: 0;
+  border-top: 1px solid var(--ns-line-2);
+  list-style: none;
+}
+.pg-lr {
+  position: relative;
+  display: grid;
+  gap: 12px 48px;
+  padding: clamp(24px, 2.6vw, 34px) 0;
+  border-bottom: 1px solid var(--ns-line);
+}
+.pg-lr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font: 500 12.5px/1.6 var(--font-mono);
+  color: var(--ns-muted);
+}
+.pg-lr h2,
+.pg-lr h3 {
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+}
+.pg-lr h2 a,
+.pg-lr h3 a {
+  /* With the keyboard: not behind the button bar of a phone. */
+  scroll-margin-bottom: 96px;
+  text-decoration: none;
+  transition: color 0.24s ease-out;
+}
+/* The title's link covers the whole row. */
+.pg-lr h2 a::after,
+.pg-lr h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pg-lr p {
+  margin-top: 10px;
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ns-muted);
+}
+.pg-lr-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 14.5px/1.2 var(--font-display);
+  white-space: nowrap;
+  color: var(--ns-accent);
+}
+.pg-lr-go .ns-ic {
+  font-size: 18px;
+  stroke-width: 2;
+  transition: transform 0.24s ease-out;
+}
+/* Without words the arrow stands beside the title, also on a phone. */
+.pg-lr-bare {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+}
+.pg-lr-bare .pg-lr-meta {
+  grid-column: 1 / -1;
+}
+.pg-lr-bare .pg-lr-go {
+  align-self: start;
+  padding-top: 5px;
+}
+@media (hover: hover) {
+  .pg-lr:hover h2 a,
+  .pg-lr:hover h3 a {
+    color: var(--ns-accent);
+  }
+  .pg-lr:hover .pg-lr-go .ns-ic {
+    transform: translateX(5px);
+  }
+}
+@media (min-width: 901px) {
+  .pg-lr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .pg-lr-3 {
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr) auto;
+  }
+  .pg-lr-meta {
+    flex-direction: column;
+    padding-top: 7px;
+  }
+  .pg-lr-go {
+    padding-top: 7px;
+  }
+}
+/* A row with its own drawing. On a phone it stands beside the dates, so that the
+   text keeps the whole width; from 640px on beside the text. */
+.pg-links .pg-lr-art {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: start;
+}
+.pg-lr-art .pg-lr-meta {
+  flex-direction: column;
+  padding-top: 0;
+}
+.pg-lr-art :is(.pg-lr-main, .pg-lr-go) {
+  grid-column: 1 / -1;
+  padding-top: 0;
+}
+.pg-lr-art .pg-mini {
+  display: block;
+  grid-area: 1 / 2;
+  width: 120px;
+  pointer-events: none; /* a tap on it goes to the link of the row */
+}
+@media (min-width: 640px) {
+  .pg-links .pg-lr-art {
+    grid-template-rows: auto auto 1fr;
+    gap: 10px 40px;
+  }
+  .pg-lr-art .pg-lr-meta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .pg-lr-art :is(.pg-lr-main, .pg-lr-go) {
+    grid-column: 1;
+  }
+  .pg-lr-art .pg-mini {
+    grid-area: 2 / 2 / span 2;
+    width: 160px;
+  }
+}
+@media (min-width: 1000px) {
+  .pg-links .pg-lr-art {
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr) 200px;
+    grid-template-rows: auto 1fr;
+    gap: 14px 48px;
+  }
+  .pg-lr-art .pg-lr-meta {
+    grid-area: 1 / 1 / span 2;
+    flex-direction: column;
+    padding-top: 7px;
+  }
+  .pg-lr-art :is(.pg-lr-main, .pg-lr-go) {
+    grid-column: 2;
+  }
+  .pg-lr-art .pg-mini {
+    grid-area: 1 / 3 / span 2;
+    width: 200px;
+  }
+}
+
+/* ---------- every page of the site, by group ---------- */
+.pg-index {
+  display: grid;
+  gap: 22px clamp(32px, 4vw, 56px);
+}
+.ns-wrap > .pg-index + .pg-index {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.pg-index > .pg-head h2 {
+  font-size: clamp(1.7rem, 2.7vw, 2.3rem);
+}
+.pg-index .pg-cap {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+}
+.pg .pg-index ul {
+  display: grid;
+  gap: 0 40px;
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+.pg-index li {
+  position: relative;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--ns-line-2);
+}
+.pg-index h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.pg-index h3 a {
+  text-decoration: none;
+  transition: color 0.24s ease-out;
+}
+.pg-index h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pg-index li p {
+  margin-top: 4px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ns-muted);
+}
+.pg-index-path {
+  display: block;
+  margin-top: 6px;
+  font: 400 12.5px/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+  color: var(--ns-accent);
+}
+@media (hover: hover) {
+  .pg-index li:hover h3 a {
+    color: var(--ns-accent);
+  }
+}
+@media (min-width: 640px) {
+  .pg .pg-index ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 901px) {
+  .pg-index {
+    grid-template-columns: calc(var(--pg-margin) - 28px) minmax(0, 1fr);
+  }
+}
+
+/* ---------- more like this: the row above the footer ---------- */
+.pg-rel > .ns-wrap {
+  padding-block: clamp(34px, 3.6vw, 48px) clamp(38px, 4vw, 56px);
+}
+/* After a navy band it is the same ground, so a rule sets it apart. */
+.ns-navy + .pg-rel nav {
+  padding-top: clamp(26px, 2.8vw, 38px);
+  border-top: 1px solid var(--ns-line);
+}
+.ns-navy + .pg-rel > .ns-wrap {
+  padding-top: 0;
+}
+.pg-rel h2 {
+  font: 500 13px/1.6 var(--font-mono);
+  letter-spacing: 0;
+  color: var(--ns-muted);
+}
+.pg .pg-rel ul {
+  display: grid;
+  gap: 0 40px;
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+.pg-rel li {
+  position: relative;
+  padding: 14px 0;
+}
+.pg-rel li + li {
+  border-top: 1px solid var(--ns-line);
+}
+.pg-rel a {
+  display: block;
+  text-wrap: balance;
+  font: 600 1.0625rem/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  color: var(--ns-fg);
+}
+.pg-rel a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pg-rel a span {
+  white-space: nowrap;
+}
+.pg-rel a .ns-ic {
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: -0.14em;
+  font-size: 16px;
+  color: var(--ns-accent);
+  transition: transform 0.24s ease-out;
+}
+.pg-rel li p {
+  text-wrap: balance;
+  margin-top: 4px;
+  max-width: 34rem;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ns-muted);
+}
+@media (hover: hover) {
+  .pg-rel li:hover a {
+    color: var(--ns-accent);
+  }
+  .pg-rel li:hover a .ns-ic {
+    transform: translateX(4px);
+  }
+}
+/* Three in one row, or rows of four where a page offers more (/products). */
+@media (min-width: 700px) {
+  .pg .pg-rel ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 40px);
+  }
+  .pg .pg-rel ul:has(li:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-rel li + li {
+    border-top: 0;
+  }
+}
+@media (min-width: 1000px) {
+  .pg .pg-rel ul:has(li:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- a page made to be read ---------- */
+.pg-doc-main {
+  /* about 80 letters a line */
+  max-width: 40rem;
+}
+.pg-doc-main > * + * {
+  margin-top: clamp(38px, 4vw, 52px);
+}
+.pg-doc-sec {
+  /* on top of the site's scroll-padding-top, which clears the header */
+  scroll-margin-top: 14px;
+}
+.pg-doc-sec h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.pg-doc-sec > h2 ~ * {
+  margin-top: 16px;
+}
+.pg-doc-main p,
+.pg-doc-main li {
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--ns-fg-2);
+}
+.pg-doc-main a {
+  color: var(--ns-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--ns-line-2);
+}
+.pg-doc-main a:hover {
+  text-decoration-color: currentColor;
+}
+.pg-doc-main strong {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+.pg-doc-main code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--ns-tint);
+  /* a header name that runs over two lines keeps its ends */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font: 500 0.86em/1.5 var(--font-mono);
+  color: var(--ns-fg);
+  overflow-wrap: anywhere;
+}
+.pg-toc {
+  display: none;
+}
+.pg-toc p,
+.pg-toc-fold summary {
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--ns-muted);
+}
+.pg-toc ul,
+.pg-toc-fold ul {
+  padding: 0;
+  list-style: none;
+}
+.pg-toc a,
+.pg-toc-fold a {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--ns-muted);
+  transition: color 0.24s ease-out;
+}
+/* A phone's contents: a bar at the lower edge of the screen, as wide as the
+   screen. At the end of the text it comes to rest on the edge of the band. */
+.pg-toc-fold {
+  --pg-pad: clamp(48px, 6vw, 84px); /* the band's own */
+  --pg-right: max(20px, env(safe-area-inset-right, 0px));
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin: var(--pg-pad) calc(-1 * var(--pg-right)) calc(-1 * var(--pg-pad))
+    calc(-1 * var(--pg-gutter));
+  border-top: 1px solid var(--ns-line-2);
+  background: var(--ns-panel);
+}
+.pg-toc-fold summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  padding: 9px var(--pg-right) calc(9px + env(safe-area-inset-bottom, 0px)) var(--pg-gutter);
+  cursor: pointer;
+  list-style: none;
+  /* It is always in view: the focus must not move the page. */
+  scroll-margin-bottom: -110px;
+}
+.pg-toc-fold summary:focus-visible {
+  outline-offset: -4px;
+}
+.pg-toc-fold summary::-webkit-details-marker {
+  display: none;
+}
+/* the section being read */
+.pg-toc-fold summary b {
+  min-height: 1.4em;
+  overflow: hidden;
+  font: 600 16px/1.4 var(--font-display);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ns-fg);
+}
+.pg-toc-fold summary .ns-ic {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  font-size: 22px;
+  color: var(--ns-accent);
+  transition: transform 0.24s ease-out;
+}
+.pg-toc-fold[open] summary .ns-ic {
+  transform: rotate(180deg);
+}
+.pg-toc-fold nav {
+  position: absolute;
+  inset: auto 0 100%;
+  /* up to where the site's scroll-padding-top ends; the bar itself is 57px */
+  max-height: calc(100vh - 7.5rem - 60px);
+  max-height: calc(100dvh - 7.5rem - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--ns-line-2);
+  background: var(--ns-panel);
+}
+.pg-toc-fold ul {
+  padding: 8px var(--pg-right) 8px var(--pg-gutter);
+}
+.pg-toc-fold a {
+  scroll-margin-bottom: -110px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.pg-toc-fold a[aria-current] {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+/* One line: on a phone held sideways, which has no height to give away, and
+   without scripts, when nobody can say which section is being read. */
+@media (max-height: 480px), (scripting: none) {
+  .pg-toc-fold summary {
+    align-items: center;
+    min-height: 44px;
+  }
+  .pg-toc-fold summary .ns-ic {
+    grid-area: auto;
+    justify-self: end;
+  }
+}
+@media (max-height: 480px) {
+  .pg-toc-fold summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+@media (scripting: none) {
+  .pg-toc-fold summary b {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .pg-toc-fold ul {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .pg-toc-fold li {
+    break-inside: avoid;
+  }
+}
+@media (min-width: 768px) {
+  .pg-toc-fold {
+    /* with the column in which the line runs */
+    margin-left: calc(var(--pg-out) - var(--pg-gutter));
+  }
+}
+@media (min-width: 1000px) {
+  .pg-doc {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0 clamp(48px, 7vw, 104px);
+    align-items: start;
+  }
+  .pg-toc {
+    position: sticky;
+    top: calc(var(--ns-header-h) + 32px);
+    display: block;
+    max-height: calc(100vh - var(--ns-header-h) - 64px);
+    overflow-y: auto;
+  }
+  .pg-toc ul {
+    margin-top: 14px;
+    border-left: 1px solid var(--ns-line-2);
+  }
+  .pg-toc a {
+    padding: 6px 0 6px 18px;
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .pg-toc a::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ns-accent);
+    opacity: 0;
+    transition: opacity 0.24s ease-out;
+  }
+  .pg-toc a:hover,
+  .pg-toc a[aria-current] {
+    color: var(--ns-fg);
+  }
+  .pg-toc a[aria-current]::before {
+    opacity: 1;
+  }
+  .pg-toc-fold {
+    display: none;
+  }
+}
+.pg-facts {
+  padding: 0;
+  list-style: none;
+}
+.pg-facts li {
+  position: relative;
+  padding-left: 26px;
+}
+.pg-facts li + li {
+  margin-top: 16px;
+}
+.pg-facts li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ns-accent);
+  border-radius: 50%;
+}
+/* What must be read first, between two lines. Terracotta where it is a warning. */
+.pg-notice {
+  padding: 18px 0 20px;
+  border-block: 1px solid var(--ns-line-2);
+}
+.pg-notice-alarm {
+  border-top: 3px solid var(--ns-alarm);
+}
+.pg-notice p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ---------- forms ---------- */
+.pg-form {
+  --pad: clamp(22px, 3vw, 36px);
+  display: grid;
+  gap: 20px;
+  padding: var(--pad);
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-panel);
+}
+/* Short fields in pairs, wherever two of them fit. */
+.pg-form > .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+}
+.pg-field {
+  display: block;
+  min-width: 0;
+}
+.pg-field > span {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 14.5px/1.35 var(--font-display);
+  color: var(--ns-fg-2);
+}
+.pg-field small {
+  font: 400 12.5px/1 var(--font-sans);
+  color: var(--ns-muted);
+}
+.pg-field input,
+.pg-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  /* 3 to 1 against the white panel and against the field */
+  border: 1px solid rgba(11, 11, 13, 0.52);
+  border-radius: 8px;
+  background: var(--ns-bg);
+  font: 400 16px/1.5 var(--font-sans);
+  color: var(--ns-fg);
+  transition: border-color 0.24s ease-out;
+}
+.pg-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+/* 5:1 on the field. Said outright, because Firefox fades a placeholder by itself. */
+.pg-field ::placeholder {
+  color: var(--ns-muted);
+  opacity: 1;
+}
+.pg-field input:hover,
+.pg-field textarea:hover {
+  border-color: var(--ns-muted);
+}
+.pg-field input:focus-visible,
+.pg-field textarea:focus-visible {
+  outline: 2px solid var(--ns-accent);
+  outline-offset: 1px;
+  border-color: var(--ns-accent);
+  border-radius: 8px;
+}
+.pg-form-error {
+  padding: 12px 14px;
+  border: 1px solid #c84534;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ns-fg);
+}
+.pg-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.pg-form-foot .ns-btn {
+  min-height: 48px;
+  padding-inline: 24px;
+}
+.pg-form > .ns-btn {
+  width: 100%;
+  min-height: 50px;
+}
+.pg-form .ns-btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+.pg-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 500 14.5px/1.3 var(--font-display);
+  text-decoration: none;
+  color: var(--ns-muted);
+}
+.pg-form-back:hover {
+  color: var(--ns-fg);
+}
+.pg-form-note {
+  text-align: center;
+  font-size: 15px;
+  color: var(--ns-muted);
+}
+.pg-form-note a,
+.pg-form-done p a {
+  color: var(--ns-accent);
+  font-weight: 600;
+}
+.pg-form-done {
+  outline: none;
+}
+.pg-form-done h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.pg-form-done p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ns-fg-2);
+}
+
+/* ---------- phones: the call to action in thumb reach ---------- */
+.pg-sticky {
+  display: none;
+}
+@media (max-width: 639px) {
+  .pg-sticky {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    display: block;
+    padding: 10px max(20px, env(safe-area-inset-right, 0px))
+      calc(10px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--ns-line-2);
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      transform 0.24s ease-out,
+      visibility 0s 0.24s;
+  }
+  .pg-sticky-on {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.24s ease-out;
+  }
+  .pg-sticky .ns-btn {
+    width: 100%;
+  }
+}
+
+/* ---------- skip link (in the site header, seen only with the keyboard) ---------- */
+.pg-skip {
+  position: absolute;
+  left: 20px;
+  top: 8px;
+  z-index: 60;
+  padding: 13px 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  font: 600 15px/1.2 var(--font-display);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.ns-site-header .pg-skip {
+  color: #0b0b0d;
+}
+.pg-skip:focus-visible {
+  transform: none;
+}
+
+/* ---------- an article ---------- */
+/* Who and when: side by side, or where there is no room one under the other. */
+.pg-byline,
+.pg-byline-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+}
+.pg-byline {
+  margin-top: clamp(22px, 2.4vw, 30px);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ns-muted);
+}
+.pg-byline a {
+  color: var(--ns-fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.pg-byline a:hover {
+  color: var(--ns-accent);
+}
+.pg-byline-when {
+  font: 500 13px/1.5 var(--font-mono);
+}
+.pg-article {
+  /* about 75 letters a line */
+  max-width: 40rem;
+  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--ns-fg-2);
+}
+.pg-article > * + * {
+  margin-top: 1.25em;
+}
+/* Three columns on wide screens, the same as the list on /blog: the margin on
+   the left carries the step numbers, the text stands in the middle. */
+.pg-art-row + .pg-art-row {
+  margin-top: 1.4em;
+}
+.pg-art-row + .pg-art-step,
+.pg-art-step + .pg-art-row {
+  margin-top: clamp(36px, 4vw, 52px);
+}
+.pg-art-step h2,
+.pg-art-part > h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+/* A heading without a number starts out where the numbers stand: all that
+   follows it, up to the next one, is its part of the text. */
+.pg-art-row + .pg-art-part,
+.pg-art-part + .pg-art-part {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.pg-art-part > h2 {
+  position: relative;
+  margin-bottom: clamp(16px, 1.6vw, 24px);
+}
+.pg-art-no {
+  position: relative;
+  display: block;
+  margin-bottom: 8px;
+  font: 500 14px/1.3 var(--font-mono);
+  letter-spacing: 0;
+  color: var(--ns-accent);
+}
+.pg-art-colon {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pg-art-title {
+  display: block;
+  /* not wider than the text below it */
+  max-width: 40rem;
+}
+.pg-art-step .pg-article {
+  margin-top: 16px;
+}
+@media (min-width: 901px) {
+  .pg-art-row {
+    margin-left: var(--pg-margin);
+  }
+  /* It ends where the text ends. */
+  .pg-art-part > h2 {
+    max-width: calc(var(--pg-margin) + 40rem);
+  }
+  .pg-art-step h2 {
+    position: relative;
+  }
+  .pg-art-no {
+    position: absolute;
+    /* the margin column, as a share of the text column */
+    left: calc(24.6 / 75.4 * -100%);
+    top: 0.42em;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+/* No number here, only the node: at half the height of the capitals. */
+.pg-art-part > h2 .pg-art-no {
+  position: absolute;
+  left: 0;
+  top: 0.59em;
+  margin: 0;
+  font-size: inherit;
+}
+/* What to remember: the opening and, where a post has one, its last word. */
+.pg-art-say {
+  font: 500 clamp(1.3rem, 1.95vw, 1.6rem) / 1.45 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ns-fg);
+}
+@media (min-width: 640px) {
+  /* Lines of equal length, like a heading. On a phone there are too many of them. */
+  .pg-article .pg-art-say {
+    text-wrap: balance;
+  }
+}
+.pg-article strong {
+  font-weight: 700;
+  color: var(--ns-fg);
+}
+.pg-article code {
+  font: 400 0.88em/1.4 var(--font-mono);
+  color: var(--ns-fg);
+}
+.pg-article pre {
+  padding: 18px 22px;
+  border-left: 2px solid var(--ns-accent);
+  background: var(--ns-panel);
+  font: 500 clamp(0.95rem, 1.2vw, 1.075rem) / 1.6 var(--font-mono);
+  white-space: pre-wrap;
+  color: var(--ns-fg);
+}
+/* Grades on one scale, a tick every five percent. On a phone the stretch stands
+   under its words, with more room beside them. */
+.pg-grades {
+  padding: 0;
+  border-top: 1px solid var(--ns-line-2);
+  list-style: none;
+}
+.pg-grades li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ns-line);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--ns-fg);
+}
+.pg-grades .pg-bar {
+  margin: 9px 0 2px;
+}
+.pg-grades .pg-bar i {
+  background: var(--ns-accent);
+}
+.pg-grades .pg-grades-open .pg-bar i {
+  background: var(--ns-alarm);
+}
+@media (min-width: 640px) {
+  .pg-grades li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44%;
+    gap: 0 24px;
+    align-items: center;
+  }
+  .pg-grades .pg-bar {
+    margin: 0;
+  }
+}
+.pg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 24px;
+  scroll-margin-bottom: 96px; /* as for the rows above it */
+  font: 600 14.5px/1.2 var(--font-display);
+  text-decoration: none;
+  color: var(--ns-accent);
+}
+.pg-back .ns-ic {
+  font-size: 18px;
+  stroke-width: 2;
+  transition: transform 0.24s ease-out;
+}
+.pg-back:hover .ns-ic {
+  transform: translateX(-5px);
+}
+
+/* ===== Additions to the kit. Append to styles/pages.css. ===== */
+
+/* ---------- a line figure outside a hero ---------- */
+/* On light the strokes take the band's blue. */
+.ns-light .pg-l-faint {
+  stroke: rgba(25, 64, 113, 0.24);
+}
+.ns-light .pg-l-soft {
+  stroke: rgba(25, 64, 113, 0.42);
+}
+.ns-light .pg-l-mid {
+  stroke: rgba(25, 64, 113, 0.68);
+}
+.ns-light .pg-l-strong {
+  stroke: #194071;
+}
+.ns-light .pg-l-alarm {
+  stroke: #ec6552;
+}
+.ns-light .pg-d {
+  fill: #194071;
+}
+.ns-light .pg-d-alarm {
+  fill: #ec6552;
+}
+.ns-light .pg-ring {
+  fill: var(--ns-bg);
+}
+.ns-light .pg-sheet {
+  fill: var(--ns-panel-2);
+}
+/* Small: no words, no movement, strokes and dots at their full size. */
+.pg-mini .pg-fl,
+.pg-mini .pg-pulse {
+  display: none;
+}
+.pg-mini .pg-l,
+.pg-mini .pg-ring {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.1;
+}
+.pg-mini .pg-l-strong {
+  stroke-width: 1.6;
+}
+.pg-mini .pg-l-draw,
+.pg-mini .pg-l-fade {
+  animation: none;
+}
+.pg-mini .pg-l-draw {
+  stroke-dasharray: none;
+}
+.pg-mini .pg-d {
+  r: 5.5px;
+}
+
+/* ---------- articles: phrases of the text as side headings ---------- */
+.pg-art-row + .pg-art-side,
+.pg-art-side + .pg-art-row {
+  margin-top: clamp(24px, 2.2vw, 30px);
+}
+.pg-art-lead {
+  position: relative;
+  max-width: 24em;
+  margin-bottom: 6px;
+  font: 700 1.125rem/1.35 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ns-accent);
+}
+/* It breaks like a heading, not like the paragraph it is. */
+.pg-art-side .pg-art-lead {
+  text-wrap: balance;
+}
+@media (min-width: 901px) {
+  .pg-art-side {
+    display: grid;
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+    margin-left: 0;
+  }
+  .pg-art-lead {
+    margin: 0.2em 0 0;
+    font-size: 1.0625rem;
+  }
+}
+/* A short tick on the line, without a node: the text goes on. */
+.pg-art-lead::before {
+  content: "";
+  position: absolute;
+  left: var(--pg-out);
+  top: 0.68em;
+  width: calc(var(--pg-tick) + 4px);
+  height: 1px;
+  background: var(--ns-line-2);
+}
+
+/* ---------- headlines and table heads ---------- */
+/* The second colour of a headline is balanced for itself: no lonely last word. */
+.pg-hero h1 .ns-em:not(.pg-em-in) {
+  display: block;
+  text-wrap: balance;
+}
+/* Short titles stay on one line; without room they break before the second colour. */
+.pg-hero h1 .pg-em-in {
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  /* Link rows with meta, text and a bare arrow: the meta keeps its own column. */
+  .pg-lr-3.pg-lr-bare .pg-lr-meta {
+    grid-column: auto;
+  }
+  /* Tables: heads and names stay in one piece. */
+  .pg-table thead th,
+  .pg-table tbody th {
+    white-space: nowrap;
+  }
+}

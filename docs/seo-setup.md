@@ -59,6 +59,20 @@ needed, because GA4 was installed first under the same Google account.
 > ⚠️ Verification therefore **depends on the GA4 tag staying on the site**. If GA4 is ever removed,
 > add a second method under *Settings → Ownership verification* first, or the property lapses.
 
+The tag also has to stand there **unchanged**. Google's rule: "Use the Google Analytics code exactly as
+provided; do not modify it. If you modify it, verification will fail", and it must be in the homepage's
+`<head>`. That is why `analytics()` in `src/routes/__root.tsx` treats the homepage differently from every
+other page (December 2026): the homepage carries Google's snippet as it is, the other pages load Google's
+file (181 KB) one second after the page.
+
+**To make the homepage as light as the other pages**, and ownership independent of analytics, use the
+`VITE_GSC_TOKEN` that is in the code already:
+
+1. Search Console → *Settings → Ownership verification → HTML tag*: copy the `content="…"` value.
+2. Vercel → Environment Variables: add it as `VITE_GSC_TOKEN`, then redeploy.
+3. Back in Search Console, press **Verify** on the HTML tag method, on the same day. From step 2 on, the
+   homepage loads the analytics tag later too, and the old method no longer holds.
+
 Done on 1 Aug 2026:
 - `sitemap.xml` submitted and accepted (30 URLs)
 - Indexing requested for `/system`, `/inside-nash`, `/for-leaders` — all three reported
@@ -90,6 +104,15 @@ Configuration chosen at setup, all editable in Admin:
   visitor reaches the site
 
 Realtime works immediately; all other reports need ~24–48 hours.
+
+**Moving from page to page inside the site is counted once.** The set-up line `gtag('config', …)` runs again
+on every in-site click, but the stream is set to ignore repeated set-up calls and to count page changes from
+the browser's history (*Enhanced measurement → Page views*). Both can be read in the public tag file
+(`vtp_ignoreDupeGtagConfigCalls` and `vtp_historyEvents`, checked 23 December 2026). Switching either off
+in Admin would lose or double those page views.
+
+**Trying out a build on your own computer**: build with a made-up ID (`VITE_GA4_ID=G-LOCALTEST00`). A build
+with the real one reports your test visits to the live property, with the host name `localhost`.
 
 ## 3. Lead delivery (Resend)
 
@@ -247,10 +270,11 @@ Rules that keep the layer coherent:
 
 Each needs information only the business can supply.
 
-1. **Postal address and phone.** Three prepared slots: the `<address>` block in
-   `src/components/site-footer.tsx`, `PHONE_DISPLAY`/`PHONE_E164` in
-   `src/components/site-header.tsx`, and `ORG_JSON_LD` in `src/routes/__root.tsx`. All three must
-   match each other and the Google Business Profile exactly. Nothing renders until they are set.
+1. **Phone number.** The address is in `src/lib/org.ts`. The number has three prepared slots: the
+   `<address>` block of the footer, `PHONE_DISPLAY`/`PHONE_E164` in the header, and `ORG_JSON_LD` in
+   `src/routes/__root.tsx`. All must match each other and the Google Business Profile exactly.
+   Nothing renders until they are set. Header and footer exist twice: `src/components/` has those of
+   the homepage, `src/components/base/` those of every other page. Change both.
 2. **Legal copy.** `/privacy` and `/terms` render a visible draft notice and are `noindex`. When
    counsel signs off: delete `<DraftNotice>`, remove `noindex: true` from each route's `seo()`
    call, and add the two URLs to `public/sitemap.xml`. `/security` and `/security/subprocessors`
@@ -261,10 +285,6 @@ Each needs information only the business can supply.
 3. **Testimonials.** Not built. Needs real named quotes with written consent. Do not add
    `Review` or `AggregateRating` schema without them — fabricated review markup is both dishonest
    and a search penalty.
-4. **Two contradictions already live on the site.** The homepage animation says the close cycle
-   goes from 11 days to 1; `/financial-close-software` and `/for/saas` say 11 to 4. Separately,
-   `/vs/anaplan` advertises `$99/mo` while `/pricing` quotes everything on request. Both predate
-   the SEO work and were left untouched, but Google can now surface either version.
-5. **`package-lock.json`** is untracked and not gitignored. `main` has never carried a lockfile,
+4. **`package-lock.json`** is untracked and not gitignored. `main` has never carried a lockfile,
    and `vercel.json` installs with `npm install --legacy-peer-deps`, so committing it would change
    production dependency resolution. Decide deliberately: commit it, or add it to `.gitignore`.

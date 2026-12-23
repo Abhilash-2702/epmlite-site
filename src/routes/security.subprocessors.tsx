@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section } from "@/components/page-sections";
+import { SubprocessorsFigure } from "@/components/page/figures/subprocessors";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { Note, Rows } from "@/components/page/blocks";
+import { Facts } from "@/components/page/doc";
+import { DataTable } from "@/components/page/tables";
 import { seo, type Crumb } from "@/lib/seo";
 
 const CRUMBS: Crumb[] = [
@@ -17,10 +21,9 @@ export const Route = createFileRoute("/security/subprocessors")({
   head: () =>
     seo({
       title: "Sub-processors | NashOS Security",
-      description:
-        `The third parties that process customer data for the NashOS application: what each one does and the data it receives. Updated ${LAST_UPDATED}.`,
+      description: `The third parties that process customer data for the NashOS application: what each one does and the data it receives. Updated ${LAST_UPDATED}.`,
       path: "/security/subprocessors",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       webPage: true,
     }),
   component: SubprocessorsPage,
@@ -67,30 +70,30 @@ const ROWS: Row[] = [
     data: (
       <>
         <p>
-          From Nash: the user's messages and the conversation so far; the user's first and last
-          name, username and role, and the Nash preferences they have saved; today's date and which
-          years and months hold actual figures; and the results of the tools Nash calls, which carry
-          the customer data it reads to answer (only what the asking user may see) and the draft
-          cards it prepares, including the one-time password on a card that creates a user. Where
-          conversation summaries are switched on for an environment, the older messages of a long
-          saved conversation, with the summary so far, are sent to be summarised.
+          <strong>From Nash:</strong> the user's messages and the conversation so far; the user's
+          first and last name, username and role, and the Nash preferences they have saved; today's
+          date and which years and months hold actual figures; and the results of the tools Nash
+          calls, which carry the customer data it reads to answer (only what the asking user may
+          see) and the draft cards it prepares, including the one-time password on a card that
+          creates a user. Where conversation summaries are switched on for an environment, the older
+          messages of a long saved conversation, with the summary so far, are sent to be summarised.
         </p>
-        <p className="mt-2">
-          From close runs, including scheduled ones that no user starts: when a run that carries the
-          full close completes (every run a user starts, and a scheduled run set to run the full
-          close), each step's result (row counts, totals, the largest variances and anomalies with
-          their account names, any flagged figures with their account and entity, and the source's
-          name); when any run is held, a scheduled sync included, the source's name, the hold
-          policy, up to five flagged figures with their stored and loaded values, the statement
-          totals before and after the load and the lines that moved most.
+        <p>
+          <strong>From close runs, including scheduled ones that no user starts:</strong> when a run
+          that carries the full close completes (every run a user starts, and a scheduled run set to
+          run the full close), each step's result (row counts, totals, the largest variances and
+          anomalies with their account names, any flagged figures with their account and entity, and
+          the source's name); when any run is held, a scheduled sync included, the source's name,
+          the hold policy, up to five flagged figures with their stored and loaded values, the
+          statement totals before and after the load and the lines that moved most.
         </p>
-        <p className="mt-2">
-          From the onboarding wizard: the sheet name, header and up to four sample values of each
-          column it cannot match; account codes, names, types and groups, and dimension member codes
-          and names, while an upload is mapped; and, in wizard chat, each question with the
-          workspace's name, industry, fiscal-year end and currency, its numbers of entities and
-          accounts, its revenue, gross profit, EBITDA and net income for the latest year of actuals,
-          and its most recent actuals month.
+        <p>
+          <strong>From the onboarding wizard:</strong> the sheet name, header and up to four sample
+          values of each column it cannot match; account codes, names, types and groups, and
+          dimension member codes and names, while an upload is mapped; and, in wizard chat, each
+          question with the workspace's name, industry, fiscal-year end and currency, its numbers of
+          entities and accounts, its revenue, gross profit, EBITDA and net income for the latest
+          year of actuals, and its most recent actuals month.
         </p>
       </>
     ),
@@ -114,7 +117,7 @@ const ROWS: Row[] = [
           data, including user accounts, passes through a GitHub-hosted runner on the way, together
           with the provisioning request (customer name, subdomain and owner email address).
         </p>
-        <p className="mt-2">
+        <p>
           The nightly backup and the monthly restore test pass the app.nashos.ai database through a
           GitHub-hosted runner; the backup is encrypted on the runner before it is stored.
         </p>
@@ -155,160 +158,95 @@ const NOT_SUBPROCESSORS: { name: string; body: string }[] = [
   },
 ];
 
-function Mail({ to }: { to: string }) {
-  return (
-    <a href={`mailto:${to}`} className="text-gold hover:underline">
-      {to}
-    </a>
-  );
-}
+const HEADS = ["Sub-processor", "What it does for NashOS", "Customer data it receives", "When"];
 
 function SubprocessorsPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Security"
         title="Sub-processors"
         lede="The third parties that process customer data for the NashOS application, what each one does, and the data it receives."
+        figure={<SubprocessorsFigure />}
       />
 
-      <Section>
-        <p className="text-sm text-muted-foreground">
-          Last updated: <span className="text-foreground">{LAST_UPDATED}</span>
-        </p>
-
-        {/* Table on wide screens; the same rows as cards on phones. */}
-        <div className="mt-6 hidden md:block surface-card overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                <th className="text-left font-semibold px-5 py-4 w-[14%]">Sub-processor</th>
-                <th className="text-left font-semibold px-5 py-4 w-[28%]">
-                  What it does for NashOS
-                </th>
-                <th className="text-left font-semibold px-5 py-4 w-[34%]">
-                  Customer data it receives
-                </th>
-                <th className="text-left font-semibold px-5 py-4 w-[24%]">When</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/60 align-top">
-              {ROWS.map((r) => (
-                <tr key={r.name}>
-                  <td className="px-5 py-4 font-semibold text-foreground">
-                    {r.name}
-                    {r.optIn && (
-                      <>
-                        {" "}
-                        <OptInBadge />
-                      </>
-                    )}
-                  </td>
-                  <td className="px-5 py-4 text-foreground/85 leading-relaxed">{r.purpose}</td>
-                  <td className="px-5 py-4 text-foreground/85 leading-relaxed">{r.data}</td>
-                  <td className="px-5 py-4 text-foreground/85 leading-relaxed">{r.when}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-6 grid gap-4 md:hidden">
-          {ROWS.map((r) => (
-            <div key={r.name} className="surface-card p-5 text-sm leading-relaxed">
-              <h2 className="font-semibold text-foreground text-base">
+      <Band tone="light">
+        <Note>
+          Last updated: <strong>{LAST_UPDATED}</strong>
+        </Note>
+        <DataTable
+          caption="Sub-processors of the NashOS application"
+          heads={HEADS}
+          widths={[12, 29, 41, 18]}
+          rows={ROWS.map((r) => ({
+            key: r.name,
+            cells: [
+              <>
                 {r.name}
-                {r.optIn && (
-                  <>
-                    {" "}
-                    <OptInBadge />
-                  </>
-                )}
-              </h2>
-              <dl className="mt-3 space-y-3 text-foreground/85">
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                    What it does
-                  </dt>
-                  <dd className="mt-1">{r.purpose}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                    Customer data it receives
-                  </dt>
-                  <dd className="mt-1">{r.data}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                    When
-                  </dt>
-                  <dd className="mt-1">{r.when}</dd>
-                </div>
-              </dl>
-            </div>
-          ))}
-        </div>
+                {r.optIn ? <small> Opt-in</small> : null}
+              </>,
+              r.purpose,
+              r.data,
+              r.when,
+            ],
+          }))}
+        />
+      </Band>
 
-        <div className="mt-12 max-w-3xl space-y-10 text-muted-foreground leading-relaxed">
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-3">Data locations</h2>
-            <p>
-              Where each sub-processor stores or processes data is available on request: email{" "}
-              <Mail to="security@nashos.ai" />.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-3">
-              Services that are not sub-processors
-            </h2>
-            <ul className="space-y-3">
-              {NOT_SUBPROCESSORS.map((n) => (
-                <li key={n.name} className="flex items-start gap-3">
-                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full shrink-0 bg-gold" />
-                  <span>
-                    <strong className="text-foreground">{n.name}.</strong> {n.body}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-3">What this list covers</h2>
-            <p>
-              This list covers the NashOS application and the data customers put into it. It does
-              not cover this marketing website; for that, see our{" "}
-              <Link to="/privacy" className="text-gold hover:underline">
-                privacy policy
-              </Link>
-              . How the application itself is secured is on our{" "}
-              <Link to="/security" className="text-gold hover:underline">
-                security page
-              </Link>
-              .
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-semibold text-foreground mb-3">Changes to this list</h2>
-            <p>
-              We update this page when the list changes, and the date at the top shows the latest
-              change. For questions about this list, or about being told of changes in advance,
-              email <Mail to="security@nashos.ai" />.
-            </p>
-          </section>
-        </div>
-      </Section>
-    </PageShell>
+      <Band tone="navy">
+        <Rows
+          as="h2"
+          items={[
+            {
+              title: "Data locations",
+              body: (
+                <p>
+                  Where each sub-processor stores or processes data is available on request: email{" "}
+                  <Mail to="security@nashos.ai" />.
+                </p>
+              ),
+            },
+            {
+              title: "Services that are not sub-processors",
+              body: (
+                <Facts
+                  items={NOT_SUBPROCESSORS.map((n) => (
+                    <>
+                      <strong>{n.name}.</strong> {n.body}
+                    </>
+                  ))}
+                />
+              ),
+            },
+            {
+              title: "What this list covers",
+              body: (
+                <p>
+                  This list covers the NashOS application and the data customers put into it. It
+                  does not cover this marketing website; for that, see our{" "}
+                  <Link to="/privacy">privacy policy</Link>. How the application itself is secured
+                  is on our <Link to="/security">security page</Link>.
+                </p>
+              ),
+            },
+            {
+              title: "Changes to this list",
+              body: (
+                <p>
+                  We update this page when the list changes, and the date at the top shows the
+                  latest change. For questions about this list, or about being told of changes in
+                  advance, email <Mail to="security@nashos.ai" />.
+                </p>
+              ),
+            },
+          ]}
+        />
+      </Band>
+    </Page>
   );
 }
 
-function OptInBadge() {
-  return (
-    <span className="ml-2 inline-block align-middle rounded-full border border-gold/40 bg-gold/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-gold">
-      Opt-in
-    </span>
-  );
+function Mail({ to }: { to: string }) {
+  return <a href={`mailto:${to}`}>{to}</a>;
 }

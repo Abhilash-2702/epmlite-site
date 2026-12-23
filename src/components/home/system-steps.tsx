@@ -294,20 +294,20 @@ export function CompressionStep() {
       <div className="hp-cbar">
         <div className="hp-cbar-top">
           <span>Driver change → recomputed model</span>
-          <b>~10–14d → ~1 min</b>
+          <b>Rework → recompute</b>
         </div>
         <div className="hp-cbar-track">
           <b style={{ width: `${fill}%` }} />
         </div>
         <div className="hp-cbar-bot">
-          <span>~10–14 days of rework</span>
-          <b>~1 min recompute</b>
+          <span>Rework by hand</span>
+          <b>Recomputed in place</b>
         </div>
       </div>
       <div className="hp-ba">
         <div className="hp-ba-card">
           <div className="hp-ba-head">
-            Before · Workflows<span>~10–14d</span>
+            Before · Workflows<span>Manual</span>
           </div>
           <div className="hp-flow">
             {BEFORE.map((b, i) => (
@@ -325,7 +325,7 @@ export function CompressionStep() {
         </div>
         <div className="hp-ba-card hp-now">
           <div className="hp-ba-head">
-            Now · Nash<span>~1 min</span>
+            Now · Nash<span>One request</span>
           </div>
           {NOW.map((n, i) => (
             <div
@@ -351,7 +351,7 @@ export function ImpactStep() {
   return (
     <>
       <h3>Compressed cycles. Continuous decisions.</h3>
-      <p className="hp-sub">Real outcomes from teams running Nash.</p>
+      <p className="hp-sub">What changes when finance runs as one system.</p>
       <div className="hp-impact">
         {IMPACT.map((m, i) => (
           <div

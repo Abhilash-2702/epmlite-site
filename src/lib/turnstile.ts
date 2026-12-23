@@ -18,7 +18,10 @@ type TurnstileApi = {
     options: {
       sitekey: string;
       appearance?: "always" | "execute" | "interaction-only";
+      theme?: "light" | "dark" | "auto";
+      size?: "normal" | "flexible" | "compact";
       callback?: (token: string) => void;
+      "before-interactive-callback"?: () => void;
       "expired-callback"?: () => void;
       "error-callback"?: () => void;
     },
@@ -52,18 +55,23 @@ function loadTurnstile(): Promise<TurnstileApi> {
   return scriptPromise;
 }
 
-export const TURNSTILE_ERROR =
+const TURNSTILE_ERROR =
   "We couldn't run our spam check in your browser. Reload the page and try again, or email admin@nashos.ai.";
+const TURNSTILE_ASKS =
+  "One step is missing: confirm in the box above that you are human, then press the button again.";
 
 /**
- * Attach `containerRef` to an empty element inside the form. The widget stays
- * invisible unless Cloudflare decides the visitor needs an interactive check.
+ * Attach `containerRef` to an empty `.pg-form-check` inside the form. The widget
+ * stays invisible unless Cloudflare decides the visitor needs an interactive
+ * check; the element then carries `data-asks` and gets its room in the form.
  */
 export function useTurnstile() {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const token = useRef<string | null>(null);
   const waiters = useRef<((token: string | null) => void)[]>([]);
+  // True while the widget shows its box and waits for the visitor.
+  const asks = useRef(false);
 
   useEffect(() => {
     if (!SITE_KEY) return;
@@ -71,12 +79,24 @@ export function useTurnstile() {
 
     loadTurnstile()
       .then((turnstile) => {
-        if (cancelled || !containerRef.current) return;
-        widgetId.current = turnstile.render(containerRef.current, {
+        const box = containerRef.current;
+        if (cancelled || !box) return;
+        widgetId.current = turnstile.render(box, {
           sitekey: SITE_KEY,
           appearance: "interaction-only",
+          // The forms stand on a light panel, whatever theme the visitor prefers.
+          theme: "light",
+          // The wide box needs 300 px, and a form on a small phone has less.
+          size: box.clientWidth < 300 ? "compact" : "flexible",
+          "before-interactive-callback": () => {
+            asks.current = true;
+            box.dataset.asks = "";
+            // The button may have been pressed already: say at once what is missing.
+            waiters.current.splice(0).forEach((resolve) => resolve(null));
+          },
           callback: (value) => {
             token.current = value;
+            asks.current = false;
             waiters.current.splice(0).forEach((resolve) => resolve(value));
           },
           "expired-callback": () => {
@@ -88,7 +108,7 @@ export function useTurnstile() {
         });
       })
       .catch(() => {
-        // getToken() times out and the form shows TURNSTILE_ERROR.
+        // getToken() times out and explain() says so.
       });
 
     return () => {
@@ -102,6 +122,7 @@ export function useTurnstile() {
   const getToken = useCallback(async (): Promise<string | null | undefined> => {
     if (!SITE_KEY) return undefined;
     if (token.current) return token.current;
+    if (asks.current) return null;
     return new Promise((resolve) => {
       const timer = setTimeout(() => {
         waiters.current = waiters.current.filter((w) => w !== done);
@@ -118,8 +139,20 @@ export function useTurnstile() {
   /** Tokens are single-use: call after any submission that did not succeed. */
   const reset = useCallback(() => {
     token.current = null;
+    asks.current = false;
+    delete containerRef.current?.dataset.asks;
     if (widgetId.current) window.turnstile?.reset(widgetId.current);
   }, []);
 
-  return { containerRef, getToken, reset };
+  /**
+   * The message for a getToken() that gave null. A box that waits for the visitor
+   * stays as it is; after any other failure the check starts again.
+   */
+  const explain = useCallback(() => {
+    if (asks.current) return TURNSTILE_ASKS;
+    reset();
+    return TURNSTILE_ERROR;
+  }, [reset]);
+
+  return { containerRef, getToken, reset, explain };
 }

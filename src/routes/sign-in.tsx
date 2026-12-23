@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
+import { GateFigure } from "@/components/page/figures/gate";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/base/site-header";
+import { SiteFooter } from "@/components/base/site-footer";
 import { LEAD_LIMITS, submitLead } from "@/lib/lead";
-import { TURNSTILE_ERROR, useTurnstile } from "@/lib/turnstile";
+import { useTurnstile } from "@/lib/turnstile";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/sign-in")({
@@ -11,7 +13,7 @@ export const Route = createFileRoute("/sign-in")({
     seo({
       title: "Sign in to NashOS",
       description:
-        "Accounts are set up by the NashOS team on your own environment. Request access and we'll set your workspace up — usually within one business day.",
+        "Accounts are set up by the NashOS team on your own environment. Request access and we'll set your workspace up, usually within one business day.",
       path: "/sign-in",
       // Access-request stub, not a page we want ranking for its own terms.
       noindex: true,
@@ -30,6 +32,7 @@ function SignIn() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     setError(null);
     setSending(true);
 
@@ -37,8 +40,7 @@ function SignIn() {
     const turnstileToken = await turnstile.getToken();
     if (turnstileToken === null) {
       setSending(false);
-      setError(TURNSTILE_ERROR);
-      turnstile.reset();
+      setError(turnstile.explain());
       return;
     }
     const result = await submitLead({
@@ -57,22 +59,26 @@ function SignIn() {
   }
 
   return (
-    <main className="relative min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="ns-home pg">
       <SiteHeader />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-0"
-        style={{ background: "var(--gradient-radial-gold)", opacity: 0.5 }}
-      />
-      <section className="relative z-10 mx-auto flex min-h-screen max-w-md items-center px-6">
-        <div className="surface-card w-full p-8">
+      <FormPage
+        title={submitted ? "Got it." : "Sign in to NashOS"}
+        lede={
+          submitted
+            ? undefined
+            : "Accounts are set up by the NashOS team. Drop your email and we'll set you up."
+        }
+        figure={<GateFigure open={submitted} you="Work email" keeper="NashOS team" />}
+      >
+        <div>
           {!submitted ? (
             <>
-              <h1 className="text-2xl font-semibold">Sign in to NashOS</h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Accounts are set up by the NashOS team. Drop your email and we'll set you up.
-              </p>
-              <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+              <form
+                className="ns-light pg-form"
+                onSubmit={handleSubmit}
+                method="post"
+                aria-busy={sending}
+              >
                 <Field
                   label="Work email"
                   name="email"
@@ -90,55 +96,30 @@ function SignIn() {
                   aria-hidden
                   className="hidden"
                 />
-                {/* Cloudflare Turnstile — empty unless VITE_TURNSTILE_SITE_KEY is set. */}
-                <div ref={turnstile.containerRef} />
+                {/* Cloudflare Turnstile: empty unless VITE_TURNSTILE_SITE_KEY is set. */}
+                <div className="pg-form-check" ref={turnstile.containerRef} />
                 {error && (
-                  <p className="text-sm text-destructive" role="alert">
-                    {error}
+                  <p className="pg-form-error" role="alert">
+                    <Message text={error} />
                   </p>
                 )}
-                <button
-                  className="btn-gold w-full rounded-full px-6 py-3 text-sm font-semibold disabled:opacity-60"
-                  type="submit"
-                  disabled={sending}
-                >
-                  {sending ? "Sending…" : "Request access"}
-                </button>
+                <SendButton sending={sending}>Request access</SendButton>
+                <p className="pg-form-note">
+                  New to Nash? <Link to="/try">Try with your data</Link>
+                </p>
               </form>
-              <p className="mt-6 text-center text-sm text-muted-foreground">
-                New to Nash?{" "}
-                <Link to="/try" className="text-gold hover:underline">
-                  Try with your data
-                </Link>
-              </p>
             </>
           ) : (
-            <>
-              <h1 className="text-2xl font-semibold">Got it.</h1>
-              <p className="mt-3 text-sm text-muted-foreground">
+            <FormDone>
+              <p>
                 We'll be in touch shortly. In the meantime, you can{" "}
-                <Link to="/try" className="text-gold hover:underline">
-                  share your data
-                </Link>{" "}
-                to fast-track a pilot.
+                <Link to="/try">share your data</Link> to fast-track a pilot.
               </p>
-            </>
+            </FormDone>
           )}
         </div>
-      </section>
-      <SiteFooter />
-    </main>
-  );
-}
-
-function Field({ label, ...rest }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <label className="block">
-      <span className="text-xs tracking-wider uppercase text-muted-foreground">{label}</span>
-      <input
-        {...rest}
-        className="mt-2 w-full rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-foreground outline-none focus:border-gold/60 focus:ring-2 focus:ring-gold/30 transition"
-      />
-    </label>
+      </FormPage>
+      <SiteFooter closing={false} />
+    </div>
   );
 }
