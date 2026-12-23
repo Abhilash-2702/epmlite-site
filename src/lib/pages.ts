@@ -54,7 +54,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/demo",
         title: "Live demo",
-        blurb: "Touch the product with sample data: dashboards, the AI agent, what-ifs.",
+        blurb: "See the product live on sample data: dashboards, the AI agent, what-ifs.",
       },
       {
         to: "/try",
@@ -74,7 +74,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/changelog",
         title: "Changelog",
-        blurb: "Everything shipped, by week.",
+        blurb: "What shipped, and when.",
       },
     ],
   },
@@ -172,7 +172,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/about",
         title: "Who we are",
-        blurb: "Built by an FP&A operator who got tired of rebuilding the same spreadsheet.",
+        blurb: "Built by people who got tired of rebuilding the same spreadsheet.",
       },
       {
         to: "/careers",

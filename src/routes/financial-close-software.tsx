@@ -105,8 +105,13 @@ const COMPARISON: ScaleRow[] = [
     to: 14,
     cells: ["11–14 days", "Already running", "$0 + soul"],
   },
-  { name: "Anaplan", from: 5, to: 7, cells: ["5–7 days", "6–9 months", "$150k+ / yr"] },
-  { name: "Workday Adaptive", from: 5, to: 8, cells: ["5–8 days", "3–6 months", "$50k+ / yr"] },
+  { name: "Anaplan", from: 5, to: 7, cells: ["5–7 days", "6–9 months", "Quoted per customer"] },
+  {
+    name: "Workday Adaptive",
+    from: 5,
+    to: 8,
+    cells: ["5–8 days", "3–6 months", "Quoted per customer"],
+  },
   { name: "Oracle EPM", from: 7, to: 9, cells: ["7–9 days", "9–12 months", "$200k+ / yr"] },
   { name: "Vena", from: 6, to: 9, cells: ["6–9 days", "3–5 months", "$25k+ / yr"] },
 ];
@@ -125,7 +130,7 @@ const FAQ = [
   {
     question: "Is NashOS an alternative to Anaplan, Adaptive, or Oracle EPM?",
     answer:
-      "Yes. NashOS is built for finance teams that want the planning + close + reporting capability of Anaplan or Workday Adaptive Planning without the $150k+ ACV and 6-month rollout. Pricing is quoted against your entity count, data volume and rollout pace. Side-by-side comparisons available at /vs/anaplan, /vs/adaptive, and /vs/excel.",
+      "Yes. NashOS is built for finance teams that want the planning + close + reporting capability of Anaplan or Workday Adaptive Planning without the 6-month rollout. Pricing is quoted against your entity count, data volume and rollout pace. Side-by-side comparisons available at /vs/anaplan, /vs/adaptive, and /vs/excel.",
   },
   {
     question: "Does it integrate with NetSuite or QuickBooks?",
@@ -167,7 +172,7 @@ function FinancialCloseSoftwarePage() {
       <Band tone="light">
         <Tallies items={STAT} />
         <Head
-          title="What financial close automation changes, week by week"
+          title="What financial close automation changes"
           caption="It is not one feature. It is the removal of the wait states that make a close slow."
         />
         <CloseWaits items={WAITS} />

@@ -9,10 +9,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
-const CRUMBS = [
-  { name: "Compare", path: "/products" },
-  { name: "vs Anaplan", path: "/vs/anaplan" },
-];
+const CRUMBS = [{ name: "Compare" }, { name: "vs Anaplan", path: "/vs/anaplan" }];
 
 export const Route = createFileRoute("/vs/anaplan")({
   head: () =>
@@ -37,8 +34,8 @@ const ROWS: VerdictRow[] = [
   {
     label: "Commercial model",
     nashos: "Quoted to your entity count and volume",
-    rival: "Six-figure annual contract",
-    winner: "nashos",
+    rival: "Quoted per customer",
+    winner: "draw",
   },
   {
     label: "AI architecture",

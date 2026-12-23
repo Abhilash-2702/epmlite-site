@@ -21,7 +21,7 @@ const QUESTIONS: [question: string, first?: string, second?: string][] = [
   ["How long until the first real report?"],
   [
     "What is the commercial model:",
-    "a six-figure annual contract,",
+    "an enterprise contract,",
     "or a quote against your entity count and volume?",
   ],
   [
@@ -189,7 +189,7 @@ export function DayToDay() {
         <Voices
           title="Priced for a mid-market budget"
           lines={[
-            ["them", "An Anaplan-tier deployment is a six-figure annual commitment."],
+            ["them", "Anaplan is quoted per customer."],
             [
               "us",
               "NashOS is quoted against your entity count, data volume and rollout pace, so you can run a real plan without an Anaplan-tier budget.",

@@ -65,11 +65,11 @@ function ResourcesPage() {
       </Band>
 
       <Band tone="navy">
-        <Duo head={<Head title="Drop your email. Get the pack." />}>
+        <Duo head={<Head title="Write to us. Get the pack." />}>
           <Prose>
             <p>
               No drip. We'll send the download link, plus an occasional product update if anything
-              ships you'd care about. Unsubscribe in one click.
+              ships you'd care about.
             </p>
             <p>
               For now, email <a href={MAIL}>admin@nashos.ai</a> with subject line "Starter pack" and

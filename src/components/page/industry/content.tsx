@@ -61,7 +61,7 @@ import {
 // The words of the five industry pages, each with the drawing that shows it.
 
 export type Content = {
-  /** The name inside a sentence: "the saas buyers", "your saas numbers?". */
+  /** The name inside a sentence: "the SaaS buyers", "your SaaS numbers?". */
   inline: string;
   title: ReactNode;
   highlight: string;
@@ -74,7 +74,7 @@ export type Content = {
 };
 
 const saas: Content = {
-  inline: "saas",
+  inline: "SaaS",
   title: "Plan ARR cohorts, churn, and runway",
   highlight: "in the same view.",
   lede: "Most SaaS finance stacks split between an FP&A tool, a BI tool, and a Stripe export. NashOS collapses them: driver-based ARR projections, cohort retention curves, and a runway calculator that updates when you toggle hiring.",

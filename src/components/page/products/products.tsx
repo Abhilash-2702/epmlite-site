@@ -364,7 +364,7 @@ export function AgentAndForecast() {
         <p>
           <span className="pg-pr-text">
             {
-              "Linear / Poly Regression, ARIMA / SARIMA, Ridge / Lasso, Random Forest, Gradient Boosting, Neural Net, "
+              "Including Linear / Poly Regression, ARIMA / SARIMA, Ridge / Lasso, Random Forest, Gradient Boosting, Neural Net, "
             }
             <span className="pg-nb">Holt-Winters,</span> Exponential Smoothing.{" "}
           </span>

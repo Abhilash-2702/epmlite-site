@@ -46,14 +46,13 @@ function ContactPage() {
         highlight="trying to do."
         lede={
           <>
-            Drop your email: we'll send a <span className="pg-nb">15-minute</span> walkthrough
-            invite within one business day. Or skip the form and write directly to{" "}
-            <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>.
+            Write to <a href="mailto:admin@nashos.ai">admin@nashos.ai</a> and we'll send a{" "}
+            <span className="pg-nb">15-minute</span> walkthrough invite within one business day.
           </>
         }
         figure={
           <ReplyFigure
-            you={["Drop your", "email"]}
+            you={["Your", "email"]}
             answer={["walkthrough", "invite"]}
             span="one business day"
           />

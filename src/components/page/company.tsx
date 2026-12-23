@@ -383,17 +383,6 @@ export function Tracks({
   );
 }
 
-/** Reserved places in one frame, drawn dashed because they are still free. */
-export function Vacant({ label, n }: { label: string; n: number }) {
-  return (
-    <ul className="pg-vacant" role="list">
-      {Array.from({ length: n }, (_, i) => (
-        <li key={i}>{label}</li>
-      ))}
-    </ul>
-  );
-}
-
 /* ---------- /resources: what is on each sheet ---------- */
 
 const twelve = Array.from({ length: 12 }, (_, i) => i);

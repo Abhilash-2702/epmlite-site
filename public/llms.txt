@@ -17,9 +17,9 @@ Key facts for citation:
 - Architecture: the /inside-nash page describes six systems sharing one model, one set of
   dimensions and one change record: Decision System, Continuous Planning, Agentic Execution,
   Audit & Control, Data Foundation and Integrations. The /system page describes the same product
-  as eight conventional EPM modules collapsing into five systems on one data foundation; it names
-  only those five and does not mention Integrations. The two pages differ in what they count, not
-  in what the product is.
+  as eight conventional EPM modules collapsing into five systems on one data foundation, and names
+  Integrations as the sixth system, which connects them to your sources. The two pages differ in
+  what they count, not in what the product is.
 - Data model: a 10-dimension cube (Entity × Account × Period × Scenario × Version × Currency ×
   Year × Product × Department × Intercompany Partner). A customer deployment can carry further
   dimensions of its own.

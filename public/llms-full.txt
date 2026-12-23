@@ -49,9 +49,9 @@ Source: https://nashos.ai/inside-nash
 
 NashOS is described on its Inside Nash page as six systems sharing one model, one set of dimensions
 and one change record. The /system page describes the same product as eight conventional EPM
-modules collapsing into five systems on one data foundation; it names only those five and does not
-mention Integrations, which Inside Nash adds as the sixth. The pages differ in what they count,
-not in what the product is.
+modules collapsing into five systems on one data foundation, and names Integrations as the sixth
+system, which connects them to your sources. The pages differ in what they count, not in what the
+product is.
 
 1. **Decision System.** Holds P&L, Balance Sheet and Cash Flow as one model rather than three
    separate reports, with variance, drivers, report lines that expand from rollup to leaf, and
@@ -216,9 +216,9 @@ Source: https://nashos.ai/about, https://nashos.ai/products
 
 ### Origin story
 
-NashOS was built by an FP&A operator who found that existing tools (Excel, Anaplan, Adaptive)
-each solved one problem while creating two others. The goal was a close measured in days, a
-variance pack measured in minutes, and an AI agent that could safely read and write the model.
+NashOS was built by people who found that existing tools (Excel, Anaplan, Adaptive) each solved
+one problem while creating two others. The goal was a close measured in days, a variance pack
+measured in minutes, and an AI agent that could safely read and write the model.
 
 ### Stated product beliefs
 

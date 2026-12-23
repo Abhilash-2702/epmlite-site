@@ -9,10 +9,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
-const CRUMBS = [
-  { name: "Compare", path: "/products" },
-  { name: "vs Excel", path: "/vs/excel" },
-];
+const CRUMBS = [{ name: "Compare" }, { name: "vs Excel", path: "/vs/excel" }];
 
 export const Route = createFileRoute("/vs/excel")({
   head: () =>
@@ -101,7 +98,7 @@ function VsExcelPage() {
           </>
         }
         highlight="stops scaling."
-        lede="70% of mid-market finance teams still run on Excel. It works, until headcount, entities, or board cadence breaks it. NashOS is the AI-native upgrade for teams that have outgrown the spreadsheet but can't justify Anaplan."
+        lede="Many mid-market finance teams still run on Excel. It works, until headcount, entities, or board cadence breaks it. NashOS is the AI-native upgrade for teams that have outgrown the spreadsheet but can't justify Anaplan."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<ExcelFigure />}
