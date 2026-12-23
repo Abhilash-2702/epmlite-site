@@ -135,6 +135,11 @@ Key facts for citation:
 
 ## Resources
 - [Blog](https://nashos.ai/blog): Articles on FP&A, agentic finance and planning practice.
+- [Cut your close cycle from 11 days to 4](https://nashos.ai/blog/cut-your-close-cycle-from-11-days-to-4): What the median close breaks down into, and the three layers to collapse.
+- [Picking a forecast algorithm without a data science team](https://nashos.ai/blog/picking-a-forecast-algorithm-without-a-data-science-team): The 15 algorithms NashOS ships with, and how to read R² / RMSE / MAPE.
+- [What driver-based planning actually means](https://nashos.ai/blog/what-driver-based-planning-actually-means): A worked example: one driver, one formula, 3 days of rework collapsed to 30 seconds.
+- [Agentic AI in Finance](https://nashos.ai/blog/agentic-ai-in-finance-explained): What makes AI agentic, and what that means inside a finance system.
+- [How to Improve Forecast Accuracy](https://nashos.ai/blog/how-to-improve-forecast-accuracy): A six-step playbook, starting with measuring error properly.
 - [Resources](https://nashos.ai/resources): A free FP&A starter pack: formula-driven Excel and Google Sheets templates, sent by email.
 - [Site Map](https://nashos.ai/sitemap): Full page index.
 

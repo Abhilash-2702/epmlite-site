@@ -457,6 +457,11 @@ volume rather than listed as a fixed price.
 
 ### Resources
 - https://nashos.ai/blog
+- https://nashos.ai/blog/cut-your-close-cycle-from-11-days-to-4 (Cut your close cycle from 11 days to 4)
+- https://nashos.ai/blog/picking-a-forecast-algorithm-without-a-data-science-team (Picking a forecast algorithm without a data science team)
+- https://nashos.ai/blog/what-driver-based-planning-actually-means (What driver-based planning actually means)
+- https://nashos.ai/blog/agentic-ai-in-finance-explained (Agentic AI in Finance)
+- https://nashos.ai/blog/how-to-improve-forecast-accuracy (How to Improve Forecast Accuracy)
 - https://nashos.ai/resources (a free FP&A starter pack of spreadsheet templates, sent by email)
 - https://nashos.ai/sitemap
 
