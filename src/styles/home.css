@@ -895,4 +895,16 @@ details.hp-more>summary{padding:8px 0}
   .hp-sec-head>.hp-side{grid-column:8/-1;grid-row:1;justify-self:end}
 }
 /* the eight old modules step back but stay readable */
-@keyframes hp-merge-out{0%{opacity:1;transform:translateX(0) scale(1);filter:none}60%{opacity:.85}100%{opacity:.8;transform:translateX(8px) scale(.97);filter:grayscale(.4)}}
+@keyframes hp-merge-out{0%{opacity:1;transform:translateX(0) scale(1);filter:none}60%{opacity:.95}100%{opacity:.9;transform:translateX(8px) scale(.97);filter:grayscale(.4)}}
+
+/* The pause button in the top bar (src/lib/motion.ts). Paused, the page is what a
+   device that asks for less motion gets: nothing moves by itself, every entrance
+   shows its end state. Hover and press still answer. */
+.hp-motion{display:grid;place-items:center;width:30px;height:34px;margin:0 -7px 0 -4px;padding:0;border:0;background:none;color:var(--hp-muted);cursor:pointer;transition:color .24s ease-out}
+.hp-motion:hover{color:var(--hp-accent)}
+.hp-motion svg{width:16px;height:16px}
+@media (pointer:coarse){.hp-motion{width:44px;height:44px;margin:-3px -14px -3px -12px}}
+@media (prefers-reduced-motion:reduce){.hp-motion{display:none}}
+[data-motion="paused"] *,[data-motion="paused"] *::before,[data-motion="paused"] *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+[data-motion="paused"] :is(.hp-flow-pulse,.pg-pulse){display:none}
+[data-motion="paused"]::view-transition-group(*),[data-motion="paused"]::view-transition-old(*),[data-motion="paused"]::view-transition-new(*){animation:none!important}

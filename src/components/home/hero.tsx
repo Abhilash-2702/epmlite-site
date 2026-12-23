@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { nb } from "./nb";
 import { Link } from "@tanstack/react-router";
 import { NashMonogram } from "@/components/nash-marks";
+import { onStillChange, still } from "@/lib/motion";
 import { HashLink } from "./hash-link";
 
 // Homepage hero, ported from the mock-up: the 44px grid, the faint Nash mark,
@@ -123,15 +124,14 @@ export function HomeHero() {
   const [signal, setSignal] = useState<Signal | null>(null);
 
   // Signal figure: built from measurements at every width, rebuilt 120ms after a
-  // resize, on window load, once the fonts are ready, and when the
-  // reduced-motion preference changes (the pulses come and go with it).
+  // resize, on window load, once the fonts are ready, and when motion is paused
+  // or reduced (the pulses come and go with it).
   useEffect(() => {
     const hero = heroRef.current;
     const inner = innerRef.current;
     const anchor = anchorRef.current;
     const space = spaceRef.current;
     if (!hero || !inner || !anchor || !space) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let alive = true;
     const build = () => {
       if (!alive) return;
@@ -147,7 +147,7 @@ export function HomeHero() {
           sx,
           wb.right - hb.left,
           { top: sb.top - hb.top, bottom: sb.bottom - hb.top },
-          reduce.matches,
+          still(),
         ),
       );
     };
@@ -159,14 +159,14 @@ export function HomeHero() {
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("load", build);
-    reduce.addEventListener("change", build);
+    const stopListening = onStillChange(build);
     document.fonts?.ready.then(build);
     return () => {
       alive = false;
       window.clearTimeout(rt);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", build);
-      reduce.removeEventListener("change", build);
+      stopListening();
     };
   }, []);
 
@@ -176,11 +176,7 @@ export function HomeHero() {
     const grid = gridRef.current;
     const mark = markRef.current;
     if (!grid || !mark) return;
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !window.matchMedia("(hover: hover)").matches
-    )
-      return;
+    if (still() || !window.matchMedia("(hover: hover)").matches) return;
     let tx = 0;
     let ty = 0;
     let cx = 0;

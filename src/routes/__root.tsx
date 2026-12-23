@@ -16,6 +16,7 @@ import { LinkRows } from "@/components/page/links";
 import { LostFigure } from "@/components/page/figures/lost";
 import { SOCIAL_SAME_AS } from "@/lib/social";
 import { ORG_POSTAL_ADDRESS } from "@/lib/org";
+import { MOTION_KEY } from "@/lib/motion";
 import { ogPicture } from "@/lib/seo";
 
 // Where a visitor who hit a dead URL most likely wanted to go. Kept short on
@@ -230,11 +231,15 @@ html, body { background-color: #0d1729; color: #edeae2; margin: 0; padding: 0; }
 html { color-scheme: dark; }
 `;
 
+// The visitor's pause button (src/lib/motion.ts), put back before the first paint.
+const PAUSED_MOTION = `try{if(localStorage.getItem("${MOTION_KEY}")==="paused")document.documentElement.dataset.motion="paused"}catch(e){}`;
+
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: PAUSED_MOTION }} />
         <HeadContent />
       </head>
       <body>

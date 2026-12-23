@@ -1,3 +1,5 @@
+import { still } from "@/lib/motion";
+
 // Smooth in-page scroll to a section by id, used for the homepage's hash links
 // (header "From Q to D", hero "Explore Nash", and any band that links to
 // another band). The mock-up does this with html { scroll-behavior: smooth };
@@ -9,8 +11,7 @@
 export function scrollToHash(hash: string): boolean {
   const el = document.getElementById(hash);
   if (!el) return false;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  el.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" });
   // Keep the router's history state; only the hash changes.
   history.replaceState(history.state, "", `#${hash}`);
   return true;

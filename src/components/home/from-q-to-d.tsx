@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { Band, SectionHead } from "./band";
+import { onStillChange, still } from "@/lib/motion";
 import { HashLink } from "./hash-link";
 import {
   AUTO_MS,
@@ -40,8 +41,8 @@ type Step = 0 | 1 | 2;
 
 // What the console shows. `gen` counts the mock-up's renderLoop() calls: each
 // one re-renders the rail and remounts the pane (restarting the typewriter,
-// the timers and the step-in animation), so both are keyed by it. `prm` is the
-// reduced-motion preference as read at that call.
+// the timers and the step-in animation), so both are keyed by it. `prm` is
+// whether motion was reduced or paused at that call.
 type View = { step: Step; q: number; gen: number; prm: boolean };
 
 // The mock-up's `loop` object: the live state that its animation frame and its
@@ -134,19 +135,19 @@ function LoopConsole() {
     startAuto();
   }, [view.gen, startAuto]);
 
-  // Reduced motion (followed live, read at each render and each start, as in
-  // the mock-up) and the 0.12 IntersectionObserver: coming into view re-renders
-  // the step and starts the bar; leaving it stops the bar where it is.
+  // Motion reduced or paused (followed live: the step then shows its end state)
+  // and the 0.12 IntersectionObserver: coming into view re-renders the step and
+  // starts the bar; leaving it stops the bar where it is.
   useEffect(() => {
     const l = live.current;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onMotionPref = () => {
-      l.prm = mq.matches;
+    const readStill = () => {
+      const now = still();
+      if (now === l.prm) return;
+      l.prm = now;
+      renderLoop();
     };
-    l.prm = mq.matches;
-    mq.addEventListener?.("change", onMotionPref);
-    // The mock-up's first renderLoop() already knew the preference.
-    if (l.prm) renderLoop();
+    readStill();
+    const stopListening = onStillChange(readStill);
 
     let io: IntersectionObserver | undefined;
     let rowIo: IntersectionObserver | undefined;
@@ -205,7 +206,7 @@ function LoopConsole() {
     el.addEventListener("focusout", onFocus);
 
     return () => {
-      mq.removeEventListener?.("change", onMotionPref);
+      stopListening();
       io?.disconnect();
       rowIo?.disconnect();
       el.removeEventListener("mouseenter", sync);

@@ -1,4 +1,5 @@
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { still } from "@/lib/motion";
 import { BEFORE, BEFORE_STATS, IMPACT, LEGACY, NASH, NOW, NOW_STATS } from "./system-data";
 
 // The three bodies of the System canvas, ported from the mock-up's
@@ -300,7 +301,8 @@ function Stats({ rows }: { rows: [string, string][] }) {
 
 /**
  * The compression bar shrinks from 100% to 0.7% (CSS transition, 2200ms),
- * starting 250ms after the step opens. Under reduced motion it opens at 0.7%.
+ * starting 250ms after the step opens. With motion reduced or paused it opens at
+ * 0.7%.
  * The width is settled in a layout effect, before the first paint, so the
  * reduced-motion case never shows the full bar.
  */
@@ -308,7 +310,7 @@ export function CompressionStep() {
   const [fill, setFill] = useState(100);
 
   useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (still()) {
       setFill(0.7);
       return;
     }

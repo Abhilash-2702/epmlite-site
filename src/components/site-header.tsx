@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { AlignRight, X, Mail, Phone } from "lucide-react";
 import { NashLockup } from "@/components/nash-marks";
+import { setMotionPaused, useMotionPaused } from "@/lib/motion";
 import { scrollToHash } from "@/lib/scroll-to-hash";
 
 // Styled by src/styles/home.css (the homepage redesign's .hp-* classes). The
@@ -26,6 +27,29 @@ const pageLinks = [
 // Google Business Profile exactly. Set to e.g. "+91 80 1234 5678".
 const PHONE_DISPLAY: string | null = null;
 const PHONE_E164 = "";
+
+/** Stops what moves by itself, on every page (src/lib/motion.ts). */
+function PauseMotion() {
+  const paused = useMotionPaused();
+  const label = paused ? "Play animations" : "Pause animations";
+  return (
+    <button
+      type="button"
+      className="hp-motion"
+      aria-label={label}
+      title={label}
+      onClick={() => setMotionPaused(!paused)}
+    >
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        {paused ? (
+          <path d="M5 3v10l8-5z" />
+        ) : (
+          <path d="M4.5 3.5h2.25v9H4.5zM9.25 3.5h2.25v9H9.25z" />
+        )}
+      </svg>
+    </button>
+  );
+}
 
 export function SiteHeader() {
   const { pathname } = useLocation();
@@ -119,6 +143,7 @@ export function SiteHeader() {
             <Link to="/contact" className="hp-hide-s">
               Contact
             </Link>
+            <PauseMotion />
           </div>
         </div>
       </div>

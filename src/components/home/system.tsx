@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Band, SectionHead } from "./band";
+import { onStillChange, still } from "@/lib/motion";
 import { AUTO_MS, SSTEPS } from "./system-data";
 import { CollapseStep, CompressionStep, ImpactStep } from "./system-steps";
 
@@ -15,7 +16,7 @@ import { CollapseStep, CompressionStep, ImpactStep } from "./system-steps";
 //   leaving restarts it from zero;
 // - an IntersectionObserver (threshold 0.12) on the stepper and canvas: coming
 //   into view rebuilds the open step and starts the timer; leaving stops it;
-// - reduced motion: no auto-advance, and the Compression bar opens at 0.7%
+// - motion reduced or paused: no auto-advance, and the Compression bar opens at 0.7%
 //   (the CSS drops the animations).
 //
 // Every rebuild in the mock-up (renderSys) is a bump of view.run here, which
@@ -60,11 +61,10 @@ export function SystemBand() {
     const sysEl = sysRef.current;
     const bandEl = sysEl?.closest<HTMLElement>("section");
     if (!sysEl || !bandEl) return;
-    const prm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const startSysAuto = () => {
       cancelAnimationFrame(sys.raf);
-      if (prm.matches || sys.paused || sys.chosen || !sys.visible || !sys.stepsOn) return;
+      if (still() || sys.paused || sys.chosen || !sys.visible || !sys.stepsOn) return;
       const start = performance.now();
       const tick = (t: number) => {
         const p = Math.min(1, ((t || performance.now()) - start) / AUTO_MS);
@@ -77,6 +77,7 @@ export function SystemBand() {
       tick(start);
     };
     sys.startAuto = startSysAuto;
+    const stopListening = onStillChange(startSysAuto);
 
     const onEnter = () => {
       sys.paused = true;
@@ -129,6 +130,7 @@ export function SystemBand() {
     }
 
     return () => {
+      stopListening();
       io?.disconnect();
       stepsIo?.disconnect();
       if (hover) {
