@@ -521,10 +521,6 @@
   }
 }
 @media (max-width: 999px) {
-  /* The number keeps the foot of the window: a slider reached with the keyboard stops above it. */
-  html:has(.pg-roi) {
-    scroll-padding-bottom: 110px;
-  }
   /* Below the number the one line goes on: down beside the note, round the corner, into the spine. */
   .pg-roi-note {
     position: relative;

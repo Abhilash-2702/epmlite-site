@@ -54,6 +54,18 @@ main.pg {
   margin-top: 0;
 }
 
+/* What gets the focus must not end up behind a bar at the foot of the window: the
+   contents of a long text, the call to action of a phone, the calculator's number.
+   <html> carries a plain mark on every page but the homepage (routes/__root.tsx).
+   Never ask with html:has(...) which bar there is: one such rule in this file makes
+   the browser restyle the whole page at every change in it, on every page that loads
+   the file, the homepage included. */
+@media (max-width: 999px) {
+  html[data-inner] {
+    scroll-padding-bottom: 110px;
+  }
+}
+
 /* No single word left alone on a paragraph's last line. */
 .pg :where(p, li, dd, td) {
   text-wrap: pretty;
@@ -1653,7 +1665,7 @@ a .pg-nb {
   cursor: pointer;
   list-style: none;
   /* It is always in view: the focus must not move the page. */
-  scroll-margin-bottom: -84px;
+  scroll-margin-bottom: -110px;
 }
 .pg-toc-fold summary:focus-visible {
   outline-offset: -4px;
@@ -1696,6 +1708,7 @@ a .pg-nb {
   padding: 8px var(--pg-right) 8px var(--pg-gutter);
 }
 .pg-toc-fold a {
+  scroll-margin-bottom: -110px;
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -1705,12 +1718,6 @@ a .pg-nb {
 .pg-toc-fold a[aria-current] {
   font-weight: 700;
   color: var(--ns-fg);
-}
-@media (max-width: 999px) {
-  /* What gets the focus must not end up behind the bar. */
-  :root:has(.pg-toc-fold) {
-    scroll-padding-bottom: 84px;
-  }
 }
 /* One line: on a phone held sideways, which has no height to give away, and
    without scripts, when nobody can say which section is being read. */
@@ -1958,10 +1965,6 @@ a .pg-nb {
 /* ---------- phones: the call to action in thumb reach ---------- */
 .pg-sticky {
   display: none;
-}
-/* What gets the focus must not end up behind the button. */
-:root:has(.pg-sticky-on) {
-  scroll-padding-bottom: 104px;
 }
 @media (max-width: 639px) {
   .pg-sticky {

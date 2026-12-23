@@ -4,6 +4,7 @@ import {
   Link,
   createRootRoute,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -262,8 +263,10 @@ html { color-scheme: dark; }
 const PAUSED_MOTION = `try{if(localStorage.getItem("${MOTION_KEY}")==="paused")document.documentElement.dataset.motion="paused"}catch(e){}`;
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  // Styles tell the homepage from every other page by this mark (see scroll-padding-bottom in styles/pages.css).
+  const home = useRouterState({ select: (s) => isHomepage(s.matches) });
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-inner={home ? undefined : ""} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: PAUSED_MOTION + START_WAITING }} />
