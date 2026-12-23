@@ -37,7 +37,6 @@ body {
 .hp-spine,
 .hp-spine-anchor,
 .hp-hero-grid,
-.hp-hero-fx,
 .hp-hero-label,
 .pg-skip,
 .pg-sticky,
@@ -109,10 +108,6 @@ details::details-content {
   animation: none !important;
   transition: none !important;
   box-shadow: none !important;
-}
-.hp-reveal {
-  opacity: 1 !important;
-  transform: none !important;
 }
 /* a link on paper can only be followed when its address is there */
 main a[href^="http"]::after {
