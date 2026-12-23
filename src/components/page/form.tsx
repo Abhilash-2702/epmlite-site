@@ -9,8 +9,8 @@ import { PageHero } from "./page";
 
 // What a phone and a browser should know about a field, by its name: what they
 // may fill in by themselves, which keyboard to show, what to leave alone. The
-// email pattern is the rule of isStrictEmail() in api/lead.ts (pull request 7),
-// so an address the server would refuse is caught here, while it is being typed.
+// email pattern is the rule of isStrictEmail() in api/lead.ts, so an address the
+// server would refuse is caught here, while it is being typed.
 const FIELD_HINTS: Record<string, InputHTMLAttributes<HTMLInputElement>> = {
   name: { autoComplete: "name", autoCapitalize: "words", enterKeyHint: "next" },
   email: {
@@ -19,7 +19,7 @@ const FIELD_HINTS: Record<string, InputHTMLAttributes<HTMLInputElement>> = {
     autoCapitalize: "none",
     spellCheck: false,
     pattern:
-      "[A-Za-z0-9_'+\\-]+(\\.[A-Za-z0-9_'+\\-]+)*@([A-Za-z0-9]([A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}",
+      "(?=[^@]{1,64}@)[A-Za-z0-9_'+\\-]+(\\.[A-Za-z0-9_'+\\-]+)*@([A-Za-z0-9]([A-Za-z0-9\\-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}",
   },
   company: { autoComplete: "organization", enterKeyHint: "next" },
   entities: { inputMode: "numeric", enterKeyHint: "next" },
@@ -133,15 +133,23 @@ export function SendButton({ sending, children }: { sending: boolean; children: 
   );
 }
 
-/** A message from the server. An address in it is a link: on a phone nobody copies it. */
-export function Message({ text }: { text: string }) {
+/**
+ * Why a form was not sent. An address in the text is a link: on a phone nobody copies
+ * it. There it can also come up under the edge of the screen, so it shows itself.
+ */
+export function FormError({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    // In braces: newer browsers return a promise here, and React would call it as a clean-up.
+    ref.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   const [before, address, after] = text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
   return (
-    <>
+    <p className="pg-form-error" role="alert" ref={ref}>
       {before}
       {address ? <a href={`mailto:${address}`}>{address}</a> : null}
       {after}
-    </>
+    </p>
   );
 }
 

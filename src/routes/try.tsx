@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
+import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/base/site-header";
 import { SiteFooter } from "@/components/base/site-footer";
-import { submitLead } from "@/lib/lead";
+import { LEAD_LIMITS, submitLead } from "@/lib/lead";
+import { useTurnstile } from "@/lib/turnstile";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/try")({
@@ -25,6 +26,7 @@ function Try() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const turnstile = useTurnstile();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,6 +35,12 @@ function Try() {
     setSending(true);
 
     const data = new FormData(e.currentTarget);
+    const turnstileToken = await turnstile.getToken();
+    if (turnstileToken === null) {
+      setSending(false);
+      setError(turnstile.explain());
+      return;
+    }
     const result = await submitLead({
       source: "try",
       name: String(data.get("name") || ""),
@@ -41,11 +49,15 @@ function Try() {
       entities: String(data.get("entities") || ""),
       message: String(data.get("message") || ""),
       nash_hp: String(data.get("nash_hp") || ""),
+      turnstileToken,
     });
 
     setSending(false);
     if (result.ok) setSent(true);
-    else setError(result.error);
+    else {
+      setError(result.error);
+      turnstile.reset();
+    }
   }
 
   return (
@@ -78,22 +90,41 @@ function Try() {
             aria-busy={sending}
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Full name" name="name" placeholder="Jane Doe" required />
+              <Field
+                label="Full name"
+                name="name"
+                placeholder="Jane Doe"
+                maxLength={LEAD_LIMITS.name}
+                required
+              />
               <Field
                 label="Work email"
                 name="email"
                 type="email"
                 placeholder="jane@company.com"
+                maxLength={LEAD_LIMITS.email}
+                enterKeyHint="next"
                 required
               />
-              <Field label="Company" name="company" placeholder="Acme Inc." />
-              <Field label="Entities" name="entities" placeholder="e.g. 3" />
+              <Field
+                label="Company"
+                name="company"
+                placeholder="Acme Inc."
+                maxLength={LEAD_LIMITS.company}
+              />
+              <Field
+                label="Entities"
+                name="entities"
+                placeholder="e.g. 3"
+                maxLength={LEAD_LIMITS.entities}
+              />
             </div>
             <label className="pg-field">
               <span>What would you like Nash to model first?</span>
               <textarea
                 name="message"
                 rows={4}
+                maxLength={LEAD_LIMITS.message}
                 placeholder="Cash forecast, headcount plan, consolidation…"
               />
             </label>
@@ -106,11 +137,9 @@ function Try() {
               aria-hidden
               className="hidden"
             />
-            {error && (
-              <p className="pg-form-error" role="alert">
-                <Message text={error} />
-              </p>
-            )}
+            {/* Cloudflare Turnstile: empty unless VITE_TURNSTILE_SITE_KEY is set. */}
+            <div className="pg-form-check" ref={turnstile.containerRef} />
+            {error && <FormError text={error} />}
             <div className="pg-form-foot">
               <SendButton sending={sending}>
                 Request pilot <span aria-hidden="true">→</span>

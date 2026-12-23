@@ -982,9 +982,24 @@
   opacity: 1;
   cursor: progress;
 }
-/* The bot check's box (pull request 7) takes no room in the form while it is empty. */
-.pg-form > div:empty {
+/* The place of the bot check (src/lib/turnstile.ts). Until it asks the visitor something it
+   is out of the way, but as wide as a field: the script picks the size of the box by it. */
+.pg-form-check:not([data-asks]) {
   position: absolute;
+  inset-inline: var(--pad);
+}
+/* From then on it keeps the height of the box, also while the check starts again. */
+.pg-form-check[data-asks] {
+  min-height: 65px;
+  /* the box is a frame in a line of text: no gap of that line under it */
+  line-height: 0;
+}
+.pg-form-check[data-asks="compact"] {
+  min-height: 140px;
+}
+/* A message brings the button under it into view. */
+.pg-form-error {
+  scroll-margin-bottom: 92px;
 }
 .pg-form {
   position: relative;

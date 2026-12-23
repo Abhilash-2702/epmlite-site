@@ -1837,9 +1837,11 @@ a .pg-nb {
 
 /* ---------- forms ---------- */
 .pg-form {
+  --pad: clamp(22px, 3vw, 36px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
-  padding: clamp(22px, 3vw, 36px);
+  padding: var(--pad);
   border: 1px solid var(--ns-line-2);
   border-radius: 14px;
   background: var(--ns-panel);
