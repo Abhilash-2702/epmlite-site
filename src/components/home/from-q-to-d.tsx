@@ -240,6 +240,13 @@ function LoopConsole() {
     [renderLoop, rest],
   );
 
+  // Discard: the draft is dropped and the visitor is back at the test. Its button
+  // goes away with the pane, so the keyboard moves to the open tab.
+  const discard = () => {
+    goto(1);
+    tabs.current[1]?.focus({ preventScroll: true });
+  };
+
   // Arrow keys, Home and End move between the three tabs.
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     const to =
@@ -384,7 +391,7 @@ function LoopConsole() {
           ) : view.step === 1 ? (
             <TestPane key={view.gen} prm={view.prm} onInput={rest} />
           ) : (
-            <CommitPane key={view.gen} prm={view.prm} onCommit={rest} onDiscard={() => goto(1)} />
+            <CommitPane key={view.gen} prm={view.prm} onCommit={rest} onDiscard={discard} />
           )}
         </div>
       </div>

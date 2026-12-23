@@ -570,7 +570,7 @@ details.hp-more>summary{padding:8px 0}
   .hp-spine,.hp-spine-anchor{left:calc(max(20px, env(safe-area-inset-left, 0px)) / 2)}
   .hp-sec-head>.hp-eyebrow::before{left:-13.5px;width:7px;height:7px;margin-top:-3.5px}
   .hp-foot-spine{left:calc(max(20px, env(safe-area-inset-left, 0px)) / 2);width:calc(max(20px, env(safe-area-inset-left, 0px)) / 2);height:calc(clamp(44px,5.5vw,72px) + 40px);border-bottom-left-radius:10px}
-  .hp-hero-label{padding:0;gap:9px;background:none;letter-spacing:.1em}
+  .hp-hero-label{padding:0;gap:9px;background:none;letter-spacing:clamp(0em,calc(.1em - (390px - 100vw)*.018),.1em)}
   .hp-hero-label i{width:6px;height:6px}
 }
 @media (min-width:700px){
@@ -637,8 +637,14 @@ details.hp-more>summary{padding:8px 0}
 .hp-delta .hp-v{font-size:clamp(1.45rem,2.7vw,2.4rem)}
 .hp-pane-note{margin-top:0}
 .hp-term{display:flex;flex-direction:column;padding:6px 18px}
-.hp-term>div{padding:9px 0;border-bottom:1px solid var(--hp-line)}
-.hp-term>.hp-caret{margin:14px 0 0 2px}
+.hp-term .hp-row-in{padding:9px 0;border-bottom:1px solid var(--hp-line)}
+.hp-term>.hp-caret{margin:14px 0 -29px 2px}
+/* the committed line has its place before it comes, under the cursor: nothing grows on "Commit scenario" */
+.hp-live{min-height:calc(1.75em + 19px)}
+.hp-live .hp-row-in{border-bottom:0}
+@media (max-width:600px){.hp-live{min-height:calc(3.5em + 15px)}}
+@media (max-width:374px){.hp-pane-actions .hp-btn{flex:1 1 auto;padding-inline:14px}}
+@media (max-width:339px){.hp-pane-actions{flex-direction:column}}
 .hp-gate{display:grid;grid-template-columns:repeat(3,1fr);font:500 12px/1 var(--font-mono);letter-spacing:.06em;color:var(--hp-muted);padding:6px 0 4px}
 .hp-gate span{position:relative;padding-top:24px;transition:color .3s ease-out}
 .hp-gate span:nth-child(2){text-align:center}
@@ -666,7 +672,7 @@ details.hp-more>summary{padding:8px 0}
 @keyframes hp-seg{from{background-size:100% 0,auto}}
 .hp-rail-foot{padding-top:32px}
 @media (prefers-reduced-motion:reduce){
-  .hp-bullets li::before,.hp-bullets li:not(:last-child)::after,.hp-caret{animation:none}
+  .hp-bullets li::before,.hp-bullets li:not(:last-child)::after,.hp-caret,.hp-border-flash{animation:none}
   .hp-gate span,.hp-gate span::before,.hp-gate span::after{transition:none}
 }
 /* No question is cut: a long one takes a second line */
@@ -693,7 +699,7 @@ details.hp-more>summary{padding:8px 0}
   .hp-pane-head{letter-spacing:.07em}
   .hp-console-pane{min-height:0}
   .hp-console-rail{min-height:430px}
-  .hp-term>div{padding:7px 0}
+  .hp-term .hp-row-in{padding:7px 0}
 }
 
 /* P7. System: one canvas height for the three steps; the comparison lines up;
@@ -823,7 +829,7 @@ details.hp-more>summary{padding:8px 0}
 .hp-home p,.hp-home li,.hp-more-body,.hp-closing p{text-wrap:pretty}
 .hp-home .hp-lens-line{text-wrap:balance}
 .hp-faq-q,.hp-step-tag,.hp-links a,.hp-log .hp-m,.hp-more>summary>span{text-wrap:balance}
-.hp-src>div,.hp-summary,.hp-term>div{text-wrap:pretty}
+.hp-src>div,.hp-summary,.hp-term .hp-row-in{text-wrap:pretty}
 .hp-hero-label,.hp-bubble .hp-who,.hp-mini,.hp-col-label,.hp-pane-head,.hp-pane-head .hp-r,.hp-who,.hp-tools-label,.hp-kpis .hp-k,.hp-ticks,.hp-step-node,.hp-cbar-top,.hp-cbar-bot,.hp-ba-head,.hp-ba-head span,.hp-nowrow .hp-n,.hp-nowrow .hp-s,.hp-log,.hp-log .hp-t,.hp-log .hp-op,.hp-log .hp-m,.hp-mock-head,.hp-mock-head .hp-on,.hp-mock-head .hp-dot,.hp-tri .hp-k,.hp-duo .hp-k,.hp-stats .hp-k,.hp-runway .hp-d,.hp-badge,.hp-tags,.hp-step-tag,.hp-foot-brand address small,.hp-foot-head{font-size:12px}
 .hp-mini{letter-spacing:.16em}
 .hp-tags{letter-spacing:.07em}
@@ -871,10 +877,10 @@ details.hp-more>summary{padding:8px 0}
   .hp-nav a,.hp-foot-brand address a{display:inline-flex;align-items:center}
   .hp-nav-actions .hp-signin{padding-block:11px}
   .hp-util-in{height:38px}
-  .hp-util a{margin-block:-3px}
+  .hp-util a{margin-block:0 -6px;padding-bottom:6px}
   .hp-site-footer .hp-logo,.hp-site-header .hp-logo{padding:11px 0}
   .hp-lens-cta{display:inline-flex;align-items:center;gap:.4em}
-  .hp-foot-bottom a,.hp-site-footer ul.hp-links a{display:inline-flex;align-items:center;padding:0}
+  .hp-foot-bottom a,.hp-site-footer ul.hp-links a{display:inline-flex;align-items:center;min-width:44px;padding:0}
   .hp-social a{width:44px;height:44px}
   /* a link inside a sentence: a taller target, same line height */
   .hp-more-body a,.hp-home p>a:not(.hp-btn),.hp-home p b>a,.hp-home p strong>a{padding-block:13px}

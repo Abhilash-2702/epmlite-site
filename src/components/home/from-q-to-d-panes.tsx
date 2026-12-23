@@ -319,11 +319,9 @@ export function CommitPane({
         ))}
         {ready && !committed ? <span className="hp-caret" /> : null}
         {/* Always there, so that a screen reader hears the line when it arrives. */}
-        <div role="status">
+        <div className="hp-live" role="status">
           {committed ? (
-            <div className="hp-row-in hp-gold" style={{ marginTop: 4 }}>
-              ✓ committed · scenario saved beside base
-            </div>
+            <div className="hp-row-in hp-gold">✓ committed · scenario saved beside base</div>
           ) : null}
         </div>
       </div>
