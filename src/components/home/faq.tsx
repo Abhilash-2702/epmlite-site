@@ -1,12 +1,12 @@
-import { Band, SectionHead } from "./band";
+import { Band, SectionHead, type BandTone } from "./band";
 import { HOME_FAQ } from "./faq-data";
 import { nb } from "./nb";
 
-// FAQ band (navy), rendered from HOME_FAQ (the same list feeds the FAQPage
+// FAQ band, rendered from HOME_FAQ (the same list feeds the FAQPage
 // schema in src/routes/index.tsx).
-export function FaqBand() {
+export function FaqBand({ tone = "navy" }: { tone?: BandTone }) {
   return (
-    <Band id="faq" tone="navy">
+    <Band id="faq" tone={tone}>
       <div className="hp-faq">
         <SectionHead
           eyebrow="FAQ"
