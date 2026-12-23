@@ -129,11 +129,12 @@ export function PageHero({
           {crumbs?.length ? <Crumbs items={crumbs} /> : null}
           {eyebrow ? <span className="hp-eyebrow">{eyebrow}</span> : null}
           <h1 className={long ? "pg-h1-long" : undefined}>
-            {noBreak(title)}
+            {/* The space keeps the two parts apart where line breaks are dropped: search results,
+                screen readers, copied text. It has to be inside the string: a space of its own
+                between two elements is left out of the name that screen readers get. */}
+            {noBreak(typeof title === "string" && highlight ? `${title} ` : title)}
             {highlight ? (
               <>
-                {/* The space keeps the two parts apart where line breaks are dropped:
-                    search results, screen readers, copied text. */}{" "}
                 {typeof title === "string" &&
                 typeof highlight === "string" &&
                 title.length + highlight.length < 20 ? (
