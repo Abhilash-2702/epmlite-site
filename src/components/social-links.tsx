@@ -12,27 +12,22 @@ export function XMark({ className }: { className?: string }) {
 }
 
 /**
- * Official profile links. Rendered in the footer and on /contact; the same
+ * Official profile links on /contact, called the same as in the footer. The same
  * URLs are emitted as Organization `sameAs` so the brand entity resolves.
  */
-export function SocialLinks({ className = "" }: { className?: string }) {
+export function SocialLinks() {
   return (
-    <ul className={`flex items-center gap-3 ${className}`}>
+    <ul className="pg-social" role="list">
       {SOCIAL_PROFILES.map((p) => (
         <li key={p.url}>
           <a
             href={p.url}
             target="_blank"
             rel="noopener noreferrer me"
-            aria-label={`NashOS on ${p.name}`}
+            aria-label={`NashOS on ${p.name} (opens in a new tab)`}
             title={`NashOS on ${p.name}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold/50 hover:text-gold"
           >
-            {p.icon === "linkedin" ? (
-              <Linkedin className="h-4 w-4" />
-            ) : (
-              <XMark className="h-3.5 w-3.5" />
-            )}
+            {p.icon === "linkedin" ? <Linkedin aria-hidden="true" /> : <XMark />}
           </a>
         </li>
       ))}

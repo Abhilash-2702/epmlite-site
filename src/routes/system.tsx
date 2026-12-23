@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section, SectionHeader, FaqList, CheckList, CtaBand } from "@/components/page-sections";
-import { SystemSection } from "@/components/sections/system-section";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Head, Questions } from "@/components/page/blocks";
+import { SystemFigure } from "@/components/page/figures/system";
+import { Copies, Loops, Stops, SystemSteps } from "@/components/page/system/system";
 import { seo, type Crumb, type Faq } from "@/lib/seo";
 
-// Dedicated page for what used to be the homepage anchor /#system. The
-// animated SystemSection component is reused verbatim so the page and the
-// homepage stay identical in look and behaviour; everything around it is
-// unique copy that only exists here.
+// The page behind the homepage's System band, with a stepper that says the same
+// as the homepage's (components/base/system.tsx).
 
 const CRUMBS: Crumb[] = [{ name: "System", path: "/system" }];
 
@@ -25,7 +25,7 @@ const FAQ: Faq[] = [
   {
     question: "What happens when we change the chart of accounts?",
     answer:
-      "Dimensions are metadata inside the model rather than structure compiled into it, so a change to the chart of accounts is an edit — made in the app or bulk-loaded from a CSV template — not a rebuild. Dependent figures recompute from the same source; no scenario or report needs to be reconstructed.",
+      "Dimensions are metadata inside the model rather than structure compiled into it, so a change to the chart of accounts is an edit (made in the app or bulk-loaded from a CSV template), not a rebuild. Dependent figures recompute from the same source; no scenario or report needs to be reconstructed.",
   },
   {
     question: "Can we see how a number was produced?",
@@ -46,9 +46,8 @@ export const Route = createFileRoute("/system")({
       description:
         "Explore the NashOS finance automation system for planning, forecasting, reporting, financial data, audit controls and agentic finance execution.",
       path: "/system",
-      type: "article",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       webPage: true,
     }),
   component: SystemPage,
@@ -56,109 +55,78 @@ export const Route = createFileRoute("/system")({
 
 function SystemPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        long
+        crumbs={CRUMBS}
         eyebrow="Architecture"
         title="From eight modules."
         highlight="To one system."
-        lede="Most EPM tools sell you modules. NashOS gives you one system that operates as one — and the difference shows up in the close calendar, not the feature list."
+        lede="Most EPM tools sell you modules. NashOS gives you one system that operates as one, and the difference shows up in the close calendar, not the feature list."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "See the six systems", to: "/inside-nash" }}
+        figure={<SystemFigure />}
       />
 
-      {/* The same animated stepper the homepage renders. */}
-      <SystemSection />
+      <Band id="system" tone="light">
+        <SystemSteps />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band tone="navy">
+        <Head
           eyebrow="Collapse"
           title={
             <>
-              Eight modules, eight copies of{" "}
-              <span className="text-gradient-gold">the truth.</span>
+              {"Eight modules, "}
+              <br />
+              {"eight copies of "}
+              <span className="ns-em pg-nb">the truth.</span>
             </>
           }
           caption="Why a conventional EPM footprint makes every month begin with reconciliation."
         />
-        <div className="grid lg:grid-cols-2 gap-10 mt-8">
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>
-              A conventional EPM footprint spans eight modules: Planning, Close, Reporting,
-              Scenarios, Data, Governance, Consolidation and Allocations. Each is licensed
-              separately, configured separately, and — the part nobody puts on the datasheet —
-              holds its own copy of the model. That is why a change to your chart of accounts is
-              a project rather than an edit.
-            </p>
-            <p>
-              NashOS collapses that surface into five systems sharing one data foundation:
-              Decision System, Continuous Planning, Data Foundation, Audit &amp; Control, and
-              Agentic Execution. One model, one set of dimensions, one computation path.
-            </p>
-          </div>
-          <div className="surface-card p-7">
-            <h3 className="font-semibold text-lg mb-4">What you stop doing</h3>
-            <CheckList
-              items={[
-                "Reconciling the planning model against the reporting model",
-                "Rebuilding scenarios after a dimension change",
-                "Exporting to Excel to settle a number two systems disagree on",
-                "Waiting on a consolidation run to see an entity roll-up",
-              ]}
-            />
-          </div>
-        </div>
-      </Section>
+        <Copies />
+        <Stops
+          title="What you stop doing"
+          items={[
+            "Reconciling the planning model against the reporting model",
+            "Rebuilding scenarios after a dimension change",
+            "Exporting to Excel to settle a number two systems disagree on",
+            "Waiting on a consolidation run to see an entity roll-up",
+          ]}
+        />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band tone="light">
+        <Head
           eyebrow="Compression"
           title={
             <>
-              Five steps become <span className="text-gradient-gold">three.</span>
+              {"Five steps become "}
+              <span className="ns-em">three.</span>
             </>
           }
         />
-        <div className="grid lg:grid-cols-2 gap-10 mt-8">
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>
-              The old loop is five steps long: build the model, model the change, run the
-              scenario, export the result, then rework it when someone finds a discrepancy.
-              Elapsed time is measured in days and most of it is not analysis.
-            </p>
-            <p>
-              The NashOS loop is three. You ask, the system executes, and you review the draft
-              and commit it. The model never leaves the system, so there is nothing to reconcile
-              afterwards.
-            </p>
-          </div>
-          <div className="surface-card p-7">
-            <h3 className="font-semibold text-lg mb-4">The request, step by step</h3>
-            <CheckList
-              items={[
-                "Ask — plain English, resolved against your real dimensions",
-                "System executes — computation runs across every affected entity",
-                "Draft → Commit — the change shown for review, written only on confirmation",
-              ]}
-            />
-          </div>
-        </div>
-      </Section>
+        <Loops
+          title="The request, step by step"
+          steps={[
+            "Ask: plain English, resolved against your real dimensions",
+            "System executes: computation runs across every affected entity",
+            "Draft → Commit: the change shown for review, written only on confirmation",
+          ]}
+        />
+      </Band>
 
-      <Section>
-        <SectionHeader eyebrow="FAQ" title="About the architecture" />
-        <div className="mt-8 max-w-3xl">
-          <FaqList items={FAQ} />
-        </div>
-      </Section>
-
-      <CtaBand
-        title="See it on your own close."
-        highlight="Not a demo dataset."
-        lede="Send one period of real data and we'll reconcile it against your existing report before we talk about anything else."
-        primaryCta={{ label: "Try with your data", to: "/try" }}
-        secondaryCta={{ label: "Book a 15-min demo", to: "/demo" }}
-      />
-    </PageShell>
+      <Band tone="navy">
+        <Questions eyebrow="FAQ" title="About the architecture" items={FAQ} />
+        <CtaStrip
+          title="See it on your own close."
+          highlight="Not a demo dataset."
+          lede="Send one period of real data and we'll reconcile it against your existing report before we talk about anything else."
+          primaryCta={{ label: "Try with your data", to: "/try" }}
+          secondaryCta={{ label: "Book a 15-min demo", to: "/demo" }}
+        />
+      </Band>
+    </Page>
   );
 }

@@ -1,13 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Handshake, Plug2, Users } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import {
-  PageHero,
-  Section,
-  SectionHeader,
-  CardGrid,
-  CtaBand,
-} from "@/components/page-sections";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Head } from "@/components/page/blocks";
+import { TRACK_DRAWINGS, Tracks, Vacant } from "@/components/page/company";
+import { PartnersFigure } from "@/components/page/figures/partners";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -19,81 +15,74 @@ export const Route = createFileRoute("/partners")({
       title: "NashOS Partners | Finance Technology & AI Partnerships",
       description:
         "Partner with NashOS to deliver AI-powered finance automation, planning, forecasting and agentic finance solutions to modern finance teams.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/partners",
     }),
   component: PartnersPage,
 });
 
+// Each track says who runs on it, then what it carries.
 const tracks = [
   {
-    Icon: Handshake,
     title: "Implementation partners",
-    body:
-      "FP&A and finance-transformation consultants who help teams roll out NashOS. Revenue-share on referred deals, co-marketing, joint case studies.",
+    drawing: TRACK_DRAWINGS.rollout,
+    who: "FP&A and finance-transformation consultants who help teams roll out NashOS.",
+    what: "Revenue-share on referred deals, co-marketing, joint case studies.",
   },
   {
-    Icon: Plug2,
     title: "Platform & data partners",
-    body:
-      "ERPs (NetSuite, Oracle, SAP, QuickBooks), data warehouses, and BI tools that need a thin EPM layer on top. Connector co-development welcome.",
+    drawing: TRACK_DRAWINGS.layer,
+    who: "ERPs (NetSuite, Oracle, SAP, QuickBooks), data warehouses, and BI tools that need a thin EPM layer on top.",
+    what: "Connector co-development welcome.",
   },
   {
-    Icon: Users,
     title: "Resellers & MSPs",
-    body:
-      "Managed service providers in finance and accounting. Volume pricing on request.",
+    drawing: TRACK_DRAWINGS.volume,
+    who: "Managed service providers in finance and accounting.",
+    what: "Volume pricing on request.",
   },
 ];
 
+const MAIL = "mailto:admin@nashos.ai?subject=Partnership%20inquiry";
+
 function PartnersPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Partners"
         title="Building integrations"
         highlight="and partnerships."
-        lede={
-          <>
-            We're early — but already opening doors with implementation consultants and platform
-            partners. If your customers ask you for FP&amp;A or AI-driven planning, we should
-            talk.
-          </>
-        }
+        lede="We're early, but already opening doors with implementation consultants and platform partners. If your customers ask you for FP&A or AI-driven planning, we should talk."
+        figure={<PartnersFigure />}
       />
 
-      <Section>
-        <SectionHeader title="Three tracks" />
-        <CardGrid items={tracks} cols={3} />
-      </Section>
+      <Band tone="light">
+        <Head title="Three tracks" />
+        <Tracks items={tracks} />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band tone="navy">
+        <Head
           title="Partner logos coming soon"
-          caption="We're onboarding the first wave now. If you want to be on this strip, write to us."
+          caption={
+            <>
+              We're onboarding the first wave now. If you want to be on this strip,{" "}
+              <a className="pg-link" href={MAIL}>
+                write to us
+              </a>
+              .
+            </>
+          }
         />
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-4">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="aspect-[3/2] rounded-lg border border-dashed border-border bg-card/30 flex items-center justify-center text-xs text-muted-foreground/60 font-mono"
-            >
-              Your logo
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <CtaBand
-        title="Become a"
-        highlight="partner."
-        lede="Tell us about your practice, your customers, and what you'd need from us."
-        primaryCta={{
-          label: "Write to us",
-          href: "mailto:admin@nashos.ai?subject=Partnership%20inquiry",
-        }}
-      />
-    </PageShell>
+        <Vacant label="Your logo" n={6} />
+        <CtaStrip
+          title="Become a"
+          highlight="partner."
+          lede="Tell us about your practice, your customers, and what you'd need from us."
+          primaryCta={{ label: "Write to us", href: MAIL }}
+        />
+      </Band>
+    </Page>
   );
 }

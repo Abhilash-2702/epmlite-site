@@ -1,10 +1,16 @@
 import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import { Section } from "@/components/page-sections";
+import { ArrowLeft } from "lucide-react";
+import { POST_FIGURE } from "@/components/page/figures/posts";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { ArticleBody } from "@/components/page/article";
+import { Head } from "@/components/page/blocks";
+import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
+import { POST_BODIES } from "@/lib/post-bodies";
 import { StickyCta } from "@/components/sticky-cta";
-import { absoluteUrl, DEFAULT_OG_IMAGE, seo } from "@/lib/seo";
+import { absoluteUrl, ogPicture, seo } from "@/lib/seo";
+import { relatedPages } from "@/lib/pages";
 import { TEAM_BY_ID, personId } from "@/lib/team";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -15,7 +21,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = POSTS.find((p) => p.slug === params.slug);
     if (!post) {
       return seo({
-        title: "Post not found — NashOS Blog",
+        title: "Post not found | NashOS Blog",
         description: "This post has moved or is being rebuilt under the new site.",
         path: `/blog/${params.slug}`,
         breadcrumbs: [{ name: "Blog", path: "/blog" }],
@@ -26,12 +32,20 @@ export const Route = createFileRoute("/blog/$slug")({
       title: post.seoTitle ?? `${post.title} | NashOS`,
       description: post.seoDescription ?? post.description,
       path: `/blog/${post.slug}`,
-      type: "article",
+      article: {
+        published: post.date,
+        modified: post.updated,
+        author: personId(post.author),
+        section: CATEGORY_LABEL[post.category] ?? post.category,
+      },
       breadcrumbs: [
         { name: "Blog", path: "/blog" },
         { name: post.title, path: `/blog/${post.slug}` },
       ],
     });
+    // The rest is for search engines, who read it in the server's HTML (see lib/seo.ts).
+    if (!import.meta.env.SSR) return base;
+
     // BlogPosting with a named Person author — the E-E-A-T signal the 2026-09
     // audit asked for. The author @id is the same one /about's Person graph
     // uses, so both resolve to one entity.
@@ -48,8 +62,8 @@ export const Route = createFileRoute("/blog/$slug")({
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
       articleSection: CATEGORY_LABEL[post.category] ?? post.category,
-      wordCount: post.body.split(/\s+/).length,
-      image: DEFAULT_OG_IMAGE,
+      wordCount: POST_BODIES[post.slug].split(/\s+/).length,
+      image: ogPicture(`/blog/${post.slug}`).url,
       author: {
         "@type": "Person",
         "@id": personId(author.id),
@@ -61,7 +75,10 @@ export const Route = createFileRoute("/blog/$slug")({
     };
     return {
       ...base,
-      scripts: [...base.scripts, { type: "application/ld+json", children: JSON.stringify(article) }],
+      scripts: [
+        ...base.scripts,
+        { type: "application/ld+json", children: JSON.stringify(article) },
+      ],
     };
   },
   // Unknown slugs used to render a friendly "being rebuilt" page with HTTP 200
@@ -77,90 +94,77 @@ export const Route = createFileRoute("/blog/$slug")({
 function BlogPostPage() {
   const { slug } = useParams({ from: "/blog/$slug" });
   const post = POSTS.find((p) => p.slug === slug);
-  const others = post ? POSTS.filter((p) => p.slug !== slug).slice(0, 2) : [];
+  // The two posts that go with this one, chosen in lib/pages.ts.
+  const others = relatedPages(`/blog/${slug}`).flatMap((r) =>
+    POSTS.filter((p) => `/blog/${p.slug}` === r.to),
+  );
 
   // Unknown slugs never reach here — the loader throws notFound(). Type guard.
   if (!post) return null;
   const author = TEAM_BY_ID[post.author];
+  const Fig = POST_FIGURE[post.slug];
 
   return (
-    // Same trail the head() passes to seo({ breadcrumbs }) — Google requires the
-    // markup to reflect something the page actually shows.
-    <PageShell
-      crumbs={[
-        { name: "Blog", path: "/blog" },
-        { name: post.title, path: `/blog/${post.slug}` },
-      ]}
-    >
-      <article className="relative mx-auto max-w-3xl px-6 lg:px-10 pt-8 pb-12">
-        <Link
-          to="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-gold mb-6 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to blog
-        </Link>
-        <p className="text-xs uppercase tracking-[0.2em] text-gold mb-3 font-semibold">
-          {CATEGORY_LABEL[post.category] ?? post.category}
-        </p>
-        <h1 className="text-3xl lg:text-5xl font-semibold tracking-tight leading-[1.1]">
-          {post.title}
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{post.description}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+    <Page>
+      <PageHero
+        // Same trail the head() passes to seo({ breadcrumbs }): Google requires the
+        // markup to reflect something the page actually shows.
+        crumbs={[
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
+        eyebrow={CATEGORY_LABEL[post.category] ?? post.category}
+        title={post.title}
+        lede={post.description}
+        figure={Fig ? <Fig /> : undefined}
+        long
+      >
+        <div className="pg-byline">
           <span>
             By{" "}
-            <Link
-              to="/about"
-              hash="team"
-              className="font-medium text-foreground/90 hover:text-gold transition-colors"
-            >
+            <Link to="/about" hash={author.id}>
               {author.name}
             </Link>
             , {author.role}
           </span>
-          <span>·</span>
-          <time className="font-mono tabular-nums">{post.date}</time>
-          <span>·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
-            {post.readingTimeMin} min read
-          </span>
-        </div>
-        <div className="prose prose-invert mt-8 max-w-none text-foreground/85 leading-relaxed space-y-5">
-          {post.body.split("\n\n").map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
-      </article>
-
-      {others.length > 0 && (
-        <Section>
-          <h2 className="text-2xl font-semibold mb-6">More like this</h2>
-          <div className="space-y-4 max-w-3xl">
-            {others.map((o) => (
-              <Link
-                key={o.slug}
-                to="/blog/$slug"
-                params={{ slug: o.slug }}
-                className="block surface-card p-5 hover:border-gold/40 transition-colors group"
-              >
-                <h3 className="font-semibold group-hover:text-gold transition-colors">
-                  {o.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                  {o.description}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-gold text-sm font-semibold">
-                  Read
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            ))}
+          <div className="pg-byline-when">
+            <time dateTime={post.date}>{post.date}</time>
+            {/* Search engines are told this date, so the page shows it too. */}
+            {post.updated ? (
+              <span>
+                Updated <time dateTime={post.updated}>{post.updated}</time>
+              </span>
+            ) : null}
+            <span>{post.readingTimeMin} min read</span>
           </div>
-        </Section>
-      )}
+        </div>
+      </PageHero>
+
+      <Band tone="light">
+        <article>
+          <ArticleBody body={POST_BODIES[post.slug]} />
+        </article>
+      </Band>
+
+      {others.length > 0 ? (
+        <Band tone="navy">
+          <Head title="More like this" />
+          <LinkRows
+            items={others.map((o) => ({
+              to: "/blog/$slug",
+              params: { slug: o.slug },
+              title: o.title,
+              body: o.description,
+              go: "Read",
+            }))}
+          />
+          <Link to="/blog" className="pg-back">
+            <ArrowLeft className="ns-ic" aria-hidden="true" />
+            Back to blog
+          </Link>
+        </Band>
+      ) : null}
       <StickyCta label="Try with your data" to="/try" />
-    </PageShell>
+    </Page>
   );
 }

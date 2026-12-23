@@ -1,7 +1,10 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section, CtaBand } from "@/components/page-sections";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip } from "@/components/page/blocks";
+import { Ledger, RoiInstrument, type Track } from "@/components/page/roi";
+import { printed, roi, type RoiInput } from "@/lib/roi";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -13,184 +16,95 @@ export const Route = createFileRoute("/calculator")({
       title: "Finance Automation ROI Calculator | AI Automation ROI Calculator",
       description:
         "Calculate the potential ROI of finance automation with NashOS. Estimate time savings, efficiency gains and value from automating finance workflows.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/calculator",
     }),
   component: CalculatorPage,
 });
 
-// Money, including a negative one. Every branch used to assume n >= 0, so a
-// point of view where NashOS costs more than it saves — reachable on the
-// minimum sliders: 4 close days, 4 variance-pack hours, 1 person, $60k —
-// rendered its headline as "$-5135" (2026-09 audit). The sign goes outside
-// the symbol, and thousands are grouped.
-function fmt(n: number): string {
-  const sign = n < 0 ? "-" : "";
-  const v = Math.abs(n);
-  if (v >= 1_000_000) return `${sign}$${(v / 1_000_000).toFixed(1)}M`;
-  if (v >= 1_000) return `${sign}$${(v / 1_000).toFixed(0)}k`;
-  return `${sign}$${Math.round(v).toLocaleString("en-US")}`;
-}
+const TRACKS: Track[] = [
+  {
+    key: "headcount",
+    label: "Finance team size (FTEs)",
+    min: 1,
+    max: 30,
+    step: 1,
+    show: (v) => `${v} people`,
+  },
+  {
+    key: "closeDays",
+    label: "Current close cycle",
+    min: 4,
+    max: 20,
+    step: 1,
+    show: (v) => `${v} days`,
+  },
+  {
+    key: "packHours",
+    label: "Hours building monthly variance pack",
+    min: 4,
+    max: 80,
+    step: 2,
+    show: (v) => `${v} hours`,
+  },
+  {
+    key: "salary",
+    label: "Average loaded salary",
+    min: 60_000,
+    max: 250_000,
+    step: 5_000,
+    show: (v) => `$${v / 1000}k`,
+  },
+];
+
+const START: RoiInput = { headcount: 5, closeDays: 11, packHours: 40, salary: 120_000 };
 
 function CalculatorPage() {
-  const [headcount, setHeadcount] = useState(5);
-  const [closeDays, setCloseDays] = useState(11);
-  const [variancePackHours, setVariancePackHours] = useState(40);
-  const [salary, setSalary] = useState(120_000);
-
-  const calc = useMemo(() => {
-    const hourlyRate = salary / (52 * 40);
-    const closeDaysSaved = Math.max(0, closeDays - 4);
-    const closeHoursSavedPerCycle = closeDaysSaved * 8 * headcount;
-    const closeAnnual = closeHoursSavedPerCycle * 12 * hourlyRate;
-
-    const vpHoursSavedPerCycle = Math.max(0, variancePackHours - 1.5);
-    const vpAnnual = vpHoursSavedPerCycle * 12 * hourlyRate;
-
-    const totalAnnual = closeAnnual + vpAnnual;
-    // NashOS is quoted per engagement across Pilot / Operate / Enterprise - there
-    // is no list price, so this model deliberately does not assume one. It shows
-    // gross recoverable effort; the quote gets subtracted in the conversation.
-    return { closeAnnual, vpAnnual, totalAnnual };
-  }, [headcount, closeDays, variancePackHours, salary]);
+  const [values, setValues] = useState(START);
+  const out = printed(roi(values));
 
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="ROI calculator"
         title="How much is your close cycle"
         highlight="costing you?"
-        lede="Four sliders. One number in dollars. Adjust to your team — we'll show you what the close + variance pack ritual costs annually, and what NashOS would save."
-      />
+        lede="Four sliders. One number in dollars. Adjust to your team: we'll show you what the close + variance pack ritual costs annually, and what NashOS would save."
+      >
+        <RoiInstrument
+          tracks={TRACKS}
+          values={values}
+          onChange={setValues}
+          label="Your annual savings"
+          out={out}
+        >
+          of finance time a year, before your NashOS quote. Pricing is scoped per engagement: we
+          will put a number against this on a call.
+        </RoiInstrument>
+      </PageHero>
 
-      <Section>
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6">
-          {/* Inputs */}
-          <div className="surface-card p-7 space-y-6">
-            <Slider
-              label="Finance team size (FTEs)"
-              value={headcount}
-              min={1}
-              max={30}
-              step={1}
-              suffix=" people"
-              onChange={setHeadcount}
-            />
-            <Slider
-              label="Current close cycle"
-              value={closeDays}
-              min={4}
-              max={20}
-              step={1}
-              suffix=" days"
-              onChange={setCloseDays}
-            />
-            <Slider
-              label="Hours building monthly variance pack"
-              value={variancePackHours}
-              min={4}
-              max={80}
-              step={2}
-              suffix=" hours"
-              onChange={setVariancePackHours}
-            />
-            <Slider
-              label="Average loaded salary"
-              value={salary}
-              min={60_000}
-              max={250_000}
-              step={5_000}
-              suffix=""
-              format={(v) => `$${(v / 1000).toFixed(0)}k`}
-              onChange={setSalary}
-            />
-          </div>
-
-          {/* Output */}
-          <div className="surface-card p-7">
-            <p className="text-xs uppercase tracking-[0.2em] text-gold mb-2 font-semibold">
-              Your annual savings
-            </p>
-            <div className="text-5xl font-bold tabular-nums text-gradient-gold">
-              {fmt(calc.totalAnnual)}
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">
-              of finance time a year, before your NashOS quote. Pricing is scoped per
-              engagement — we will put a number against this on a call.
-            </p>
-
-            <hr className="my-6 border-border/60" />
-
-            <Row label="Close cycle savings" value={fmt(calc.closeAnnual)} />
-            <Row label="Variance pack savings" value={fmt(calc.vpAnnual)} />
-            <Row label="Total annual value" value={fmt(calc.totalAnnual)} />
-
-            <p className="mt-6 text-xs text-muted-foreground/80 italic">
-              Estimate only, and a model rather than a measured result — it uses your inputs
-              and our assumptions about what is automatable. Real recovery depends on entity
-              count, data hygiene, and how much of the variance pack applies in your
-              environment. NashOS is quoted per engagement, so no licence cost is assumed here.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      <CtaBand
-        title="See it on your"
-        highlight="real numbers."
-        primaryCta={{ label: "Try with your data", to: "/try" }}
-        secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
-      />
-    </PageShell>
-  );
-}
-
-function Slider({
-  label,
-  value,
-  min,
-  max,
-  step,
-  suffix,
-  format,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  suffix: string;
-  format?: (v: number) => string;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <label className="block">
-      <div className="flex items-baseline justify-between gap-3 mb-2">
-        <span className="text-sm text-muted-foreground">{label}</span>
-        <span className="text-sm font-semibold text-gold tabular-nums">
-          {format ? format(value) : `${value}${suffix}`}
-        </span>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[#2b61a2]"
-      />
-    </label>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between py-2 text-sm">
-      <span className="text-muted-foreground">{label}</span>
-      <span className="font-semibold tabular-nums">{value}</span>
-    </div>
+      <Band tone="light">
+        <Ledger
+          rows={[
+            { label: "Close cycle savings", value: out.close },
+            { label: "Variance pack savings", value: out.pack },
+          ]}
+          total={{ label: "Total annual value", value: out.total }}
+          share={out.share}
+        >
+          Estimate only, and a model rather than a measured result: it uses your inputs and our
+          assumptions about what is automatable. Real recovery depends on entity count, data
+          hygiene, and how much of the variance pack applies in your environment. NashOS is quoted
+          per engagement, so no licence cost is assumed here.
+        </Ledger>
+        <CtaStrip
+          title="See it on your"
+          highlight="real numbers."
+          primaryCta={{ label: "Try with your data", to: "/try" }}
+          secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
+        />
+      </Band>
+    </Page>
   );
 }

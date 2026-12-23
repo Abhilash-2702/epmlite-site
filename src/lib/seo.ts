@@ -6,17 +6,28 @@
 // an ad-hoc `meta` array and no route emitted a canonical at all.
 //
 // Site-wide tags (Organization, WebSite, SoftwareApplication, GA4, Search
-// Console) live in __root.tsx — not here — because they must appear once.
+// Console) live in __root.tsx, not here, because they must appear once.
+
+import { OG_PICTURES } from "./og-pictures";
 
 export const SITE_URL = "https://nashos.ai";
 export const SITE_NAME = "NashOS";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 /** Absolute, canonical-safe URL for a route path. */
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
   const clean = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
   return `${SITE_URL}${clean}`;
+}
+
+/**
+ * The page's own link-preview picture (1200 by 630) and the words on it. A page
+ * without one shows the homepage's. Found by path, so no route has to name it.
+ */
+export function ogPicture(path: string): { url: string; alt: string } {
+  const slug = path.replace(/^\/+|\/+$/g, "").replace(/\//g, "__") || "home";
+  const own = slug in OG_PICTURES ? slug : "home";
+  return { url: `${SITE_URL}/og/${own}.png`, alt: OG_PICTURES[own] };
 }
 
 export type Faq = { question: string; answer: string };
@@ -29,9 +40,8 @@ type SeoInput = {
   description: string;
   /** Route path, e.g. "/system". Drives canonical + og:url. */
   path: string;
-  /** Absolute image URL for OG/Twitter cards. */
-  image?: string;
-  type?: "website" | "article";
+  /** Blog posts only: emits og:type article with its dates, author and section. */
+  article?: { published: string; modified?: string; author: string; section: string };
   /** Emits FAQPage structured data. Pass the same list the page renders. */
   faq?: Faq[];
   /** Emits BreadcrumbList. Home is prepended automatically. */
@@ -50,14 +60,14 @@ export function seo({
   title,
   description,
   path,
-  image = DEFAULT_OG_IMAGE,
-  type = "website",
+  article,
   faq,
   breadcrumbs,
   webPage = false,
   noindex = false,
 }: SeoInput) {
   const url = absoluteUrl(path);
+  const picture = ogPicture(path);
 
   const meta: Array<Record<string, string>> = [
     { title },
@@ -66,16 +76,28 @@ export function seo({
       name: "robots",
       content: noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large",
     },
-    { property: "og:type", content: type },
+    { property: "og:type", content: article ? "article" : "website" },
     { property: "og:url", content: url },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: image },
+    { property: "og:image", content: picture.url },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: picture.alt },
     { property: "og:site_name", content: SITE_NAME },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: image },
+    { name: "twitter:image", content: picture.url },
+    { name: "twitter:image:alt", content: picture.alt },
+    ...(article
+      ? [
+          { property: "article:published_time", content: article.published },
+          { property: "article:modified_time", content: article.modified ?? article.published },
+          { property: "article:author", content: article.author },
+          { property: "article:section", content: article.section },
+        ]
+      : []),
   ];
 
   // Canonical — absent from every route before this helper existed. Without it,
@@ -84,12 +106,19 @@ export function seo({
 
   const scripts: Array<{ type: string; children: string }> = [];
 
+  // Structured data is for search engines. They read it in the HTML the server sends, and the
+  // browser keeps what was sent, so the browser's copy of this function leaves it out. The routes
+  // do the same with their FAQ and breadcrumb lists (`import.meta.env.SSR ? FAQ : undefined`):
+  // otherwise every visitor would load the questions of every page.
+  if (!import.meta.env.SSR) return { meta, links, scripts };
+
   if (faq?.length) {
     scripts.push({
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        "@id": `${url}#faq`,
         mainEntity: faq.map((f) => ({
           "@type": "Question",
           name: f.question,

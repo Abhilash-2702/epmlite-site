@@ -1,0 +1,792 @@
+/* /products. Loaded after pages.css; same rules: pg- classes, colours only through --ns-*. */
+
+/* ---------- the hero's figure: nine pillars, one cube, one agent ---------- */
+.pg-pr-cube polygon {
+  stroke: rgba(181, 212, 248, 0.42);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.pg-pr-face-l {
+  fill: #0f1c33;
+}
+.pg-pr-face-r {
+  fill: #142848;
+}
+.pg-pr-face-t {
+  fill: #1a3158;
+}
+.pg-pr-side-l {
+  fill: #12233f;
+}
+.pg-pr-side-r {
+  fill: #1f3e70;
+}
+.pg-pr-cube .pg-pr-cap {
+  fill: var(--ns-action);
+  stroke: var(--ns-accent);
+}
+.pg-pr-agent {
+  fill: #ffffff;
+}
+.pg-pr-agent-ring {
+  fill: var(--ns-accent);
+  fill-opacity: 0.24;
+}
+
+/* ---------- a head, and at its end the cube with this section's pillars lit ---------- */
+.pg-pr-head {
+  position: relative;
+}
+.pg-pr-head > svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  width: 166px;
+  height: auto;
+}
+.pg-pr-head > svg path {
+  fill: var(--ns-bg);
+  stroke: var(--ns-line-2);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* solid, its edges cut out in the colour of the ground */
+.pg-pr-head > svg .pg-pr-on {
+  fill: var(--ns-accent);
+  stroke: var(--ns-bg);
+}
+@media (max-width: 1099px) {
+  .pg-pr-head > svg {
+    width: 140px;
+  }
+}
+@media (max-width: 767px) {
+  .pg-pr-head > svg {
+    bottom: auto;
+    top: -33px;
+    width: 84px;
+  }
+}
+/* "boring-but-critical" kept in one piece would leave "The" alone on a line. */
+@media (max-width: 359px) {
+  .pg-pr-head .pg-nb {
+    display: inline;
+  }
+}
+
+/* ---------- one frame for each section ---------- */
+.pg-pr-frame {
+  overflow: hidden;
+  border: 1px solid var(--ns-line-2);
+  border-radius: 14px;
+  background: var(--ns-panel);
+}
+.pg-pr-frame h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.pg-pr-pair > article {
+  min-width: 0;
+  padding: clamp(22px, 2.9vw, 40px);
+}
+@media (min-width: 901px) {
+  .pg-pr-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-pr-wide-l {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* Pieces of the text. They are spans: each paragraph is still one paragraph. */
+.pg-pr-text,
+.pg-pr-say,
+.pg-pr-key,
+.pg-pr-lead {
+  display: block;
+}
+.pg-pr-text {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ns-muted);
+  text-wrap: pretty;
+}
+.ns-navy .pg-pr-text {
+  color: var(--ns-fg-2);
+}
+.pg-pr-say {
+  font: 600 clamp(1.35rem, 2vw, 1.75rem) / 1.22 var(--font-display);
+  letter-spacing: -0.028em;
+  color: var(--ns-fg);
+  text-wrap: balance;
+}
+.pg-pr-key {
+  font: 500 13.5px/1.4 var(--font-mono);
+  color: var(--ns-accent);
+}
+.pg-pr-lead {
+  font: 600 1.125rem/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ns-fg);
+}
+
+/* Drawings take their colours from the ground they stand on. */
+.pg-pr-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pg-pr-l1,
+.pg-pr-l2,
+.pg-pr-l3 {
+  stroke: var(--ns-accent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.pg-pr-l1 {
+  stroke-opacity: 0.34;
+}
+.pg-pr-l2 {
+  stroke-opacity: 0.58;
+}
+.pg-pr-l3 {
+  stroke-width: 1.5;
+}
+.pg-pr-fill {
+  fill: var(--ns-accent);
+}
+.pg-pr-cut {
+  stroke: var(--ns-bg);
+  stroke-width: 1.5;
+}
+.pg-pr-node {
+  fill: var(--ns-bg);
+  stroke: var(--ns-accent);
+  stroke-width: 1.5;
+}
+
+/* ---------- reporting: the sentence is the dashboard ---------- */
+.pg-pr-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid var(--ns-line);
+  border-radius: 10px;
+  background: var(--ns-line);
+}
+.pg-pr-cards > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 16px 20px;
+  background: var(--ns-panel);
+  font: 600 1.0625rem/1.2 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.pg-pr-cards i {
+  position: relative;
+  display: block;
+  height: 8px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: var(--ns-track);
+}
+.pg-pr-cards b:first-child {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ns-accent);
+}
+/* the budget */
+.pg-pr-cards b + b {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--ns-fg);
+}
+.pg-pr-cards + .pg-pr-key {
+  margin-top: 14px;
+}
+.pg-pr-charts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px clamp(16px, 1.6vw, 22px);
+  margin: 30px 0 28px;
+}
+.pg-pr-charts > span {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ns-fg-2);
+}
+.pg-pr-charts .pg-pr-art {
+  margin-bottom: 12px;
+}
+@media (max-width: 767px) {
+  .pg-pr-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-pr-charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+}
+
+/* ---------- reporting: from the totals down to the leaves ---------- */
+.pg-pr-drill,
+.pg-pr-drill > p {
+  display: flex;
+  flex-direction: column;
+}
+.pg-pr-drill > p {
+  flex: 1;
+}
+.pg-pr-roots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+  text-align: center;
+  font: 500 13px/1.3 var(--font-mono);
+  color: var(--ns-accent);
+}
+.pg-pr-drill .pg-pr-art {
+  margin: 6px 0 14px;
+}
+.pg-pr-facts {
+  display: block;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.pg-pr-facts > span {
+  display: block;
+  padding: 14px 0;
+  border-top: 1px solid var(--ns-line);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ns-fg-2);
+}
+.pg-pr-facts > span:last-child {
+  padding-bottom: 0;
+}
+
+/* On a tablet the facts stand beside the tree, which would be too large for its row. */
+@media (min-width: 640px) and (max-width: 900px) {
+  .pg-pr-drill > p {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: 44px;
+  }
+  .pg-pr-facts {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+  }
+  .pg-pr-facts > span:first-child {
+    border-top: 0;
+  }
+}
+
+/* ---------- planning: the formula, and what flows out of it ---------- */
+.pg-pr-driver,
+.pg-pr-what {
+  padding: clamp(22px, 3.2vw, 44px);
+}
+.pg-pr-driver h3 + p,
+.pg-pr-what h3 + p {
+  margin-top: 14px;
+}
+.pg-pr-formula {
+  display: block;
+  margin-top: 20px;
+  font: 600 clamp(1.7rem, 3.72vw, 3.05rem) / 1.12 var(--font-mono);
+  letter-spacing: -0.06em;
+  color: var(--ns-accent);
+}
+/* Each part moves to the next line as a whole, should the letters be set wider. */
+.pg-pr-formula > span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+/* The full stop belongs to the sentence, not to the formula. */
+.pg-pr-formula small {
+  font-size: 0.6em;
+  color: var(--ns-muted);
+}
+.pg-pr-into {
+  position: relative;
+  margin-top: 40px;
+  padding-left: 82px;
+}
+.pg-pr-into::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -24px;
+  width: 56px;
+  height: calc(24px + 0.61em);
+  border: solid var(--ns-accent);
+  border-width: 0 0 1.25px 1.25px;
+  border-bottom-left-radius: 22px;
+}
+.pg-pr-into::after {
+  content: "";
+  position: absolute;
+  left: 61px;
+  top: calc(0.61em - 4px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ns-accent);
+}
+
+/* ---------- planning: one cell, its total, one second ---------- */
+.pg-pr-what {
+  border-top: 1px solid var(--ns-line-2);
+  background: var(--ns-panel-2);
+}
+.pg-pr-what > p {
+  display: grid;
+  gap: 16px 56px;
+}
+.pg-pr-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
+.pg-pr-grid i {
+  height: 20px;
+  border-radius: 2px;
+  background: var(--ns-track);
+}
+.pg-pr-grid .pg-pr-hit,
+.pg-pr-grid .pg-pr-sum {
+  position: relative;
+  background: var(--ns-accent);
+}
+.pg-pr-grid .pg-pr-sum {
+  background: rgba(181, 212, 248, 0.56);
+}
+/* from the cell down to its total */
+.pg-pr-grid .pg-pr-hit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1.25px;
+  height: 26px;
+  background: var(--ns-accent);
+}
+.pg-pr-second {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ns-line);
+  font: 600 clamp(1.35rem, 2.3vw, 2rem) / 1.2 var(--font-display);
+  letter-spacing: -0.028em;
+}
+.pg-pr-second b {
+  font: 600 clamp(3rem, 7.6vw, 6.4rem) / 1 var(--font-mono);
+  letter-spacing: -0.07em;
+  word-spacing: -0.32em;
+  color: var(--ns-accent);
+}
+.pg-pr-second small {
+  font: 700 0.8em/1 var(--font-display);
+  letter-spacing: -0.045em;
+}
+@media (min-width: 768px) {
+  .pg-pr-what > p {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+  }
+  .pg-pr-what > p > :first-child {
+    align-self: start;
+  }
+  .pg-pr-grid {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .pg-pr-second {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 767px) {
+  /* Three lines, broken where a reader would break them. */
+  .pg-pr-formula {
+    font-size: clamp(1.5rem, 8.1vw, 2.2rem);
+    line-height: 1.22;
+  }
+  .pg-pr-formula > span {
+    display: block;
+  }
+  .pg-pr-into {
+    padding-left: 60px;
+  }
+  .pg-pr-into::before {
+    width: 38px;
+  }
+  .pg-pr-into::after {
+    left: 43px;
+  }
+  .pg-pr-grid {
+    margin: 4px 0;
+  }
+}
+
+/* ---------- the agent: a question ends in an answer, a change in a draft ---------- */
+.pg-pr-pair h3 + p > .pg-pr-say:first-child {
+  margin-top: 16px;
+}
+.pg-pr-asks {
+  display: block;
+  margin: 26px 0 22px;
+}
+.pg-pr-asks > .pg-pr-key {
+  margin-bottom: 8px;
+}
+.pg-pr-ask {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--ns-line);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: var(--ns-fg);
+}
+.pg-pr-ask i {
+  position: relative;
+  height: 1.25px;
+  background: var(--ns-accent);
+}
+.pg-pr-ask b {
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ns-accent);
+}
+.pg-pr-draft i {
+  margin-right: 48px;
+}
+/* Not committed yet, so its edge is dashed. */
+.pg-pr-draft b {
+  right: -48px;
+  top: -14px;
+  width: 48px;
+  height: 29px;
+  border: 1.25px dashed var(--ns-accent);
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--ns-accent), var(--ns-accent)) 9px 8px / 22px 1.25px no-repeat,
+    linear-gradient(var(--ns-accent), var(--ns-accent)) 9px 15px / 14px 1.25px no-repeat;
+}
+strong.pg-pr-say {
+  margin-top: 12px;
+  color: var(--ns-accent);
+}
+@media (max-width: 767px) {
+  .pg-pr-ask {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    gap: 10px;
+  }
+}
+
+/* ---------- fifteen forecasts ---------- */
+.pg-pr-fan {
+  margin: 20px 0;
+  padding: 18px 24px 14px 20px;
+  border-radius: 10px;
+}
+.pg-pr-winner {
+  stroke-width: 2.5;
+}
+.pg-pr-fan + p > .pg-pr-key {
+  margin-top: 14px;
+}
+.pg-pr-fan + p > .pg-pr-say {
+  margin-top: 16px;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+}
+
+/* ---------- operations: a specification sheet ---------- */
+/* One grid for all three rows: four columns, or two times two of them. */
+.pg-pr-spec {
+  --g: clamp(24px, 2.8vw, 40px);
+}
+.pg-pr-spec > article {
+  display: grid;
+  gap: 18px 32px;
+  padding: clamp(22px, 3vw, 40px);
+}
+.pg-pr-spec > article + article {
+  border-top: 1px solid var(--ns-line-2);
+}
+.pg-pr-spec h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.pg-pr-spec p {
+  min-width: 0;
+}
+.pg-pr-spec .pg-pr-lead {
+  padding-top: 4px;
+}
+@media (min-width: 901px) {
+  .pg-pr-spec > article {
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 9fr);
+  }
+}
+.pg-pr-rules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--g);
+  margin-top: 20px;
+}
+.pg-pr-rules > span {
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: var(--ns-fg-2);
+}
+.pg-pr-rules .pg-pr-art {
+  width: 112px;
+  margin-bottom: 14px;
+}
+.pg-pr-two {
+  display: grid;
+  gap: 24px var(--g);
+  margin-top: 28px;
+}
+.pg-pr-levels > span {
+  font-size: 1.0625rem;
+  line-height: 2.2;
+  color: var(--ns-fg-2);
+}
+.pg-pr-lv {
+  display: inline-block;
+  margin: 0 4px 0 1px;
+  padding: 7px 9px;
+  border-left: 3px solid var(--ns-line-2);
+  background: var(--ns-bg);
+  font: 500 13.5px/1.1 var(--font-mono);
+  color: var(--ns-fg);
+}
+.pg-pr-lv-2 {
+  border-left-color: var(--ns-accent);
+}
+.pg-pr-lv-3 {
+  border-left-color: var(--ns-alarm);
+}
+.pg-pr-levels > span + span {
+  line-height: 1.6;
+}
+.pg-pr-levels i {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}
+.pg-pr-levels i b {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--ns-accent);
+}
+.pg-pr-links .pg-pr-say {
+  margin: 8px 0 10px;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+}
+/* What we set up with you is set lighter than what you connect yourself. */
+.pg-pr-links > span + span > .pg-pr-say {
+  font-weight: 500;
+  color: var(--ns-fg-2);
+}
+.pg-pr-links > span + span {
+  padding-top: 18px;
+  border-top: 1px solid var(--ns-line-2);
+}
+.pg-pr-spec p > .pg-pr-two:first-child {
+  margin-top: 4px;
+}
+.pg-pr-small {
+  font-size: 1rem;
+}
+.ns-navy .pg-pr-small {
+  color: var(--ns-muted);
+}
+/* The roles as steps: each one reaches further than the one before it. */
+.pg-pr-stairs {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 14px;
+}
+.pg-pr-stairs > span {
+  padding: 10px 0 10px 12px;
+  border: solid var(--ns-accent);
+  border-width: 1.25px 0 0 1.25px;
+  font: 600 15px/1.1 var(--font-mono);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--ns-fg);
+}
+.pg-pr-stairs > :nth-child(1) {
+  margin-right: 60%;
+}
+.pg-pr-stairs > :nth-child(2) {
+  margin-right: 40%;
+}
+.pg-pr-stairs > :nth-child(3) {
+  margin-right: 20%;
+}
+@media (min-width: 768px) {
+  .pg-pr-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-pr-levels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pg-pr-levels > :first-child {
+    grid-column: span 3;
+  }
+  .pg-pr-links > span + span {
+    position: relative;
+    padding: 0;
+    border: 0;
+  }
+  /* in the middle of the gap, so that the text keeps to the grid */
+  .pg-pr-links > span + span::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--g) / -2);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ns-line-2);
+  }
+  /* The left column has a small label on top; both names start on one line. */
+  .pg-pr-links > span + span > .pg-pr-say {
+    margin-top: 27px;
+  }
+  .pg-pr-access {
+    grid-template-rows: auto 1fr;
+    row-gap: 14px;
+  }
+  .pg-pr-roles {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (min-width: 1240px) {
+  .pg-pr-stairs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 0;
+  }
+  .pg-pr-stairs > span,
+  .pg-pr-stairs > :nth-child(n) {
+    height: 38px;
+    margin-right: 0;
+    padding: 12px 0 0 10px;
+  }
+  .pg-pr-stairs > :nth-child(2) {
+    height: 62px;
+  }
+  .pg-pr-stairs > :nth-child(3) {
+    height: 86px;
+  }
+  .pg-pr-stairs > :nth-child(4) {
+    height: 110px;
+  }
+}
+@media (max-width: 767px) {
+  .pg-pr-rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-pr-rules .pg-pr-art {
+    width: 100%;
+    max-width: 112px;
+  }
+}
+
+/* ---------- each drawing does its one thing once, when it comes into view ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-play="wait"] :is(.pg-pr-cards b:first-child, .pg-pr-futures, .pg-pr-ask i) {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  [data-play="run"] :is(.pg-pr-cards b:first-child, .pg-pr-futures, .pg-pr-ask i) {
+    animation: pg-pr-across 1.2s ease-out both;
+  }
+  /* The curves end in dots that stand out over the drawing's edge. */
+  [data-play="run"] .pg-pr-futures {
+    animation-duration: 1.8s;
+  }
+  [data-play="run"] .pg-pr-ask:nth-child(3) i {
+    animation-delay: 0.4s;
+  }
+  [data-play="run"] .pg-pr-ask:nth-child(4) i {
+    animation-delay: 0.8s;
+  }
+  /* from the totals to the leaves */
+  [data-play="wait"] .pg-pr-drill .pg-pr-art {
+    clip-path: inset(0 -4px 100% -4px);
+  }
+  [data-play="run"] .pg-pr-drill .pg-pr-art {
+    animation: pg-pr-down 1.4s ease-in-out 0.3s both;
+  }
+  /* The cell, its total, the result: all of it within the second the text speaks of. */
+  [data-play="wait"] :is(.pg-pr-hit, .pg-pr-sum) {
+    background: var(--ns-track);
+  }
+  [data-play="wait"] .pg-pr-hit::after,
+  [data-play="wait"] .pg-pr-second b {
+    opacity: 0;
+  }
+  [data-play="run"] :is(.pg-pr-hit, .pg-pr-sum) {
+    animation: pg-pr-lit 0.2s ease-out 0.15s both;
+  }
+  [data-play="run"] .pg-pr-hit::after {
+    animation: pg-fade 0.2s ease-out 0.4s both;
+  }
+  [data-play="run"] .pg-pr-sum {
+    animation-delay: 0.55s;
+  }
+  [data-play="run"] .pg-pr-second b {
+    animation: pg-fade 0.2s ease-out 0.75s both;
+  }
+}
+@keyframes pg-pr-across {
+  from {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  to {
+    clip-path: inset(-20px -56px -20px 0);
+  }
+}
+@keyframes pg-pr-down {
+  from {
+    clip-path: inset(0 -4px 100% -4px);
+  }
+  to {
+    clip-path: inset(0 -4px -4px -4px);
+  }
+}
+@keyframes pg-pr-lit {
+  from {
+    background: var(--ns-track);
+  }
+}

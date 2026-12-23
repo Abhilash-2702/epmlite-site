@@ -1,15 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Clock, Sparkles, ShieldCheck, FileSpreadsheet } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Head, Note, Questions, Tallies, type Tally } from "@/components/page/blocks";
+import type { ScaleRow } from "@/components/page/tables";
 import {
-  PageHero,
-  Section,
-  SectionHeader,
-  StatGrid,
-  CardGrid,
-  FaqList,
-  CtaBand,
-} from "@/components/page-sections";
+  CloseTable,
+  CloseWaits,
+  CubeMark,
+  Record,
+  RunMark,
+  Savings,
+  type Saving,
+  type Wait,
+} from "@/components/page/automation/close";
+import { CloseFigure } from "@/components/page/figures/close";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -21,53 +25,90 @@ export const Route = createFileRoute("/financial-close-software")({
       title: "Financial Close Automation | AI Financial Close Software – NashOS",
       description:
         "Financial Close Automation with NashOS. Speed up reconciliation, consolidation, reporting and variance analysis with AI-powered financial close automation.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/financial-close-software",
+      faq: import.meta.env.SSR ? FAQ : undefined,
     }),
   component: FinancialCloseSoftwarePage,
 });
 
-const STAT = [
-  { num: "One run", label: "Collect, reconcile, calculate, review and report in a single close run" },
-  { num: "One cube", label: "The variance pack is assembled from it, not rebuilt in slides" },
-  { num: "45", label: "AI agent tools covering the day-to-day work" },
-  { num: "15", label: "Forecast algorithms compared side-by-side" },
+const STAT: Tally[] = [
+  {
+    num: "One run",
+    label: "Collect, reconcile, calculate, review and report in a single close run",
+    mark: <RunMark />,
+  },
+  {
+    num: "One cube",
+    label: "The variance pack is assembled from it, not rebuilt in slides",
+    mark: <CubeMark />,
+  },
+  { num: "45", label: "AI agent tools covering the day-to-day work", of: 45 },
+  { num: "15", label: "Forecast algorithms compared side-by-side", of: 15 },
 ];
 
-const PILLARS = [
+// One paragraph in three parts. `from` and `to` are the text's own words again, for
+// the small drawing at the end of each row.
+const WAITS: Wait[] = [
   {
-    Icon: Clock,
+    lead: "The first wait is for data.",
+    rest: "Connectors pull the trial balance on a schedule (hourly, nightly or weekly), so it is already in the cube when close starts.",
+    from: "wait for data",
+    to: "already in the cube",
+  },
+  {
+    lead: "The second is reconciliation across entities and currencies,",
+    rest: "which runs as computation (intercompany matching, non-controlling interests, period-average FX under IAS 21) instead of as a spreadsheet exercise.",
+    from: "spreadsheet exercise",
+    to: "computation",
+  },
+  {
+    lead: "The third is the variance pack,",
+    rest: "assembled from the cube with movers ranked by financial impact rather than rebuilt in slides.",
+    from: "rebuilt in slides",
+    to: "assembled from the cube",
+  },
+];
+
+const PILLARS: [Saving, Saving, Saving, Saving] = [
+  {
     title: "Reconciliation on every load, not a month-end sprint",
-    body:
-      "Connectors run on schedule, not on a deadline, and a schedule set to run the full close reconciles every new load. Trial balance is already in the cube when close starts. Reconciliation lives in queryable tables, not a Slack thread.",
+    body: "Connectors run on schedule, not on a deadline, and a schedule set to run the full close reconciles every new load. Trial balance is already in the cube when close starts. Reconciliation lives in queryable tables, not a Slack thread.",
   },
   {
-    Icon: Sparkles,
     title: "The variance pack, assembled from the cube",
-    body:
-      "Top movers ranked by financial impact, not raw %. The pack is assembled from the cube instead of rebuilt in slides each period. Auto-drafted, board-ready paragraph commentary is on the near-term roadmap.",
+    body: "Top movers ranked by financial impact, not raw %. The pack is assembled from the cube instead of rebuilt in slides each period. Auto-drafted, board-ready paragraph commentary is on the near-term roadmap.",
   },
   {
-    Icon: ShieldCheck,
     title: "An audit trail, not version control",
-    body:
-      "Every edit committed from a Nash draft card has a who and a when, most with before-after JSON, and every grid save and bulk load is recorded with who saved it, when and how many rows it inserted or updated.",
+    body: "Every edit committed from a Nash draft card has a who and a when, most with before-after JSON, and every grid save and bulk load is recorded with who saved it, when and how many rows it inserted or updated.",
   },
   {
-    Icon: FileSpreadsheet,
-    title: "P&L · Balance Sheet · Cash Flow with full hierarchy",
-    body:
-      "Drill from rollups to leaves. Multi-currency, multi-entity. CSV / Excel / PDF export from any view. Variance vs budget on every line.",
+    title: "P&L · Balance Sheet · Cash\u00a0Flow with full hierarchy",
+    body: "Drill from rollups to leaves. Multi-currency, multi-entity. CSV / Excel / PDF export from any view. Variance vs budget on every line.",
   },
 ];
 
-const COMPARISON = [
-  { tool: "NashOS", close: "Runs as one close run", live: "A pilot on your own numbers", price: "On request", highlight: true },
-  { tool: "Excel + BI stack", close: "11–14 days", live: "Already running", price: "$0 + soul" },
-  { tool: "Anaplan", close: "5–7 days", live: "6–9 months", price: "$150k+ / yr" },
-  { tool: "Workday Adaptive", close: "5–8 days", live: "3–6 months", price: "$50k+ / yr" },
-  { tool: "Oracle EPM", close: "7–9 days", live: "9–12 months", price: "$200k+ / yr" },
-  { tool: "Vena", close: "6–9 days", live: "3–5 months", price: "$25k+ / yr" },
+// `from` and `to` draw the typical close on a scale of days, from day 0. We state no number of
+// days for NashOS, so its row has no bar.
+const COMPARISON: ScaleRow[] = [
+  {
+    name: "NashOS",
+    from: 0,
+    to: 0,
+    cells: ["Runs as one close run", "A pilot on your own numbers", "On request"],
+    highlight: true,
+  },
+  {
+    name: "Excel + BI stack",
+    from: 11,
+    to: 14,
+    cells: ["11–14 days", "Already running", "$0 + soul"],
+  },
+  { name: "Anaplan", from: 5, to: 7, cells: ["5–7 days", "6–9 months", "$150k+ / yr"] },
+  { name: "Workday Adaptive", from: 5, to: 8, cells: ["5–8 days", "3–6 months", "$50k+ / yr"] },
+  { name: "Oracle EPM", from: 7, to: 9, cells: ["7–9 days", "9–12 months", "$200k+ / yr"] },
+  { name: "Vena", from: 6, to: 9, cells: ["6–9 days", "3–5 months", "$25k+ / yr"] },
 ];
 
 const FAQ = [
@@ -99,123 +140,85 @@ const FAQ = [
   {
     question: "Are CFO AI tools safe? Can the agent auto-write to my financial data?",
     answer:
-      "No auto-writes from chat. Every chat-driven mutation produces a draft that the user must Post to commit. The backend re-validates the draft on commit. Audit trail captures actor and timestamp for every edit committed from a draft, and before/after JSON for most; grid saves and bulk loads are logged per save. The LLM never writes to the database directly — every tool call is server-side authenticated.",
+      "No auto-writes from chat. Every chat-driven mutation produces a draft that the user must Post to commit. The backend re-validates the draft on commit. Audit trail captures actor and timestamp for every edit committed from a draft, and before/after JSON for most; grid saves and bulk loads are logged per save. The LLM never writes to the database directly: every tool call is server-side authenticated.",
   },
 ];
 
 function FinancialCloseSoftwarePage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Month-end close"
         title="Financial Close Automation"
         subtitle="The month-end close, run as a system."
         lede={
           <>
-            Multi-entity, multi-currency consolidation with an audit trail by construction, not
-            a monthly fire drill. Financial close automation means the close runs as a system
-            rather than a deadline.
+            Multi-entity, multi-currency consolidation with an audit trail by construction, not a
+            monthly fire drill. Financial close automation means the close runs as a system rather
+            than a deadline.
           </>
         }
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "See ROI", to: "/calculator" }}
+        figure={<CloseFigure />}
       />
 
-      <Section>
-        <StatGrid items={STAT} cols={4} />
-      </Section>
-
-      <Section className="pt-0">
-        <SectionHeader
+      <Band tone="light">
+        <Tallies items={STAT} />
+        <Head
           title="What financial close automation changes, week by week"
           caption="It is not one feature. It is the removal of the wait states that make a close slow."
         />
-        <div className="max-w-3xl space-y-5 text-foreground/85 leading-relaxed">
-          <p>
-            The first wait is for data. Connectors pull the trial balance on a schedule (hourly,
-            nightly or weekly), so it is already in the cube when close starts. The second
-            is reconciliation across entities and currencies, which runs as computation
-            (intercompany matching, non-controlling interests, period-average FX under IAS 21)
-            instead of as a spreadsheet exercise. The third is the variance pack, assembled from
-            the cube with movers ranked by financial impact rather than rebuilt in slides.
-          </p>
-          <p>
-            Because each of those steps leaves a record — every connector run and grid save logged
-            with who and when, and most edits committed from a Nash draft card with their
-            before-and-after values — sign-off
-            changes too: the reviewer opens a query, not a Slack thread. That is the operating
-            model we call{" "}
-            <Link to="/continuous-finance" className="text-gold hover:underline">
-              continuous finance
-            </Link>{" "}
-            — a close that is always current, verified at month-end rather than assembled there.
-          </p>
-        </div>
-      </Section>
+        <CloseWaits items={WAITS} />
+        <Record>
+          <>
+            Because each of those steps leaves a record (every connector run and grid save logged
+            with who and when, and most edits committed from a Nash draft card with their{" "}
+            <span className="pg-nb">before-and-after</span> values),{" "}
+            <span className="pg-nb">sign-off</span> changes too: the reviewer opens a query, not a
+            Slack thread.{" "}
+          </>
+          <>
+            That is the operating model we call{" "}
+            <Link to="/continuous-finance">continuous finance</Link>: a close that is always
+            current, verified at month-end rather than assembled there.
+          </>
+        </Record>
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band tone="navy">
+        <Head
           title="Where financial close automation actually removes the work"
           caption="Most close-cycle pain isn't the journal entries. It's the days of human reconciliation either side. Finance automation software earns its place by removing that work, not by adding dashboards."
         />
-        <CardGrid items={PILLARS} cols={2} />
-      </Section>
+        <Savings items={PILLARS} />
+      </Band>
 
-      <Section>
-        <SectionHeader title="Versus the alternatives" />
-        <div className="surface-card overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-border text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                <th className="text-left font-semibold px-5 py-4">Tool</th>
-                <th className="text-left font-semibold px-5 py-4">Typical close</th>
-                <th className="text-left font-semibold px-5 py-4">Time-to-live</th>
-                <th className="text-left font-semibold px-5 py-4">Starting price</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/60">
-              {COMPARISON.map((row) => (
-                <tr
-                  key={row.tool}
-                  className={row.highlight ? "bg-gold/5" : undefined}
-                >
-                  <td className="px-5 py-4 font-semibold">{row.tool}</td>
-                  <td
-                    className={`px-5 py-4 ${row.highlight ? "text-gold font-semibold" : "text-foreground/85"}`}
-                  >
-                    {row.close}
-                  </td>
-                  <td
-                    className={`px-5 py-4 ${row.highlight ? "text-gold font-semibold" : "text-foreground/85"}`}
-                  >
-                    {row.live}
-                  </td>
-                  <td className="px-5 py-4 text-foreground/85">{row.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground italic">
-          Approximate ranges for the other tools, from public reviews + sales data. Your mileage will vary.
-        </p>
-      </Section>
+      <Band tone="light">
+        <Head title="Versus the alternatives" />
+        <CloseTable
+          label="Versus the alternatives"
+          heads={["Tool", "Typical close", "Time-to-live", "Starting price"]}
+          rows={COMPARISON}
+          max={14}
+        />
+        <Note>
+          Approximate ranges for the other tools, from public reviews + sales data. Your mileage
+          will vary.
+        </Note>
+      </Band>
 
-      <Section>
-        <SectionHeader title="Common questions" />
-        <div className="max-w-3xl">
-          <FaqList items={FAQ} />
-        </div>
-      </Section>
-
-      <CtaBand
-        title="See it on your"
-        highlight="real numbers."
-        lede="15-minute walkthrough on your trial balance. No slides, no sales script."
-        primaryCta={{ label: "Try with your data", to: "/try" }}
-        secondaryCta={{ label: "Book a demo", to: "/demo" }}
-      />
-    </PageShell>
+      <Band tone="navy">
+        <Questions title="Common questions" items={FAQ} />
+        <CtaStrip
+          title="See it on your"
+          highlight="real numbers."
+          lede="15-minute walkthrough on your trial balance. No slides, no sales script."
+          primaryCta={{ label: "Try with your data", to: "/try" }}
+          secondaryCta={{ label: "Book a demo", to: "/demo" }}
+        />
+      </Band>
+    </Page>
   );
 }

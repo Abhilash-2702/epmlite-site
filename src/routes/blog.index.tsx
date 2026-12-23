@@ -1,7 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Clock, Tag, ArrowRight } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section } from "@/components/page-sections";
+import { createFileRoute } from "@tanstack/react-router";
+import { POST_FIGURE } from "@/components/page/figures/posts";
+import { BlogFigure } from "@/components/page/figures/blog";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
 import { seo } from "@/lib/seo";
 import { TEAM_BY_ID } from "@/lib/team";
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/blog/")({
       title: "NashOS Latest Blogs | AI Finance, FP&A & Automation Insights",
       description:
         "Read the NashOS blog for insights on AI in finance, FP&A, financial automation, forecasting, planning and the future of finance technology.",
-      breadcrumbs: CRUMBS,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       path: "/blog",
     }),
   component: BlogIndexPage,
@@ -24,48 +26,40 @@ export const Route = createFileRoute("/blog/")({
 function BlogIndexPage() {
   const sorted = [...POSTS].sort((a, b) => (a.date < b.date ? 1 : -1));
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Blog"
         title="FP&A patterns."
         highlight="No fluff."
-        lede="We write what we know — close cycles, forecasting, drivers, audit. If you've wrestled with the same Excel model for the last 3 months, you're the audience."
+        lede="We write what we know: close cycles, forecasting, drivers, audit. If you've wrestled with the same Excel model for the last 3 months, you're the audience."
+        figure={<BlogFigure />}
       />
 
-      <Section>
-        <div className="space-y-5">
-          {sorted.map((p) => (
-            <Link
-              key={p.slug}
-              to="/blog/$slug"
-              params={{ slug: p.slug }}
-              className="block surface-card p-7 lg:p-8 hover:border-gold/40 transition-colors group"
-            >
-              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground mb-3">
-                <time>{p.date}</time>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {p.readingTimeMin} min read
-                </span>
-                <span>By {TEAM_BY_ID[p.author].name}</span>
-                <span className="inline-flex items-center gap-1 text-gold font-semibold uppercase tracking-wider">
-                  <Tag className="w-3 h-3" />
-                  {CATEGORY_LABEL[p.category] ?? p.category}
-                </span>
-              </div>
-              <h2 className="text-2xl lg:text-3xl font-semibold tracking-tight group-hover:text-gold transition-colors">
-                {p.title}
-              </h2>
-              <p className="mt-3 text-muted-foreground leading-relaxed">{p.description}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-gold font-semibold text-sm group-hover:gap-2.5 transition-all">
-                Read post
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </Section>
-    </PageShell>
+      <Band tone="light">
+        <LinkRows
+          as="h2"
+          items={sorted.map((p) => {
+            const Art = POST_FIGURE[p.slug];
+            return {
+              to: "/blog/$slug",
+              params: { slug: p.slug },
+              title: p.title,
+              body: p.description,
+              go: "Read post",
+              art: Art ? <Art /> : undefined,
+              meta: (
+                <>
+                  <time dateTime={p.date}>{p.date}</time>
+                  <span>{p.readingTimeMin} min read</span>
+                  <span>By {TEAM_BY_ID[p.author].name}</span>
+                  <span className="ns-em">{CATEGORY_LABEL[p.category] ?? p.category}</span>
+                </>
+              ),
+            };
+          })}
+        />
+      </Band>
+    </Page>
   );
 }

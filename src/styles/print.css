@@ -1,0 +1,215 @@
+/* What a page looks like on paper and as a PDF: black on white, words before pictures. Buyers' security and legal
+   teams file /security, the subprocessors, /privacy and /terms that way; as screens they are pale text on navy.
+
+   Loaded with media="print" (routes/__root.tsx), so it never holds up a page on screen. It mostly resets the colour
+   tokens; what only makes sense on a screen is left out. .hp-* is the homepage, .ns-* every other page. */
+@page {
+  margin: 16mm 15mm;
+}
+/* light, or a browser that prints backgrounds makes the margins of the paper black */
+html,
+body {
+  background: #ffffff !important;
+  color-scheme: light !important;
+}
+.ns-home,
+.hp-home,
+.ns-navy,
+.hp-navy,
+.ns-light,
+.hp-light,
+.ns-site-footer,
+.hp-site-footer {
+  --ns-bg: #ffffff !important;
+  --hp-bg: #ffffff !important;
+  --ns-bg-2: #ffffff !important;
+  --hp-bg-2: #ffffff !important;
+  --ns-panel: #ffffff !important;
+  --hp-panel: #ffffff !important;
+  --ns-panel-2: #ffffff !important;
+  --hp-panel-2: #ffffff !important;
+  --ns-fg: #0b0b0d !important;
+  --hp-fg: #0b0b0d !important;
+  --ns-fg-2: #222226 !important;
+  --hp-fg-2: #222226 !important;
+  --ns-muted: #4a4a50 !important;
+  --hp-muted: #4a4a50 !important;
+  --ns-accent: #194071 !important;
+  --hp-accent: #194071 !important;
+  --ns-line: #d4d4d8 !important;
+  --hp-line: #d4d4d8 !important;
+  --ns-line-2: #a1a1aa !important;
+  --hp-line-2: #a1a1aa !important;
+  --ns-tint: #ffffff !important;
+  --hp-tint: #ffffff !important;
+  background: none !important;
+  color: #0b0b0d !important;
+  color-scheme: light !important;
+}
+/* only on a screen: the way through the site, the decoration, everything one has to click */
+.ns-site-header,
+.hp-site-header,
+.ns-site-footer .ns-closing,
+.hp-site-footer .hp-closing,
+.ns-site-footer nav,
+.hp-site-footer nav,
+.ns-site-footer .ns-social,
+.hp-site-footer .hp-social,
+.ns-site-footer .ns-foot-head,
+.hp-site-footer .hp-foot-head,
+.ns-site-footer .ns-links,
+.hp-site-footer .hp-links,
+.ns-foot-spine,
+.hp-foot-spine,
+.ns-spine,
+.hp-spine,
+.ns-spine-anchor,
+.hp-spine-anchor,
+.ns-hero-grid,
+.hp-hero-grid,
+.ns-hero-label,
+.hp-hero-label,
+.hp-hero-signal,
+.hp-hero-mark,
+.hp-hero-figure-space,
+.pg-skip,
+.pg-sticky,
+.pg-strip,
+.pg-rel,
+.pg-crumbs,
+.pg-toc,
+.pg-toc-fold,
+.pg-hero-fig,
+.pg-hero-line,
+.pg-hero-panel,
+.ns-hero-cta,
+.hp-hero-cta,
+.ns-btn,
+.hp-btn {
+  display: none !important;
+}
+/* one column that starts at the paper's edge */
+.ns-wrap,
+.hp-wrap {
+  max-width: none !important;
+  padding-inline: 0 !important;
+}
+.ns-band,
+.hp-band,
+.pg-hero,
+.ns-hero,
+.hp-hero {
+  min-height: 0 !important;
+  padding-block: 0 7mm !important;
+  overflow: visible !important;
+}
+.pg-hero .ns-wrap,
+.ns-hero .ns-wrap,
+.hp-hero .hp-wrap,
+.ns-band > .ns-wrap,
+.hp-band > .hp-wrap {
+  min-height: 0 !important;
+  padding-block: 0 !important;
+}
+/* names in a drawing on navy have a colour of their own */
+.pg-fl-muted {
+  color: #4a4a50 !important;
+}
+/* white on navy on a screen; without the navy it would be white on white */
+.ns-lens-mark,
+.hp-lens-mark,
+.pg-vs .pg-vs-val.pg-vs-win {
+  background: none !important;
+  color: #194071 !important;
+}
+/* the sender, in one piece at the end */
+.ns-site-footer .ns-wrap,
+.hp-site-footer .hp-wrap,
+.ns-site-footer .ns-foot-grid,
+.hp-site-footer .hp-foot-grid {
+  padding-block: 0 !important;
+}
+.ns-site-footer,
+.hp-site-footer {
+  break-inside: avoid;
+}
+.ns-eyebrow,
+.hp-eyebrow {
+  padding-left: 0 !important;
+}
+.ns-eyebrow::before,
+.hp-eyebrow::before {
+  display: none !important;
+}
+main h1 {
+  font-size: 24pt !important;
+}
+main h2 {
+  font-size: 15pt !important;
+}
+main h1,
+main h2,
+main h3 {
+  break-after: avoid;
+}
+main p,
+main li {
+  orphans: 3;
+  widows: 3;
+}
+main tr,
+main li,
+main figure,
+.pg-fig,
+.ns-canvas,
+.hp-canvas,
+.ns-lens,
+.hp-lens {
+  break-inside: avoid;
+}
+/* a row of this table can be longer than a page; the other list would leave half a page empty */
+.pg-table tr,
+.pg-drawn > li {
+  break-inside: auto;
+}
+/* the lines between these boxes are the ground behind them, which a page break lays bare */
+.ns-lenses,
+.hp-lenses {
+  background: none !important;
+}
+.pg .pg-names {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)) !important;
+}
+/* closed questions and "more detail" are part of the text */
+details::details-content {
+  content-visibility: visible !important;
+  block-size: auto !important;
+}
+/* what waits for the scroll or draws itself is simply there */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+[data-play="wait"],
+[data-play="wait"] *,
+[data-play="wait"] *::before,
+[data-play="wait"] *::after {
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+/* a link on paper can only be followed when its address is there */
+main a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+/* nothing waits on paper */
+.ns-band,
+.ns-site-footer,
+.hp-band,
+.hp-site-footer {
+  content-visibility: visible !important;
+}

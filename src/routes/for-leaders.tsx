@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section, SectionHeader, FaqList, CtaBand } from "@/components/page-sections";
-import { ForLeadersSection } from "@/components/sections/for-leaders-section";
+import { Band } from "@/components/base/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Head, Questions } from "@/components/page/blocks";
+import { LeadersFigure } from "@/components/page/figures/for-leaders";
+import { Seats, ThreeQuestions, type SeatQuestion } from "@/components/page/leaders/leaders";
 import { seo, type Crumb, type Faq } from "@/lib/seo";
-
-// Dedicated page for the former /#for-leaders anchor. Reuses the animated
-// three-card ForLeadersSection; the role write-ups below are unique to this URL.
 
 const CRUMBS: Crumb[] = [{ name: "For Leaders", path: "/for-leaders" }];
 
@@ -39,84 +38,92 @@ export const Route = createFileRoute("/for-leaders")({
       description:
         "Empower CFOs and FP&A leaders with AI finance software for planning, forecasting, real-time insights, financial automation and better decisions.",
       path: "/for-leaders",
-      type: "article",
-      faq: FAQ,
-      breadcrumbs: CRUMBS,
+      faq: import.meta.env.SSR ? FAQ : undefined,
+      breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
       // audienceType per the SEO package's /for-leaders WebPage node.
       webPage: "CFOs",
     }),
   component: ForLeadersPage,
 });
 
+const QUESTIONS: SeatQuestion[] = [
+  {
+    role: "CFO",
+    question:
+      "The question a CFO gets asked in the board room is not “what is the number” but “where did it come from”.",
+    answer:
+      "NashOS answers that without a follow-up email: every figure saved is recorded with who saved it and when, report lines expand from rollup to leaf, and most edits committed from a Nash draft card keep the value before and after.",
+  },
+  {
+    role: "FP&A",
+    question: "Most FP&A time is spent rebuilding rather than analysing.",
+    answer:
+      "Because drivers, entities and currencies share one computation path, a change to hire pace or price recomputes runway, burn and EBITDA in place, so the scenario conversation happens in the meeting rather than the week after it.",
+  },
+  {
+    role: "Founder",
+    question: "Runway is the number founders check most and wait for longest.",
+    answer:
+      "Here it is computed from the same ledger finance uses, so a self-serve answer and the board deck cannot drift apart.",
+  },
+];
+
 function ForLeadersPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Built for finance leaders"
-        title="Built for the way finance"
+        title={
+          <>
+            {"Built for "}
+            {/* With its space inside: without the line break the words must not run together. */}
+            <span className="pg-nb">{"the way finance "}</span>
+          </>
+        }
         highlight="actually works."
-        lede="Same system, three lenses — each tuned to what your role needs to ship today. None of this is a separate product or a separate licence."
+        lede="Same system, three lenses, each tuned to what your role needs to ship today. None of this is a separate product or a separate licence."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "See pricing", to: "/pricing" }}
+        figure={<LeadersFigure />}
       />
 
-      {/* The same animated three-card block the homepage renders. */}
-      <ForLeadersSection />
+      <Band id="for-leaders" tone="light">
+        <Seats
+          eyebrow="Built for finance leaders"
+          title={
+            <>
+              {"Built for the way finance "}
+              <span className="ns-em">actually works.</span>
+            </>
+          }
+          caption="Same system, three lenses, each tuned to what your role needs to ship today."
+        />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band id="seats" tone="navy">
+        <Head
           eyebrow="Three seats"
           title={
             <>
-              The same numbers, <span className="text-gradient-gold">three questions.</span>
+              {"The same numbers, "}
+              <span className="ns-em pg-nb">three questions.</span>
             </>
           }
         />
-        <div className="grid lg:grid-cols-3 gap-8 mt-8 text-muted-foreground leading-relaxed">
-          <div>
-            <h3 className="font-semibold text-lg text-foreground mb-3">CFO</h3>
-            <p>
-              The question a CFO gets asked in the board room is not “what is the number” but
-              “where did it come from”. NashOS answers that without a follow-up email: every figure
-              saved is recorded with who saved it and when, report lines expand from rollup to leaf, and most
-              edits committed from a Nash draft card keep the value before and after.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-lg text-foreground mb-3">FP&amp;A</h3>
-            <p>
-              Most FP&amp;A time is spent rebuilding rather than analysing. Because drivers,
-              entities and currencies share one computation path, a change to hire pace or price
-              recomputes runway, burn and EBITDA in place — so the scenario conversation happens
-              in the meeting rather than the week after it.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-lg text-foreground mb-3">Founder</h3>
-            <p>
-              Runway is the number founders check most and wait for longest. Here it is computed
-              from the same ledger finance uses, so a self-serve answer and the board deck cannot
-              drift apart.
-            </p>
-          </div>
-        </div>
-      </Section>
+        <ThreeQuestions items={QUESTIONS} />
+      </Band>
 
-      <Section>
-        <SectionHeader eyebrow="FAQ" title="Role-specific questions" />
-        <div className="mt-8 max-w-3xl">
-          <FaqList items={FAQ} />
-        </div>
-      </Section>
-
-      <CtaBand
-        title="Which seat"
-        highlight="are you in?"
-        lede="Tell us your role and we'll run the walkthrough from that lens rather than a generic tour."
-        primaryCta={{ label: "Try with your data", to: "/try" }}
-        secondaryCta={{ label: "Book a 15-min demo", to: "/demo" }}
-      />
-    </PageShell>
+      <Band tone="light">
+        <Questions eyebrow="FAQ" title="Role-specific questions" items={FAQ} />
+        <CtaStrip
+          title="Which seat"
+          highlight="are you in?"
+          lede="Tell us your role and we'll run the walkthrough from that lens rather than a generic tour."
+          primaryCta={{ label: "Try with your data", to: "/try" }}
+          secondaryCta={{ label: "Book a 15-min demo", to: "/demo" }}
+        />
+      </Band>
+    </Page>
   );
 }

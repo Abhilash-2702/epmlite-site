@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage, LegalSection } from "@/components/legal-page";
+import { PrivacyFigure } from "@/components/page/figures/privacy";
 import { seo, type Crumb } from "@/lib/seo";
 
 const CRUMBS: Crumb[] = [{ name: "Privacy Policy", path: "/privacy" }];
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
     seo({
       title: "Privacy Policy | NashOS",
       description:
-        "How NashOS collects, uses and stores information submitted through nashos.ai — form submissions, analytics, and how to reach us about your data.",
+        "How NashOS collects, uses and stores information submitted through nashos.ai: form submissions, analytics, and how to reach us about your data.",
       path: "/privacy",
       // Remove once counsel has approved the text (see components/legal-page.tsx).
       noindex: true,
@@ -28,13 +29,14 @@ function PrivacyPage() {
       title="Privacy"
       highlight="Policy."
       lede="What we collect through this website, why, and how to reach us about it."
+      figure={<PrivacyFigure />}
       crumbs={CRUMBS}
     >
       <LegalSection heading="Who we are">
         <p>
           NashOS operates this website and the NashOS platform. For any question about this
           policy or about data we hold, write to{" "}
-          <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
+          <a href="mailto:admin@nashos.ai">
             admin@nashos.ai
           </a>
           .
@@ -45,9 +47,8 @@ function PrivacyPage() {
 
       <LegalSection heading="What this website collects">
         <p>
-          If you submit one of our forms — the pilot request on{" "}
-          <code className="text-foreground">/try</code>, or the access request on{" "}
-          <code className="text-foreground">/sign-in</code> — we receive the fields you complete
+          If you submit one of our forms (the pilot request on <code>/try</code>, or the access
+          request on <code>/sign-in</code>) we receive the fields you complete
           (such as your name, work email, company and what you'd like modelled). Those
           submissions are delivered to us by email so we can reply.
         </p>
@@ -73,7 +74,7 @@ function PrivacyPage() {
         </p>
         <p>
           The third parties that process workspace data are listed on our{" "}
-          <Link to="/security/subprocessors" className="text-gold hover:underline">
+          <Link to="/security/subprocessors">
             sub-processors page
           </Link>
           .
@@ -84,7 +85,7 @@ function PrivacyPage() {
         <p>
           You can ask us what we hold about you, ask us to correct it, or ask us to delete it.
           Email{" "}
-          <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
+          <a href="mailto:admin@nashos.ai">
             admin@nashos.ai
           </a>{" "}
           and we will respond.
