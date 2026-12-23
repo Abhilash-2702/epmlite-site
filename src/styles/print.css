@@ -69,6 +69,9 @@ body {
 .hp-hero-grid,
 .ns-hero-label,
 .hp-hero-label,
+.hp-hero-signal,
+.hp-hero-mark,
+.hp-hero-figure-space,
 .pg-skip,
 .pg-sticky,
 .pg-strip,
@@ -111,6 +114,13 @@ body {
 /* names in a drawing on navy have a colour of their own */
 .pg-fl-muted {
   color: #4a4a50 !important;
+}
+/* white on navy on a screen; without the navy it would be white on white */
+.ns-lens-mark,
+.hp-lens-mark,
+.pg-vs .pg-vs-val.pg-vs-win {
+  background: none !important;
+  color: #194071 !important;
 }
 /* the sender, in one piece at the end */
 .ns-site-footer .ns-wrap,
@@ -182,6 +192,13 @@ details::details-content {
   animation: none !important;
   transition: none !important;
   box-shadow: none !important;
+}
+[data-play="wait"],
+[data-play="wait"] *,
+[data-play="wait"] *::before,
+[data-play="wait"] *::after {
+  clip-path: none !important;
+  opacity: 1 !important;
 }
 /* a link on paper can only be followed when its address is there */
 main a[href^="http"]::after {

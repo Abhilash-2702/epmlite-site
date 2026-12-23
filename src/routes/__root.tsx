@@ -178,13 +178,16 @@ function analytics(homepage: boolean) {
   return [{ children: setUp + later }];
 }
 
+const isHomepage = (matches: { pathname: string }[]) => matches.at(-1)?.pathname === "/";
+
 export const Route = createRootRoute({
   head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      // The colour of a phone's browser bar: the top edge of every page, so that no seam shows.
-      { name: "theme-color", content: "#0B0B0D" },
+      // The colour of a phone's browser bar: the top edge of the page, so that no seam shows. The homepage
+      // keeps the navy it was released with.
+      { name: "theme-color", content: isHomepage(matches) ? "#194071" : "#0B0B0D" },
       ...(GSC_TOKEN ? [{ name: "google-site-verification", content: GSC_TOKEN }] : []),
       { title: "NashOS | Agentic Finance" },
       {
@@ -229,7 +232,7 @@ export const Route = createRootRoute({
     scripts: [
       // First in the list, and it has to stay there: React takes the first script tag of the page for this
       // one and removes it once the page is ready, so a tag standing before it would be lost.
-      ...analytics(matches.at(-1)?.pathname === "/"),
+      ...analytics(isHomepage(matches)),
       // Structured data is for search engines, who read it in the HTML the server sends. The
       // browser keeps what was sent, so its copy of the script does not carry it a second time.
       ...(import.meta.env.SSR
