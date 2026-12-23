@@ -20,8 +20,8 @@ const CRUMBS = [{ name: "Continuous finance", path: "/continuous-finance" }];
 const PROSE = [
   "Continuous finance is an operating model in which planning, forecasting, and the financial close run as one continuously computed system on a single data foundation, rather than as separate batch cycles. Connectors land data on a schedule, the cube recomputes downstream numbers as inputs change, and reports read the current computed state. Under this model, close becomes verification instead of assembly, and planning becomes a standing state instead of a quarterly project.",
   "The batch model, by contrast, is defined by waits. Trial balance waits for an export. Reconciliation waits for regional adjustments. The variance pack waits for actuals to settle, then gets rebuilt in slides. The plan waits for the annual cycle, then goes stale the week it is approved. None of these waits are accounting requirements — they are artifacts of moving data by hand between systems that each hold a partial copy of the truth.",
-  "This model removes the waits by removing the assembly. When connectors run on schedule, trial balance is in the cube before close starts, so close is checking numbers rather than building them — NashOS collapses an 11-day close cycle to 1 day. When the variance pack is assembled from the cube instead of rebuilt in slides, 40 hours becomes 90 minutes. When a driver changes, member formulas recompute the downstream lines, and the modelling loop collapses: 14 days → 1 minute.",
-  "NashOS is built as this model rather than adapted to it. Eight traditional EPM modules collapse into five systems on one 10-dimension cube — the architecture is laid out at /system. Connectors for REST APIs and SFTP sync on schedule; CSV and Excel uploads land in the same cube. AI agents operate the system through 45 tools, every write Nash proposes goes through a draft a human must post, and every figure saved is recorded with who saved it and when — multi-entity, multi-currency, and audit-ready by construction. More on the agent layer at /agentic-fpa-platform.",
+  "This model removes the waits by removing the assembly. When connectors run on schedule, trial balance is in the cube before close starts, so close is checking numbers rather than building them. When the variance pack is assembled from the cube, it is not rebuilt in slides each period. When a driver changes, member formulas recompute the downstream lines, so re-planning is an edit, not a rebuild.",
+  "NashOS is built as this model rather than adapted to it. Eight traditional EPM modules collapse into five systems on one 10-dimension cube; the architecture is laid out at /system. Connectors for REST APIs and SFTP sync on schedule; CSV and Excel uploads land in the same cube. AI agents operate the system through 45 tools, every write Nash proposes goes through a draft a human must post, and every figure saved is recorded with who saved it and when, across entities and currencies. More on the agent layer at /agentic-fpa-platform.",
 ];
 
 const SECTION_1 = [
@@ -37,7 +37,7 @@ const SECTION_1 = [
     meta: "Assembly → Verification",
     title: "The close",
     body:
-      "Batch: close is a build project — collect, reconcile, tie out, assemble. Continuous: the numbers are already computed, so close is a verification pass over a state that already exists. That is how 11 days becomes 1.",
+      "Batch: close is a build project (collect, reconcile, tie out, assemble). Continuous: the numbers are already computed, so close is a verification pass over a state that already exists.",
   },
   {
     Icon: ShieldCheck,
@@ -51,7 +51,7 @@ const SECTION_1 = [
     meta: "Rebuilt → Read",
     title: "Reporting",
     body:
-      "Batch: every board pack is reassembled from scratch in slides. Continuous: reports read the cube, movers are ranked by financial impact, and the 40-hour variance pack takes 90 minutes. The full close story is at /financial-close-software.",
+      "Batch: every board pack is reassembled from scratch in slides. Continuous: reports read the cube, movers are ranked by financial impact, and the variance pack is not rebuilt each period. The full close story is at /financial-close-software.",
   },
 ];
 
@@ -72,7 +72,7 @@ const SECTION_2 = [
   },
   {
     Icon: Gauge,
-    meta: "14 days → 1 minute",
+    meta: "On every driver change",
     title: "Recompute, not rebuild",
     body:
       "Drivers and member formulas keep the model computed: change HEADCOUNT_ENG and salaries recompute through OPEX, EBITDA, and Net Income. Fifteen forecast algorithms run against holdout windows, and you save the winner's forecast into a forecast scenario.",
@@ -95,7 +95,7 @@ const FAQ = [
   {
     question: "What's the difference between a continuous close and a fast close?",
     answer:
-      "A fast close compresses the batch model: the same assembly work, done in fewer days, usually with more people and tighter checklists. A continuous close changes what the work is: data is already in the cube when the period ends, so close is a verification pass rather than a build. That mechanism is how NashOS collapses an 11-day close cycle to 1 day — detail at /financial-close-software.",
+      "A fast close compresses the batch model: the same assembly work, done in fewer days, usually with more people and tighter checklists. A continuous close changes what the work is: data is already in the cube when the period ends, so close is a verification pass rather than a build. That mechanism is what NashOS is built on; detail at /financial-close-software.",
   },
   {
     question: "What are the prerequisites for running finance continuously?",
@@ -105,7 +105,7 @@ const FAQ = [
   {
     question: "Does this model mean there's no month-end at all?",
     answer:
-      "No. Period boundaries still exist, and so do the judgment calls that belong to them — accruals, adjustments, review, and sign-off still happen at month-end. What changes is what month-end contains: verification of numbers that are already computed, rather than days of collecting and assembling them. NashOS's claim is a 1-day close, not a zero-day close.",
+      "No. Period boundaries still exist, and so do the judgment calls that belong to them: accruals, adjustments, review, and sign-off still happen at month-end. What changes is what month-end contains: verification of numbers that are already computed, rather than days of collecting and assembling them. NashOS does not claim a zero-day close.",
   },
   {
     question: "How does NashOS implement continuous finance?",
@@ -180,7 +180,7 @@ function Page() {
       <CtaBand
         title={"Stop assembling."}
         highlight={"Start verifying."}
-        lede={"Get a walkthrough on your own data within one business day, and a pilot in days — not months."}
+        lede={"Get a walkthrough on your own data within one business day, and a free pilot on your own numbers, with no commitment."}
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a demo", to: "/demo" }}
       />

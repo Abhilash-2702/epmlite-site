@@ -42,7 +42,7 @@ const tracks = [
     Icon: Users,
     title: "Resellers & MSPs",
     body:
-      "Managed service providers in finance and accounting. White-label option available on the Enterprise tier; volume pricing on request.",
+      "Managed service providers in finance and accounting. Volume pricing on request.",
   },
 ];
 

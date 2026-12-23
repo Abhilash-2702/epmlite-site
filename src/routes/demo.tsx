@@ -82,7 +82,7 @@ function DemoPage() {
       <CtaBand
         title="Now run it on"
         highlight="your data."
-        lede="Bring a trial balance. We'll have a working dashboard, drivers, and forecast in your environment in 15 minutes."
+        lede="Bring a trial balance. A guided set-up takes your file, maps your accounts and builds your workspace."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Send a note", to: "/contact" }}
       />
