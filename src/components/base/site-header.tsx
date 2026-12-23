@@ -71,10 +71,14 @@ export function SiteHeader() {
     if (!open) return;
     // While the menu is open the page behind it is out of reach, for the Tab key
     // and for screen readers too, and the keyboard starts at the first link.
+    // Closing it off makes the browser style the whole page again (0.3 s on a slow
+    // phone), so the menu is drawn first.
     const behind = [...document.querySelectorAll<HTMLElement>("main, footer, .pg-sticky")].filter(
       (el) => !el.contains(headerRef.current),
     );
-    behind.forEach((el) => (el.inert = true));
+    const closeOff = (inert: boolean) =>
+      requestAnimationFrame(() => setTimeout(() => behind.forEach((el) => (el.inert = inert))));
+    closeOff(true);
     menuRef.current?.querySelector("a")?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -87,7 +91,7 @@ export function SiteHeader() {
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
     return () => {
-      behind.forEach((el) => (el.inert = false));
+      closeOff(false);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onDown);
     };
