@@ -12,7 +12,7 @@ export function XMark({ className }: { className?: string }) {
 }
 
 /**
- * Official profile links. Rendered in the footer and on /contact; the same
+ * Official profile links on /contact, called the same as in the footer. The same
  * URLs are emitted as Organization `sameAs` so the brand entity resolves.
  */
 export function SocialLinks() {
@@ -24,7 +24,7 @@ export function SocialLinks() {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer me"
-            aria-label={`NashOS on ${p.name}`}
+            aria-label={`NashOS on ${p.name} (opens in a new tab)`}
             title={`NashOS on ${p.name}`}
           >
             {p.icon === "linkedin" ? <Linkedin aria-hidden="true" /> : <XMark />}

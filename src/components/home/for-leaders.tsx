@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Band, SectionHead } from "./band";
+import { nb } from "./nb";
 
 // For Leaders band (navy): the three role lenses (CFO, FP&A, Founder).
 export function ForLeadersBand() {
@@ -57,7 +58,9 @@ export function ForLeadersBand() {
               <div>
                 <span className="hp-t">12:08:42</span>
                 <span className="hp-op">UPDATE</span>
-                <span className="hp-m">exchange_rates · JPY 150 → 152</span>
+                <span className="hp-m">
+                  <span className="hp-nb">exchange_rates ·</span> JPY 150 → 152
+                </span>
               </div>
             </div>
           </div>
@@ -128,7 +131,9 @@ export function ForLeadersBand() {
           <ul className="hp-checks" role="list">
             <li>Scenarios update instantly</li>
             <li>No model rebuilds</li>
-            <li>Driver-based multi-entity rollups</li>
+            <li>
+              <span>{nb("Driver-based multi-entity rollups")}</span>
+            </li>
           </ul>
           <Link className="hp-lens-cta" to="/try">
             Try with your data <span aria-hidden="true">→</span>

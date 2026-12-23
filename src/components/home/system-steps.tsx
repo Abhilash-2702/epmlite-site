@@ -22,8 +22,6 @@ type Figure = {
   down: boolean;
   hl: number;
   hr: number;
-  hx: number;
-  hy: number;
   ins: Flow[];
   outs: Flow[];
   /** Where the lines start and end, along the direction they run. */
@@ -94,8 +92,6 @@ export function CollapseStep() {
           down: true,
           hl: hb.y,
           hr: hb.y + hb.h,
-          hx,
-          hy: hb.y + hb.h / 2,
           ins: legacyEls.map((_, i) => flow(at(i, legacyEls.length), cell.y, hx, hb.y)),
           outs: nashEls.map((_, i) =>
             flow(hx, hb.y + hb.h, at(i, nashEls.length), cell.y + cell.h),
@@ -108,7 +104,6 @@ export function CollapseStep() {
       const hy = hb.y + hb.h / 2;
       const hl = hb.x;
       const hr = hb.x + hb.w;
-      const hx = hb.x + hb.w / 2;
       const ins = legacyEls.map((el) => {
         const r = off(el);
         const x = r.x + r.w;
@@ -130,7 +125,7 @@ export function CollapseStep() {
         };
       });
       gen += 1;
-      setFig({ gen, W, H, down: false, hl, hr, hx, hy, ins, outs, top: 0, end: W });
+      setFig({ gen, W, H, down: false, hl, hr, ins, outs, top: 0, end: W });
     };
     draw();
     let ro: ResizeObserver | undefined;
@@ -172,13 +167,7 @@ export function CollapseStep() {
                   <stop offset="0%" stopColor="#B5D4F8" stopOpacity=".9" />
                   <stop offset="100%" stopColor="#999999" stopOpacity=".2" />
                 </linearGradient>
-                <radialGradient id="hp-hubGlow">
-                  <stop offset="0%" stopColor="#B5D4F8" stopOpacity=".4" />
-                  <stop offset="100%" stopColor="#B5D4F8" stopOpacity="0" />
-                </radialGradient>
               </defs>
-              {/* the desktop figure's soft light; small screens never had it */}
-              {fig.down ? null : <circle cx={fig.hx} cy={fig.hy} r="70" fill="url(#hp-hubGlow)" />}
               {fig.ins.map((f, i) => (
                 <Fragment key={`in-${i}`}>
                   <path
@@ -264,7 +253,7 @@ export function CollapseStep() {
                   ref={(el) => {
                     nashRefs.current[i] = el;
                   }}
-                  // "Agentic Execution" keeps the highlighted border, with no mark before its name.
+                  // "Agentic Execution" is the highlighted one, with no mark before its name.
                   className={`hp-merge-in${i === 4 ? " hp-star" : ""}`}
                   style={{ animationDelay: `${800 + i * 120}ms` }}
                 >
@@ -300,9 +289,31 @@ function Stats({ rows }: { rows: [string, string][] }) {
 }
 
 /**
- * The compression bar stands at 0.7%. When the step opens it shrinks to that from
- * the full width (hp-cbar-in in home.css).
+ * A driver change, two ways. By hand it goes through the five steps of "Before" and back
+ * to the first one. In Nash it stays where it is made: one point, recomputed in place. The
+ * way back draws itself when the step opens, then the straight line does (home.css). It is
+ * not to scale.
  */
+function TwoWays() {
+  return (
+    <svg className="hp-cbar-track" aria-hidden="true" focusable="false">
+      <svg width="40%" height="40" viewBox="0 0 100 40" preserveAspectRatio="none">
+        <path className="hp-back" d="M97.5 26C97.5 -5 2.5 -5 2.5 25" />
+      </svg>
+      <svg x="1%" y="25">
+        <path className="hp-back hp-tip" d="M-4 -5L0 0L5.5 -3.5" />
+      </svg>
+      <line x1="1%" x2="39%" y1="31" y2="31" />
+      {BEFORE.map((b, i) => (
+        <circle key={b} cx={`${1 + i * 9.5}%`} cy="31" r="3" />
+      ))}
+      <line className="hp-in-place" x1="50%" x2="100%" y1="31" y2="31" pathLength={1} />
+      <circle className="hp-in-place" cx="75%" cy="31" r="8" pathLength={1} />
+      <circle className="hp-in-place hp-spot" cx="75%" cy="31" r="3" />
+    </svg>
+  );
+}
+
 export function CompressionStep() {
   return (
     <>
@@ -317,20 +328,18 @@ export function CompressionStep() {
       <div className="hp-cbar">
         <div className="hp-cbar-top">
           <span>Driver change → recomputed model</span>
-          <b>~10–14d → ~1 min</b>
+          <b>Rework → recompute</b>
         </div>
-        <div className="hp-cbar-track">
-          <b style={{ width: "0.7%" }} />
-        </div>
+        <TwoWays />
         <div className="hp-cbar-bot">
-          <span>~10–14 days of rework</span>
-          <b>~1 min recompute</b>
+          <span>Rework by hand</span>
+          <b>Recomputed in place</b>
         </div>
       </div>
       <div className="hp-ba">
         <div className="hp-ba-card">
           <div className="hp-ba-head">
-            Before · Workflows<span>~10–14d</span>
+            Before · Workflows<span>Manual</span>
           </div>
           <div className="hp-flow">
             {BEFORE.map((b, i) => (
@@ -348,7 +357,7 @@ export function CompressionStep() {
         </div>
         <div className="hp-ba-card hp-now">
           <div className="hp-ba-head">
-            Now · Nash<span>~1 min</span>
+            Now · Nash<span>One request</span>
           </div>
           {NOW.map((n, i) => (
             <div
@@ -374,7 +383,7 @@ export function ImpactStep() {
   return (
     <>
       <h3>Compressed cycles. Continuous decisions.</h3>
-      <p className="hp-sub">Real outcomes from teams running Nash.</p>
+      <p className="hp-sub">What changes when finance runs as one system.</p>
       <div className="hp-impact">
         {IMPACT.map((m, i) => (
           <div

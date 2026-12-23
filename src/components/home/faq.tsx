@@ -20,7 +20,7 @@ export function FaqBand({ tone = "navy" }: { tone?: BandTone }) {
           {HOME_FAQ.map((f) => (
             <details key={f.question}>
               <summary>
-                <span className="hp-faq-q">{nb(f.question)}</span>
+                <span>{nb(f.question)}</span>
                 <span aria-hidden="true">▾</span>
               </summary>
               <p>{nb(f.answer)}</p>

@@ -1,6 +1,8 @@
-import { nb } from "@/components/home/nb";
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
+import { nb } from "@/components/home/nb";
+import { useSpineProgress } from "@/components/home/use-spine-progress";
 import { NashLockup, NashMonogram } from "@/components/nash-marks";
 import { XMark } from "@/components/social-links";
 import { SOCIAL_PROFILES } from "@/lib/social";
@@ -95,6 +97,9 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
   // The columns belong to the closing block. Without it they stand on their own.
   const ColumnHead = closing ? "h3" : "h2";
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  useSpineProgress(wrapRef);
+
   return (
     <footer className={`hp-site-footer hp-navy${closing ? "" : " hp-foot-short"}`}>
       {/* Outline N watermark */}
@@ -102,18 +107,22 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
         <NashMonogram />
       </div>
 
-      <div className="hp-wrap">
+      <div className="hp-wrap" ref={wrapRef}>
         {/* The curved end of the left spine that runs through every page. */}
-        <div className="hp-foot-spine" aria-hidden="true" />
+        <div
+          className="hp-foot-spine"
+          data-with-line={closing ? "" : undefined}
+          aria-hidden="true"
+        />
 
         {/* CTA band */}
         {closing ? (
           <div className="hp-closing">
             <div>
               <h2>
-                Run finance as <span className="hp-em">one system</span>.
+                Run finance as <span className="hp-em">one system.</span>
               </h2>
-              <p>See NashOS plan, forecast and decide on your own data in minutes, not months.</p>
+              <p>See NashOS plan, forecast and decide on your own data.</p>
             </div>
             <div className="hp-closing-cta">
               <Link to="/try" className="hp-btn hp-btn-primary">
@@ -134,7 +143,7 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
             </Link>
             <p>
               {nb(
-                "Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency, audit-ready from day one.",
+                "Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency, with an audit trail.",
               )}
             </p>
             {/* NAP: Name, Address, Phone. The address is lib/org.ts, the same

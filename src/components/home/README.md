@@ -98,7 +98,7 @@ default that preflight changed, the default is gone unless a rule restores it:
 
 - `svg` is `display:block` in preflight. Restored to `inline` inside the
   homepage, header and footer (end of `home.css`), because the mock-up's inline
-  icons (for example `.hp-six .hp-ic`) sit on a text line. An svg that the
+  icons (for example the chevron in `.hp-more`) sit on a text line. An svg that the
   mock-up styles explicitly is unaffected.
 - `img` is `display:block; max-width:100%; height:auto`. Not restored; the
   mock-up uses no `img`.

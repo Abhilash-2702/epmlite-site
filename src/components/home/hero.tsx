@@ -40,15 +40,17 @@ type Signal = {
 
 // The figure at three sizes. "wide" is the mock-up's buildSignal() (gap 62,
 // fan 17) and tightens with the space CSS gives it, so a short laptop window
-// still shows the whole figure. "phone" has no room for a label on the line, so
-// both labels sit in one row under it. The figure ends at the bottom of
-// .hp-hero-figure-space; heights are therefore set in CSS alone.
+// still shows the whole figure. Its two labels stand above the line, each with
+// its dot on it: "Continuously Computed" where nine lines have become three,
+// "Audit trail" on the one they end in, at the headline's left edge. "phone" has
+// no room for that, so both labels sit in one row under the figure. The figure
+// ends at the bottom of .hp-hero-figure-space; heights are set in CSS alone.
 function computeSignal(
   W: number,
   H: number,
   sx: number,
   right: number,
-  space: { top: number; bottom: number },
+  space: { top: number; bottom: number; left: number },
   reduce: boolean,
 ): Signal {
   const phone = W < 700;
@@ -104,13 +106,13 @@ function computeSignal(
       els.push({ t: "pulse", dur: `${dur}s`, begin: `${begin}s`, path: s.d + mid[s.i] + trunk });
     });
   }
-  const labelY = phone ? y2 + gap + fan + 24 : y2;
+  const labelY = phone ? y2 + gap + fan + 24 : y2 - 18;
   return {
     W,
     H,
     els,
-    labelA: { top: labelY, left: phone ? 20 : sx + 76 },
-    labelB: { top: labelY, right: phone ? 20 : Math.round(W - xk + 34) },
+    labelA: { top: labelY, left: space.left },
+    labelB: { top: labelY, right: phone ? 20 : W - xk - 4 },
   };
 }
 
@@ -146,7 +148,7 @@ export function HomeHero() {
           hb.height,
           sx,
           wb.right - hb.left,
-          { top: sb.top - hb.top, bottom: sb.bottom - hb.top },
+          { top: sb.top - hb.top, bottom: sb.bottom - hb.top, left: sb.left - hb.left },
           still(),
         ),
       );
@@ -272,7 +274,7 @@ export function HomeHero() {
         style={signal ? { top: signal.labelA.top, left: signal.labelA.left } : undefined}
       >
         <i />
-        Audit-ready
+        Audit trail
       </span>
       <span
         className="hp-hero-label hp-b"
@@ -297,7 +299,7 @@ export function HomeHero() {
         <div className="hp-hero-row">
           <p className="hp-hero-sub">
             {nb(
-              "One continuously computed system for finance: multi-entity, multi-currency, audit-ready.",
+              "One continuously computed system for finance: multi-entity, multi-currency, with an audit trail.",
             )}
           </p>
           <div className="hp-hero-cta">

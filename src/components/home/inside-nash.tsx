@@ -87,8 +87,14 @@ export function InsideNashBand() {
       </div>
       <div className="hp-inside-foot">
         <p>
-          Together, these systems operate as one: multi-entity, continuously computed, every saved
-          figure recorded. <strong>No handoffs. No sync issues. No rebuilds.</strong>
+          {nb(
+            "Together, these systems operate as one: multi-entity, continuously computed, every saved figure recorded.",
+          )}{" "}
+          <strong>
+            <span className="hp-nb">No handoffs.</span>{" "}
+            <span className="hp-nb">No sync issues.</span>{" "}
+            <span className="hp-nb">No rebuilds.</span>
+          </strong>
         </p>
         <Link className="hp-btn hp-btn-primary" to="/try">
           Try with your data <span aria-hidden="true">→</span>

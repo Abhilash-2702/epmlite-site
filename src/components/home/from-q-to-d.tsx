@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Band, SectionHead } from "./band";
 import { onStillChange, still } from "@/lib/motion";
 import { HashLink } from "./hash-link";
+import { nb } from "./nb";
 import {
   AUTO_MS,
   CHIPS,
@@ -356,7 +357,7 @@ function LoopConsole() {
                   } as CSSProperties
                 }
               >
-                <span>{b}</span>
+                <span>{nb(b)}</span>
               </li>
             ))}
           </ul>

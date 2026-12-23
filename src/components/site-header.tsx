@@ -126,7 +126,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}`}
+      className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}${open ? " hp-menu-open" : ""}`}
     >
       <a className="pg-skip" href="#main">
         Skip to content
