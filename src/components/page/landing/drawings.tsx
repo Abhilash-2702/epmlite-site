@@ -54,35 +54,39 @@ function Drawing({
   );
 }
 
-/** "shows the runway before and after": the same money, spent faster, ends sooner. */
-export function RunwayDrawing({ className }: { className?: string }) {
-  const months = Array.from({ length: 12 }, (_, i) => `M ${28 * (i + 1)} 112 v 6`).join(" ");
+/**
+ * "shows the runway before and after": the same money, spent faster, ends sooner.
+ * `month` is the width of one month, and so sets the width of the drawing.
+ */
+export function RunwayDrawing({ month = 28 }: { month?: number }) {
+  const w = 12 * month + 24;
+  const months = Array.from({ length: 12 }, (_, i) => `M ${month * (i + 1)} 112 v 6`).join(" ");
   return (
     <Drawing
-      w={360}
+      w={w}
       h={132}
-      className={className}
       labels={
         <>
           <span className="pg-ln-above">
-            <FigLabel x={360} y={104} align="end" i={10}>
+            <FigLabel x={w} y={104} align="end" i={10}>
               before
             </FigLabel>
           </span>
-          <span className="pg-ln-above">
-            <FigLabel x={128} y={104} align="end" tone="accent" i={16}>
+          {/* Hangs from the line, so that it stays clear of it at every width. */}
+          <span className="pg-ln-below">
+            <FigLabel x={3.75 * month} y={60} align="end" tone="accent" i={16}>
               after
             </FigLabel>
           </span>
         </>
       }
     >
-      <Line d={`M 0 112 H 360 ${months}`} weight="soft" />
-      <Line d="M 0 14 L 308 112" weight="mid" dashed i={3} />
-      <Line d="M 0 14 L 56 32 L 196 112" weight="strong" i={7} />
-      <Dot x={56} y={32} r={3.5} i={9} />
-      <Ring x={308} y={112} r={4.5} weight="mid" i={10} />
-      <Ring x={196} y={112} r={5} i={16} />
+      <Line d={`M 0 112 H ${w} ${months}`} weight="soft" />
+      <Line d={`M 0 14 L ${11 * month} 112`} weight="mid" dashed i={3} />
+      <Line d={`M 0 14 L ${2 * month} 32 L ${7 * month} 112`} weight="strong" i={7} />
+      <Dot x={2 * month} y={32} r={3.5} i={9} />
+      <Ring x={11 * month} y={112} r={4.5} weight="mid" i={10} />
+      <Ring x={7 * month} y={112} r={5} i={19} />
     </Drawing>
   );
 }
@@ -124,7 +128,7 @@ export function DriverDrawing() {
           </span>
           <span className="pg-ln-beside pg-ln-plain">
             {["OPEX", "EBITDA", "net income"].map((name, i) => (
-              <FigLabel key={name} x={318} y={ends[i]} i={14 + i * 2}>
+              <FigLabel key={name} x={302} y={ends[i]} i={14 + i * 2}>
                 {name}
               </FigLabel>
             ))}
@@ -134,11 +138,11 @@ export function DriverDrawing() {
     >
       <Line d="M 0 68 H 56 C 72 68 72 46 88 46 H 168" weight="strong" />
       {ends.map((y, i) => (
-        <Line key={y} d={`M 168 46 C 226 46 226 ${y} 300 ${y}`} weight="mid" i={9 + i} />
+        <Line key={y} d={`M 168 46 C 220 46 220 ${y} 284 ${y}`} weight="mid" i={9 + i} />
       ))}
       <Ring x={168} y={46} r={4.5} i={8} />
       {ends.map((y, i) => (
-        <Dot key={y} x={304} y={y} r={3} i={14 + i * 2} />
+        <Dot key={y} x={288} y={y} r={3} i={14 + i * 2} />
       ))}
     </Drawing>
   );
@@ -146,7 +150,7 @@ export function DriverDrawing() {
 
 /** "compare them ... over a holdout window, and save the winner's forecast". */
 export function HoldoutDrawing() {
-  const past = "M 0 66 C 23 40 39 40 62 58 S 105 74 128 46 S 175 28 198 50 S 228 62 250 44";
+  const past = "M 0 66 C 21 40 35 40 56 58 S 95 74 116 46 S 158 28 179 50 S 206 62 226 44";
   return (
     <Drawing
       w={440}
@@ -158,14 +162,14 @@ export function HoldoutDrawing() {
         </FigLabel>
       }
     >
-      <Line d="M 250 2 V 90" weight="soft" dashed i={6} />
+      <Line d="M 226 2 V 90" weight="soft" dashed i={6} />
       <Line d={past} weight="mid" />
-      {["C 296 22 370 28 440 30", "C 296 50 370 78 440 86", "C 296 30 370 70 440 72"].map(
+      {["C 278 22 362 28 440 30", "C 278 50 362 78 440 86", "C 278 30 362 70 440 72"].map(
         (d, i) => (
-          <Line key={d} d={`M 250 44 ${d}`} weight="soft" i={10 + i * 2} />
+          <Line key={d} d={`M 226 44 ${d}`} weight="soft" i={10 + i * 2} />
         ),
       )}
-      <Line d="M 250 44 C 280 30 316 34 346 48 S 410 60 440 44" weight="strong" i={17} />
+      <Line d="M 226 44 C 260 30 300 34 334 48 S 406 60 440 44" weight="strong" i={17} />
       <Dot x={440} y={44} r={4} i={27} />
     </Drawing>
   );
@@ -184,14 +188,14 @@ export function ChainDrawing() {
             <FigLabel x={0} y={46} i={2}>
               headcount
             </FigLabel>
-            <FigLabel x={172} y={46} align="middle" i={6}>
+            <FigLabel x={182} y={46} align="middle" i={6}>
               what-if
             </FigLabel>
-            <FigLabel x={266} y={46} align="middle" i={10}>
+            <FigLabel x={282} y={46} align="middle" i={10}>
               runway
             </FigLabel>
           </span>
-          <span className="pg-ln-below pg-ln-ring">
+          <span className="pg-ln-above pg-ln-ring">
             <FigLabel x={440} y={46} align="end" tone="accent" i={18}>
               confirm
             </FigLabel>
@@ -199,14 +203,14 @@ export function ChainDrawing() {
         </>
       }
     >
-      <Line d="M 4 46 H 314" weight="strong" />
-      <Line d="M 356 46 H 408" weight="strong" dashed i={15} />
+      <Line d="M 4 46 H 328" weight="strong" />
+      <Line d="M 368 46 H 424" weight="strong" dashed i={15} />
       <Dot x={4} y={46} r={4} />
-      <Dot x={172} y={46} r={4} i={5} />
-      <Dot x={266} y={46} r={4} i={9} />
-      <Sheet x={314} y={31} w={42} h={30} r={4} weight="strong" dashed i={13} />
-      <Line d="M 323 42 h 24 M 323 50 h 15" weight="mid" i={14} still />
-      <Ring x={416} y={46} r={7} i={17} />
+      <Dot x={182} y={46} r={4} i={5} />
+      <Dot x={282} y={46} r={4} i={9} />
+      <Sheet x={328} y={31} w={40} h={30} r={4} weight="strong" dashed i={13} />
+      <Line d="M 337 42 h 22 M 337 50 h 14" weight="mid" i={14} />
+      <Ring x={432} y={46} r={7} i={17} />
     </Drawing>
   );
 }
@@ -215,16 +219,16 @@ export function ChainDrawing() {
 export function ConsolidationDrawing() {
   const books = [8, 34, 60, 86, 112];
   return (
-    <Drawing w={360} h={132}>
+    <Drawing w={540} h={132}>
       {books.map((y, i) => (
         <g key={y}>
-          <Line d={`M 0 ${y} H 70 C 140 ${y} 140 60 204 60`} weight="mid" i={i * 2} />
+          <Line d={`M 0 ${y} H 110 C 215 ${y} 215 60 306 60`} weight="mid" i={i * 2} />
           <Dot x={3} y={y} r={3} weight="mid" i={i * 2} />
         </g>
       ))}
-      <Line d="M 204 60 H 360" weight="strong" i={12} />
-      <Ring x={204} y={60} r={6} i={12} />
-      <Dot x={357} y={60} r={3.5} i={20} />
+      <Line d="M 306 60 H 536" weight="strong" i={12} />
+      <Ring x={306} y={60} r={6} i={12} />
+      <Dot x={536} y={60} r={3.5} i={20} />
     </Drawing>
   );
 }

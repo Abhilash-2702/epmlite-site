@@ -5,6 +5,7 @@ import { AgentsFigure } from "@/components/page/figures/ai-agents-for-finance";
 import {
   Definition,
   Gates,
+  Pointers,
   Run,
   Timeline,
   ToolLine,
@@ -192,6 +193,7 @@ function AgentsPage() {
         crumbs={CRUMBS}
         eyebrow="Agents at work"
         title="AI agents for finance"
+        long
         subtitle="Day to day: what they do, and why they're safe to run."
         lede="AI agents for finance earn their keep by operating the system, not chatting about it. In NashOS the agent works through 45 tools (reading the cube, updating drivers, running forecasts, drafting writes), chained into multi-step tasks you watch stream live. Every change is drafted first and permission-checked server-side, and every figure saved is recorded with who saved it and when."
         primaryCta={{ label: "Try with your data", to: "/try" }}
@@ -231,18 +233,14 @@ function AgentsPage() {
             rest: "Close runs, which planners and administrators start to load a connector's data or an uploaded file, and connector runs are written by the load pipeline and governed by its load controls: a close-run load that moves a figure beyond the hold policy waits for an administrator to approve it, and setting up, scheduling or running a connector directly needs administrator rights.",
           }}
         />
-        <div className="pg-ln-ruled">
-          <p className="pg-ln-body pg-ln-two-col">
-            <T>
-              This page covers what the agents do day to day. The architectural case (why
-              agent-first beats a chatbot bolted onto a legacy planning tool) is made at
-              /agentic-fpa-platform, and /inside-nash goes under the hood on how Nash itself is
-              built. For how agents fit into the close itself, see /financial-close-software.
-              Pricing is quoted to your entity count and volume: /pricing is the single source
-              there.
-            </T>
-          </p>
-        </div>
+        <Pointers
+          lead="This page covers what the agents do day to day."
+          items={[
+            "The architectural case (why agent-first beats a chatbot bolted onto a legacy planning tool) is made at /agentic-fpa-platform, and /inside-nash goes under the hood on how Nash itself is built.",
+            "For how agents fit into the close itself, see /financial-close-software.",
+            "Pricing is quoted to your entity count and volume: /pricing is the single source there.",
+          ]}
+        />
       </Band>
 
       <Band tone="navy">

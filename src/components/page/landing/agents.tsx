@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { noBreak } from "../no-break";
 import { RunwayDrawing } from "./drawings";
 import { Chain, Lead, Meta, State, T, Text, Was, type ChainStep, type Said } from "./parts";
@@ -100,6 +100,27 @@ export function Gates({
         </span>{" "}
         <span className="pg-ln-load">
           <Lead>{loads.lead}</Lead> {loads.rest}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+/** One paragraph of pointers: what this page covers, and where the rest is told. */
+export function Pointers({ lead, items }: { lead: string; items: string[] }) {
+  return (
+    <div className="pg-ln-ruled">
+      <p className="pg-ln-points">
+        <Lead>{lead}</Lead>{" "}
+        <span>
+          {items.map((it, i) => (
+            <Fragment key={it}>
+              {i ? " " : null}
+              <span className="pg-ln-body">
+                <T>{it}</T>
+              </span>
+            </Fragment>
+          ))}
         </span>
       </p>
     </div>

@@ -1,87 +1,107 @@
 import "@/styles/pages/landing.css";
-import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
+import { Dot, FigLabel, Figure, Line, Pulse, Ring, Sheet } from "../figure";
 
-// /agentic-fpa-platform: two products share the label "AI for FP&A". The chatbot's
-// line touches the planning model and turns back. The agent's line goes through it
-// (Read, Plan, Forecast, Decide), becomes a draft, and runs on only after a person
-// has approved.
-const BOX = { l: 96, r: 370, t: 24, b: 300 };
-const COLS = 7;
-const ROWS = 6;
-const CHAT = `M 480 62 H ${BOX.r + 18} A 14 14 0 0 0 ${BOX.r + 18} 90 H 480`;
+// /agentic-fpa-platform: two products share the label "AI for FP&A". Both are asked, and
+// both come back. The chatbot turns round at the wall of the system. The agent goes in,
+// works its way through the four groups of tools, and comes out with a draft that runs on
+// only after a person has approved it. One tooth on its way for each of the 45 tools.
+const H = 440;
+const WALL = 118;
+const TOP = 78;
+const LOW = 282;
+const MID = (TOP + LOW) / 2;
+const R = 432; // where the agent turns back
+const TURN = 28;
+const PERSON = { x: 34, y: 384 };
+
+const CHAT = `M 0 ${MID - 14} H 100 A 14 14 0 0 1 100 ${MID + 14} H 0`;
+const inside =
+  `H ${R - TURN} A ${TURN} ${TURN} 0 0 1 ${R} ${TOP + TURN} V ${LOW - TURN} ` +
+  `A ${TURN} ${TURN} 0 0 1 ${R - TURN} ${LOW} H ${WALL}`;
+const draft = `H ${PERSON.x + TURN} Q ${PERSON.x} ${LOW} ${PERSON.x} ${LOW + TURN} V ${PERSON.y}`;
+const out = `V ${H - TURN} Q ${PERSON.x} ${H} ${PERSON.x - TURN} ${H} L 0 ${H}`;
+
+// 45 even teeth on the inner side of the agent's way, from wall to wall.
+const TOOLS = 45;
+const TOOTH = 7;
+const run = R - TURN - WALL;
+const arc = (Math.PI / 2) * TURN;
+const down = LOW - TOP - 2 * TURN;
+const way = 2 * run + 2 * arc + down;
+const along = (tooth: number) => ((tooth - 0.5) * way) / TOOLS;
+const n = (v: number) => Math.round(v * 10) / 10;
+const teeth = Array.from({ length: TOOLS }, (_, i) => {
+  const s = along(i + 1);
+  if (s < run) return `M ${n(WALL + s)} ${TOP} v ${TOOTH}`;
+  if (s > way - run) return `M ${n(WALL + way - s)} ${LOW} v ${-TOOTH}`;
+  const upper = s <= run + arc;
+  if (!upper && s < run + arc + down) return `M ${R} ${n(TOP + TURN + s - run - arc)} h ${-TOOTH}`;
+  const angle = upper ? (s - run) / TURN - Math.PI / 2 : (s - run - arc - down) / TURN;
+  const at = (r: number) =>
+    `${n(R - TURN + r * Math.cos(angle))} ${n((upper ? TOP + TURN : LOW - TURN) + r * Math.sin(angle))}`;
+  return `M ${at(TURN)} L ${at(TURN - TOOTH)}`;
+}).join(" ");
+
+const near = n(WALL + along(5));
+const far = n(WALL + along(13));
 const STEPS = [
-  { x: 330, y: 200, name: "Read", under: true },
-  { x: 268, y: 124, name: "Plan", under: false },
-  { x: 206, y: 234, name: "Forecast", under: true },
-  { x: 144, y: 150, name: "Decide", under: false },
+  { x: near, y: TOP, name: "Read" },
+  { x: far, y: TOP, name: "Plan" },
+  { x: far, y: LOW, name: "Forecast" },
+  { x: near, y: LOW, name: "Decide" },
 ];
-const PERSON = { x: 34, y: 336 };
-
-const inside = STEPS.reduce((d, s, i) => {
-  if (!i) return `M 480 ${s.y} H ${s.x}`;
-  const before = STEPS[i - 1];
-  const mid = (before.x + s.x) / 2;
-  return `${d} C ${mid} ${before.y} ${mid} ${s.y} ${s.x} ${s.y}`;
-}, "");
-const draft = `H ${PERSON.x + 28} Q ${PERSON.x} 150 ${PERSON.x} 178 V ${PERSON.y}`;
-const out = `V 372 Q ${PERSON.x} 400 ${PERSON.x - 28} 400 L 0 400`;
-
-const grid = [
-  ...Array.from({ length: COLS - 1 }, (_, i) => {
-    const x = BOX.l + ((i + 1) * (BOX.r - BOX.l)) / COLS;
-    return `M ${x.toFixed(1)} ${BOX.t} V ${BOX.b}`;
-  }),
-  ...Array.from({ length: ROWS - 1 }, (_, i) => {
-    const y = BOX.t + ((i + 1) * (BOX.b - BOX.t)) / ROWS;
-    return `M ${BOX.l} ${y} H ${BOX.r}`;
-  }),
-].join(" ");
 
 export function AgenticPlatformFigure() {
   return (
     <Figure
-      h={400}
+      h={H}
       labels={
         <>
           <span className="pg-ln-above">
-            <FigLabel x={480} y={62} align="end">
-              chatbot
-            </FigLabel>
-            <FigLabel x={480} y={200} align="end" tone="accent" i={6}>
+            <FigLabel x={0} y={TOP} tone="accent">
               agent
+            </FigLabel>
+            <FigLabel x={0} y={MID - 14} i={26}>
+              chatbot
             </FigLabel>
           </span>
           {STEPS.map((s, i) => (
-            <span key={s.name} className={`pg-ln-plain ${s.under ? "pg-ln-below" : "pg-ln-above"}`}>
-              <FigLabel x={s.x} y={s.y} align="middle" i={9 + i * 3}>
+            <span
+              key={s.name}
+              className={`pg-ln-plain ${s.y === TOP ? "pg-ln-above" : "pg-ln-below"}`}
+            >
+              <FigLabel x={s.x} y={s.y} align="middle" i={5 + i * 3}>
                 {s.name}
               </FigLabel>
             </span>
           ))}
+          <span className="pg-ln-beside pg-ln-tools">
+            <FigLabel x={(WALL + R) / 2} y={MID} size="big" align="middle" i={14}>
+              45 <span>agent tools</span>
+            </FigLabel>
+          </span>
           <span className="pg-ln-beside">
-            <FigLabel x={PERSON.x + 18} y={PERSON.y} tone="accent" i={24}>
+            <FigLabel x={PERSON.x + 18} y={PERSON.y} tone="accent" i={22}>
               approve
             </FigLabel>
           </span>
         </>
       }
     >
-      <g opacity={0.6}>
-        <Line d={grid} weight="faint" still />
-      </g>
-      <Line d={`M ${BOX.l} ${BOX.t} H ${BOX.r} V ${BOX.b} H ${BOX.l} Z`} weight="soft" still />
-      <Line d={CHAT} weight="mid" i={1} />
-      <Dot x={BOX.r + 4} y={76} weight="mid" i={5} />
-      <Line d={inside} weight="strong" i={6} />
-      <Line d={`M ${STEPS[3].x} ${STEPS[3].y} ${draft}`} weight="strong" dashed i={20} />
-      <Line d={`M ${PERSON.x} ${PERSON.y} ${out}`} weight="strong" i={24} />
+      <Sheet x={WALL} y={8} w={480 - WALL} h={344} r={10} />
+      <Line d={teeth} weight="mid" i={13} />
+      <Line d={`M 0 ${TOP} ${inside}`} weight="strong" />
+      <Line d={`M ${WALL} ${LOW} ${draft}`} weight="strong" dashed i={18} />
+      <Line d={`M ${PERSON.x} ${PERSON.y} ${out}`} weight="strong" i={22} />
+      <Line d={CHAT} weight="mid" i={26} />
+      <Dot x={WALL - 4} y={MID} weight="mid" i={32} />
       <Pulse d={CHAT} dur={5} stay />
-      <Pulse d={`${inside} ${draft} ${out}`} dur={9} begin={2} />
-      <Pulse d={`${inside} ${draft} ${out}`} dur={9} begin={6.5} />
+      <Pulse d={`M 0 ${TOP} ${inside} ${draft} ${out}`} dur={11} begin={2} />
+      <Pulse d={`M 0 ${TOP} ${inside} ${draft} ${out}`} dur={11} begin={7.5} />
       {STEPS.map((s, i) => (
-        <Dot key={s.name} x={s.x} y={s.y} r={4} i={9 + i * 3} />
+        <Dot key={s.name} x={s.x} y={s.y} r={4} i={4 + i * 3} />
       ))}
-      <Ring x={PERSON.x} y={PERSON.y} r={7} i={23} />
+      <Ring {...PERSON} r={7} i={21} />
     </Figure>
   );
 }

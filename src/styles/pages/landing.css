@@ -109,8 +109,13 @@ span.pg-ln-state {
 
 /* ---------- shared: two columns of prose ---------- */
 .pg-ln-cols {
+  --gap: clamp(22px, 2.2vw, 28px);
   display: grid;
-  gap: 32px 56px;
+  gap: var(--gap) 56px;
+}
+.pg-ln-cols > p + p {
+  padding-top: var(--gap);
+  border-top: 1px solid var(--hp-line);
 }
 .pg-ln-cols,
 .pg-ln-cols p {
@@ -121,10 +126,15 @@ span.pg-ln-state {
 .pg-ln-cols .pg-ln-lead {
   display: block;
   margin-bottom: 10px;
+  text-wrap: balance;
 }
 @media (min-width: 701px) {
   .pg-ln-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-ln-cols > p:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
@@ -336,6 +346,16 @@ span.pg-ln-state {
 }
 
 /* ---------- /agentic-fpa-platform ---------- */
+/* In the hero: the number of tools, and in small letters what is counted. */
+.pg-ln-tools > .pg-fl {
+  color: var(--hp-fg);
+}
+.pg-ln-tools > .pg-fl > span {
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  word-spacing: 0;
+  color: var(--hp-fg-2);
+}
 .pg-ln-two {
   display: grid;
   overflow: hidden;
@@ -696,11 +716,25 @@ span.pg-ln-state {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
-/* A long pointer to other pages, set in two columns. */
-@media (min-width: 768px) {
-  .pg-ln-two-col {
-    columns: 2;
-    column-gap: 56px;
+/* Where the rest is told: one pointer to a line. */
+.pg-ln-points {
+  display: grid;
+  gap: 18px 56px;
+}
+.pg-ln-points > .pg-ln-lead {
+  text-wrap: balance;
+}
+.pg-ln-points > span > span {
+  display: block;
+}
+.pg-ln-points > span > span + span {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hp-line);
+}
+@media (min-width: 901px) {
+  .pg-ln-points {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
@@ -839,6 +873,10 @@ span.pg-ln-state {
 }
 
 /* ---------- /cfo-ai-tools ---------- */
+/* In the hero: a figure whose digits are covered. */
+.pg-ln-digits {
+  stroke-width: 12;
+}
 .pg-ln-cost {
   display: grid;
   gap: 8px 40px;
@@ -946,9 +984,17 @@ span.pg-ln-state {
 .pg-ln-gains > article:first-child {
   border-top-color: var(--hp-line-2);
 }
+/* The band has its own room at the end. */
+.pg-ln-gains > article:last-child {
+  padding-bottom: 0;
+}
 .pg-ln-gain-top {
   order: -1;
   margin-bottom: 18px;
+}
+/* As wide as the column, like the rulers beside them. */
+.pg-ln-gain-top .pg-ln-drawing {
+  max-width: 540px;
 }
 .pg-ln-gains h3 {
   font-size: clamp(1.25rem, 1.7vw, 1.45rem);
@@ -992,6 +1038,9 @@ span.pg-ln-state {
   }
   .pg-ln-gains > article:nth-child(2) {
     border-top-color: var(--hp-line-2);
+  }
+  .pg-ln-gains > article:nth-last-child(2) {
+    padding-bottom: 0;
   }
   .pg-ln-gain-top,
   .pg-ln-gain-title {

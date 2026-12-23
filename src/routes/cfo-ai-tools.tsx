@@ -67,7 +67,7 @@ const GAINS: Gain[] = [
     body: "Connectors for REST APIs and SFTP sync on schedule, so trial balance is already in the cube when close starts. Set the schedule to run the full close and reconciliation runs on every new load, not as a sprint.",
   },
   {
-    drawing: <RunwayDrawing />,
+    drawing: <RunwayDrawing month={43} />,
     meta: "Ask mid-meeting",
     title: "Runway and burn on demand",
     body: "'Hire 3 engineers and show the runway impact' runs a what-if on the headcount driver that recomputes salaries and shows the runway before and after, and saving it as a scenario is a card you confirm. Answers come from the live cube, not last week's export.",

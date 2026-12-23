@@ -47,7 +47,7 @@ export function AgentsFigure() {
             <FigLabel x={232} y={TOP} i={8}>
               read the numbers
             </FigLabel>
-            <FigLabel x={22} y={MID} i={14}>
+            <FigLabel x={STEP - 30} y={MID} align="middle" i={14}>
               change the plan
             </FigLabel>
             <FigLabel x={(FAN.from + FAN.to) / 2} y={MID} align="middle" i={18}>
@@ -93,7 +93,6 @@ export function AgentsFigure() {
         d={`M ${CARD.x + 16} ${H - 6} h 74 m 22 0 h 28 M ${CARD.x + 16} ${H + 6} h 54 m 42 0 h 28`}
         weight="mid"
         i={26}
-        still
       />
       <Ring x={PERSON} y={H} r={7} i={30} />
     </Figure>
