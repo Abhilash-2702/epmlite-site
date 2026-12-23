@@ -364,8 +364,8 @@ details.hp-more[open]>summary .hp-ic{transform:rotate(180deg)}
 .hp-faq-list details:first-child{border-top:1px solid var(--hp-line-2)}
 .hp-faq-list summary{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;list-style:none;cursor:pointer;font:600 1.2rem/1.35 var(--font-display);letter-spacing:-.015em}
 .hp-faq-list summary::-webkit-details-marker{display:none}
-.hp-faq-list summary span{color:var(--hp-accent);transition:transform .24s ease-out}
-.hp-faq-list details[open] summary span{transform:rotate(180deg)}
+.hp-faq-list summary>[aria-hidden]{color:var(--hp-accent);transition:transform .24s ease-out}
+.hp-faq-list details[open] summary>[aria-hidden]{transform:rotate(180deg)}
 .hp-faq-list p{margin-top:12px;font-size:15.5px;line-height:1.65;color:var(--hp-muted);max-width:68ch}
 /* footer */
 .hp-site-footer{position:relative;--hp-bg:#0B0B0D;background:#0B0B0D;overflow:hidden}
@@ -671,7 +671,7 @@ details.hp-more>summary{padding:8px 0}
 }
 /* No question is cut: a long one takes a second line */
 .hp-ask-chip{align-content:start}
-.hp-ask-chip .hp-q,.hp-ask-chip .hp-a{white-space:normal;overflow:visible}
+.hp-ask-chip .hp-q,.hp-ask-chip .hp-a{white-space:normal;overflow:visible;text-wrap:balance}
 /* P13. The selected question reads as selected, not as switched off */
 .hp-ask-chip[aria-pressed="true"]{background:linear-gradient(var(--hp-tint),var(--hp-tint)),var(--hp-panel)}
 @media (max-width:900px){
@@ -689,7 +689,7 @@ details.hp-more>summary{padding:8px 0}
   .hp-loop[data-step="0"] .hp-ask-bar{display:block}
   .hp-ask-chips{grid-template-columns:minmax(0,1fr);gap:8px}
   .hp-ask-chip{padding:10px 14px;min-height:44px}
-  .hp-ask-bar-head .hp-mini{letter-spacing:.1em}
+  .hp-ask-bar-head .hp-mini{letter-spacing:clamp(.01em,calc(.1em - (390px - 100vw)*.035),.1em)}
   .hp-pane-head{letter-spacing:.07em}
   .hp-console-pane{min-height:0}
   .hp-console-rail{min-height:430px}
@@ -822,8 +822,8 @@ details.hp-more>summary{padding:8px 0}
 .hp-nb{white-space:nowrap}
 .hp-home p,.hp-home li,.hp-more-body,.hp-closing p{text-wrap:pretty}
 .hp-home .hp-lens-line{text-wrap:balance}
-.hp-faq-list summary .hp-faq-q{text-wrap:balance}
-.hp-faq-list summary .hp-faq-q,.hp-faq-list summary .hp-nb{color:inherit;transform:none}
+.hp-faq-q,.hp-step-tag,.hp-links a,.hp-log .hp-m,.hp-more>summary>span{text-wrap:balance}
+.hp-src>div,.hp-summary,.hp-term>div{text-wrap:pretty}
 .hp-hero-label,.hp-bubble .hp-who,.hp-mini,.hp-col-label,.hp-pane-head,.hp-pane-head .hp-r,.hp-who,.hp-tools-label,.hp-kpis .hp-k,.hp-ticks,.hp-step-node,.hp-cbar-top,.hp-cbar-bot,.hp-ba-head,.hp-ba-head span,.hp-nowrow .hp-n,.hp-nowrow .hp-s,.hp-log,.hp-log .hp-t,.hp-log .hp-op,.hp-log .hp-m,.hp-mock-head,.hp-mock-head .hp-on,.hp-mock-head .hp-dot,.hp-tri .hp-k,.hp-duo .hp-k,.hp-stats .hp-k,.hp-runway .hp-d,.hp-badge,.hp-tags,.hp-step-tag,.hp-foot-brand address small,.hp-foot-head{font-size:12px}
 .hp-mini{letter-spacing:.16em}
 .hp-tags{letter-spacing:.07em}
@@ -876,6 +876,8 @@ details.hp-more>summary{padding:8px 0}
   .hp-lens-cta{display:inline-flex;align-items:center;gap:.4em}
   .hp-foot-bottom a,.hp-site-footer ul.hp-links a{display:inline-flex;align-items:center;padding:0}
   .hp-social a{width:44px;height:44px}
+  /* a link inside a sentence: a taller target, same line height */
+  .hp-more-body a,.hp-home p>a:not(.hp-btn),.hp-home p b>a,.hp-home p strong>a{padding-block:13px}
 }
 .hp-inset input[type=range]{height:44px;margin:0 0 -14px;cursor:pointer}
 .hp-inset .hp-ticks{position:relative;z-index:1;pointer-events:none}
