@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Cta, Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Duo, Head, Prose } from "@/components/page/blocks";
 import { Sheets, TEMPLATE_DRAWINGS } from "@/components/page/company";
@@ -76,7 +76,7 @@ function ResourcesPage() {
               we'll send it within one business day.
             </p>
           </Prose>
-          <div className="hp-hero-cta">
+          <div className="ns-hero-cta">
             <Cta label="Request the pack" href={MAIL} />
           </div>
         </Duo>
@@ -105,7 +105,7 @@ function ResourcesPage() {
               .
             </p>
           </Prose>
-          <div className="hp-hero-cta">
+          <div className="ns-hero-cta">
             <Cta label="Read the blog →" to="/blog" variant="ghost" />
           </div>
         </Duo>

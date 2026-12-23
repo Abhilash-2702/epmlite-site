@@ -7,12 +7,10 @@
 @source not "../src/**/*.md";
 @import "tw-animate-css";
 @import "./styles/fonts.css";
-/* Homepage redesign (2026-11): the approved mock-up's stylesheet (every class
-   .hp-*, scoped to .hp-home, .hp-site-header and .hp-site-footer). It styles
-   the homepage and the header and footer of every page. See
-   src/components/home/README.md. */
+/* The homepage of 2026-11 (.hp-*), with its own header and footer: src/components/home. Nothing else uses these. */
 @import "./styles/home.css";
-/* Inner pages (2026-12): the same design system, extended. */
+/* Every other page (2026-12): the base (.ns-*: header, footer, bands, buttons) and what the pages add to it (.pg-*). */
+@import "./styles/base.css";
 @import "./styles/pages.css";
 
 @custom-variant dark (&:is(.dark *));

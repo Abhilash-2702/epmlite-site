@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   COUNT_MS,
   EXAMPLES,
@@ -58,10 +58,6 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
     };
   }, [prm, ex, a]);
 
-  // The tool calls and the answer are laid out from the first frame and only
-  // hidden until their turn, so the pane has its final height from the start:
-  // nothing below the console moves when the answer arrives.
-  const tools = phase >= TOOLS;
   return (
     <div className="hp-pane hp-step-in">
       <div className="hp-pane-head">
@@ -69,30 +65,25 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
         <span className="hp-r">live</span>
       </div>
       <div className="hp-chat">
-        <div className="hp-bubble hp-turn">
+        <div className="hp-bubble">
           <div className="hp-who">You</div>
           <div className="hp-say">
-            <span>
-              {typed}
-              {phase === TYPING ? <span className="hp-caret" /> : null}
-              {/* What is not typed yet holds its place, so no line breaks anew while it
-                  comes. Without JavaScript it shows, and the question is complete. */}
-              <span className="hp-untyped">{ex.q.slice(typed.length)}</span>
-            </span>
+            <span>{typed}</span>
+            {phase === TYPING ? <span className="hp-caret" /> : null}
           </div>
         </div>
-        <div className="hp-stack">
-          {phase === THINKING ? (
-            <div className="hp-bubble hp-turn">
-              <div className="hp-who">Nash</div>
-              <div className="hp-say">
-                <span className="hp-typing-dot" />
-                <span className="hp-typing-dot" />
-                <span className="hp-typing-dot" />
-              </div>
+        {phase === THINKING ? (
+          <div className="hp-bubble">
+            <div className="hp-who">Nash</div>
+            <div className="hp-say">
+              <span className="hp-typing-dot" />
+              <span className="hp-typing-dot" />
+              <span className="hp-typing-dot" />
             </div>
-          ) : null}
-          <div className={`hp-bubble hp-turn hp-calls${tools ? "" : " hp-wait"}`}>
+          </div>
+        ) : null}
+        {phase >= TOOLS ? (
+          <div className="hp-bubble">
             <div className="hp-who">Nash</div>
             <div className="hp-say">
               <div className="hp-tools-label">Calling tools</div>
@@ -100,7 +91,7 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
                 {a.tools.map((t, i) => (
                   <span
                     key={t}
-                    className={`hp-tool${tools ? " hp-row-in" : ""}`}
+                    className="hp-tool hp-row-in"
                     style={{ animationDelay: `${prm ? 0 : i * TOOL_STAGGER_MS}ms` }}
                   >
                     {`${t}()`}
@@ -109,33 +100,24 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
               </div>
             </div>
           </div>
-        </div>
-        <AnswerBubble a={a} prm={prm} shown={phase >= ANSWER} />
+        ) : null}
+        {phase >= ANSWER ? <AnswerBubble a={a} prm={prm} /> : null}
       </div>
-      <div className="hp-status">
-        <span>
-          Connected to ledger · <span className="hp-nb">3 entities ·</span>{" "}
-          <span className="hp-nb">USD/EUR ·</span> <span className="hp-nb">audit on</span>
-        </span>
-      </div>
+      <div className="hp-status">Connected to ledger · 3 entities · USD/EUR · audit on</div>
     </div>
   );
 }
 
-function AnswerBubble({ a, prm, shown }: { a: Answer; prm: boolean; shown: boolean }) {
-  // Parts of one figure (their shares make 100%) stand as a bridge: each bar starts
-  // where the one above it ends, so the eye sees them add up to the headline.
-  const before = (i: number) => a.rows.slice(0, i).reduce((sum, r) => sum + r.pct, 0);
-  const bridge = before(a.rows.length) === 100;
+function AnswerBubble({ a, prm }: { a: Answer; prm: boolean }) {
   return (
-    <div className={`hp-bubble hp-answer${shown ? "" : " hp-wait"}`}>
+    <div className="hp-bubble hp-answer">
       <div className="hp-who">Nash</div>
       <div className="hp-say">
         <div className="hp-kpis">
           {a.headline.map((h) => (
             <div className="hp-kpi" key={h.label}>
               <span className="hp-k">{h.label}</span>
-              <CountUp h={h} prm={prm} run={shown} />
+              <CountUp h={h} prm={prm} />
             </div>
           ))}
         </div>
@@ -144,19 +126,13 @@ function AnswerBubble({ a, prm, shown }: { a: Answer; prm: boolean; shown: boole
           {a.rows.map((r, i) => (
             <div
               key={r.label}
-              className={`hp-row${shown ? " hp-row-in" : ""}`}
+              className="hp-row hp-row-in"
               style={{ animationDelay: `${prm ? 0 : i * ROW_STAGGER_MS}ms` }}
             >
               <span className="hp-lab">{r.label}</span>
-              {/* A row that measures nothing has no bar: an empty one would read as zero. */}
-              {r.tone === "neutral" ? null : (
-                <span className="hp-trk">
-                  <b
-                    className={`hp-${r.tone}`}
-                    style={{ width: `${r.pct}%`, marginLeft: `${bridge ? before(i) : 0}%` }}
-                  />
-                </span>
-              )}
+              <span className="hp-trk">
+                <b className={`hp-${r.tone}`} style={{ width: `${r.pct}%` }} />
+              </span>
               <span className="hp-val">{r.value}</span>
             </div>
           ))}
@@ -176,23 +152,19 @@ function AnswerBubble({ a, prm, shown }: { a: Answer; prm: boolean; shown: boole
   );
 }
 
-// One way to write a figure, everywhere on the page: the sign first, as the
-// real minus sign (U+2212), then the currency, then one decimal: −$1.1M, −1.4 mo.
-function signed(n: number, prefix = "", suffix = "") {
-  const t = Math.abs(n).toFixed(1);
-  return (n < 0 && t !== "0.0" ? "−" : "") + prefix + t + suffix;
-}
-
-// The mock-up's countUp(): 700 ms, ease-out cubic, one decimal.
+// The mock-up's countUp(): 700 ms, ease-out cubic, one decimal, written as
+// prefix + number + suffix (so -1.1 with "$" and "M" reads "$-1.1M", as there).
 function countText(h: Headline, p: number) {
-  return signed(h.value * (1 - Math.pow(1 - p, 3)), h.prefix, h.suffix);
+  const n = +(h.value * (1 - Math.pow(1 - p, 3))).toFixed(1);
+  return (h.prefix || "") + n + (h.suffix || "");
 }
 
-function CountUp({ h, prm, run }: { h: Headline; prm: boolean; run: boolean }) {
-  const end = countText(h, 1);
-  const [text, setText] = useState(end);
+function CountUp({ h, prm }: { h: Headline; prm: boolean }) {
+  const [text, setText] = useState(() =>
+    prm ? (h.prefix || "") + h.value + (h.suffix || "") : countText(h, 0),
+  );
   useEffect(() => {
-    if (prm || !run) return;
+    if (prm) return;
     const start = performance.now();
     let raf = 0;
     const tick = (t: number) => {
@@ -202,13 +174,8 @@ function CountUp({ h, prm, run }: { h: Headline; prm: boolean; run: boolean }) {
     };
     tick(start);
     return () => cancelAnimationFrame(raf);
-  }, [h, prm, run]);
-  // Room for the final figure, so the count does not re-wrap the row.
-  return (
-    <span className="hp-v" style={{ minWidth: `${end.length}ch` }}>
-      {text}
-    </span>
-  );
+  }, [h, prm]);
+  return <span className="hp-v">{text}</span>;
 }
 
 /* ---------- Test ---------- */
@@ -225,9 +192,9 @@ export function TestPane({ prm, onInput }: { prm: boolean; onInput: () => void }
   const e = -(h * 0.22);
   const c = -(h * 1.12);
   const rows: [string, string, number, number][] = [
-    ["Runway Δ", signed(r, "", " mo"), Math.min(100, (Math.abs(r) / 4) * 100), 0],
-    ["EBITDA Q4 Δ", signed(e, "$", "M"), Math.min(100, (Math.abs(e) / 3) * 100), 120],
-    ["Cash EoP Δ", signed(c, "$", "M"), Math.min(100, (Math.abs(c) / 12) * 100), 240],
+    ["Runway Δ", r.toFixed(1) + " mo", Math.min(100, (Math.abs(r) / 4) * 100), 0],
+    ["EBITDA Q4 Δ", "$" + e.toFixed(1) + "M", Math.min(100, (Math.abs(e) / 3) * 100), 120],
+    ["Cash EoP Δ", "$" + c.toFixed(1) + "M", Math.min(100, (Math.abs(c) / 12) * 100), 240],
   ];
 
   return (
@@ -249,14 +216,13 @@ export function TestPane({ prm, onInput }: { prm: boolean; onInput: () => void }
           min={1}
           max={10}
           value={hires}
-          style={{ "--hp-v": (hires - 1) / 9 } as CSSProperties}
           onChange={(ev) => {
             setHires(+ev.target.value);
             setDraws((n) => n + 1);
             onInput();
           }}
         />
-        <div className="hp-ticks hp-ticks-10">
+        <div className="hp-ticks">
           <span>1</span>
           <span>5</span>
           <span>10</span>
@@ -280,12 +246,7 @@ export function TestPane({ prm, onInput }: { prm: boolean; onInput: () => void }
         ))}
       </div>
       <div className="hp-pane-note">
-        Recomputed across{" "}
-        <span className="hp-nb">
-          <b>3 entities</b> ·
-        </span>{" "}
-        <span className="hp-nb">{h * 12}k payroll/mo ·</span>{" "}
-        <span className="hp-nb">base FY26</span>
+        Recomputed across <b>3 entities</b> · {h * 12}k payroll/mo · base FY26
       </div>
     </div>
   );
@@ -295,17 +256,8 @@ export function TestPane({ prm, onInput }: { prm: boolean; onInput: () => void }
 
 // The audit terminal: one log line every 450 ms, then a caret and the Commit
 // button enables. Commit appends the confirmation line and flashes the
-// terminal's border once. The line above it shows where the draft is: it stops
-// at "review" until the visitor commits. Discard goes back to Test.
-export function CommitPane({
-  prm,
-  onCommit,
-  onDiscard,
-}: {
-  prm: boolean;
-  onCommit: () => void;
-  onDiscard: () => void;
-}) {
+// terminal's border once.
+export function CommitPane({ prm }: { prm: boolean }) {
   const [shown, setShown] = useState(prm ? LOG_LINES.length : 0);
   const [committed, setCommitted] = useState(false);
 
@@ -327,16 +279,6 @@ export function CommitPane({
         <span>terminal · audit</span>
         <span className="hp-r hp-dim">~/nash</span>
       </div>
-      <div className="hp-gate" aria-hidden="true" data-words-skip>
-        {["Draft", "review", "commit"].map((t, i) => (
-          <span
-            key={t}
-            className={(i === 0 ? shown > 0 : i === 1 ? ready : committed) ? "hp-on" : ""}
-          >
-            {t}
-          </span>
-        ))}
-      </div>
       <div className={`hp-term${committed ? " hp-border-flash" : ""}`}>
         {LOG_LINES.slice(0, shown).map((l) => (
           <div key={l.t} className={`hp-row-in hp-${l.c}`}>
@@ -344,24 +286,18 @@ export function CommitPane({
           </div>
         ))}
         {ready && !committed ? <span className="hp-caret" /> : null}
-        {/* Always there, so that a screen reader hears the line when it arrives. */}
-        <div className="hp-live" role="status">
-          {committed ? (
-            <div className="hp-row-in hp-gold">✓ committed · scenario saved beside base</div>
-          ) : null}
-        </div>
+        {committed ? (
+          <div className="hp-row-in hp-gold" style={{ marginTop: 4 }}>
+            ✓ committed · scenario saved beside base
+          </div>
+        ) : null}
       </div>
       <div className="hp-pane-actions">
         <button
           className="hp-btn hp-btn-primary"
           type="button"
-          // Not `disabled`: that would throw the keyboard off the button it just pressed.
-          aria-disabled={!ready || committed}
-          onClick={() => {
-            if (!ready || committed) return;
-            setCommitted(true);
-            onCommit();
-          }}
+          disabled={!ready || committed}
+          onClick={() => setCommitted(true)}
         >
           {committed ? (
             <>
@@ -373,7 +309,7 @@ export function CommitPane({
             </>
           )}
         </button>
-        <button className="hp-btn hp-btn-ghost" type="button" onClick={onDiscard}>
+        <button className="hp-btn hp-btn-ghost" type="button">
           Discard
         </button>
       </div>

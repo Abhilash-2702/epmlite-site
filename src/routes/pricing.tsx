@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { Plans, Statement, type Plan } from "@/components/page/plans";
 import { HarnessFigure } from "@/components/page/figures/harness";
@@ -103,7 +103,7 @@ function PricingPage() {
             />
           }
         >
-          Every plan runs on <span className="hp-em">its own dedicated environment</span> (its own
+          Every plan runs on <span className="ns-em">its own dedicated environment</span> (its own
           database, backend service and web frontend) and includes role-based access control with
           group and dimension scopes.{" "}
         </Statement>

@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { SystemFigure } from "@/components/page/figures/system";
 import { Copies, Loops, Stops, SystemSteps } from "@/components/page/system/system";
 import { seo, type Crumb, type Faq } from "@/lib/seo";
 
-// The page behind the homepage's System band. The stepper is the same component
-// as on the homepage; everything around it stands only here.
+// The page behind the homepage's System band, with a stepper that says the same
+// as the homepage's (components/base/system.tsx).
 
 const CRUMBS: Crumb[] = [{ name: "System", path: "/system" }];
 
@@ -80,7 +80,7 @@ function SystemPage() {
               {"Eight modules, "}
               <br />
               {"eight copies of "}
-              <span className="hp-em pg-nb">the truth.</span>
+              <span className="ns-em pg-nb">the truth.</span>
             </>
           }
           caption="Why a conventional EPM footprint makes every month begin with reconciliation."
@@ -103,7 +103,7 @@ function SystemPage() {
           title={
             <>
               {"Five steps become "}
-              <span className="hp-em">three.</span>
+              <span className="ns-em">three.</span>
             </>
           }
         />

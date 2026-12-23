@@ -20,7 +20,7 @@ function N({ x, y, r = 3.4, open }: { x: number; y: number; r?: number; open?: b
 function Drawing({ w, h, children }: { w: number; h: number; children: ReactNode }) {
   return (
     <svg
-      className="pg-mark"
+      className="pg-co-mark"
       viewBox={`0 0 ${w} ${h}`}
       fill="none"
       aria-hidden="true"
@@ -365,18 +365,18 @@ export function Tracks({
   items: { title: string; who: string; what: string; drawing: TrackDrawing }[];
 }) {
   return (
-    <div className="pg-tracks">
+    <div className="pg-co-tracks">
       {items.map((t) => (
-        <article className="pg-track" key={t.title}>
+        <article className="pg-co-track" key={t.title}>
           <div
-            className="pg-track-draw"
+            className="pg-co-track-draw"
             style={{ "--from": t.drawing.from, "--to": t.drawing.to } as CSSProperties}
           >
             {t.drawing.art}
           </div>
           <h3>{noBreak(t.title)}</h3>
           <p>{noBreak(t.who)}</p>
-          <p className="pg-track-what">{noBreak(t.what)}</p>
+          <p className="pg-co-track-what">{noBreak(t.what)}</p>
         </article>
       ))}
     </div>

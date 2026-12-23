@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { RecordFigure } from "@/components/page/figures/cfo-ai-tools";
 import { Checklist, Gains, Lens, type Gain } from "@/components/page/landing/cfo";

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
       description:
         "Discover finance automation software with AI forecasting and AI agents for finance. Automate planning, forecasting and decisions with NashOS.",
       path: "/",
-      faq: import.meta.env.SSR ? HOME_FAQ : undefined,
+      faq: HOME_FAQ,
     }),
   component: Index,
 });
@@ -31,7 +31,7 @@ function Index() {
   return (
     <div className="hp-home">
       <SiteHeader />
-      <main id="main" tabIndex={-1}>
+      <main>
         <HomeHero />
         <FromQtoDBand />
         <SystemBand />

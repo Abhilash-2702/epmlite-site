@@ -58,6 +58,8 @@ export function WhatIfFigure({
 }) {
   const [knobs, setKnobs] = useState(OPEN);
   const touched = useRef(false);
+  // A finger that scrolls the page may begin on a slider. When the browser takes it over, both go back.
+  const before = useRef(OPEN);
   const ref = useRef<HTMLDivElement>(null);
 
   // Once, when the sliders have come into view, each knob moves up and back by itself, to
@@ -157,7 +159,11 @@ export function WhatIfFigure({
               touched.current = true;
               setKnobs({ ...knobs, [key]: Number(e.target.value) });
             }}
-            onPointerDown={() => (touched.current = true)}
+            onPointerDown={() => {
+              before.current = touched.current ? knobs : OPEN;
+              touched.current = true;
+            }}
+            onPointerCancel={() => setKnobs(before.current)}
           />
         );
       })}

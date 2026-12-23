@@ -44,10 +44,10 @@ export function Outro({
         <h2>
           {/* The space inside the string: see CtaStrip. */}
           {typeof title === "string" && highlight ? `${title} ` : title}
-          {highlight ? <span className="hp-em">{highlight}</span> : null}
+          {highlight ? <span className="ns-em">{highlight}</span> : null}
         </h2>
         {lede ? <p>{lede}</p> : null}
-        <div className="hp-hero-cta">
+        <div className="ns-hero-cta">
           <Cta {...primaryCta} />
           {secondaryCta ? <Cta {...secondaryCta} variant="ghost" /> : null}
         </div>

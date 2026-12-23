@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Band, SectionHead } from "./band";
-import { nb } from "./nb";
 
 // For Leaders band (navy): the three role lenses (CFO, FP&A, Founder).
 export function ForLeadersBand() {
@@ -24,7 +23,7 @@ export function ForLeadersBand() {
               C
             </span>
             <div>
-              <h3 className="hp-lens-role">CFO</h3>
+              <div className="hp-lens-role">CFO</div>
               <div className="hp-mini">Control + Audit</div>
             </div>
           </div>
@@ -58,13 +57,11 @@ export function ForLeadersBand() {
               <div>
                 <span className="hp-t">12:08:42</span>
                 <span className="hp-op">UPDATE</span>
-                <span className="hp-m">
-                  <span className="hp-nb">exchange_rates ·</span> JPY 150 → 152
-                </span>
+                <span className="hp-m">exchange_rates · JPY 150 → 152</span>
               </div>
             </div>
           </div>
-          <ul className="hp-checks" role="list">
+          <ul className="hp-checks">
             <li>Every figure saved is recorded</li>
             <li>Defensible forecasts</li>
             <li>Board-grade governance</li>
@@ -80,7 +77,7 @@ export function ForLeadersBand() {
               F
             </span>
             <div>
-              <h3 className="hp-lens-role">FP&amp;A</h3>
+              <div className="hp-lens-role">FP&amp;A</div>
               <div className="hp-mini">Continuous Planning</div>
             </div>
           </div>
@@ -97,22 +94,6 @@ export function ForLeadersBand() {
               <span>0 hires</span>
               <span>10 hires</span>
             </div>
-            <svg
-              className="hp-split"
-              viewBox="0 0 100 40"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-            >
-              {[16, 50, 84].map((x) => (
-                <path
-                  key={x}
-                  d={`M 58 0 C 58 24, ${x} 14, ${x} 40`}
-                  vectorEffect="non-scaling-stroke"
-                />
-              ))}
-            </svg>
             <div className="hp-tri">
               <div>
                 <div className="hp-k">Runway</div>
@@ -128,12 +109,10 @@ export function ForLeadersBand() {
               </div>
             </div>
           </div>
-          <ul className="hp-checks" role="list">
+          <ul className="hp-checks">
             <li>Scenarios update instantly</li>
             <li>No model rebuilds</li>
-            <li>
-              <span>{nb("Driver-based multi-entity rollups")}</span>
-            </li>
+            <li>Driver-based multi-entity rollups</li>
           </ul>
           <Link className="hp-lens-cta" to="/try">
             Try with your data <span aria-hidden="true">→</span>
@@ -145,7 +124,7 @@ export function ForLeadersBand() {
               F
             </span>
             <div>
-              <h3 className="hp-lens-role">Founder</h3>
+              <div className="hp-lens-role">Founder</div>
               <div className="hp-mini">Real-time clarity</div>
             </div>
           </div>
@@ -171,7 +150,7 @@ export function ForLeadersBand() {
               </div>
             </div>
           </div>
-          <ul className="hp-checks" role="list">
+          <ul className="hp-checks">
             <li>Real-time clarity</li>
             <li>Decisions in minutes</li>
             <li>Self-serve burn + runway</li>

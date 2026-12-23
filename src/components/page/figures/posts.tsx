@@ -287,7 +287,7 @@ function Accuracy() {
             </FigLabel>
           ))}
           {at.map(({ y }, k) => (
-            <FigLabel key={y} x={0} y={y - 8} i={4 + k * 4}>
+            <FigLabel key={y} x={0} y={y} level i={4 + k * 4}>
               Step {k + 1}
             </FigLabel>
           ))}

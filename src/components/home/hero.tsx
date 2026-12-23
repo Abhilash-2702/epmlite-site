@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { nb } from "./nb";
 import { Link } from "@tanstack/react-router";
 import { NashMonogram } from "@/components/nash-marks";
-import { onStillChange, still } from "@/lib/motion";
 import { HashLink } from "./hash-link";
 
 // Homepage hero, ported from the mock-up: the 44px grid, the faint Nash mark,
@@ -12,11 +10,11 @@ import { HashLink } from "./hash-link";
 //
 // The figure is measured from the rendered hero, so it is built after mount
 // (nothing reads window during render, and the server and the first client
-// render are identical). The space it needs at each width is set in CSS
+// render are identical). The 236px space it needs from 1100px up is set in CSS
 // (.hp-hero-figure-space), so the hero does not change height on hydration.
 
 type SvgEl =
-  | { t: "path"; d: string; stroke: string; stage: number }
+  | { t: "path"; d: string; stroke: string }
   | {
       t: "circle";
       cx: number;
@@ -26,7 +24,6 @@ type SvgEl =
       opacity?: string;
       stroke?: string;
       strokeWidth?: string;
-      stage: number;
     }
   | { t: "pulse"; dur: string; begin: string; path: string };
 
@@ -38,32 +35,16 @@ type Signal = {
   labelB: { top: number; right: number };
 };
 
-// The figure at three sizes. "wide" is the mock-up's buildSignal() (gap 62,
-// fan 17) and tightens with the space CSS gives it, so a short laptop window
-// still shows the whole figure. Its two labels stand above the line, each with
-// its dot on it: "Continuously Computed" where nine lines have become three,
-// "Audit trail" on the one they end in, at the headline's left edge. "phone" has
-// no room for that, so both labels sit in one row under the figure. The figure
-// ends at the bottom of .hp-hero-figure-space; heights are set in CSS alone.
-function computeSignal(
-  W: number,
-  H: number,
-  sx: number,
-  right: number,
-  space: { top: number; bottom: number; left: number },
-  reduce: boolean,
-): Signal {
-  const phone = W < 700;
-  const tight = Math.min(1, (space.bottom - space.top) / 236);
-  const gap = phone ? 25 : Math.round(62 * tight);
-  const fan = phone ? 7 : Math.round(17 * tight);
-  const R = phone ? 16 : 28;
-  const y2 =
-    (phone ? Math.round(space.top + gap + fan) : Math.round(space.bottom - gap - fan)) + 0.5;
-  const xm = Math.round(sx + (right - sx) * (phone ? 0.42 : W < 1000 ? 0.4 : 0.46)); // three become one
-  const xk = Math.round(sx + (right - sx) * (phone ? 0.72 : W < 1000 ? 0.82 : 0.8)); // nine become three
-  const lead = Math.min(220, (xk - xm) * (phone ? 0.7 : 0.5));
-  const lead2 = Math.min(200, (W - xk) * (phone ? 0.75 : 0.6));
+// Same geometry and constants as the mock-up's buildSignal().
+function computeSignal(W: number, H: number, sx: number, right: number, reduce: boolean): Signal {
+  const R = 28;
+  const y2 = Math.round(H - 150) + 0.5;
+  const gap = 62;
+  const fan = 17;
+  const xm = Math.round(sx + (right - sx) * 0.46); // three become one
+  const xk = Math.round(sx + (right - sx) * 0.8); // nine become three
+  const lead = Math.min(220, (xk - xm) * 0.5);
+  const lead2 = Math.min(200, (W - xk) * 0.6);
   const ys = [y2 - gap, y2, y2 + gap];
   const bend = (x0: number, l: number, ya: number, yb: number) =>
     ` L ${x0 + l} ${ya} C ${x0 + l * 0.42} ${ya} ${x0 + l * 0.5} ${yb} ${x0} ${yb}`;
@@ -77,12 +58,12 @@ function computeSignal(
       const yy = y + k * fan;
       const d = `M ${W} ${yy}` + (k === 0 ? ` L ${xk} ${y}` : bend(xk, lead2, yy, y));
       fine.push({ d, i });
-      els.push({ t: "path", d, stroke: "rgba(181,212,248,.17)", stage: 0 });
+      els.push({ t: "path", d, stroke: "rgba(181,212,248,.17)" });
     });
-    els.push({ t: "path", d: `M ${xk} ${y}${mid[i]}`, stroke: "rgba(181,212,248,.36)", stage: 1 });
-    els.push({ t: "circle", cx: xk, cy: y, r: 2.5, fill: "#B5D4F8", opacity: ".75", stage: 1 });
+    els.push({ t: "path", d: `M ${xk} ${y}${mid[i]}`, stroke: "rgba(181,212,248,.36)" });
+    els.push({ t: "circle", cx: xk, cy: y, r: 2.5, fill: "#B5D4F8", opacity: ".75" });
   });
-  els.push({ t: "path", d: `M ${xm} ${y2}${trunk}`, stroke: "rgba(181,212,248,.62)", stage: 2 });
+  els.push({ t: "path", d: `M ${xm} ${y2}${trunk}`, stroke: "rgba(181,212,248,.62)" });
   els.push({
     t: "circle",
     cx: xm,
@@ -91,28 +72,26 @@ function computeSignal(
     fill: "#0D1729",
     stroke: "#B5D4F8",
     strokeWidth: "1.5",
-    stage: 2,
   });
   if (!reduce) {
-    // [fine line, duration s, begin s]: after the lines have drawn themselves
+    // [fine line, duration s, begin s]
     const pulses: [number, number, number][] = [
-      [1, 8, 1.8],
-      [3, 10, 3.3],
-      [8, 9, 4.7],
-      [4, 11, 6.6],
+      [1, 8, 0.4],
+      [3, 10, 1.9],
+      [8, 9, 3.3],
+      [4, 11, 5.2],
     ];
     pulses.forEach(([fi, dur, begin]) => {
       const s = fine[fi];
       els.push({ t: "pulse", dur: `${dur}s`, begin: `${begin}s`, path: s.d + mid[s.i] + trunk });
     });
   }
-  const labelY = phone ? y2 + gap + fan + 24 : y2 - 18;
   return {
     W,
     H,
     els,
-    labelA: { top: labelY, left: space.left },
-    labelB: { top: labelY, right: phone ? 20 : W - xk - 4 },
+    labelA: { top: y2, left: sx + 76 },
+    labelB: { top: y2, right: Math.round(W - xk + 34) },
   };
 }
 
@@ -122,36 +101,29 @@ export function HomeHero() {
   const markRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const anchorRef = useRef<HTMLSpanElement>(null);
-  const spaceRef = useRef<HTMLDivElement>(null);
   const [signal, setSignal] = useState<Signal | null>(null);
 
-  // Signal figure: built from measurements at every width, rebuilt 120ms after a
-  // resize, on window load, once the fonts are ready, and when motion is paused
-  // or reduced (the pulses come and go with it).
+  // Signal figure: built from measurements at 1100px and wider, rebuilt 120ms
+  // after a resize, on window load, once the fonts are ready, and when the
+  // reduced-motion preference changes (the pulses come and go with it).
   useEffect(() => {
     const hero = heroRef.current;
     const inner = innerRef.current;
     const anchor = anchorRef.current;
-    const space = spaceRef.current;
-    if (!hero || !inner || !anchor || !space) return;
+    if (!hero || !inner || !anchor) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let alive = true;
     const build = () => {
       if (!alive) return;
+      if (window.innerWidth < 1100) {
+        setSignal(null);
+        return;
+      }
       const hb = hero.getBoundingClientRect();
       const ab = anchor.getBoundingClientRect();
       const wb = inner.getBoundingClientRect();
-      const sb = space.getBoundingClientRect();
       const sx = Math.round(ab.left - hb.left) + 0.5;
-      setSignal(
-        computeSignal(
-          hb.width,
-          hb.height,
-          sx,
-          wb.right - hb.left,
-          { top: sb.top - hb.top, bottom: sb.bottom - hb.top, left: sb.left - hb.left },
-          still(),
-        ),
-      );
+      setSignal(computeSignal(hb.width, hb.height, sx, wb.right - hb.left, reduce.matches));
     };
     build();
     let rt = 0;
@@ -161,14 +133,14 @@ export function HomeHero() {
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("load", build);
-    const stopListening = onStillChange(build);
+    reduce.addEventListener("change", build);
     document.fonts?.ready.then(build);
     return () => {
       alive = false;
       window.clearTimeout(rt);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", build);
-      stopListening();
+      reduce.removeEventListener("change", build);
     };
   }, []);
 
@@ -178,7 +150,11 @@ export function HomeHero() {
     const grid = gridRef.current;
     const mark = markRef.current;
     if (!grid || !mark) return;
-    if (still() || !window.matchMedia("(hover: hover)").matches) return;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !window.matchMedia("(hover: hover)").matches
+    )
+      return;
     let tx = 0;
     let ty = 0;
     let cx = 0;
@@ -220,23 +196,12 @@ export function HomeHero() {
       >
         {signal?.els.map((el, i) => {
           if (el.t === "path") {
-            return (
-              <path
-                key={i}
-                className={`hp-draw hp-draw-${el.stage}`}
-                d={el.d}
-                pathLength={1}
-                fill="none"
-                stroke={el.stroke}
-                strokeWidth="1"
-              />
-            );
+            return <path key={i} d={el.d} fill="none" stroke={el.stroke} strokeWidth="1" />;
           }
           if (el.t === "circle") {
             return (
               <circle
                 key={i}
-                className={`hp-dot-in hp-draw-${el.stage}`}
                 cx={el.cx}
                 cy={el.cy}
                 r={el.r}
@@ -252,11 +217,8 @@ export function HomeHero() {
               key={i}
               r="2.5"
               fill="#B5D4F8"
-              opacity="0"
               style={{ filter: "drop-shadow(0 0 6px #B5D4F8)" }}
             >
-              {/* Hidden until it starts: before that it would sit at 0,0, the page's corner. */}
-              <set attributeName="opacity" to="1" begin={el.begin} fill="freeze" />
               <animateMotion
                 dur={el.dur}
                 begin={el.begin}
@@ -296,9 +258,7 @@ export function HomeHero() {
         </h1>
         <div className="hp-hero-row">
           <p className="hp-hero-sub">
-            {nb(
-              "One continuously computed system for finance: multi-entity, multi-currency, with an audit trail.",
-            )}
+            One continuously computed system for finance: multi-entity, multi-currency, with an audit trail.
           </p>
           <div className="hp-hero-cta">
             <HashLink hash="system" className="hp-btn hp-btn-primary">
@@ -309,7 +269,7 @@ export function HomeHero() {
             </Link>
           </div>
         </div>
-        <div className="hp-hero-figure-space" ref={spaceRef} aria-hidden="true" />
+        <div className="hp-hero-figure-space" aria-hidden="true" />
       </div>
     </section>
   );

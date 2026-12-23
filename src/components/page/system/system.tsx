@@ -1,6 +1,6 @@
 import "@/styles/pages/system.css";
 import type { CSSProperties } from "react";
-import { SystemStepper } from "@/components/home/system";
+import { SystemStepper } from "@/components/base/system";
 import { Head } from "../blocks";
 import { usePlayOnce } from "../play-once";
 
@@ -9,7 +9,7 @@ import { usePlayOnce } from "../play-once";
 // the page, in its order; nothing is written a second time as a label.
 type CssVars = CSSProperties & Record<`--${string}`, string | number>;
 
-/** The homepage's stepper with this page's head above the steps: the whole column stays in view. */
+/** The stepper with this page's head above the steps: the whole column stays in view. */
 export function SystemSteps() {
   return (
     <SystemStepper
@@ -20,7 +20,7 @@ export function SystemSteps() {
             <>
               {"From modules. "}
               <br />
-              <span className="hp-em">To a system.</span>
+              <span className="ns-em">To a system.</span>
             </>
           }
           caption="Most EPM tools sell you modules. NashOS gives you one system that operates as one."

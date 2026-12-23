@@ -1,20 +1,20 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/base/site-header";
+import { SiteFooter } from "@/components/base/site-footer";
 import type { Crumb } from "@/lib/seo";
 import { noBreak } from "./no-break";
 import { Related } from "./related";
 
 /**
  * The outer frame of every inner page: header, main and footer as separate
- * landmarks. `hp-home` switches on the shared design system (tokens, element
- * rules) from styles/home.css; `pg` switches on styles/pages.css.
+ * landmarks. `ns-home` switches on the shared design system (tokens, element
+ * rules) from styles/base.css; `pg` switches on styles/pages.css.
  */
 export function Page({ children }: { children: ReactNode }) {
   return (
-    <div className="hp-home pg">
+    <div className="ns-home pg">
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         {children}
@@ -34,11 +34,11 @@ export function Cta({
   href,
   variant = "primary",
 }: CtaLink & { variant?: "primary" | "ghost" }) {
-  const className = `hp-btn hp-btn-${variant}`;
+  const className = `ns-btn ns-btn-${variant}`;
   const body = (
     <>
       {label}
-      {variant === "primary" ? <ArrowRight className="hp-ic" aria-hidden="true" /> : null}
+      {variant === "primary" ? <ArrowRight className="ns-ic" aria-hidden="true" /> : null}
     </>
   );
   return href ? (
@@ -66,7 +66,7 @@ function Crumbs({ items }: { items: Crumb[] }) {
         </li>
         {items.map((c, i) => (
           <li key={c.path}>
-            <ChevronRight className="hp-ic" aria-hidden="true" />
+            <ChevronRight className="ns-ic" aria-hidden="true" />
             {i === items.length - 1 ? (
               <span aria-current="page">{c.name}</span>
             ) : (
@@ -121,13 +121,13 @@ export function PageHero({
 }) {
   return (
     <section
-      className={`pg-hero hp-navy${panel ? " pg-hero-with" : figure ? "" : " pg-hero-plain"}`}
+      className={`pg-hero ns-navy${panel ? " pg-hero-with" : figure ? "" : " pg-hero-plain"}`}
     >
-      <div className="hp-hero-grid" aria-hidden="true" />
-      <div className="hp-wrap pg-hero-in">
+      <div className="ns-hero-grid" aria-hidden="true" />
+      <div className="ns-wrap pg-hero-in">
         <div className="pg-hero-text">
           {crumbs?.length ? <Crumbs items={crumbs} /> : null}
-          {eyebrow ? <span className="hp-eyebrow">{eyebrow}</span> : null}
+          {eyebrow ? <span className="ns-eyebrow">{eyebrow}</span> : null}
           <h1 className={long ? "pg-h1-long" : undefined}>
             {/* The space keeps the two parts apart where line breaks are dropped: search results,
                 screen readers, copied text. It has to be inside the string: a space of its own
@@ -140,11 +140,11 @@ export function PageHero({
                 typeof highlight === "string" &&
                 title.length + highlight.length < 20 ? (
                   // "Terms of Service.", "Privacy Policy.": one line, not two.
-                  <span className="hp-em pg-em-in">{highlight}</span>
+                  <span className="ns-em pg-em-in">{highlight}</span>
                 ) : (
                   <>
                     <br />
-                    <span className="hp-em">{noBreak(highlight)}</span>
+                    <span className="ns-em">{noBreak(highlight)}</span>
                   </>
                 )}
               </>
@@ -153,7 +153,7 @@ export function PageHero({
           {subtitle ? <p className="pg-hero-sub">{noBreak(subtitle)}</p> : null}
           {lede ? <p className="pg-hero-lede">{noBreak(lede)}</p> : null}
           {primaryCta || secondaryCta ? (
-            <div className="hp-hero-cta">
+            <div className="ns-hero-cta">
               {primaryCta ? <Cta {...primaryCta} /> : null}
               {secondaryCta ? <Cta {...secondaryCta} variant="ghost" /> : null}
             </div>

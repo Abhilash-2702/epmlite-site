@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { AgenticPlatformFigure } from "@/components/page/figures/agentic-fpa-platform";
 import { Gate, ToolGroups, TwoProducts } from "@/components/page/landing/agentic";
@@ -177,7 +177,7 @@ function AgenticFpaPlatformPage() {
           <State>
             That is the bar we think AI for FP&amp;A has to clear:{" "}
             <Was>not "the model was usually right",</Was> but{" "}
-            <span className="hp-em">"you can prove what happened".</span>
+            <span className="ns-em">"you can prove what happened".</span>
           </State>
         </div>
       </Band>

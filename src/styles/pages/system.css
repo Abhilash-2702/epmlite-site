@@ -1,5 +1,5 @@
 /* /system. Loaded by the parts of that page only (components/page/system,
-   figures/system.tsx). The stepper itself is the homepage's: home.css. */
+   figures/system.tsx). The stepper itself is in base.css. */
 
 /* ---------- hero: eight copies that never line up ---------- */
 .pg-sys-drift {
@@ -20,76 +20,72 @@
 }
 
 /* ---------- the stepper with its head ---------- */
-.pg .hp-sys {
+.pg .ns-sys {
   grid-template-columns: minmax(0, clamp(236px, 24.5vw, 300px)) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 56px);
 }
-.hp-sys-side {
+.ns-sys-side {
   position: sticky;
-  top: calc(var(--hp-header-h) + 28px);
+  top: calc(var(--ns-header-h) + 28px);
 }
-.hp-sys-side .pg-head h2 {
+.ns-sys-side .pg-head h2 {
   font-size: clamp(1.75rem, 2.7vw, 2.35rem);
   line-height: 1.08;
 }
-.hp-sys-side .pg-cap {
+.ns-sys-side .pg-cap {
   margin-top: 14px;
   font-size: 1.05rem;
   line-height: 1.5;
 }
-.hp-sys-side .hp-stepper {
+.ns-sys-side .ns-stepper {
   position: static;
   margin-top: 34px;
 }
 /* The steps stand on the light ground here, the screen beside them stays navy. */
-.hp-light .hp-step-btn[aria-current="step"] .hp-step-node {
-  border-color: var(--hp-accent);
-  box-shadow: none;
-}
-.hp-light .hp-step-btn.hp-done .hp-step-node {
+.ns-light .ns-step-btn.ns-done .ns-step-node {
   border-color: rgba(25, 64, 113, 0.5);
   background: rgba(25, 64, 113, 0.08);
 }
 /* Its panel is narrower than the homepage's, so the two sides of the drawing are too. */
 @media (min-width: 1024px) {
-  .pg .hp-collapse-grid {
+  .pg .ns-collapse-grid {
     grid-template-columns: minmax(0, 160px) minmax(0, 1fr) minmax(0, 220px);
     column-gap: 22px;
   }
-  .pg .hp-col-label {
+  .pg .ns-col-label {
     letter-spacing: 0.04em;
   }
-  .pg .hp-collapse .hp-tags {
+  .pg .ns-collapse .ns-tags {
     flex-wrap: wrap;
     width: auto;
   }
-  .pg .hp-impact-card .hp-to b {
+  .pg .ns-impact-card .ns-to b {
     font-size: clamp(1.7rem, 2.9vw, 2.6rem);
   }
 }
 @media (min-width: 1024px) and (max-width: 1179px) {
-  .pg .hp-canvas-in {
+  .pg .ns-canvas-in {
     padding-inline: 28px;
   }
-  .pg .hp-collapse-grid {
+  .pg .ns-collapse-grid {
     grid-template-columns: minmax(0, 146px) minmax(0, 1fr) minmax(0, 200px);
     column-gap: 14px;
   }
-  .pg .hp-hub {
+  .pg .ns-hub {
     padding-inline: 16px;
   }
-  .pg .hp-stats > div {
+  .pg .ns-stats > div {
     padding-inline: 0;
   }
-  .pg .hp-stats .hp-k {
+  .pg .ns-stats .ns-k {
     letter-spacing: -0.02em;
   }
 }
 @media (max-width: 1023px) {
-  .pg .hp-sys {
+  .pg .ns-sys {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hp-sys-side {
+  .ns-sys-side {
     position: static;
   }
 }
@@ -97,9 +93,9 @@
 /* ---------- shared by both frames ---------- */
 .pg-sys-frame {
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-sys-state {
   display: block;
@@ -107,10 +103,10 @@
   font: 600 clamp(1.35rem, 2.3vw, 2rem) / 1.22 var(--font-display);
   letter-spacing: -0.028em;
   text-wrap: balance;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 strong.pg-sys-state {
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 
 /* ---------- eight copies against one ---------- */
@@ -120,8 +116,8 @@ strong.pg-sys-state {
   padding: clamp(22px, 3.2vw, 44px);
 }
 .pg-sys-cp-now {
-  border-top: 1px solid var(--hp-line-2);
-  background: var(--hp-panel-2);
+  border-top: 1px solid var(--ns-line-2);
+  background: var(--ns-panel-2);
 }
 .pg-sys-text {
   display: block;
@@ -129,7 +125,7 @@ strong.pg-sys-state {
   font-size: 1.0625rem;
   line-height: 1.55;
   text-wrap: pretty;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-sys-eight {
   display: grid;
@@ -141,7 +137,7 @@ strong.pg-sys-state {
 }
 .pg-sys-name {
   font: 500 14px/1.25 var(--font-sans);
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* On a phone the name is the title on its sheet, so all eight and what follows from
    them stand on one screen. */
@@ -157,13 +153,13 @@ strong.pg-sys-state {
   display: grid;
   gap: 9px;
   padding: 42px 36px 16px 13px;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 5px;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-sys-paper i {
   height: 1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
   opacity: 0.42;
 }
 @media (max-width: 359px) {
@@ -184,7 +180,7 @@ strong.pg-sys-state {
   width: 9px;
   height: 9px;
   border-radius: 2px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 /* One sheet under five names: its three lines run through all five. On a phone it
    stands beside them. */
@@ -195,7 +191,7 @@ strong.pg-sys-state {
   font: 600 15px/1.25 var(--font-display);
 }
 .pg-sys-five .pg-sys-paper {
-  border-color: var(--hp-accent);
+  border-color: var(--ns-accent);
 }
 .pg-sys-five i {
   opacity: 0.75;
@@ -215,7 +211,7 @@ strong.pg-sys-state {
     padding-right: 16px;
   }
   .pg-sys-five .pg-sys-name + .pg-sys-name {
-    border-top: 1px solid var(--hp-line-2);
+    border-top: 1px solid var(--ns-line-2);
   }
   .pg-sys-five .pg-sys-paper {
     grid-row: 1 / -1;
@@ -273,8 +269,8 @@ strong.pg-sys-state {
     padding: 26px 0 27px;
     /* a hairline at the end of each fifth */
     background:
-      linear-gradient(90deg, transparent calc(100% - 1px), var(--hp-line-2) 0) 0 0 / 20% 100%,
-      var(--hp-bg);
+      linear-gradient(90deg, transparent calc(100% - 1px), var(--ns-line-2) 0) 0 0 / 20% 100%,
+      var(--ns-bg);
   }
   .pg-sys-five u {
     right: auto;
@@ -338,7 +334,7 @@ strong.pg-sys-state {
   padding: 20px 10px 0 0;
   font-size: 1.0625rem;
   line-height: 1.45;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-sys-stops li::before {
   content: "";
@@ -347,7 +343,7 @@ strong.pg-sys-state {
   right: 0;
   left: 0;
   height: 1px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 .pg-sys-stops li::after {
   content: "";
@@ -356,7 +352,7 @@ strong.pg-sys-state {
   right: 0;
   width: 4px;
   height: 13px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 @media (min-width: 600px) {
   .pg-sys-stops ul {
@@ -374,8 +370,8 @@ strong.pg-sys-state {
   padding: clamp(22px, 3.2vw, 44px);
 }
 .pg-sys-loop-now {
-  border-top: 1px solid var(--hp-line-2);
-  background: var(--hp-tint);
+  border-top: 1px solid var(--ns-line-2);
+  background: var(--ns-tint);
 }
 .pg-sys-run {
   position: relative;
@@ -388,7 +384,7 @@ strong.pg-sys-state {
   text-wrap: balance;
   font: 600 1.12rem/1.3 var(--font-display);
   letter-spacing: -0.015em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* the line to the next station */
 .pg-sys-run > span::before {
@@ -398,7 +394,7 @@ strong.pg-sys-state {
   bottom: -6px;
   left: 6px;
   width: 1px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 /* the station */
 .pg-sys-run > span::after {
@@ -408,9 +404,9 @@ strong.pg-sys-state {
   left: 0;
   width: 13px;
   height: 13px;
-  border: 1.5px solid var(--hp-muted);
+  border: 1.5px solid var(--ns-muted);
   border-radius: 50%;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-sys-run > span:last-of-type::before {
   display: none;
@@ -419,16 +415,16 @@ strong.pg-sys-state {
   padding-right: 26px;
 }
 .pg-sys-run-5 > span {
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-sys-run-3 > span::before {
   left: 5.5px;
   width: 2px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-sys-run-3 > span::after {
-  border-color: var(--hp-accent);
-  background: var(--hp-accent);
+  border-color: var(--ns-accent);
+  background: var(--ns-accent);
 }
 /* From the fifth step back to the first: the rework. */
 .pg-sys-back {
@@ -437,7 +433,7 @@ strong.pg-sys-state {
   right: 0;
   bottom: 30px;
   width: 18px;
-  border: 1px dashed var(--hp-muted);
+  border: 1px dashed var(--ns-muted);
   border-left: 0;
   border-radius: 0 12px 12px 0;
 }
@@ -445,21 +441,21 @@ strong.pg-sys-state {
   display: block;
   margin-top: 4px;
   font-size: 1.0625rem;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-sys-end {
   margin-top: 6px;
   padding-top: 18px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-sys-loop-now h3 {
   margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font: 500 12px/1.3 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-sys-loop-now ol {
   margin-top: 4px;
@@ -471,10 +467,10 @@ strong.pg-sys-state {
   padding: 12px 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-sys-loop-now li + li {
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-sys-loop-now li:last-child {
   padding-bottom: 0;
@@ -519,7 +515,7 @@ strong.pg-sys-state {
     left: 6px;
     width: 80%;
     height: 26px;
-    border: 1px dashed var(--hp-muted);
+    border: 1px dashed var(--ns-muted);
     border-top: 0;
     border-radius: 0 0 14px 14px;
   }
@@ -548,7 +544,7 @@ strong.pg-sys-state {
     margin: 0;
     padding: 0 0 0 clamp(20px, 3vw, 44px);
     border-top: 0;
-    border-left: 1px solid var(--hp-line-2);
+    border-left: 1px solid var(--ns-line-2);
   }
   .pg-sys-loop-now h3 {
     margin: 34px 24px 0 0;
@@ -566,7 +562,7 @@ strong.pg-sys-state {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--hp-fg);
+    background: var(--ns-fg);
     opacity: 0;
   }
   .pg-sys-run::before {
@@ -574,7 +570,7 @@ strong.pg-sys-state {
     left: 3px;
   }
   .pg-sys-run-3::before {
-    background: var(--hp-panel);
+    background: var(--ns-panel);
   }
   .pg-sys-back::after {
     right: -4px;
@@ -663,30 +659,30 @@ strong.pg-sys-state {
 
 /* ---------- a phone: Impact as one frame with four rows ---------- */
 @media (max-width: 767px) {
-  .pg .hp-impact {
+  .pg .ns-impact {
     gap: 0;
-    border: 1px solid var(--hp-line);
+    border: 1px solid var(--ns-line);
     border-radius: 12px;
-    background: var(--hp-bg);
+    background: var(--ns-bg);
     overflow: hidden;
   }
-  .pg .hp-impact-card {
+  .pg .ns-impact-card {
     justify-content: center;
     padding: 18px;
     border: 0;
     border-radius: 0;
     background: none;
   }
-  .pg .hp-impact-card + .hp-impact-card {
-    border-top: 1px solid var(--hp-line);
+  .pg .ns-impact-card + .ns-impact-card {
+    border-top: 1px solid var(--ns-line);
   }
-  .pg .hp-impact-card .hp-to {
+  .pg .ns-impact-card .ns-to {
     gap: 8px;
   }
-  .pg .hp-impact-card .hp-to b {
+  .pg .ns-impact-card .ns-to b {
     font-size: 1.65rem;
   }
-  .pg .hp-impact-card .hp-note {
+  .pg .ns-impact-card .ns-note {
     margin-top: 0;
     padding-top: 12px;
   }

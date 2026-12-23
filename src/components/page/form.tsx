@@ -120,7 +120,7 @@ export function SendButton({ sending, children }: { sending: boolean; children: 
   const ready = useReady();
   return (
     <button
-      className="hp-btn hp-btn-primary"
+      className="ns-btn ns-btn-primary"
       type="submit"
       disabled={!ready}
       aria-disabled={sending || undefined}
@@ -158,7 +158,7 @@ export function FormDone({ children }: { children: ReactNode }) {
     ref.current?.closest(".pg-hero-text")?.scrollIntoView({ block: "nearest" });
   }, []);
   return (
-    <div className="hp-light pg-form pg-form-done" ref={ref} tabIndex={-1} role="status">
+    <div className="ns-light pg-form pg-form-done" ref={ref} tabIndex={-1} role="status">
       {children}
     </div>
   );

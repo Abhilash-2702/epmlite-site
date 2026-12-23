@@ -1,11 +1,11 @@
 /* /roadmap, /changelog, /about, /careers, /partners, /resources, /sitemap, /contact.
-   Loaded after pages.css; same rules: pg- classes, colours only through --hp-*. */
+   Loaded after pages.css; same rules: pg- classes, colours only through --ns-*. */
 
 /* ---------- roadmap: a horizon's certainty is the way its lines are drawn ---------- */
 .pg-hz-when {
   margin-top: 14px;
   font: 500 14px/1.4 var(--font-mono);
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-hz .pg-duo > .pg-head h2 {
   font-size: clamp(2.35rem, 4.9vw, 4rem);
@@ -18,10 +18,10 @@
 .pg-hz-list li {
   position: relative;
   padding: clamp(22px, 2.4vw, 30px) 0 clamp(22px, 2.4vw, 30px) 34px;
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-hz-list li:last-child {
-  border-bottom: 1px solid var(--hp-line-2);
+  border-bottom: 1px solid var(--ns-line-2);
 }
 .pg-hz-list li::before {
   content: "";
@@ -30,9 +30,9 @@
   top: calc(clamp(22px, 2.4vw, 30px) + 0.5em);
   width: 11px;
   height: 11px;
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-hz-list h3 {
   font-size: clamp(1.25rem, 1.9vw, 1.6rem);
@@ -44,7 +44,7 @@
   max-width: 44rem;
   font-size: 1.0625rem;
   line-height: 1.62;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-hz-next .pg-hz-list li {
   border-style: dashed;
@@ -55,7 +55,7 @@
 }
 .pg-hz-next .pg-hz-list li::before,
 .pg-hz-later .pg-hz-list li::before {
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-hz-later .pg-hz-list li {
   border-style: dotted;
@@ -68,19 +68,19 @@
   border-style: dotted;
   border-width: 2px;
 }
-.pg-hz-next .hp-spine,
-.pg-hz-next .hp-spine i {
-  background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 7px, transparent 7px 13px);
+.pg-hz-next .ns-spine,
+.pg-hz-next .ns-spine::before {
+  background: repeating-linear-gradient(180deg, var(--ns-line-2) 0 7px, transparent 7px 13px);
 }
-.pg-hz-later .hp-spine,
-.pg-hz-later .hp-spine i {
-  background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 2px, transparent 2px 8px);
+.pg-hz-later .ns-spine,
+.pg-hz-later .ns-spine::before {
+  background: repeating-linear-gradient(180deg, var(--ns-line-2) 0 2px, transparent 2px 8px);
 }
-.pg-hz-next .hp-spine i {
-  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 7px, var(--hp-bg) 7px 13px);
+.pg-hz-next .ns-spine::before {
+  background: repeating-linear-gradient(180deg, var(--ns-accent) 0 7px, var(--ns-bg) 7px 13px);
 }
-.pg-hz-later .hp-spine i {
-  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, var(--hp-bg) 2px 8px);
+.pg-hz-later .ns-spine::before {
+  background: repeating-linear-gradient(180deg, var(--ns-accent) 0 2px, var(--ns-bg) 2px 8px);
 }
 .pg-l-dash-long .pg-l-dash {
   stroke-dasharray: 9 6;
@@ -91,7 +91,7 @@
 }
 .pg-l-dots .pg-ring.pg-l-dash {
   /* 8 dots round, and the line does not show through */
-  fill: var(--hp-bg);
+  fill: var(--ns-bg);
   stroke-dasharray: 0.1 4.22;
   stroke-linecap: round;
   stroke-width: 2.1;
@@ -101,7 +101,7 @@
 @media (min-width: 901px) {
   .pg-index > .pg-head {
     position: sticky;
-    top: calc(var(--hp-header-h) + 32px);
+    top: calc(var(--ns-header-h) + 32px);
     align-self: start;
   }
 }
@@ -127,10 +127,10 @@
   gap: 2px 14px;
   margin-bottom: 10px;
   font: 500 13px/1.6 var(--font-mono);
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-log-when time {
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-log h2 {
   font-size: clamp(1.45rem, 2.3vw, 1.95rem);
@@ -139,20 +139,20 @@
 }
 .pg-log ul {
   margin-top: 18px;
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-log ul li {
   display: grid;
   gap: 2px 20px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
   font-size: 1.0625rem;
   line-height: 1.55;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-log-tag {
   font: 500 12.5px/1.6 var(--font-mono);
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 640px) {
   .pg-log ul li {
@@ -190,35 +190,35 @@
 }
 
 /* ---------- small drawings ---------- */
-.pg-mark {
+.pg-co-mark {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 .pg-mk {
-  stroke: var(--hp-line-2);
+  stroke: var(--ns-line-2);
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .pg-mk-on {
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1.9;
 }
 .pg-mk-dash {
   stroke-dasharray: 3 5;
 }
 .pg-mk-dot {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-mk-ring {
-  fill: var(--hp-bg);
-  stroke: var(--hp-accent);
+  fill: var(--ns-bg);
+  stroke: var(--ns-accent);
   stroke-width: 1.6;
 }
 .pg-mk-fill {
-  fill: var(--hp-tint);
+  fill: var(--ns-tint);
 }
 
 /* ---------- names in the opening figures ---------- */
@@ -246,13 +246,13 @@
 
 /* ---------- beliefs that take a side ---------- */
 .pg-stands {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-stand {
   display: grid;
   gap: 22px 48px;
   padding: clamp(28px, 3.4vw, 46px) 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 /* The drawing's line comes straight out of the line down the page: it is drawn
    too long and cut off there (--pg-out is negative, so the cut lies outside). */
@@ -268,14 +268,14 @@
 }
 .pg-stand h3 span {
   font-weight: 500;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-stand p {
   margin-top: 14px;
   max-width: 44rem;
   font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
   line-height: 1.6;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 @media (min-width: 760px) {
   .pg-stand {
@@ -289,13 +289,13 @@
   display: grid;
   gap: 1px;
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 .pg-person {
   padding: clamp(24px, 3vw, 42px);
-  background: var(--hp-panel);
+  background: var(--ns-panel);
   scroll-margin-top: 24px;
 }
 .pg-person header {
@@ -315,10 +315,10 @@
 }
 .pg-person-role {
   margin-top: 6px;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-person-in {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-person img {
   width: 72px;
@@ -333,10 +333,10 @@
 }
 .pg-person li {
   padding: 15px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-person li:last-child {
   padding-bottom: 0;
@@ -351,7 +351,7 @@
 .pg-person-years strong {
   font: 600 clamp(2.9rem, 5vw, 4.4rem) / 0.9 var(--font-mono);
   letter-spacing: -0.07em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-person-years span {
   max-width: 17em;
@@ -364,7 +364,7 @@
   margin-top: 26px;
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-people-after span {
   display: inline-flex;
@@ -374,7 +374,7 @@
 .pg-people-after i {
   width: 11px;
   height: 11px;
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   border-radius: 50%;
 }
 @media (min-width: 760px) {
@@ -385,20 +385,20 @@
 
 /* ---------- counted things ---------- */
 .pg-counts {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-count {
   display: grid;
   gap: 14px 48px;
   padding: clamp(26px, 3vw, 40px) 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-count-num {
   font: 600 clamp(3.4rem, 7vw, 5.6rem) / 0.86 var(--font-mono);
   letter-spacing: -0.075em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-count-num small {
   font-size: 0.44em;
@@ -421,14 +421,14 @@
 .pg-names li {
   position: relative;
   padding: 9px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font-size: 15.5px;
   line-height: 1.4;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-names b {
   font-weight: 500;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-ticks {
   display: block;
@@ -437,7 +437,7 @@
   overflow: visible;
 }
 .pg-ticks path {
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 2px;
   shape-rendering: crispEdges;
   vector-effect: non-scaling-stroke;
@@ -464,7 +464,7 @@
 
 /* ---------- open places ---------- */
 .pg-opens {
-  border-top: 1px dashed var(--hp-line-2);
+  border-top: 1px dashed var(--ns-line-2);
 }
 .pg-open {
   --ring: 13px;
@@ -472,7 +472,7 @@
   display: grid;
   gap: 16px 64px;
   padding: clamp(28px, 3.2vw, 44px) 0;
-  border-bottom: 1px dashed var(--hp-line-2);
+  border-bottom: 1px dashed var(--ns-line-2);
 }
 .pg-open h3 {
   position: relative;
@@ -489,9 +489,9 @@
   width: var(--ring);
   height: var(--ring);
   margin-top: calc(var(--ring) / -2);
-  border: 1.5px dashed var(--hp-accent);
+  border: 1.5px dashed var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-open-draw {
   width: 208px;
@@ -511,19 +511,19 @@
   max-width: 40rem;
   font-size: 1.0625rem;
   line-height: 1.66;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-open code {
   padding: 0.12em 0.36em;
   border-radius: 4px;
-  background: var(--hp-tint);
+  background: var(--ns-tint);
   font: 500 0.88em/1.5 var(--font-mono);
   overflow-wrap: anywhere;
 }
 .pg-open .pg-open-ask {
   margin-top: 14px;
   font-weight: 700;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 @media (min-width: 901px) {
   .pg-open {
@@ -532,52 +532,52 @@
 }
 
 /* ---------- three tracks ---------- */
-.pg-tracks {
+.pg-co-tracks {
   display: grid;
   gap: 40px 0;
 }
-.pg-track > :not(.pg-track-draw) {
+.pg-co-track > :not(.pg-co-track-draw) {
   padding-right: clamp(0px, 3.4vw, 48px);
 }
 /* The line comes out of the line down the page, as in .pg-stand-draw. One above
    the other, each drawing is cut to its ink: 270 px wide is 0.75 px per unit. */
-.pg-track-draw {
+.pg-co-track-draw {
   width: 270px;
   margin: calc(var(--from) * -0.75px) 0 calc(18px - (124 - var(--to)) * 0.75px);
   clip-path: inset(-8px 0 -8px var(--pg-out));
 }
-.pg-track h3 {
+.pg-co-track h3 {
   font-size: clamp(1.4rem, 1.8vw, 1.6rem);
   line-height: 1.18;
   letter-spacing: -0.03em;
 }
-.pg-track p {
+.pg-co-track p {
   margin-top: 12px;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
-.pg-track .pg-track-what {
+.pg-co-track .pg-co-track-what {
   font-weight: 700;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 @media (min-width: 760px) {
   /* Side by side: no gap between the drawings, so the line is one line. Names,
      people and terms start at the same height in all three. */
-  .pg-tracks {
+  .pg-co-tracks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 0;
   }
-  .pg-track {
+  .pg-co-track {
     display: grid;
     grid-row: span 4;
     grid-template-rows: subgrid;
   }
-  .pg-track-draw {
+  .pg-co-track-draw {
     width: auto;
     margin: 0 0 clamp(20px, 2.4vw, 32px);
   }
-  .pg-track + .pg-track .pg-track-draw {
+  .pg-co-track + .pg-co-track .pg-co-track-draw {
     clip-path: inset(-8px 0 -8px 0);
   }
 }
@@ -594,9 +594,9 @@
   place-items: center;
   margin: 0 -1px -1px 0;
   min-height: clamp(62px, 6.4vw, 92px);
-  border: 1px dashed var(--hp-line-2);
+  border: 1px dashed var(--ns-line-2);
   font: 500 13px/1.4 var(--font-mono);
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 760px) {
   .pg .pg-vacant {
@@ -610,15 +610,15 @@
   gap: 1px;
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
   list-style: none;
 }
 .pg-sheets li {
   padding: clamp(22px, 2.8vw, 40px);
-  background: var(--hp-panel);
-  --hp-bg: var(--hp-panel);
+  background: var(--ns-panel);
+  --ns-bg: var(--ns-panel);
 }
 /* A template names its parts. Each word is centred on its height. */
 .pg-tpl {
@@ -629,7 +629,7 @@
   translate: 0 -50%;
   font: 500 12px/1.2 var(--font-mono);
   white-space: nowrap;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-tpl .pg-tpl-middle {
   translate: -50% -50%;
@@ -638,7 +638,7 @@
   translate: -100% -50%;
 }
 .pg-tpl .pg-tpl-on {
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 @media (max-width: 639px) {
   .pg-tpl .pg-tpl-wide {
@@ -656,7 +656,7 @@
   max-width: 34rem;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 760px) {
   .pg .pg-sheets {
@@ -679,16 +679,16 @@
   width: 9px;
   height: 9px;
   margin-right: 10px;
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-log-tag[data-tag="improvement"]::before {
   background: transparent;
 }
 .pg-log-tag[data-tag="fix"]::before {
-  border-color: var(--hp-alarm);
-  background: var(--hp-alarm);
+  border-color: var(--ns-alarm);
+  background: var(--ns-alarm);
 }
 @media (min-width: 640px) {
   .pg .pg-log ul li {
@@ -697,7 +697,7 @@
 }
 /* the pages an entry names are links */
 .pg-log ul a {
-  color: var(--hp-accent);
+  color: var(--ns-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;

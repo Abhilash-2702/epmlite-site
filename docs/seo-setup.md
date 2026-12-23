@@ -210,10 +210,11 @@ Rules that keep the layer coherent:
 
 Each needs information only the business can supply.
 
-1. **Postal address and phone.** Three prepared slots: the `<address>` block in
-   `src/components/site-footer.tsx`, `PHONE_DISPLAY`/`PHONE_E164` in
-   `src/components/site-header.tsx`, and `ORG_JSON_LD` in `src/routes/__root.tsx`. All three must
-   match each other and the Google Business Profile exactly. Nothing renders until they are set.
+1. **Phone number.** The address is in `src/lib/org.ts`. The number has three prepared slots: the
+   `<address>` block of the footer, `PHONE_DISPLAY`/`PHONE_E164` in the header, and `ORG_JSON_LD` in
+   `src/routes/__root.tsx`. All must match each other and the Google Business Profile exactly.
+   Nothing renders until they are set. Header and footer exist twice: `src/components/` has those of
+   the homepage, `src/components/base/` those of every other page. Change both.
 2. **Legal copy.** `/privacy` and `/terms` render a visible draft notice and are `noindex`. When
    counsel signs off: delete `<DraftNotice>`, remove `noindex: true` from each route's `seo()`
    call, and add the two URLs to `public/sitemap.xml`. `/security` and `/security/subprocessors`
@@ -224,10 +225,6 @@ Each needs information only the business can supply.
 3. **Testimonials.** Not built. Needs real named quotes with written consent. Do not add
    `Review` or `AggregateRating` schema without them — fabricated review markup is both dishonest
    and a search penalty.
-4. **Two contradictions already live on the site.** The homepage animation says the close cycle
-   goes from 11 days to 1; `/financial-close-software` and `/for/saas` say 11 to 4. Separately,
-   `/vs/anaplan` advertises `$99/mo` while `/pricing` quotes everything on request. Both predate
-   the SEO work and were left untouched, but Google can now surface either version.
-5. **`package-lock.json`** is untracked and not gitignored. `main` has never carried a lockfile,
+4. **`package-lock.json`** is untracked and not gitignored. `main` has never carried a lockfile,
    and `vercel.json` installs with `npm install --legacy-peer-deps`, so committing it would change
    production dependency resolution. Decide deliberately: commit it, or add it to `.gitignore`.

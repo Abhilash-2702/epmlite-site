@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { POST_FIGURE } from "@/components/page/figures/posts";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { ArticleBody } from "@/components/page/article";
 import { Head } from "@/components/page/blocks";
@@ -159,7 +159,7 @@ function BlogPostPage() {
             }))}
           />
           <Link to="/blog" className="pg-back">
-            <ArrowLeft className="hp-ic" aria-hidden="true" />
+            <ArrowLeft className="ns-ic" aria-hidden="true" />
             Back to blog
           </Link>
         </Band>

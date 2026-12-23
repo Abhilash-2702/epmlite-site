@@ -23,7 +23,7 @@ export function Head({
 }) {
   return (
     <div className="pg-head">
-      {eyebrow ? <span className="hp-eyebrow">{eyebrow}</span> : null}
+      {eyebrow ? <span className="ns-eyebrow">{eyebrow}</span> : null}
       <h2>{noBreak(title)}</h2>
       {caption ? <p className="pg-cap">{noBreak(caption)}</p> : null}
     </div>
@@ -55,12 +55,12 @@ export function Ruler({ of }: { of: number }) {
   return (
     <svg
       className="pg-ruler"
-      viewBox={`0 0 ${of} 10`}
+      viewBox={`0 0 ${of - 1} 10`}
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"
     >
-      <path d={Array.from({ length: of }, (_, i) => `M${i + 0.5} 0V10`).join("")} />
+      <path d={Array.from({ length: of }, (_, i) => `M${i} 0V10`).join("")} />
     </svg>
   );
 }
@@ -124,7 +124,7 @@ export function Frame({ items, cols = 2 }: { items: Item[]; cols?: 2 | 3 | 4 }) 
     <div className={`pg-frame pg-frame-${cols}`}>
       {items.map((it, i) => (
         <article className="pg-cell" key={i}>
-          {it.Icon ? <it.Icon className="hp-ic" aria-hidden="true" /> : null}
+          {it.Icon ? <it.Icon className="ns-ic" aria-hidden="true" /> : null}
           <h3>{noBreak(it.title)}</h3>
           <p>{it.body}</p>
         </article>
@@ -171,7 +171,7 @@ export function Questions({
   return (
     <div className="pg-duo pg-faq">
       <Head eyebrow={eyebrow} title={title} />
-      <div className="hp-faq-list">
+      <div className="ns-faq-list">
         {items.map((f) => (
           <details key={f.question}>
             <summary>
@@ -213,7 +213,7 @@ export function CtaStrip({
           {/* One string with the space inside: as a text of its own, Chrome leaves the
               space out of the name it gives to screen readers. */}
           {typeof title === "string" && highlight ? `${title} ` : title}
-          {highlight ? <span className="hp-em">{highlight}</span> : null}
+          {highlight ? <span className="ns-em">{highlight}</span> : null}
         </h2>
         {lede ? <p>{lede}</p> : null}
       </div>

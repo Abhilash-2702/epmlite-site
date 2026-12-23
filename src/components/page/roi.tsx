@@ -1,5 +1,5 @@
 import "@/styles/pages/act.css";
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { RoiInput, printed } from "@/lib/roi";
 
 // /calculator. The page says "Four sliders. One number in dollars.", and this is
@@ -35,6 +35,8 @@ export function RangeField({
   onChange: (v: number) => void;
   onTouch?: (on: boolean) => void;
 }) {
+  // A finger that scrolls the page may begin on a slider. When the browser takes it over, the value goes back.
+  const before = useRef(value);
   const vars: CssVars = { "--v": (value - track.min) / (track.max - track.min) };
   return (
     <label className="pg-track" style={vars}>
@@ -56,9 +58,15 @@ export function RangeField({
         onChange={(e) => onChange(Number(e.target.value))}
         onFocus={() => onTouch?.(true)}
         onBlur={() => onTouch?.(false)}
-        onPointerDown={() => onTouch?.(true)}
+        onPointerDown={() => {
+          before.current = value;
+          onTouch?.(true);
+        }}
         onPointerUp={() => onTouch?.(false)}
-        onPointerCancel={() => onTouch?.(false)}
+        onPointerCancel={() => {
+          onChange(before.current);
+          onTouch?.(false);
+        }}
       />
     </label>
   );
@@ -115,7 +123,7 @@ export function RoiInstrument({
       </svg>
       <div className="pg-roi-out">
         <div className="pg-roi-head">
-          <p className="hp-mini">{label}</p>{" "}
+          <p className="ns-mini">{label}</p>{" "}
           <output className="pg-roi-num" style={size}>
             {out.headline}
           </output>

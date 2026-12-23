@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 function Fig({ children }: { children: ReactNode }) {
   return (
     <svg
-      className="hp-fig"
+      className="ns-fig"
       viewBox="0 0 72 40"
       fill="none"
       stroke="currentColor"

@@ -1,4 +1,4 @@
-/* /products. Loaded after pages.css; same rules: pg- classes, colours only through --hp-*. */
+/* /products. Loaded after pages.css; same rules: pg- classes, colours only through --ns-*. */
 
 /* ---------- the hero's figure: nine pillars, one cube, one agent ---------- */
 .pg-pr-cube polygon {
@@ -22,14 +22,14 @@
   fill: #1f3e70;
 }
 .pg-pr-cube .pg-pr-cap {
-  fill: var(--hp-action);
-  stroke: var(--hp-accent);
+  fill: var(--ns-action);
+  stroke: var(--ns-accent);
 }
 .pg-pr-agent {
   fill: #ffffff;
 }
 .pg-pr-agent-ring {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.24;
 }
 
@@ -46,16 +46,16 @@
   height: auto;
 }
 .pg-pr-head > svg path {
-  fill: var(--hp-bg);
-  stroke: var(--hp-line-2);
+  fill: var(--ns-bg);
+  stroke: var(--ns-line-2);
   stroke-width: 1;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 /* solid, its edges cut out in the colour of the ground */
 .pg-pr-head > svg .pg-pr-on {
-  fill: var(--hp-accent);
-  stroke: var(--hp-bg);
+  fill: var(--ns-accent);
+  stroke: var(--ns-bg);
 }
 @media (max-width: 1099px) {
   .pg-pr-head > svg {
@@ -79,9 +79,9 @@
 /* ---------- one frame for each section ---------- */
 .pg-pr-frame {
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-pr-frame h3 {
   font-size: 1.2rem;
@@ -112,26 +112,26 @@
 .pg-pr-text {
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
   text-wrap: pretty;
 }
-.hp-navy .pg-pr-text {
-  color: var(--hp-fg-2);
+.ns-navy .pg-pr-text {
+  color: var(--ns-fg-2);
 }
 .pg-pr-say {
   font: 600 clamp(1.35rem, 2vw, 1.75rem) / 1.22 var(--font-display);
   letter-spacing: -0.028em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
   text-wrap: balance;
 }
 .pg-pr-key {
   font: 500 13.5px/1.4 var(--font-mono);
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-pr-lead {
   font: 600 1.125rem/1.35 var(--font-display);
   letter-spacing: -0.015em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 
 /* Drawings take their colours from the ground they stand on. */
@@ -144,7 +144,7 @@
 .pg-pr-l1,
 .pg-pr-l2,
 .pg-pr-l3 {
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1;
   stroke-linejoin: round;
 }
@@ -158,15 +158,15 @@
   stroke-width: 1.5;
 }
 .pg-pr-fill {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-pr-cut {
-  stroke: var(--hp-bg);
+  stroke: var(--ns-bg);
   stroke-width: 1.5;
 }
 .pg-pr-node {
-  fill: var(--hp-bg);
-  stroke: var(--hp-accent);
+  fill: var(--ns-bg);
+  stroke: var(--ns-accent);
   stroke-width: 1.5;
 }
 
@@ -177,16 +177,16 @@
   gap: 1px;
   overflow: hidden;
   margin-top: 22px;
-  border: 1px solid var(--hp-line);
+  border: 1px solid var(--ns-line);
   border-radius: 10px;
-  background: var(--hp-line);
+  background: var(--ns-line);
 }
 .pg-pr-cards > span {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 16px 16px 20px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
   font: 600 1.0625rem/1.2 var(--font-display);
   letter-spacing: -0.015em;
 }
@@ -196,13 +196,13 @@
   height: 8px;
   margin-top: 16px;
   border-radius: 2px;
-  background: var(--hp-track);
+  background: var(--ns-track);
 }
 .pg-pr-cards b:first-child {
   display: block;
   height: 100%;
   border-radius: 2px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 /* the budget */
 .pg-pr-cards b + b {
@@ -210,7 +210,7 @@
   top: -5px;
   bottom: -5px;
   width: 2px;
-  background: var(--hp-fg);
+  background: var(--ns-fg);
 }
 .pg-pr-cards + .pg-pr-key {
   margin-top: 14px;
@@ -224,7 +224,7 @@
 .pg-pr-charts > span {
   font-size: 14px;
   line-height: 1.35;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-pr-charts .pg-pr-art {
   margin-bottom: 12px;
@@ -254,7 +254,7 @@
   margin-top: 18px;
   text-align: center;
   font: 500 13px/1.3 var(--font-mono);
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-pr-drill .pg-pr-art {
   margin: 6px 0 14px;
@@ -267,10 +267,10 @@
 .pg-pr-facts > span {
   display: block;
   padding: 14px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-pr-facts > span:last-child {
   padding-bottom: 0;
@@ -309,7 +309,7 @@
   margin-top: 20px;
   font: 600 clamp(1.7rem, 3.72vw, 3.05rem) / 1.12 var(--font-mono);
   letter-spacing: -0.06em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 /* Each part moves to the next line as a whole, should the letters be set wider. */
 .pg-pr-formula > span {
@@ -320,7 +320,7 @@
 /* The full stop belongs to the sentence, not to the formula. */
 .pg-pr-formula small {
   font-size: 0.6em;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-pr-into {
   position: relative;
@@ -334,7 +334,7 @@
   top: -24px;
   width: 56px;
   height: calc(24px + 0.61em);
-  border: solid var(--hp-accent);
+  border: solid var(--ns-accent);
   border-width: 0 0 1.25px 1.25px;
   border-bottom-left-radius: 22px;
 }
@@ -346,13 +346,13 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 
 /* ---------- planning: one cell, its total, one second ---------- */
 .pg-pr-what {
-  border-top: 1px solid var(--hp-line-2);
-  background: var(--hp-panel-2);
+  border-top: 1px solid var(--ns-line-2);
+  background: var(--ns-panel-2);
 }
 .pg-pr-what > p {
   display: grid;
@@ -366,12 +366,12 @@
 .pg-pr-grid i {
   height: 20px;
   border-radius: 2px;
-  background: var(--hp-track);
+  background: var(--ns-track);
 }
 .pg-pr-grid .pg-pr-hit,
 .pg-pr-grid .pg-pr-sum {
   position: relative;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-pr-grid .pg-pr-sum {
   background: rgba(181, 212, 248, 0.56);
@@ -384,7 +384,7 @@
   top: 100%;
   width: 1.25px;
   height: 26px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-pr-second {
   display: flex;
@@ -392,7 +392,7 @@
   align-items: baseline;
   gap: 4px 18px;
   padding-top: 22px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font: 600 clamp(1.35rem, 2.3vw, 2rem) / 1.2 var(--font-display);
   letter-spacing: -0.028em;
 }
@@ -400,7 +400,7 @@
   font: 600 clamp(3rem, 7.6vw, 6.4rem) / 1 var(--font-mono);
   letter-spacing: -0.07em;
   word-spacing: -0.32em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-pr-second small {
   font: 700 0.8em/1 var(--font-display);
@@ -463,15 +463,15 @@
   align-items: center;
   gap: 14px;
   padding: 15px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font-size: 1.125rem;
   line-height: 1.35;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-pr-ask i {
   position: relative;
   height: 1.25px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-pr-ask b {
   position: absolute;
@@ -480,7 +480,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-pr-draft i {
   margin-right: 48px;
@@ -491,15 +491,15 @@
   top: -14px;
   width: 48px;
   height: 29px;
-  border: 1.25px dashed var(--hp-accent);
+  border: 1.25px dashed var(--ns-accent);
   border-radius: 5px;
   background:
-    linear-gradient(var(--hp-accent), var(--hp-accent)) 9px 8px / 22px 1.25px no-repeat,
-    linear-gradient(var(--hp-accent), var(--hp-accent)) 9px 15px / 14px 1.25px no-repeat;
+    linear-gradient(var(--ns-accent), var(--ns-accent)) 9px 8px / 22px 1.25px no-repeat,
+    linear-gradient(var(--ns-accent), var(--ns-accent)) 9px 15px / 14px 1.25px no-repeat;
 }
 strong.pg-pr-say {
   margin-top: 12px;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 @media (max-width: 767px) {
   .pg-pr-ask {
@@ -536,7 +536,7 @@ strong.pg-pr-say {
   padding: clamp(22px, 3vw, 40px);
 }
 .pg-pr-spec > article + article {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-pr-spec h3 {
   font-size: clamp(1.4rem, 2.1vw, 1.8rem);
@@ -563,7 +563,7 @@ strong.pg-pr-say {
 .pg-pr-rules > span {
   font-size: 15.5px;
   line-height: 1.35;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-pr-rules .pg-pr-art {
   width: 112px;
@@ -577,22 +577,22 @@ strong.pg-pr-say {
 .pg-pr-levels > span {
   font-size: 1.0625rem;
   line-height: 2.2;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-pr-lv {
   display: inline-block;
   margin: 0 4px 0 1px;
   padding: 7px 9px;
-  border-left: 3px solid var(--hp-line-2);
-  background: var(--hp-bg);
+  border-left: 3px solid var(--ns-line-2);
+  background: var(--ns-bg);
   font: 500 13.5px/1.1 var(--font-mono);
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-pr-lv-2 {
-  border-left-color: var(--hp-accent);
+  border-left-color: var(--ns-accent);
 }
 .pg-pr-lv-3 {
-  border-left-color: var(--hp-alarm);
+  border-left-color: var(--ns-alarm);
 }
 .pg-pr-levels > span + span {
   line-height: 1.6;
@@ -605,7 +605,7 @@ strong.pg-pr-say {
 .pg-pr-levels i b {
   height: 6px;
   border-radius: 1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-pr-links .pg-pr-say {
   margin: 8px 0 10px;
@@ -614,11 +614,11 @@ strong.pg-pr-say {
 /* What we set up with you is set lighter than what you connect yourself. */
 .pg-pr-links > span + span > .pg-pr-say {
   font-weight: 500;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-pr-links > span + span {
   padding-top: 18px;
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-pr-spec p > .pg-pr-two:first-child {
   margin-top: 4px;
@@ -626,8 +626,8 @@ strong.pg-pr-say {
 .pg-pr-small {
   font-size: 1rem;
 }
-.hp-navy .pg-pr-small {
-  color: var(--hp-muted);
+.ns-navy .pg-pr-small {
+  color: var(--ns-muted);
 }
 /* The roles as steps: each one reaches further than the one before it. */
 .pg-pr-stairs {
@@ -637,12 +637,12 @@ strong.pg-pr-say {
 }
 .pg-pr-stairs > span {
   padding: 10px 0 10px 12px;
-  border: solid var(--hp-accent);
+  border: solid var(--ns-accent);
   border-width: 1.25px 0 0 1.25px;
   font: 600 15px/1.1 var(--font-mono);
   letter-spacing: -0.02em;
   white-space: nowrap;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-pr-stairs > :nth-child(1) {
   margin-right: 60%;
@@ -676,7 +676,7 @@ strong.pg-pr-say {
     top: 0;
     bottom: 0;
     width: 1px;
-    background: var(--hp-line-2);
+    background: var(--ns-line-2);
   }
   /* The left column has a small label on top; both names start on one line. */
   .pg-pr-links > span + span > .pg-pr-say {
@@ -750,7 +750,7 @@ strong.pg-pr-say {
   }
   /* The cell, its total, the result: all of it within the second the text speaks of. */
   [data-play="wait"] :is(.pg-pr-hit, .pg-pr-sum) {
-    background: var(--hp-track);
+    background: var(--ns-track);
   }
   [data-play="wait"] .pg-pr-hit::after,
   [data-play="wait"] .pg-pr-second b {
@@ -787,6 +787,6 @@ strong.pg-pr-say {
 }
 @keyframes pg-pr-lit {
   from {
-    background: var(--hp-track);
+    background: var(--ns-track);
   }
 }

@@ -1,8 +1,5 @@
-import { useRef } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
-import { nb } from "@/components/home/nb";
-import { useSpineProgress } from "@/components/home/use-spine-progress";
 import { NashLockup, NashMonogram } from "@/components/nash-marks";
 import { XMark } from "@/components/social-links";
 import { SOCIAL_PROFILES } from "@/lib/social";
@@ -87,53 +84,40 @@ const COLUMNS: { heading: string; links: { to: string; label: string }[] }[] = [
   },
 ];
 
-/**
- * `closing={false}` leaves out the closing block, for the page it points to:
- * the spine then ends at the logo.
- */
-export function SiteFooter({ closing = true }: { closing?: boolean }) {
+export function SiteFooter() {
   const year = new Date().getFullYear();
-
-  // The columns belong to the closing block. Without it they stand on their own.
-  const ColumnHead = closing ? "h3" : "h2";
-
-  const wrapRef = useRef<HTMLDivElement>(null);
-  useSpineProgress(wrapRef);
+  // The curved end of the homepage's left spine. Inner pages have no spine
+  // above the footer, so the curve would be a stray bracket there.
+  const { pathname } = useLocation();
+  const onHome = pathname === "/";
 
   return (
-    <footer className={`hp-site-footer hp-navy${closing ? "" : " hp-foot-short"}`}>
+    <footer className="hp-site-footer hp-navy">
       {/* Outline N watermark */}
       <div className="hp-watermark" aria-hidden="true">
         <NashMonogram />
       </div>
 
-      <div className="hp-wrap" ref={wrapRef}>
-        {/* The curved end of the left spine that runs through every page. */}
-        <div
-          className="hp-foot-spine"
-          data-with-line={closing ? "" : undefined}
-          aria-hidden="true"
-        />
+      <div className="hp-wrap">
+        {onHome && <div className="hp-foot-spine" aria-hidden="true" />}
 
         {/* CTA band */}
-        {closing ? (
-          <div className="hp-closing">
-            <div>
-              <h2>
-                Run finance as <span className="hp-em">one system.</span>
-              </h2>
-              <p>See NashOS plan, forecast and decide on your own data.</p>
-            </div>
-            <div className="hp-closing-cta">
-              <Link to="/try" className="hp-btn hp-btn-primary">
-                Try with your data <span aria-hidden="true">→</span>
-              </Link>
-              <Link to="/pricing" className="hp-btn hp-btn-ghost">
-                See pricing
-              </Link>
-            </div>
+        <div className="hp-closing">
+          <div>
+            <h3>
+              Run finance as <span className="hp-em">one system</span>.
+            </h3>
+            <p>See NashOS plan, forecast and decide on your own data.</p>
           </div>
-        ) : null}
+          <div className="hp-closing-cta">
+            <Link to="/try" className="hp-btn hp-btn-primary">
+              Try with your data <span aria-hidden="true">→</span>
+            </Link>
+            <Link to="/pricing" className="hp-btn hp-btn-ghost">
+              See pricing
+            </Link>
+          </div>
+        </div>
 
         {/* Brand + link grid */}
         <div className="hp-foot-grid">
@@ -142,9 +126,8 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
               <NashLockup />
             </Link>
             <p>
-              {nb(
-                "Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency, with an audit trail.",
-              )}
+              Agentic Finance for planning, forecasting and decisions: multi-entity, multi-currency,
+              with an audit trail.
             </p>
             {/* NAP: Name, Address, Phone. The address is lib/org.ts, the same
                 constant ORG_JSON_LD in routes/__root.tsx emits, so the two cannot
@@ -162,14 +145,14 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
             </address>
             {/* Official profiles from lib/social.ts, the same list the
                 Organization sameAs emits and /contact renders. */}
-            <ul className="hp-social" role="list">
+            <ul className="hp-social">
               {SOCIAL_PROFILES.map((p) => (
                 <li key={p.url}>
                   <a
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    aria-label={`NashOS on ${p.name} (opens in a new tab)`}
+                    aria-label={`NashOS on ${p.name}`}
                     title={`NashOS on ${p.name}`}
                   >
                     {p.icon === "linkedin" ? (
@@ -181,8 +164,8 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
                 </li>
               ))}
             </ul>
-            <ColumnHead className="hp-foot-head">On the home page</ColumnHead>
-            <ul className="hp-links" role="list">
+            <h4>On the home page</h4>
+            <ul className="hp-links">
               {productHashLinks.map((l) => (
                 <li key={l.hash}>
                   <a href={`/#${l.hash}`}>{l.label}</a>
@@ -195,8 +178,8 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
           <nav className="hp-foot-cols" aria-label="Footer">
             {COLUMNS.map((col) => (
               <div key={col.heading}>
-                <ColumnHead className="hp-foot-head">{col.heading}</ColumnHead>
-                <ul className="hp-links" role="list">
+                <h4>{col.heading}</h4>
+                <ul className="hp-links">
                   {col.links.map((link) => (
                     <li key={link.to}>
                       <Link to={link.to as string}>{link.label}</Link>
@@ -210,9 +193,7 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
 
         {/* Bottom bar */}
         <div className="hp-foot-bottom">
-          {/* Pages are built ahead of time, so in January the year in the page's HTML can be last
-              year's: the browser must not take that for a fault of the page. */}
-          <p suppressHydrationWarning>© {year} NashOS. All rights reserved.</p>
+          <p>© {year} NashOS. All rights reserved.</p>
           <div>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

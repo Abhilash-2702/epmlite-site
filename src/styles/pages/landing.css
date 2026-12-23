@@ -1,7 +1,7 @@
 /* The search landing pages: /financial-close-software, /agentic-fpa-platform, /finance-automation-software,
    /ai-forecasting-software, /ai-agents-for-finance, /cfo-ai-tools, /continuous-finance.
    Imported by components/page/landing/parts.tsx, loaded after pages.css and written by the same rules: every
-   class starts with pg-, colours only through the --hp-* tokens, complete without motion.
+   class starts with pg-, colours only through the --ns-* tokens, complete without motion.
    First the parts all seven share (pg-ln-), then what belongs to one page. */
 
 /* ---------- shared: type ---------- */
@@ -20,27 +20,27 @@ span.pg-ln-state {
 .pg-ln-lead {
   font: 600 clamp(1.2rem, 1.75vw, 1.5rem) / 1.28 var(--font-display);
   letter-spacing: -0.022em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
   text-wrap: pretty;
 }
 .pg-ln-was {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-ln-body {
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-t {
   margin-top: 10px;
   font-size: 1.0312rem;
   line-height: 1.62;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-meta {
   font: 500 12.5px/1.45 var(--font-mono);
   letter-spacing: 0.02em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 /* A title and its small line: the line stands above, the title comes first in the text. */
 .pg-ln-titled {
@@ -51,46 +51,46 @@ span.pg-ln-state {
   order: -1;
 }
 /* Links in the text carry a line under them: colour alone does not tell them apart. */
-[class^="pg-ln-"] a:not(.hp-btn),
-.pg-ln a:not(.hp-btn) {
-  color: var(--hp-accent);
+[class^="pg-ln-"] a:not(.ns-btn),
+.pg-ln a:not(.ns-btn) {
+  color: var(--ns-accent);
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--hp-line-2);
+  text-decoration-color: var(--ns-line-2);
   text-underline-offset: 0.2em;
   transition: text-decoration-color 0.24s ease-out;
 }
-[class^="pg-ln-"] a:not(.hp-btn):hover,
-.pg-ln a:not(.hp-btn):hover {
+[class^="pg-ln-"] a:not(.ns-btn):hover,
+.pg-ln a:not(.ns-btn):hover {
   text-decoration-color: currentColor;
 }
 
 /* ---------- shared: a rule above a block ---------- */
 .pg-ln-ruled {
   padding-top: clamp(22px, 2.2vw, 28px);
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 
 /* ---------- shared: statement left, the rest of the paragraph right ---------- */
 .pg-ln-rows {
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-ln-rows > * {
   display: grid;
   gap: 10px 56px;
   padding: clamp(22px, 2.2vw, 28px) 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-ln-rows > :first-child {
-  border-top-color: var(--hp-line-2);
+  border-top-color: var(--ns-line-2);
 }
 .pg-ln-rest {
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 @media (min-width: 901px) {
   .pg-ln-rows > * {
@@ -106,13 +106,13 @@ span.pg-ln-state {
 }
 .pg-ln-cols > p + p {
   padding-top: var(--gap);
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-ln-cols,
 .pg-ln-cols p {
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-cols .pg-ln-lead {
   display: block;
@@ -134,14 +134,14 @@ span.pg-ln-state {
   display: grid;
   gap: 1px;
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-line);
+  background: var(--ns-line);
 }
 .pg-ln-frame > * {
   min-width: 0;
   padding: clamp(22px, 2.6vw, 34px);
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-ln-frame h3 {
   font-size: clamp(1.25rem, 1.7vw, 1.45rem);
@@ -150,7 +150,7 @@ span.pg-ln-state {
 }
 .pg-ln-frame .pg-ln-t {
   font-size: 1rem;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 701px) {
   .pg-ln-frame {
@@ -166,7 +166,7 @@ span.pg-ln-state {
 }
 .pg-ln-from {
   font: 400 15px/1.25 var(--font-mono);
-  color: var(--hp-muted);
+  color: var(--ns-muted);
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
@@ -174,7 +174,7 @@ span.pg-ln-state {
   font: 600 clamp(1.25rem, 1.9vw, 1.6rem) / 1.15 var(--font-mono);
   letter-spacing: -0.045em;
   word-spacing: -0.18em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 
 /* ---------- shared: a sentence as steps on a line ---------- */
@@ -189,7 +189,7 @@ span.pg-ln-state {
   padding: 0 0 20px 32px;
   font: 600 1.0625rem/1.4 var(--font-display);
   letter-spacing: -0.015em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-ln-step:last-child {
   padding-bottom: 0;
@@ -203,7 +203,7 @@ span.pg-ln-state {
   width: var(--dot);
   height: var(--dot);
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ln-step::after {
   content: "";
@@ -212,23 +212,23 @@ span.pg-ln-state {
   top: calc(var(--first) / 2);
   bottom: calc(var(--first) / -2);
   width: 1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
   transform-origin: 0 0;
 }
 .pg-ln-step:last-child::after {
   display: none;
 }
 .pg-ln-draft::after {
-  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, transparent 2px 7px);
+  background: repeating-linear-gradient(180deg, var(--ns-accent) 0 2px, transparent 2px 7px);
 }
 .pg-ln-person {
   --dot: 19px;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-ln-person::before {
   left: 0;
-  border: 2px solid var(--hp-accent);
-  background: var(--ground, var(--hp-bg));
+  border: 2px solid var(--ns-accent);
+  background: var(--ground, var(--ns-bg));
 }
 @media (min-width: 901px) {
   .pg-ln-chain {
@@ -252,7 +252,7 @@ span.pg-ln-state {
     height: 1px;
   }
   .pg-ln-draft::after {
-    background: repeating-linear-gradient(90deg, var(--hp-accent) 0 2px, transparent 2px 7px);
+    background: repeating-linear-gradient(90deg, var(--ns-accent) 0 2px, transparent 2px 7px);
   }
 }
 /* The line runs on from step to step, once. */
@@ -304,7 +304,7 @@ span.pg-ln-state {
   translate: 0 -50%;
 }
 .pg-ln-plain > .pg-fl {
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* what it used to be */
 .pg-ln-old > .pg-fl {
@@ -332,19 +332,19 @@ span.pg-ln-state {
 /* ---------- /agentic-fpa-platform ---------- */
 /* In the hero: the number of tools, and in small letters what is counted. */
 .pg-ln-tools > .pg-fl {
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-ln-tools > .pg-fl > span {
   font: 500 12px/1 var(--font-mono);
   letter-spacing: 0.06em;
   word-spacing: 0;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-two {
   display: grid;
   overflow: hidden;
   margin-top: 22px;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
 }
 .pg-ln-two > p {
@@ -353,8 +353,8 @@ span.pg-ln-state {
 .pg-ln-two > :first-child {
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--hp-muted);
-  border-bottom: 1px solid var(--hp-line-2);
+  color: var(--ns-muted);
+  border-bottom: 1px solid var(--ns-line-2);
 }
 .pg-ln-two > :first-child .pg-ln-lead {
   display: block;
@@ -362,8 +362,8 @@ span.pg-ln-state {
   color: inherit;
 }
 .pg-ln-two > :last-child {
-  --ground: var(--hp-panel);
-  background: var(--hp-panel);
+  --ground: var(--ns-panel);
+  background: var(--ns-panel);
 }
 .pg-ln-two .pg-ln-chain {
   margin-top: 22px;
@@ -378,7 +378,7 @@ span.pg-ln-state {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
   .pg-ln-two > :first-child {
-    border-right: 1px solid var(--hp-line-2);
+    border-right: 1px solid var(--ns-line-2);
     border-bottom: 0;
   }
   .pg-ln-two .pg-ln-chain {
@@ -395,7 +395,7 @@ span.pg-ln-state {
 .pg-ln-words {
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-ln-words > li {
   display: grid;
@@ -403,7 +403,7 @@ span.pg-ln-state {
   align-items: center;
   gap: 10px 20px;
   padding: clamp(18px, 2vw, 26px) 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-ln-words h3 {
   font-size: clamp(2.3rem, 5.6vw, 4.5rem);
@@ -414,14 +414,14 @@ span.pg-ln-state {
   grid-column: 1 / -1;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-words svg {
   display: block;
   width: min(120px, 30vw);
   height: auto;
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -435,7 +435,7 @@ span.pg-ln-state {
   stroke-dasharray: 2 6;
 }
 .pg-ln-words circle {
-  fill: var(--hp-bg);
+  fill: var(--ns-bg);
 }
 @media (min-width: 901px) {
   .pg-ln-words > li {
@@ -455,13 +455,13 @@ span.pg-ln-state {
 /* The path of one change, and the three other controls under it. */
 .pg-ln-gate {
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
 }
 .pg-ln-gate > article {
-  --ground: var(--hp-panel);
+  --ground: var(--ns-panel);
   padding: clamp(22px, 3vw, 40px);
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-ln-gate > article h3 {
   font-size: clamp(1.6rem, 2.8vw, 2.3rem);
@@ -477,12 +477,12 @@ span.pg-ln-state {
 .pg-ln-gate > div {
   display: grid;
   gap: 1px;
-  background: var(--hp-line);
-  border-top: 1px solid var(--hp-line-2);
+  background: var(--ns-line);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-ln-gate > div > article {
   padding: clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px) clamp(22px, 2.6vw, 34px);
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-ln-gate > div h3 {
   font-size: clamp(1.2rem, 1.6vw, 1.35rem);
@@ -493,7 +493,7 @@ span.pg-ln-state {
   margin-top: 8px;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 901px) {
   .pg-ln-gate > div {
@@ -514,9 +514,9 @@ span.pg-ln-state {
   top: calc(var(--at) - var(--pg-node) / 2);
   width: var(--pg-node);
   height: var(--pg-node);
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-ln-node::after {
   content: "";
@@ -525,7 +525,7 @@ span.pg-ln-state {
   top: var(--at);
   width: var(--pg-tick);
   height: 1px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 /* The definition: a sentence, its point in the largest type of the page, the detail. */
 .pg-ln-def > span {
@@ -547,14 +547,14 @@ span.pg-ln-state {
   --first: 1.5em;
   font: 400 1rem/1.6 var(--font-sans);
   letter-spacing: 0;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-cats .pg-ln-step b {
   display: block;
   margin-bottom: 4px;
   font: 700 1.3rem/1.2 var(--font-display);
   letter-spacing: -0.025em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 @media (min-width: 901px) {
   .pg-ln-cats .pg-ln-step:not(:last-child) {
@@ -567,20 +567,20 @@ span.pg-ln-state {
   display: block;
   overflow: hidden;
   margin-top: clamp(22px, 2.8vw, 34px);
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-ln-run > span {
   display: block;
   padding: clamp(18px, 2.2vw, 28px) clamp(18px, 2.6vw, 34px);
 }
 .pg-ln-ask {
-  background: var(--hp-panel-2);
-  border-bottom: 1px solid var(--hp-line-2);
+  background: var(--ns-panel-2);
+  border-bottom: 1px solid var(--ns-line-2);
   font: 600 clamp(1.2rem, 2vw, 1.6rem) / 1.3 var(--font-display);
   letter-spacing: -0.02em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-ln-run > .pg-ln-calls {
   display: grid;
@@ -593,7 +593,7 @@ span.pg-ln-state {
   }
 }
 .pg-ln-calls .pg-ln-chain {
-  --ground: var(--hp-panel);
+  --ground: var(--ns-panel);
   display: block;
 }
 .pg-ln-calls .pg-ln-step,
@@ -601,7 +601,7 @@ span.pg-ln-state {
   padding: 0 0 18px 32px;
   font: 400 1.0625rem/1.55 var(--font-sans);
   letter-spacing: 0;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-calls .pg-ln-step:last-child {
   padding-bottom: 0;
@@ -620,17 +620,17 @@ span.pg-ln-state {
 }
 /* The words that only announce the steps are the line's open beginning. */
 .pg-ln-calls .pg-ln-step:first-child {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-ln-calls .pg-ln-step:first-child::before {
-  border: 1.5px solid var(--hp-accent);
-  background: var(--hp-panel);
+  border: 1.5px solid var(--ns-accent);
+  background: var(--ns-panel);
 }
 .pg-ln-calls [data-play="run"] > .pg-ln-step::after {
   animation-name: pg-ln-down;
 }
 .pg-ln-run > .pg-ln-out {
-  border-top: 1px dashed var(--hp-line-2);
+  border-top: 1px dashed var(--ns-line-2);
   font: 600 clamp(1.1rem, 1.6vw, 1.35rem) / 1.35 var(--font-display);
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -650,10 +650,10 @@ span.pg-ln-state {
   position: relative;
   display: block;
   padding: 16px 0 16px 32px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font-size: 1.0312rem;
   line-height: 1.6;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 /* One line passes through all four gates. */
 .pg-ln-gates > span::before {
@@ -664,9 +664,9 @@ span.pg-ln-state {
   top: 21px;
   width: 15px;
   height: 15px;
-  border: 2px solid var(--hp-accent);
+  border: 2px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-ln-gates > span:not(:last-child)::after {
   content: "";
@@ -675,21 +675,21 @@ span.pg-ln-state {
   top: 36px;
   bottom: -22px;
   width: 1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ln-gates b {
   font-weight: 700;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-ln-load {
   display: block;
   padding: clamp(20px, 2.4vw, 30px);
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
   font-size: 1.0312rem;
   line-height: 1.62;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ln-load .pg-ln-lead {
   display: block;
@@ -714,7 +714,7 @@ span.pg-ln-state {
 .pg-ln-points > span > span + span {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 @media (min-width: 901px) {
   .pg-ln-points {
@@ -752,15 +752,15 @@ span.pg-ln-state {
   top: 4px;
   bottom: 6px;
   width: 10px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 .pg-ln-time > article:nth-child(2)::before {
-  background: var(--hp-accent);
+  background: var(--ns-accent);
   opacity: 0.55;
 }
 .pg-ln-time > article:nth-child(3)::before {
   bottom: 14px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ln-time > article:nth-child(3)::after {
   content: "";
@@ -769,18 +769,18 @@ span.pg-ln-state {
   bottom: 4px;
   border: 8px solid transparent;
   border-bottom: 0;
-  border-top: 10px solid var(--hp-accent);
+  border-top: 10px solid var(--ns-accent);
 }
 .pg-ln-time > article:nth-child(4) {
   position: static;
   padding: 26px 0 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-ln-time > article:nth-child(4)::before {
   left: 18px;
   bottom: 0;
   width: 6px;
-  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(180deg, var(--ns-accent) 0 2px, transparent 2px 6px);
 }
 .pg-ln-time .pg-ln-meta {
   font-size: 13.5px;
@@ -821,7 +821,7 @@ span.pg-ln-state {
     bottom: auto;
     border: 9px solid transparent;
     border-right: 0;
-    border-left: 10px solid var(--hp-accent);
+    border-left: 10px solid var(--ns-accent);
   }
   .pg-ln-time > article:nth-child(4) {
     position: relative;
@@ -838,7 +838,7 @@ span.pg-ln-state {
     bottom: auto;
     width: auto;
     height: 12px;
-    background: repeating-linear-gradient(90deg, var(--hp-accent) 0 2px, transparent 2px 6px);
+    background: repeating-linear-gradient(90deg, var(--ns-accent) 0 2px, transparent 2px 6px);
   }
   .pg-ln-time > article:nth-child(4) > div {
     padding-right: 34px;
@@ -858,12 +858,12 @@ span.pg-ln-state {
   align-items: baseline;
   margin: 26px 0 22px;
   padding: clamp(22px, 2.2vw, 28px) 0;
-  border-block: 1px solid var(--hp-line-2);
+  border-block: 1px solid var(--ns-line-2);
 }
 .pg-ln-cost > :first-child {
   font: 600 1.15rem/1.4 var(--font-display);
   letter-spacing: -0.015em;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-ln-cost > :last-child {
   font: 700 clamp(1.75rem, 3.7vw, 3.1rem) / 1.08 var(--font-display);
@@ -882,9 +882,9 @@ span.pg-ln-state {
 /* The checklist: four boxes, ticked one after the other. */
 .pg-ln-sheet {
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-ln-sheet > article {
   display: grid;
@@ -893,16 +893,16 @@ span.pg-ln-state {
   padding: clamp(22px, 2.6vw, 34px) clamp(18px, 2.6vw, 34px);
 }
 .pg-ln-sheet > article + article {
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-ln-sheet svg {
   display: block;
   width: 34px;
   height: 34px;
-  border: 1.5px solid var(--hp-line-2);
+  border: 1.5px solid var(--ns-line-2);
   border-radius: 8px;
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -954,10 +954,10 @@ span.pg-ln-state {
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 2.8vw, 36px) 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-ln-gains > article:first-child {
-  border-top-color: var(--hp-line-2);
+  border-top-color: var(--ns-line-2);
 }
 /* The band has its own room at the end. */
 .pg-ln-gains > article:last-child {
@@ -990,7 +990,7 @@ span.pg-ln-state {
     row-gap: 0;
   }
   .pg-ln-gains > article:nth-child(2) {
-    border-top-color: var(--hp-line-2);
+    border-top-color: var(--ns-line-2);
   }
   .pg-ln-gains > article:nth-last-child(2) {
     padding-bottom: 0;

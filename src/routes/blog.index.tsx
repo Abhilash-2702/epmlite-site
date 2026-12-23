@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { POST_FIGURE } from "@/components/page/figures/posts";
 import { BlogFigure } from "@/components/page/figures/blog";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
@@ -53,7 +53,7 @@ function BlogIndexPage() {
                   <time dateTime={p.date}>{p.date}</time>
                   <span>{p.readingTimeMin} min read</span>
                   <span>By {TEAM_BY_ID[p.author].name}</span>
-                  <span className="hp-em">{CATEGORY_LABEL[p.category] ?? p.category}</span>
+                  <span className="ns-em">{CATEGORY_LABEL[p.category] ?? p.category}</span>
                 </>
               ),
             };

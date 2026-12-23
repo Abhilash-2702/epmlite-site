@@ -155,7 +155,7 @@ export function Reporting() {
   const [ref, play] = usePlayOnce<HTMLDivElement>();
   return (
     <div className="pg-pr-frame pg-pr-pair pg-pr-wide-l" ref={ref} data-play={play}>
-      <article className="hp-navy">
+      <article className="ns-navy">
         <h3>Executive Dashboard</h3>
         <p>
           <span className="pg-pr-cards">
@@ -308,7 +308,7 @@ export function AgentAndForecast() {
   const [ref, play] = usePlayOnce<HTMLDivElement>();
   return (
     <div className="pg-pr-frame pg-pr-pair" ref={ref} data-play={play}>
-      <article className="hp-navy">
+      <article className="ns-navy">
         <h3>AI Agent</h3>
         <p>
           <span className="pg-pr-say">
@@ -334,7 +334,7 @@ export function AgentAndForecast() {
       </article>
       <article>
         <h3>Forecasting · 15 algorithms</h3>
-        <div className="pg-pr-fan hp-navy">
+        <div className="pg-pr-fan ns-navy">
           <Art w={520} h={210}>
             <path
               className="pg-pr-l2"

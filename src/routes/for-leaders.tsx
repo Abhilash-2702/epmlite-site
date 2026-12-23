@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { LeadersFigure } from "@/components/page/figures/for-leaders";
@@ -94,7 +94,7 @@ function ForLeadersPage() {
           title={
             <>
               {"Built for the way finance "}
-              <span className="hp-em">actually works.</span>
+              <span className="ns-em">actually works.</span>
             </>
           }
           caption="Same system, three lenses, each tuned to what your role needs to ship today."
@@ -107,7 +107,7 @@ function ForLeadersPage() {
           title={
             <>
               {"The same numbers, "}
-              <span className="hp-em pg-nb">three questions.</span>
+              <span className="ns-em pg-nb">three questions.</span>
             </>
           }
         />

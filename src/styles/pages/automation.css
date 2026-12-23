@@ -11,7 +11,7 @@
   fill: rgba(181, 212, 248, 0.07);
 }
 .pg-fa-moved {
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* Once, before the script gets there, the last screen leaves its place. */
 @keyframes pg-fa-slip {
@@ -42,7 +42,7 @@
   margin-top: 16px;
 }
 .pg-fa-question .pg-ln-lead {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fa-strata {
   margin-top: 26px;
@@ -55,19 +55,19 @@
   line-height: 1.6;
 }
 .pg-fa-strata > :first-child {
-  border: 1px dashed var(--hp-line-2);
+  border: 1px dashed var(--ns-line-2);
   border-bottom: 0;
   border-radius: 14px 14px 0 0;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fa-strata > :first-child .pg-ln-lead {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fa-strata > :last-child {
-  border: 1px solid var(--hp-accent);
+  border: 1px solid var(--ns-accent);
   border-radius: 0 0 14px 14px;
-  background: var(--hp-panel);
-  color: var(--hp-fg-2);
+  background: var(--ns-panel);
+  color: var(--ns-fg-2);
 }
 @media (min-width: 701px) {
   .pg-fa-strata > p {
@@ -89,11 +89,11 @@
   font-size: 1.0625rem;
   line-height: 1.6;
   text-wrap: pretty;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-fa-run strong {
   font-weight: 700;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* The layer everything runs on: one strip under each drawing, and one under all three
    where they stand side by side. Three in a row would meet with a visible seam. */
@@ -102,15 +102,15 @@
   content: "";
   position: absolute;
   inset: calc(134 / 190 * 100%) 0 0;
-  border: 1px solid var(--hp-accent);
+  border: 1px solid var(--ns-accent);
   border-width: 1px 0;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-fa-run::before {
   display: none;
 }
 .pg-fa-part .pg-ring {
-  fill: var(--hp-panel);
+  fill: var(--ns-panel);
 }
 .pg-fa-pulls {
   stroke-width: 7;
@@ -121,10 +121,10 @@
   translate: 0 -50%;
 }
 .pg-fa-total {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-fa-step {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.45;
 }
 @media (min-width: 701px) and (max-width: 1099px) {
@@ -175,7 +175,7 @@
   .pg-fa-guard + .pg-fa-guard {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid var(--hp-line);
+    border-top: 1px solid var(--ns-line);
   }
 }
 
@@ -201,7 +201,7 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-fa-seq > li::after {
   content: "";
@@ -210,14 +210,14 @@
   top: calc(0.4em + 13px);
   bottom: -0.4em;
   width: 1px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 /* Syncs and exports are one step: a thick line and a small second node. */
 .pg-fa-seq > li:first-child::after {
   left: 5px;
   bottom: calc(-0.4em - 2px);
   width: 3px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-fa-seq > li:nth-child(2)::before {
   left: 2px;
@@ -243,15 +243,15 @@
   max-width: 40rem;
   margin-top: 12px;
   font-size: 1rem;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fa-planned {
   position: relative;
   display: block;
   margin-top: 16px;
   padding: 14px 0 0 24px;
-  border-top: 1px dashed var(--hp-line-2);
-  color: var(--hp-fg-2);
+  border-top: 1px dashed var(--ns-line-2);
+  color: var(--ns-fg-2);
 }
 .pg-fa-planned::before {
   content: "";
@@ -260,7 +260,7 @@
   top: 20px;
   width: 11px;
   height: 11px;
-  border: 1.5px dashed var(--hp-accent);
+  border: 1.5px dashed var(--ns-accent);
   border-radius: 50%;
 }
 @media (min-width: 901px) {
@@ -307,11 +307,11 @@
 /* ---------- the script and the agent ---------- */
 .pg-fa-vs {
   overflow: hidden;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
 }
 .pg-fa-vs > * + * {
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-fa-vs-head {
   display: none;
@@ -335,13 +335,13 @@
   line-height: 1.6;
 }
 .pg-fa-side:first-child {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fa-side:last-child,
 .pg-fa-vs .pg-ln-t {
   margin: 0;
-  background: var(--hp-panel);
-  color: var(--hp-fg-2);
+  background: var(--ns-panel);
+  color: var(--ns-fg-2);
 }
 @media (max-width: 900px) {
   .pg-fa-vs-what {
@@ -355,13 +355,13 @@
     letter-spacing: 0.02em;
   }
   .pg-fa-side:last-child::before {
-    color: var(--hp-accent);
+    color: var(--ns-accent);
   }
   .pg-fa-side:first-child {
     padding-top: 8px;
   }
   .pg-fa-side:last-child {
-    border-top: 1px solid var(--hp-line);
+    border-top: 1px solid var(--ns-line);
   }
   .pg-fa-vs .pg-fa-vs-what:has(+ .pg-ln-t) {
     padding-bottom: clamp(18px, 2vw, 26px);
@@ -373,7 +373,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pg-fa-side:last-child {
-    border-left: 1px solid var(--hp-line);
+    border-left: 1px solid var(--ns-line);
     padding-top: 12px;
   }
   .pg-fa-side:first-child {
@@ -397,17 +397,17 @@
   .pg-fa-side,
   .pg-fa-vs .pg-ln-t,
   .pg-fa-vs-head > * + * {
-    border-left: 1px solid var(--hp-line);
+    border-left: 1px solid var(--ns-line);
   }
   .pg-fa-vs-head > * {
     padding: 14px clamp(18px, 2.2vw, 30px);
     font: 500 12.5px/1.3 var(--font-mono);
     letter-spacing: 0.02em;
-    color: var(--hp-muted);
+    color: var(--ns-muted);
   }
   .pg-fa-vs-head > :last-child {
-    background: var(--hp-panel);
-    color: var(--hp-accent);
+    background: var(--ns-panel);
+    color: var(--ns-accent);
   }
 }
 
@@ -418,10 +418,10 @@
   fill: rgba(181, 212, 248, 0.07);
 }
 .pg-fc-actual .pg-l {
-  stroke: var(--hp-fg);
+  stroke: var(--ns-fg);
 }
 .pg-fc-actual .pg-d {
-  fill: var(--hp-fg);
+  fill: var(--ns-fg);
 }
 .pg-fc-miss .pg-l {
   stroke-width: 2.6;
@@ -432,7 +432,7 @@
   font: 500 0.94em/1.4 var(--font-mono);
   letter-spacing: -0.045em;
   word-spacing: -0.12em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 
 /* ---------- the two claims the page stands on; the second one drawn ---------- */
@@ -444,7 +444,7 @@
   display: grid;
   gap: 20px 56px;
   padding-top: clamp(22px, 2.2vw, 28px);
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-fc-game > p {
   display: contents;
@@ -457,10 +457,10 @@
 }
 /* What happened is ink, what a model makes of it has a colour. */
 .pg-fc-over .pg-d {
-  fill: var(--hp-fg);
+  fill: var(--ns-fg);
 }
 .pg-fc-held {
-  fill: var(--hp-panel);
+  fill: var(--ns-panel);
 }
 .pg-fc-over .pg-l-strong {
   stroke-width: 2.4;
@@ -471,8 +471,8 @@
 }
 /* Terracotta is too light for small words on this ground: the same colour, darker. */
 .pg-fc-over .pg-fl-alarm {
-  color: var(--hp-fg);
-  color: color-mix(in srgb, var(--hp-alarm) 66%, var(--hp-fg));
+  color: var(--ns-fg);
+  color: color-mix(in srgb, var(--ns-alarm) 66%, var(--ns-fg));
 }
 @media (max-width: 700px) {
   .pg-fc-over .pg-fl {
@@ -497,7 +497,7 @@
 .pg-fc-loop {
   position: relative;
   padding: 24px 20px 24px 0;
-  border: 1px dashed var(--hp-line-2);
+  border: 1px dashed var(--ns-line-2);
   border-left: 0;
   border-radius: 0 28px 28px 0;
 }
@@ -508,7 +508,7 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-fc-back {
   position: absolute;
@@ -517,9 +517,9 @@
   width: 13px;
   height: 13px;
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1.75;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
   transform: rotate(-90deg);
 }
 .pg-fc-loop ol {
@@ -544,12 +544,12 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 /* Revisit is open: it leads back to the first step. */
 .pg-fc-loop li:last-child::before {
-  border: 2px solid var(--hp-accent);
-  background: var(--hp-bg);
+  border: 2px solid var(--ns-accent);
+  background: var(--ns-bg);
 }
 /* The heading stands first for a screen reader, the step number first for the eye. */
 .pg-fc-loop .pg-ln-meta,
@@ -566,13 +566,13 @@
   max-width: 40rem;
   margin-top: 12px;
   font-size: 1rem;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 901px) {
   .pg .pg-fc-loop {
     margin-top: calc(var(--pg-gap) + 8px);
     padding: 0 clamp(20px, 2.6vw, 36px) clamp(26px, 2.8vw, 36px);
-    border-left: 1px dashed var(--hp-line-2);
+    border-left: 1px dashed var(--ns-line-2);
     border-radius: 28px;
   }
   .pg-fc-loop::before {
@@ -618,21 +618,21 @@
 }
 /* What happened is ink, what the model makes of it is blue. */
 .pg-fc-sketch .pg-l-mid {
-  stroke: var(--hp-fg);
+  stroke: var(--ns-fg);
   stroke-opacity: 0.86;
 }
 .pg-fc-sketch g .pg-l-mid {
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
 }
 .pg-fc-sketch .pg-l-faint {
-  stroke: var(--hp-line-2);
+  stroke: var(--ns-line-2);
   stroke-opacity: 1;
 }
 .pg-fc-sketch .pg-l-strong {
   stroke-width: 2.4;
 }
 .pg-fc-sketch .pg-ring {
-  fill: var(--hp-bg);
+  fill: var(--ns-bg);
 }
 .pg-fc-sketch .pg-fl {
   font-size: 12.5px;
@@ -671,7 +671,7 @@
 /* ---------- the metric, its four grades to scale: 5, 10, 15 and the open end ---------- */
 .pg-fc-grades {
   padding-top: clamp(22px, 2.2vw, 28px);
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-fc-grades-head {
   display: flex;
@@ -701,7 +701,7 @@
   top: 0;
   bottom: 0;
   width: 10px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-fc-bands > ::after {
   content: "";
@@ -710,7 +710,7 @@
   top: 0;
   width: 20px;
   height: 2px;
-  background: var(--hp-fg);
+  background: var(--ns-fg);
 }
 .pg-fc-bands > :nth-child(3) {
   padding-block: 16px;
@@ -728,13 +728,13 @@
   padding-block: 16px;
 }
 .pg-fc-bands > :nth-child(5)::before {
-  background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(180deg, var(--ns-line-2) 0 2px, transparent 2px 6px);
 }
 .pg-fc-bands > .pg-fc-metric {
   padding: 0 0 12px;
   font: 500 13.5px/1.3 var(--font-mono);
   letter-spacing: 0.02em;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fc-metric::before,
 .pg-fc-metric::after {
@@ -747,7 +747,7 @@
   text-wrap: pretty;
   font-size: 1.0312rem;
   line-height: 1.62;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 /* Narrower than this the first grade is wider than its five parts of the scale. */
 @media (min-width: 820px) {
@@ -777,7 +777,7 @@
     height: 20px;
   }
   .pg-fc-bands > :nth-child(5)::before {
-    background: repeating-linear-gradient(90deg, var(--hp-line-2) 0 2px, transparent 2px 6px);
+    background: repeating-linear-gradient(90deg, var(--ns-line-2) 0 2px, transparent 2px 6px);
   }
 }
 
@@ -800,7 +800,7 @@
   align-items: center;
   gap: 6px 14px;
   padding: 15px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-cf-gap .pg-ln-lead {
   white-space: nowrap;
@@ -809,20 +809,20 @@
   grid-column: 1 / -1;
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 /* Counted from the right, so that all of them end in one line. */
 .pg-cf-gap > i {
   height: 2px;
-  background: repeating-linear-gradient(270deg, var(--hp-alarm) 0 4px, transparent 4px 10px);
+  background: repeating-linear-gradient(270deg, var(--ns-alarm) 0 4px, transparent 4px 10px);
 }
 .pg-cf-after {
   display: block;
   padding-top: 18px;
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 @media (min-width: 701px) {
   .pg-cf-gap {
@@ -856,16 +856,16 @@
 .pg-cf-gone > .pg-ln-state {
   display: block;
   margin-bottom: 20px;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-cf-done {
   display: grid;
   gap: 6px 20px;
   padding: 15px 0;
-  border-top: 2px solid var(--hp-accent);
+  border-top: 2px solid var(--ns-accent);
   font-size: 1.0625rem;
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-cf-done > i {
   display: none;
@@ -874,13 +874,13 @@
   .pg-cf-done {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 46%);
     align-items: center;
-    border-top: 1px solid var(--hp-line);
+    border-top: 1px solid var(--ns-line);
   }
   .pg-cf-done > i {
     display: block;
     width: 40px;
     height: 2px;
-    background: var(--hp-accent);
+    background: var(--ns-accent);
   }
 }
 @media (min-width: 901px) {
@@ -902,19 +902,19 @@
 
 /* ---------- the same work, two ways ---------- */
 .pg-cf-rows {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-cf-row {
   display: grid;
   padding: 22px 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-cf-row h3 {
   margin-bottom: 12px;
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 /* The heading, "from → to" and the text stay three elements in this order; their
    parts are placed one by one. */
@@ -928,14 +928,14 @@
 }
 .pg-cf-was,
 .pg-cf-batch {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-cf-now {
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-cf-ar {
   font: 400 1.1rem/1 var(--font-mono);
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-cf-batch,
 .pg-cf-cont {
@@ -944,13 +944,13 @@
 }
 .pg-cf-cont {
   font-size: 1.0312rem;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-cf-row strong {
   font-weight: 700;
 }
 .pg-cf-cont strong {
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 @media (max-width: 700px) {
   .pg-cf-row > p > * {
@@ -958,7 +958,7 @@
   }
   .pg-cf-was,
   .pg-cf-batch {
-    border-left: 1px dashed var(--hp-line-2);
+    border-left: 1px dashed var(--ns-line-2);
   }
   .pg-cf-batch,
   .pg-cf-cont {
@@ -984,7 +984,7 @@
   .pg-cf-row > p > .pg-cf-now,
   .pg-cf-row > p > .pg-cf-cont {
     padding-left: 21px;
-    border-left: 2px solid var(--hp-accent);
+    border-left: 2px solid var(--ns-accent);
   }
 }
 @media (min-width: 701px) {
@@ -1055,9 +1055,9 @@
   display: grid;
   gap: 14px;
   padding: clamp(24px, 3vw, 40px);
-  border: 1px solid var(--hp-accent);
+  border: 1px solid var(--ns-accent);
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-cf-cube {
   order: -2;
@@ -1100,7 +1100,7 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-cf-legs > article::after {
   content: "";
@@ -1110,7 +1110,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-cf-legs > article:last-child::before {
   bottom: auto;
@@ -1177,14 +1177,14 @@
   overflow: visible;
 }
 .pg-cl-mark :is(line, circle) {
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 2;
 }
 .pg-cl-mark circle {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-cl-mark > .pg-cl-person {
-  fill: var(--hp-bg);
+  fill: var(--ns-bg);
 }
 
 /* ---------- three waits, each with what took its place ---------- */
@@ -1230,7 +1230,7 @@
   gap: 16px 56px;
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg .pg-cl-record {
   margin-top: clamp(24px, 2.8vw, 36px);
@@ -1261,7 +1261,7 @@
   gap: 0 6px;
   max-width: 460px;
   font: 500 12px/1.2 var(--font-mono);
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 /* The name of a column stands on its column, also when the one next to it has two lines. */
 .pg-cl-log > span:nth-child(-n + 5) {
@@ -1273,16 +1273,16 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-cl-log > .pg-cl-most {
   background: none;
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
 }
 .pg-cl-log > .pg-cl-none {
   height: 1px;
   border-radius: 0;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 /* rollups to leaves */
 .pg-cl-drill {
@@ -1298,7 +1298,7 @@
 .pg-cl-drill .pg-fl {
   padding: 0 7px;
   letter-spacing: 0;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
   translate: 0 -50%;
 }
 
@@ -1320,28 +1320,28 @@
   right: calc(100% - var(--to) / var(--max) * 100%);
   top: 3px;
   bottom: 3px;
-  background: repeating-linear-gradient(90deg, var(--hp-line-2) 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(90deg, var(--ns-line-2) 0 2px, transparent 2px 5px);
 }
 /* We state no number of days, so our row has no bar. It stands on its own ground. */
 .pg-cl-table .pg-scale-us .pg-bar {
   display: none;
 }
 .pg-cl-table .pg-scale-us > * {
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-cl-table .pg-scale-us th {
   font-size: 1.3rem;
   letter-spacing: -0.02em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-cl-table .pg-scale-us td {
   font-weight: 500;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-cl-table .pg-scale-us .pg-bar + span {
   font: 600 1.3rem/1.25 var(--font-display);
   letter-spacing: -0.02em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 @media (min-width: 768px) {
   .pg-cl-table th:first-child {
@@ -1361,6 +1361,6 @@
     padding-block: 20px;
     border: 0;
     border-radius: 12px;
-    background: var(--hp-panel);
+    background: var(--ns-panel);
   }
 }

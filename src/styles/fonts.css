@@ -91,3 +91,19 @@
   src: url("../assets/fonts/inter-symbols.woff2") format("woff2");
   unicode-range: U+21BA-21BB;
 }
+
+/* The homepage stays as it was released on 27 November 2026: its arrows and small triangles are the ones of the visitor's
+   own device, and the Greek delta of its two labels is Roboto's. So its families do without the signs above. */
+@font-face {
+  font-family: "Roboto Delta";
+  font-display: swap;
+  src: url("../assets/fonts/roboto-delta.woff2") format("woff2");
+  unicode-range: U+394;
+}
+.hp-home,
+.hp-site-header,
+.hp-site-footer {
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Roboto", "Roboto Delta", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

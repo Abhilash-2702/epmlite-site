@@ -1,7 +1,7 @@
 import "@/styles/pages/inside.css";
 import type { CSSProperties, ReactNode } from "react";
-import { HashLink } from "@/components/home/hash-link";
-import { nb } from "@/components/home/nb";
+import { HashLink } from "@/components/base/hash-link";
+import { nb } from "@/components/base/nb";
 import {
   AuditFig,
   DecisionFig,
@@ -9,7 +9,7 @@ import {
   FoundationFig,
   IntegrationsFig,
   PlanningFig,
-} from "@/components/home/six-figures";
+} from "@/components/base/six-figures";
 import { Head } from "../blocks";
 import { Cta } from "../page";
 import { usePlayOnce } from "../play-once";
@@ -33,11 +33,11 @@ export function SystemsHead() {
         title={
           <>
             {"Six systems. "}
-            <span className="hp-em pg-nb">One operating model.</span>
+            <span className="ns-em pg-nb">One operating model.</span>
           </>
         }
       />
-      <HashLink hash="how-they-fit" className="hp-btn hp-btn-ghost hp-btn-sm">
+      <HashLink hash="how-they-fit" className="ns-btn ns-btn-ghost ns-btn-sm">
         See how it works
       </HashLink>
     </div>

@@ -13,7 +13,7 @@ import appCss from "../styles.css?url";
 import printCss from "../styles/print.css?url";
 import inter600 from "../assets/fonts/inter-600.woff2?url";
 import roboto400 from "../assets/fonts/roboto-400.woff2?url";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { LoadingLine } from "@/components/loading-line";
 import { Page, PageHero } from "@/components/page/page";
 import { LinkRows } from "@/components/page/links";
@@ -22,6 +22,7 @@ import { SOCIAL_SAME_AS } from "@/lib/social";
 import { ORG_POSTAL_ADDRESS } from "@/lib/org";
 import { MOTION_KEY } from "@/lib/motion";
 import { ogPicture } from "@/lib/seo";
+import { restOutOfSight, settleWhenIdle, START_WAITING } from "@/lib/waiting";
 
 // Where a visitor who hit a dead URL most likely wanted to go. Kept short on
 // purpose - a 404 that dumps the whole sitemap is just another dead end.
@@ -68,13 +69,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   // Plain markup, no shared components: one of them may be what failed.
   return (
-    <main className="hp-home pg pg-oops">
+    <main className="ns-home pg pg-oops">
       <h1>This page didn't load</h1>
       <p>Something went wrong on our end. You can try refreshing or head back home.</p>
-      <div className="hp-hero-cta">
+      <div className="ns-hero-cta">
         <button
           type="button"
-          className="hp-btn hp-btn-primary"
+          className="ns-btn ns-btn-primary"
           onClick={() => {
             router.invalidate();
             reset();
@@ -82,7 +83,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         >
           Try again
         </button>
-        <a href="/" className="hp-btn hp-btn-ghost">
+        <a href="/" className="ns-btn ns-btn-ghost">
           Go home
         </a>
       </div>
@@ -262,7 +263,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
-        <script dangerouslySetInnerHTML={{ __html: PAUSED_MOTION }} />
+        <script dangerouslySetInnerHTML={{ __html: PAUSED_MOTION + START_WAITING }} />
         <HeadContent />
       </head>
       <body>
@@ -275,6 +276,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const router = useRouter();
+
+  useEffect(() => settleWhenIdle(router), [router]);
+  useEffect(() => restOutOfSight(router), [router]);
 
   // After a change of page the focus is on the new headline (or on the section the
   // link names): a screen reader reads it out, and the Tab key goes on from there

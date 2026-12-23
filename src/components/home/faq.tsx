@@ -1,6 +1,5 @@
 import { Band, SectionHead } from "./band";
 import { HOME_FAQ } from "./faq-data";
-import { nb } from "./nb";
 
 // FAQ band (navy), rendered from HOME_FAQ (the same list feeds the FAQPage
 // schema in src/routes/index.tsx).
@@ -20,10 +19,10 @@ export function FaqBand() {
           {HOME_FAQ.map((f) => (
             <details key={f.question}>
               <summary>
-                <span>{nb(f.question)}</span>
+                {f.question}
                 <span aria-hidden="true">▾</span>
               </summary>
-              <p>{nb(f.answer)}</p>
+              <p>{f.answer}</p>
             </details>
           ))}
         </div>

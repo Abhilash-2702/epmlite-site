@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { InsideNashFigure } from "@/components/page/figures/inside-nash";
@@ -76,7 +76,7 @@ function InsideNashPage() {
             <>
               {"Six systems, "}
               <br />
-              <span className="hp-em">one write path.</span>
+              <span className="ns-em">one write path.</span>
             </>
           }
         />

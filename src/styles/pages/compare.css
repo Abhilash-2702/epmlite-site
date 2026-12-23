@@ -1,5 +1,5 @@
 /* /vs/anaplan, /vs/adaptive, /vs/excel.
-   Loaded after pages.css; same rules: pg- classes, colours only through --hp-*. */
+   Loaded after pages.css; same rules: pg- classes, colours only through --ns-*. */
 
 /* In the text for screen readers, not on screen. */
 .pg-vs-sr {
@@ -25,7 +25,7 @@
   letter-spacing: 0;
 }
 .pg-vf .pg-fl-muted {
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 /* At 14px the longest of them still stands on one line at 320 px. */
 .pg-vf .pg-fl-big {
@@ -33,7 +33,7 @@
   font-size: max(14px, 5.1cqw);
 }
 .pg-vf .pg-fl-big.pg-fl-muted {
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* In the middle of its cell. */
 .pg-vf .pg-fl-alarm {
@@ -44,7 +44,7 @@
 }
 /* a cell for each month, dashed where it may take longer */
 .pg-vf-month {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.3;
 }
 .pg-vf-maybe {
@@ -52,10 +52,10 @@
 }
 .pg-vf-box,
 .pg-vf-sum {
-  fill: var(--hp-bg);
+  fill: var(--ns-bg);
 }
 .pg-vf-gone {
-  fill: var(--hp-alarm);
+  fill: var(--ns-alarm);
   fill-opacity: 0.12;
 }
 .pg-vf .pg-l-alarm {
@@ -87,15 +87,15 @@
 
 /* ---------- the table: every row is taken by one side ---------- */
 .pg-vs {
-  --win: var(--hp-action);
+  --win: var(--ns-action);
   --win-fg: #ffffff;
   width: 100%;
   overflow: clip;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-collapse: separate;
   border-spacing: 0;
   border-radius: 14px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
   font-size: 16.5px;
   line-height: 1.4;
 }
@@ -108,7 +108,7 @@
 }
 .pg-vs thead th {
   padding: 20px 28px 18px;
-  border-bottom: 1px solid var(--hp-line-2);
+  border-bottom: 1px solid var(--ns-line-2);
   font: 700 clamp(1.25rem, 1.9vw, 1.6rem) / 1.1 var(--font-display);
   letter-spacing: -0.03em;
 }
@@ -117,7 +117,7 @@
   vertical-align: bottom;
   font: 500 12px/1 var(--font-mono);
   letter-spacing: 0.08em;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-vs tbody th {
   width: 23%;
@@ -130,10 +130,10 @@
   height: 62px;
   padding: 12px 28px;
   text-wrap: balance;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-vs tbody tr > * {
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-vs tbody tr:first-child > * {
   border-top: 0;
@@ -167,7 +167,7 @@
 }
 .pg-vs-mid path {
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1.75;
   vector-effect: non-scaling-stroke;
 }
@@ -179,18 +179,18 @@
   height: 11px;
   margin: -5.5px 0 0 -5.5px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 [data-lead="draw"] .pg-vs-mid i {
-  border: 1.75px solid var(--hp-accent);
-  background: var(--hp-panel);
+  border: 1.75px solid var(--ns-accent);
+  background: var(--ns-panel);
 }
 .pg-vs-mid b {
   position: absolute;
   top: 50%;
   height: 2px;
   margin-top: -1px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 [data-lead="nashos"] .pg-vs-mid b {
   left: 0;
@@ -219,11 +219,11 @@
   }
   .pg-vs thead {
     position: sticky;
-    top: calc(var(--hp-header-h) - 36px);
+    top: calc(var(--ns-header-h) - 36px);
     z-index: 3;
-    border-bottom: 1px solid var(--hp-line-2);
+    border-bottom: 1px solid var(--ns-line-2);
     border-radius: 13px 13px 0 0;
-    background: var(--hp-panel);
+    background: var(--ns-panel);
   }
   .pg-vs thead th {
     padding: 11px 14px 12px;
@@ -236,7 +236,7 @@
     align-items: center;
     height: 36px;
     padding: 0 14px;
-    border-bottom: 1px solid var(--hp-line);
+    border-bottom: 1px solid var(--ns-line);
   }
   .pg-vs tbody th {
     position: relative;
@@ -244,8 +244,8 @@
     grid-column: 1 / -1;
     width: auto;
     padding: 8px 14px;
-    border-top-color: var(--hp-line-2);
-    background: var(--hp-panel-2);
+    border-top-color: var(--ns-line-2);
+    background: var(--ns-panel-2);
     font-size: 14px;
     line-height: 1.25;
   }
@@ -284,9 +284,9 @@
    row's cell fills from the line outwards. The words are there before and after;
    their ink turns in one step while the fill passes under them. */
 .pg-vs[data-play="wait"] .pg-vs-val.pg-vs-win {
-  border-top-color: var(--hp-line);
+  border-top-color: var(--ns-line);
   background-color: transparent;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-vs[data-play="wait"] .pg-vs-mid svg {
   clip-path: inset(0 -20px 100% -20px);
@@ -325,8 +325,8 @@
 }
 @keyframes pg-vs-ink {
   0% {
-    border-top-color: var(--hp-line);
-    color: var(--hp-fg-2);
+    border-top-color: var(--ns-line);
+    color: var(--ns-fg-2);
   }
   45% {
     border-top-color: rgba(255, 255, 255, 0.22);
@@ -344,7 +344,7 @@
   position: relative;
   font: 600 1.0625rem/1.35 var(--font-display);
   letter-spacing: -0.01em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 /* On a phone both readers hang on the page's own line. */
 .pg-ends h3::before {
@@ -356,9 +356,9 @@
   width: var(--pg-node);
   height: var(--pg-node);
   margin-top: calc(var(--pg-node) / -2);
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-ends p {
   margin-top: 14px;
@@ -366,7 +366,7 @@
 .pg-ends-part {
   display: block;
   padding: 16px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   text-wrap: balance;
   font: 600 clamp(1.12rem, 1.6vw, 1.35rem) / 1.36 var(--font-display);
   letter-spacing: -0.02em;
@@ -389,7 +389,7 @@
     top: 0;
     width: calc(50% + 33px - var(--pg-out));
     height: var(--drop);
-    border: solid var(--hp-accent);
+    border: solid var(--ns-accent);
     border-width: 1px 1px 0 0;
     border-top-right-radius: 28px;
   }
@@ -413,7 +413,7 @@
   max-width: 44rem;
   font-size: clamp(1.15rem, 1.7vw, 1.4rem);
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-head + .pg-vs-lead {
   margin-top: clamp(20px, 2.6vw, 34px);
@@ -421,12 +421,12 @@
 /* a question and its two answers; one that names none has the row to itself */
 .pg-forks {
   margin-top: clamp(20px, 2.4vw, 30px);
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-fork {
   display: grid;
   grid-template: "q s a" 1fr "q s b" 1fr / minmax(0, 5fr) 92px minmax(0, 6fr);
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-fork-q {
   grid-area: q;
@@ -456,21 +456,21 @@
 }
 .pg-fork-a {
   grid-area: a;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-fork-b {
   grid-area: b;
   font-weight: 600;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-fork path {
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1.75;
   vector-effect: non-scaling-stroke;
 }
 .pg-fork .pg-fork-off {
-  stroke: var(--hp-muted);
+  stroke: var(--ns-muted);
   stroke-width: 1.25;
   stroke-dasharray: 3 5;
 }
@@ -482,11 +482,11 @@
   height: 9px;
   margin: 0 16px 0 -5px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-fork-a::before {
-  border: 1.5px solid var(--hp-muted);
-  background: var(--hp-bg);
+  border: 1.5px solid var(--ns-muted);
+  background: var(--ns-bg);
 }
 @media (max-width: 767px) {
   .pg-fork {
@@ -539,7 +539,7 @@
 .pg-rail-stops {
   display: grid;
   margin: 24px 0 0 5px;
-  border-left: 1.75px solid var(--hp-accent);
+  border-left: 1.75px solid var(--ns-accent);
 }
 .pg-rail-stops > span {
   position: relative;
@@ -547,7 +547,7 @@
   padding: 0 0 20px 22px;
   font-size: 1.04rem;
   line-height: 1.5;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-rail-stops > span:last-child {
   padding-bottom: 0;
@@ -559,9 +559,9 @@
   top: 7px;
   width: 11px;
   height: 11px;
-  border: 1.75px solid var(--hp-accent);
+  border: 1.75px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 @media (min-width: 1024px) {
   .pg-rail-stops {
@@ -569,7 +569,7 @@
     gap: 0 30px;
     margin: 28px 0 0;
     border: 0;
-    border-top: 1.75px solid var(--hp-accent);
+    border-top: 1.75px solid var(--ns-accent);
   }
   .pg-rail-stops > span {
     padding: 22px 0 0;
@@ -583,21 +583,21 @@
    doubts this page looks for that one, so it is the larger of the two. */
 .pg-aside2 {
   display: grid;
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-aside2 p {
   padding-top: 22px;
   font-size: 1.06rem;
   line-height: 1.6;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-aside2 p + p {
   margin-top: 22px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   text-wrap: balance;
   font: 600 clamp(1.2rem, 1.75vw, 1.5rem) / 1.4 var(--font-display);
   letter-spacing: -0.02em;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 @media (min-width: 768px) {
   .pg-aside2 {
@@ -610,18 +610,18 @@
     margin: 0;
     padding: 24px 0 0 36px;
     border-top: 0;
-    border-left: 1px solid var(--hp-line-2);
+    border-left: 1px solid var(--ns-line-2);
   }
 }
 /* what they do, what we do */
 .pg-voices {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-voice {
   display: grid;
   gap: 18px 56px;
   padding: clamp(26px, 3.2vw, 40px) 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-voice h3 {
   font-size: clamp(1.45rem, 2.6vw, 2.15rem);
@@ -647,7 +647,7 @@
   left: 4px;
   top: 11px;
   bottom: -11px;
-  border-left: 1.75px solid var(--hp-accent);
+  border-left: 1.75px solid var(--ns-accent);
 }
 .pg-voice p:last-child::before {
   display: none;
@@ -660,30 +660,30 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-voice .pg-voice-us {
   font-size: clamp(1.1rem, 1.5vw, 1.2rem);
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-voice .pg-voice-us::after {
   top: 9px;
 }
 .pg-voice .pg-voice-them {
   font-size: 1.02rem;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-voice .pg-voice-them::before {
-  border-left: 1.25px dashed var(--hp-line-2);
+  border-left: 1.25px dashed var(--ns-line-2);
 }
 .pg-voice .pg-voice-them::after {
-  border: 1.5px solid var(--hp-muted);
-  background: var(--hp-bg);
+  border: 1.5px solid var(--ns-muted);
+  background: var(--ns-bg);
 }
 .pg-voice-names {
   font: 500 0.88em/1.7 var(--font-mono);
   letter-spacing: -0.02em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 @media (min-width: 901px) {
   .pg-voice {
@@ -707,7 +707,7 @@
 .pg-vd-alarm-soft,
 .pg-vd-alarm-dash {
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -715,7 +715,7 @@
   stroke-width: 2.25;
 }
 .pg-vd-soft {
-  stroke: var(--hp-line-2);
+  stroke: var(--ns-line-2);
   stroke-width: 1;
 }
 .pg-vd-dash {
@@ -724,13 +724,13 @@
   stroke-dasharray: 3 4;
 }
 .pg-vd-grey-line {
-  stroke: var(--hp-muted);
+  stroke: var(--ns-muted);
   stroke-width: 2.25;
 }
 .pg-vd-alarm,
 .pg-vd-alarm-soft,
 .pg-vd-alarm-dash {
-  stroke: var(--hp-alarm);
+  stroke: var(--ns-alarm);
   stroke-width: 1.25;
 }
 .pg-vd-alarm-soft {
@@ -741,54 +741,54 @@
   stroke-dasharray: 3 5;
 }
 .pg-vd-fill {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-vd-tint {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.4;
 }
 .pg-vd-grey,
 .pg-vd-grey-tint {
-  fill: var(--hp-muted);
+  fill: var(--ns-muted);
 }
 .pg-vd-grey-tint {
   fill-opacity: 0.2;
 }
 .pg-vd-ring {
-  fill: var(--hp-bg);
-  stroke: var(--hp-accent);
+  fill: var(--ns-bg);
+  stroke: var(--ns-accent);
   stroke-width: 1.5;
 }
 .pg-vd-sheet {
-  fill: var(--hp-bg-2);
+  fill: var(--ns-bg-2);
 }
 .pg-vd-lab {
   font: 500 12px/1 var(--font-mono);
   letter-spacing: -0.01em;
-  fill: var(--hp-fg-2);
+  fill: var(--ns-fg-2);
 }
 .pg-vd-lab-us {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-vd-num {
   font: 600 30px/1 var(--font-mono);
   letter-spacing: -0.05em;
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 .pg-vd-num-grey {
-  fill: var(--hp-muted);
+  fill: var(--ns-muted);
 }
 
 /* ---------- /vs/adaptive: a statement beside the drawing of it ---------- */
 .pg-vs-drawn {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-vs-drawn > article {
   display: grid;
   gap: 22px 56px;
   align-items: center;
   padding: clamp(26px, 2.9vw, 38px) 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-vs-drawn .pg-vd {
   max-width: 380px;
@@ -804,7 +804,7 @@
   max-width: 62ch;
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 @media (min-width: 768px) {
   .pg-vs-drawn > article {
@@ -814,14 +814,14 @@
 
 /* ---------- /vs/excel: a before and an after, and what the text describes ---------- */
 .pg-splits {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 .pg-splits > article {
   display: grid;
   gap: 26px 60px;
   align-items: center;
   padding: clamp(30px, 3.6vw, 48px) 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-splits h3 {
   font-size: clamp(1.75rem, 3.4vw, 2.75rem);
@@ -832,27 +832,27 @@
   display: block;
 }
 .pg-split-was {
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-split-now {
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-splits p {
   margin-top: 16px;
   max-width: 60ch;
   font-size: 1.0625rem;
   line-height: 1.62;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-split-shows {
   min-width: 0;
   padding: clamp(16px, 1.8vw, 24px);
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 12px;
-  background: var(--hp-bg-2);
+  background: var(--ns-bg-2);
 }
 .pg-split-shows .pg-vd-ring {
-  fill: var(--hp-bg-2);
+  fill: var(--ns-bg-2);
 }
 @media (min-width: 768px) {
   .pg-splits > article {
@@ -862,9 +862,9 @@
 }
 .pg-vs-say {
   padding: 13px 16px;
-  border: 1px solid var(--hp-line);
+  border: 1px solid var(--ns-line);
   border-radius: 10px;
-  background: var(--hp-panel);
+  background: var(--ns-panel);
   font-size: 15.5px;
   line-height: 1.45;
 }
@@ -879,7 +879,7 @@
   justify-content: space-between;
   margin-top: 18px;
   font: 500 12.5px/1 var(--font-mono);
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-saves::before {
   content: "";
@@ -888,21 +888,21 @@
   right: 0;
   top: 50%;
   height: 1px;
-  background: var(--hp-line-2);
+  background: var(--ns-line-2);
 }
 .pg-saves span {
   position: relative;
   padding: 11px 14px;
-  border: 1px solid var(--hp-accent);
+  border: 1px solid var(--ns-accent);
   border-radius: 7px;
-  background: var(--hp-bg-2);
+  background: var(--ns-bg-2);
 }
 .pg-saves span:first-child {
   border-style: dashed;
 }
 .pg-saves span:last-child {
-  background: var(--hp-accent);
-  color: var(--hp-ink);
+  background: var(--ns-accent);
+  color: var(--ns-ink);
 }
 /* The log's records. */
 .pg-records {
@@ -915,13 +915,13 @@
   align-items: center;
   gap: 0 10px;
   min-height: 42px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
 }
 .pg-records > .pg-records-head {
   min-height: 0;
   padding-bottom: 10px;
   border-top: 0;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 .pg-records span {
   display: flex;

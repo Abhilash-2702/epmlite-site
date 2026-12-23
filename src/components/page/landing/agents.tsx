@@ -23,7 +23,7 @@ export function Definition({
       <p className="pg-ln-def">
         <State as="span">{opening}</State>{" "}
         <span className="pg-ln-say">
-          <Was>{no}</Was> <span className="hp-em pg-nb">{yes}</span>
+          <Was>{no}</Was> <span className="ns-em pg-nb">{yes}</span>
         </span>{" "}
         <span className="pg-ln-body">
           <T>{detail}</T>

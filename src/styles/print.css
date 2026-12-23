@@ -2,7 +2,7 @@
    teams file /security, the subprocessors, /privacy and /terms that way; as screens they are pale text on navy.
 
    Loaded with media="print" (routes/__root.tsx), so it never holds up a page on screen. It mostly resets the colour
-   tokens of home.css; what only makes sense on a screen is left out. */
+   tokens; what only makes sense on a screen is left out. .hp-* is the homepage, .ns-* every other page. */
 @page {
   margin: 16mm 15mm;
 }
@@ -12,36 +12,62 @@ body {
   background: #ffffff !important;
   color-scheme: light !important;
 }
+.ns-home,
 .hp-home,
+.ns-navy,
 .hp-navy,
+.ns-light,
 .hp-light,
+.ns-site-footer,
 .hp-site-footer {
+  --ns-bg: #ffffff !important;
   --hp-bg: #ffffff !important;
+  --ns-bg-2: #ffffff !important;
   --hp-bg-2: #ffffff !important;
+  --ns-panel: #ffffff !important;
   --hp-panel: #ffffff !important;
+  --ns-panel-2: #ffffff !important;
   --hp-panel-2: #ffffff !important;
+  --ns-fg: #0b0b0d !important;
   --hp-fg: #0b0b0d !important;
+  --ns-fg-2: #222226 !important;
   --hp-fg-2: #222226 !important;
+  --ns-muted: #4a4a50 !important;
   --hp-muted: #4a4a50 !important;
+  --ns-accent: #194071 !important;
   --hp-accent: #194071 !important;
+  --ns-line: #d4d4d8 !important;
   --hp-line: #d4d4d8 !important;
+  --ns-line-2: #a1a1aa !important;
   --hp-line-2: #a1a1aa !important;
+  --ns-tint: #ffffff !important;
   --hp-tint: #ffffff !important;
   background: none !important;
   color: #0b0b0d !important;
   color-scheme: light !important;
 }
 /* only on a screen: the way through the site, the decoration, everything one has to click */
+.ns-site-header,
 .hp-site-header,
+.ns-site-footer .ns-closing,
 .hp-site-footer .hp-closing,
+.ns-site-footer nav,
 .hp-site-footer nav,
+.ns-site-footer .ns-social,
 .hp-site-footer .hp-social,
+.ns-site-footer .ns-foot-head,
 .hp-site-footer .hp-foot-head,
+.ns-site-footer .ns-links,
 .hp-site-footer .hp-links,
+.ns-foot-spine,
 .hp-foot-spine,
+.ns-spine,
 .hp-spine,
+.ns-spine-anchor,
 .hp-spine-anchor,
+.ns-hero-grid,
 .hp-hero-grid,
+.ns-hero-label,
 .hp-hero-label,
 .pg-skip,
 .pg-sticky,
@@ -53,24 +79,31 @@ body {
 .pg-hero-fig,
 .pg-hero-line,
 .pg-hero-panel,
+.ns-hero-cta,
 .hp-hero-cta,
+.ns-btn,
 .hp-btn {
   display: none !important;
 }
 /* one column that starts at the paper's edge */
+.ns-wrap,
 .hp-wrap {
   max-width: none !important;
   padding-inline: 0 !important;
 }
+.ns-band,
 .hp-band,
 .pg-hero,
+.ns-hero,
 .hp-hero {
   min-height: 0 !important;
   padding-block: 0 7mm !important;
   overflow: visible !important;
 }
-.pg-hero .hp-wrap,
+.pg-hero .ns-wrap,
+.ns-hero .ns-wrap,
 .hp-hero .hp-wrap,
+.ns-band > .ns-wrap,
 .hp-band > .hp-wrap {
   min-height: 0 !important;
   padding-block: 0 !important;
@@ -80,16 +113,21 @@ body {
   color: #4a4a50 !important;
 }
 /* the sender, in one piece at the end */
+.ns-site-footer .ns-wrap,
 .hp-site-footer .hp-wrap,
+.ns-site-footer .ns-foot-grid,
 .hp-site-footer .hp-foot-grid {
   padding-block: 0 !important;
 }
+.ns-site-footer,
 .hp-site-footer {
   break-inside: avoid;
 }
+.ns-eyebrow,
 .hp-eyebrow {
   padding-left: 0 !important;
 }
+.ns-eyebrow::before,
 .hp-eyebrow::before {
   display: none !important;
 }
@@ -113,7 +151,9 @@ main tr,
 main li,
 main figure,
 .pg-fig,
+.ns-canvas,
 .hp-canvas,
+.ns-lens,
 .hp-lens {
   break-inside: avoid;
 }
@@ -123,6 +163,7 @@ main figure,
   break-inside: auto;
 }
 /* the lines between these boxes are the ground behind them, which a page break lays bare */
+.ns-lenses,
 .hp-lenses {
   background: none !important;
 }
@@ -147,4 +188,11 @@ main a[href^="http"]::after {
   content: " (" attr(href) ")";
   font-size: 0.85em;
   overflow-wrap: anywhere;
+}
+/* nothing waits on paper */
+.ns-band,
+.ns-site-footer,
+.hp-band,
+.hp-site-footer {
+  content-visibility: visible !important;
 }

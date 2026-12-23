@@ -1,5 +1,5 @@
 /* The five industry pages, /for/... Loaded after pages.css; same rules: pg-
-   classes, colours only through --hp-*. The prefix here is pg-ind-. */
+   classes, colours only through --ns-*. The prefix here is pg-ind-. */
 
 /* Punctuation whose place a drawing takes: read out and indexed, not shown. */
 .pg-ind-said {
@@ -23,26 +23,26 @@
 /* The second quantity of a figure (the runway) is drawn in the text's colour. */
 .pg-ind-bone .pg-l,
 .pg-ind-bone .pg-ring {
-  stroke: var(--hp-fg);
+  stroke: var(--ns-fg);
 }
 .pg-ind-bone .pg-l-mid {
   stroke-opacity: 0.6;
 }
 .pg-ind-bone .pg-d,
 .pg-ind-bone .pg-pulse {
-  fill: var(--hp-fg);
+  fill: var(--ns-fg);
 }
 .pg-ind-bone .pg-pulse {
   filter: none;
 }
 .pg-ind-bone-lab {
   font-weight: 500;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-ind-op {
   display: block;
   font: 500 22px/1 var(--font-mono);
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* A label along an edge turns round its own middle. */
 .pg-ind-turn {
@@ -69,7 +69,7 @@
 .pg-ind-area-faint .pg-l,
 .pg-ind-area-lit .pg-l {
   stroke: none;
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.055;
 }
 .pg-ind-area-lit .pg-l {
@@ -132,7 +132,7 @@
 /* ---------- what you will track ---------- */
 .pg .pg-ind-metrics {
   padding: 0;
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
   list-style: none;
 }
 .pg-ind-metrics li {
@@ -141,7 +141,7 @@
   align-items: center;
   gap: 36px;
   padding: 13px 0;
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
   font: 700 clamp(1.25rem, 2.1vw, 1.8rem) / 1.2 var(--font-display);
   letter-spacing: -0.03em;
 }
@@ -150,7 +150,7 @@
   display: inline-block;
   font: 500 clamp(0.875rem, 1.05vw, 0.95rem) / 1.5 var(--font-mono);
   letter-spacing: -0.01em;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 
 @media (min-width: 901px) {
@@ -166,23 +166,23 @@
   stroke-width: 2.25;
 }
 .pg-ind-plot .pg-ring {
-  fill: var(--hp-bg);
+  fill: var(--ns-bg);
 }
 .pg-ind-busy .pg-ring,
 .pg-ind-busy .pg-l {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   stroke-dasharray: none;
 }
 .pg-ind-under .pg-l {
   stroke: none;
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.16;
 }
 .pg-ind-under.pg-ind-solid .pg-l {
   fill-opacity: 1;
 }
 .pg-ind-failed .pg-l {
-  stroke: var(--hp-alarm);
+  stroke: var(--ns-alarm);
 }
 @media (max-width: 600px) {
   .pg-ind-metrics li {
@@ -200,9 +200,9 @@
   gap: 1px;
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 14px;
-  background: var(--hp-line);
+  background: var(--ns-line);
   list-style: none;
 }
 .pg-ind-fit > li {
@@ -211,7 +211,7 @@
   gap: 20px;
   min-width: 0;
   padding: clamp(22px, 2.6vw, 34px);
-  background: var(--hp-panel);
+  background: var(--ns-panel);
 }
 .pg-ind-k {
   font: 700 1.25rem/1.25 var(--font-display);
@@ -221,31 +221,31 @@
   margin-top: auto;
   font-size: 1.0625rem;
   line-height: 1.58;
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ind-t-big {
   font: 600 clamp(1.125rem, 1.6vw, 1.35rem) / 1.4 var(--font-display);
   letter-spacing: -0.02em;
   text-wrap: balance;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 /* A drawing shares the room that is left above the sentence, so no hole opens under it. */
 .pg-ind-draw {
   margin-block: auto;
 }
 .pg-ind-draw .pg-fl-muted {
-  color: var(--hp-fg-2);
+  color: var(--ns-fg-2);
 }
 .pg-ind-draw .pg-ring {
-  fill: var(--hp-panel);
+  fill: var(--ns-panel);
 }
 .pg-ind-draw .pg-ind-busy .pg-ring {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
 }
 /* A block is a line as thick as it is high, whatever the lines around it measure. */
 .pg-ind-draw .pg-ind-block .pg-l,
 .pg-ind-block .pg-l {
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: inherit;
   stroke-opacity: 1;
   stroke-linecap: butt;
@@ -255,10 +255,10 @@
   stroke-opacity: 0.34;
 }
 .pg-ind-alarm .pg-l {
-  stroke: var(--hp-alarm);
+  stroke: var(--ns-alarm);
 }
 .pg-ind-planned .pg-l {
-  fill: var(--hp-accent);
+  fill: var(--ns-accent);
   fill-opacity: 0.09;
 }
 
@@ -302,28 +302,28 @@
   align-items: center;
   gap: 18px;
   min-height: 46px;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font: 500 14.5px/1.2 var(--font-mono);
   letter-spacing: -0.01em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-ind-drivers > span:last-child {
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 /* The browser's own slider: its background is the rail. What a finger can take hold of
    is 44 px wide, and the slider is half of that longer than its rail at both ends, so
    the knob stands right at 0 and at 100. */
 .pg-ind-slide {
   --grip: 44px;
-  --rest: var(--hp-track);
+  --rest: var(--ns-track);
   --in: 10px;
   --out: 11.5px;
   --halo: transparent;
   --knob: radial-gradient(
     circle,
-    var(--hp-fg) 7.5px,
-    var(--hp-panel) 8.5px calc(var(--in) - 0.5px),
-    var(--hp-accent) calc(var(--in) + 0.5px) calc(var(--out) - 0.5px),
+    var(--ns-fg) 7.5px,
+    var(--ns-panel) 8.5px calc(var(--in) - 0.5px),
+    var(--ns-accent) calc(var(--in) + 0.5px) calc(var(--out) - 0.5px),
     var(--halo) calc(var(--out) + 0.5px) 18.5px,
     transparent 19.5px
   );
@@ -334,7 +334,7 @@
   min-height: 45px;
   margin: 0 calc(var(--grip) / -2);
   background:
-    linear-gradient(var(--hp-accent), var(--hp-accent)) calc(var(--grip) / 2) 50% /
+    linear-gradient(var(--ns-accent), var(--ns-accent)) calc(var(--grip) / 2) 50% /
       calc((100% - var(--grip)) * var(--at) / 100) 2px no-repeat,
     linear-gradient(var(--rest), var(--rest)) 50% 50% / calc(100% - var(--grip)) 2px no-repeat;
   cursor: pointer;
@@ -355,11 +355,11 @@
   background: var(--knob);
 }
 .pg-ind-slide:is(:hover, :active) {
-  --halo: var(--hp-tint);
+  --halo: var(--ns-tint);
 }
 /* The knob carries the ring. */
 .pg-ind-slide:focus-visible {
-  --rest: var(--hp-muted);
+  --rest: var(--ns-muted);
   --in: 12px;
   --out: 15px;
   outline: none;
@@ -368,11 +368,11 @@
 @media (forced-colors: active) {
   .pg-ind-slide,
   .pg-ind-plan {
-    --hp-fg: CanvasText;
-    --hp-panel: Canvas;
-    --hp-accent: Highlight;
-    --hp-muted: CanvasText;
-    --hp-track: GrayText;
+    --ns-fg: CanvasText;
+    --ns-panel: Canvas;
+    --ns-accent: Highlight;
+    --ns-muted: CanvasText;
+    --ns-track: GrayText;
     forced-color-adjust: none;
   }
 }
@@ -384,7 +384,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 4px;
   height: 100%;
-  border-bottom: 1px solid var(--hp-line-2);
+  border-bottom: 1px solid var(--ns-line-2);
 }
 .pg-ind-months > span {
   position: relative;
@@ -401,32 +401,32 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
   opacity: 0.34;
 }
 .pg-ind-plan i + i::before {
   opacity: 1;
 }
 .pg-ind-months i {
-  border-top: 2px solid var(--hp-accent);
+  border-top: 2px solid var(--ns-accent);
 }
 /* a loss */
 .pg-ind-plan s {
-  background: var(--hp-alarm);
+  background: var(--ns-alarm);
 }
 /* Before the change. The gaps between the dashes are dark, so that it can be seen
    on the lit margin as well as beside it. */
 .pg-ind-plan b {
-  border: 1.5px solid var(--hp-accent);
-  border-image: repeating-linear-gradient(135deg, var(--hp-accent) 0 3px, var(--hp-panel) 3px 6px) 1;
+  border: 1.5px solid var(--ns-accent);
+  border-image: repeating-linear-gradient(135deg, var(--ns-accent) 0 3px, var(--ns-panel) 3px 6px) 1;
   opacity: 0;
 }
 .pg-ind-months b {
   border-width: 1.5px 0 0;
   border-image-source: repeating-linear-gradient(
     90deg,
-    var(--hp-panel) 0 3px,
-    var(--hp-accent) 3px 6px
+    var(--ns-panel) 0 3px,
+    var(--ns-accent) 3px 6px
   );
 }
 .pg-ind-plan[data-moved] b {
@@ -437,17 +437,17 @@
 }
 /* what the people cost */
 .pg-ind-plan u {
-  border-top: 1.25px solid var(--hp-fg);
+  border-top: 1.25px solid var(--ns-fg);
 }
 /* one SKU: price by volume */
 .pg-ind-sku {
   position: relative;
   display: block;
   height: 100%;
-  border-bottom: 1px solid var(--hp-line-2);
+  border-bottom: 1px solid var(--ns-line-2);
 }
 .pg-ind-sku u {
-  border-top: 1px solid var(--hp-line-2);
+  border-top: 1px solid var(--ns-line-2);
 }
 /* a run of devices */
 .pg-ind-run {
@@ -458,13 +458,13 @@
 }
 .pg-ind-run > span {
   position: relative;
-  border: 1px solid var(--hp-line);
+  border: 1px solid var(--ns-line);
 }
 .pg-ind-run > .pg-ind-ok {
   border: 0;
 }
 .pg-ind-run > .pg-ind-lost {
-  border: 1.5px solid var(--hp-alarm);
+  border: 1.5px solid var(--ns-alarm);
 }
 @media (max-width: 639px) {
   /* The only plan that is always as high as its place: keep it off the title. */
@@ -484,13 +484,13 @@
   position: relative;
   align-self: flex-start;
   padding: 15px 18px;
-  border: 1px solid var(--hp-line-2);
+  border: 1px solid var(--ns-line-2);
   border-radius: 12px 12px 12px 3px;
-  background: var(--hp-tint);
+  background: var(--ns-tint);
   font: 600 clamp(1.125rem, 1.6vw, 1.35rem) / 1.35 var(--font-display);
   letter-spacing: -0.02em;
   text-wrap: balance;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 
 /* A × B × C, each with a bar: as long as the one before (tinted), and what it adds (solid) */
@@ -502,20 +502,20 @@
   display: grid;
   align-items: center;
   padding: 12px 22px 12px 0;
-  border-top: 1px solid var(--hp-line);
+  border-top: 1px solid var(--ns-line);
   font: 600 clamp(1.125rem, 1.6vw, 1.35rem) / 1.3 var(--font-display);
   letter-spacing: -0.02em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-ind-factors > span:nth-child(2n) {
   padding-right: 0;
 }
 .pg-ind-factors > span:nth-last-child(-n + 2) {
-  border-bottom: 1px solid var(--hp-line);
+  border-bottom: 1px solid var(--ns-line);
 }
 .pg-ind-factors b {
   font-weight: 500;
-  color: var(--hp-fg);
+  color: var(--ns-fg);
 }
 .pg-ind-factors > span:nth-child(2n + 1) {
   display: block;
@@ -531,7 +531,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ind-factors i::before {
   right: calc(100% - var(--before));
@@ -639,7 +639,7 @@
   font-family: var(--font-mono);
   font-weight: 600;
   letter-spacing: -0.07em;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 
 .pg-ind-end .pg-note {
@@ -656,7 +656,7 @@
   display: grid;
   gap: 8px;
   font: 500 13px/1.35 var(--font-mono);
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (min-width: 768px) {
   .pg-ind-scale {
@@ -705,7 +705,7 @@
   left: 5px;
   top: 10px;
   bottom: 10px;
-  border-left: 1px solid var(--hp-line-2);
+  border-left: 1px solid var(--ns-line-2);
 }
 .pg-ind-movers i {
   position: relative;
@@ -720,21 +720,21 @@
   width: 11px;
   height: 11px;
   margin-top: -5.5px;
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   border-radius: 50%;
-  background: var(--hp-bg);
+  background: var(--ns-bg);
 }
 .pg-ind-movers i::after {
   content: "";
   display: block;
   width: var(--w);
   height: 100%;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
   opacity: 0.34;
   transform-origin: left;
 }
 .pg-ind-movers i:first-child::before {
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ind-movers i:first-child::after {
   opacity: 1;
@@ -764,13 +764,13 @@
 .pg-ind-mix i {
   display: block;
   height: clamp(40px, 4.4vw, 56px);
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ind-mix > div:nth-child(2) i {
   opacity: 0.4;
 }
 .pg-ind-mix > div:nth-child(3) i {
-  border: 1.5px solid var(--hp-accent);
+  border: 1.5px solid var(--ns-accent);
   background: none;
 }
 .pg-ind-mix b,
@@ -779,7 +779,7 @@
   font: 600 1.0625rem/1.2 var(--font-mono);
   letter-spacing: -0.03em;
   white-space: nowrap;
-  color: var(--hp-accent);
+  color: var(--ns-accent);
 }
 .pg-ind-mix b {
   margin-top: 12px;
@@ -789,7 +789,7 @@
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
-  color: var(--hp-muted);
+  color: var(--ns-muted);
 }
 @media (max-width: 767px) {
   /* The last part is narrower than its name. */
@@ -828,7 +828,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-items: center;
-  border-bottom: 1.5px solid var(--hp-accent);
+  border-bottom: 1.5px solid var(--ns-accent);
 }
 .pg-ind-makers svg {
   display: block;
@@ -836,14 +836,14 @@
 }
 .pg-ind-makers path {
   fill: none;
-  stroke: var(--hp-accent);
+  stroke: var(--ns-accent);
   stroke-width: 1.75;
 }
 .pg-ind-units {
   display: grid;
   grid-template-columns: repeat(14, minmax(0, 1fr));
   height: clamp(100px, 9vw, 126px);
-  border-bottom: 1px solid var(--hp-line-2);
+  border-bottom: 1px solid var(--ns-line-2);
 }
 .pg-ind-units i {
   display: flex;
@@ -854,7 +854,7 @@
   content: "";
   flex: 1;
   /* A border, not a filled box: borders are snapped to whole pixels, so all are alike. */
-  border-left: 1px solid var(--hp-accent);
+  border-left: 1px solid var(--ns-accent);
 }
 /* One SKU: tinted what it costs, solid what is margin. */
 .pg-ind-units b {
@@ -866,7 +866,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 .pg-ind-units b::before {
   opacity: 0.34;
@@ -916,7 +916,7 @@
   content: "";
   width: 11px;
   height: 11px;
-  background: var(--hp-accent);
+  background: var(--ns-accent);
 }
 @media (min-width: 768px) {
   .pg-ind-skus > span:first-child {

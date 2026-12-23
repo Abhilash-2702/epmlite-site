@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/base/site-header";
+import { SiteFooter } from "@/components/base/site-footer";
 import { submitLead } from "@/lib/lead";
 import { seo } from "@/lib/seo";
 
@@ -49,7 +49,7 @@ function Try() {
   }
 
   return (
-    <div className="hp-home pg">
+    <div className="ns-home pg">
       <SiteHeader />
       <FormPage
         eyebrow="Pilot intake"
@@ -73,7 +73,7 @@ function Try() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="hp-light pg-form"
+            className="ns-light pg-form"
             method="post"
             aria-busy={sending}
           >

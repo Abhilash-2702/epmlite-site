@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { noBreak } from "@/components/page/no-break";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip } from "@/components/page/blocks";
 import { HorizonFigure } from "@/components/page/figures/horizon";

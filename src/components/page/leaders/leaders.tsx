@@ -168,7 +168,7 @@ function Seat({ mark, role, sub, label, line, points, cta, screen }: SeatProps) 
     <article className="pg-ld-seat">
       <div className="pg-ld-claim">
         <div className="pg-ld-who">
-          <span className="hp-lens-mark" aria-hidden="true">
+          <span className="ns-lens-mark" aria-hidden="true">
             {mark}
           </span>
           <div>
@@ -179,7 +179,7 @@ function Seat({ mark, role, sub, label, line, points, cta, screen }: SeatProps) 
         </div>
         <p className="pg-ld-line">{keepLast(line)}</p>
       </div>
-      <div className="pg-ld-screen hp-navy" ref={ref} data-play={play}>
+      <div className="pg-ld-screen ns-navy" ref={ref} data-play={play}>
         {screen}
       </div>
       <div className="pg-ld-more">
@@ -214,9 +214,9 @@ export function Seats({
 }) {
   return (
     <div className="pg-head pg-ld-seats">
-      <span className="hp-eyebrow">{eyebrow}</span>
+      <span className="ns-eyebrow">{eyebrow}</span>
       <h2>{title}</h2>
-      <p className="pg-ld-same hp-navy">{caption}</p>
+      <p className="pg-ld-same ns-navy">{caption}</p>
       {SEATS.map((s) => (
         <Seat key={s.role} {...s} />
       ))}

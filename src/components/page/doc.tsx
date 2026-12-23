@@ -88,7 +88,7 @@ function ContentsBar({
       <summary>
         {title}
         <b data-words-skip>{now}</b>
-        <ChevronUp className="hp-ic" aria-hidden="true" />
+        <ChevronUp className="ns-ic" aria-hidden="true" />
       </summary>
       <nav aria-label={title}>{children}</nav>
     </details>

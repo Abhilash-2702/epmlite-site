@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { StickyCta } from "@/components/sticky-cta";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";

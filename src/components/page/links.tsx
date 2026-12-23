@@ -56,7 +56,7 @@ export function LinkRows({
           {it.art ? <div className="pg-mini">{it.art}</div> : null}
           <span className="pg-lr-go" aria-hidden="true">
             {it.go}
-            <ArrowRight className="hp-ic" />
+            <ArrowRight className="ns-ic" />
           </span>
         </li>
       ))}

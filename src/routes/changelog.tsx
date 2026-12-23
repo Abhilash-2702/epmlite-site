@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Linkified } from "@/components/linkified";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { noBreak } from "@/components/page/no-break";
 import { ReleasesFigure, type Tag } from "@/components/page/figures/releases";

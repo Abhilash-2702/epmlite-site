@@ -40,8 +40,7 @@ export function WhatNashOSIsBand() {
           <More label="Which eight modules, and why the copies drift">
             Planning, close, reporting, scenarios, data, governance, consolidation and allocations
             are each built and maintained separately. Because every module keeps its own copy of the
-            model, a structural change in one is a rebuild and a{" "}
-            <span className="hp-nb">re-reconciliation</span> everywhere else.
+            model, a structural change in one is a rebuild and a re-reconciliation everywhere else.
           </More>
         </RiseIn>
         <RiseIn>
@@ -95,15 +94,15 @@ export function WhatNashOSIsBand() {
           <More label="More detail">
             Grid saves and bulk loads are recorded per save, with who, when and how many rows;
             report lines expand from rollup to leaf; and each connector keeps the source rows of its
-            recent runs. <span className="hp-nb">Agent-proposed</span> changes are staged as drafts
-            and are not written until a user confirms them.
+            recent runs. Agent-proposed changes are staged as drafts and are not written until a
+            user confirms them.
           </More>
         </RiseIn>
         <RiseIn as="article">
           <h3>What it connects to</h3>
           <p>
-            REST API, SFTP, Excel and CSV are <span className="hp-nb">self-serve</span> today, and
-            every inbound load is validated before anything is written.
+            REST API, SFTP, Excel and CSV are self-serve today, and every inbound load is validated
+            before anything is written.
           </p>
           <More label="More detail">
             Each connector has connection testing and run history, and REST API and SFTP sources can

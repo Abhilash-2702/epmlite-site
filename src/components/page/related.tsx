@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { relatedPages } from "@/lib/pages";
 import { noBreak } from "./no-break";
 
@@ -25,7 +25,7 @@ export function Related() {
                 {noBreak(p.title.slice(0, p.title.lastIndexOf(" ") + 1))}
                 <span>
                   {p.title.slice(p.title.lastIndexOf(" ") + 1)}
-                  <ArrowRight className="hp-ic" aria-hidden="true" />
+                  <ArrowRight className="ns-ic" aria-hidden="true" />
                 </span>
               </Link>
               <p>{noBreak(p.blurb)}</p>

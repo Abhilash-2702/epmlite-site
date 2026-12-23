@@ -1,8 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AlignRight, X, Mail, Phone } from "lucide-react";
 import { NashLockup } from "@/components/nash-marks";
-import { setMotionPaused, useMotionPaused } from "@/lib/motion";
 import { scrollToHash } from "@/lib/scroll-to-hash";
 
 // Styled by src/styles/home.css (the homepage redesign's .hp-* classes). The
@@ -28,29 +27,6 @@ const pageLinks = [
 const PHONE_DISPLAY: string | null = null;
 const PHONE_E164 = "";
 
-/** Stops what moves by itself, on every page (src/lib/motion.ts). */
-function PauseMotion() {
-  const paused = useMotionPaused();
-  const label = paused ? "Play animations" : "Pause animations";
-  return (
-    <button
-      type="button"
-      className="hp-motion"
-      aria-label={label}
-      title={label}
-      onClick={() => setMotionPaused(!paused)}
-    >
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        {paused ? (
-          <path d="M5 3v10l8-5z" />
-        ) : (
-          <path d="M4.5 3.5h2.25v9H4.5zM9.25 3.5h2.25v9H9.25z" />
-        )}
-      </svg>
-    </button>
-  );
-}
-
 export function SiteHeader() {
   const { pathname } = useLocation();
   const onHome = pathname === "/";
@@ -66,37 +42,6 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // The open menu closes on Escape (focus goes back to its button) and on a
-  // tap anywhere outside the header.
-  const headerRef = useRef<HTMLElement>(null);
-  const menuBtn = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    // While the menu is open the page behind it is out of reach, for the Tab key
-    // and for screen readers too, and the keyboard starts at the first link.
-    const behind = [...document.querySelectorAll<HTMLElement>("main, footer, .pg-sticky")].filter(
-      (el) => !el.contains(headerRef.current),
-    );
-    behind.forEach((el) => (el.inert = true));
-    menuRef.current?.querySelector("a")?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      menuBtn.current?.focus();
-    };
-    const onDown = (e: PointerEvent) => {
-      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onDown);
-    return () => {
-      behind.forEach((el) => (el.inert = false));
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onDown);
-    };
-  }, [open]);
 
   // Lock scroll when mobile menu open
   useEffect(() => {
@@ -124,13 +69,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header
-      ref={headerRef}
-      className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}${open ? " hp-menu-open" : ""}`}
-    >
-      <a className="pg-skip" href="#main">
-        Skip to content
-      </a>
+    <header className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}`}>
       {/* Utility bar: direct contact above the fold on every page. */}
       <div className="hp-util">
         <div className="hp-wrap hp-util-in">
@@ -152,7 +91,6 @@ export function SiteHeader() {
             <Link to="/contact" className="hp-hide-s">
               Contact
             </Link>
-            <PauseMotion />
           </div>
         </div>
       </div>
@@ -189,7 +127,6 @@ export function SiteHeader() {
             <span aria-hidden="true">→</span>
           </Link>
           <button
-            ref={menuBtn}
             type="button"
             className="hp-menu-btn"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -207,7 +144,7 @@ export function SiteHeader() {
       </div>
 
       {/* Mobile menu */}
-      <div className="hp-mobile-menu" id="mobileMenu" ref={menuRef} hidden={!open}>
+      <div className="hp-mobile-menu" id="mobileMenu" hidden={!open}>
         <nav aria-label="Mobile">
           {hashLinks.map((l) => (
             <a

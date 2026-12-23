@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, useParams } from "@tanstack/react-router";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { CtaStrip, Head } from "@/components/page/blocks";
 import { Keep, Metrics, Reasons, Scenario } from "@/components/page/industry/blocks";
 import { CONTENT } from "@/components/page/industry/content";

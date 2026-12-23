@@ -15,9 +15,8 @@ starts there.
 | What NashOS is                                  | `what-nashos-is.tsx`                                              |
 | FAQ                                             | `faq.tsx`, `faq-data.ts`                                          |
 
-Only the homepage uses these, with one exception: the stepper (`system-steps.tsx`)
-also stands on `/system`. The inner pages have their own kit in
-`src/components/page/` (see its README).
+Only the homepage uses these. Every other page is built from `src/components/page/`
+on `src/components/base/`, which has its own header, footer and stylesheet.
 
 There is no separate closing call-to-action band: the mock-up's closing block
 ("Run finance as one system.") is part of the footer, `src/components/site-footer.tsx`.
@@ -50,8 +49,8 @@ There is no separate closing call-to-action band: the mock-up's closing block
 
 `src/styles/home.css` holds everything: the mock-up's rules in the mock-up's
 order, then a short block of rules added by hand for the real site at the end.
-Add a new rule to that end block. The file loads on every page (the header and
-footer need it), so scope every rule to `.hp-` classes.
+Add a new rule to that end block. The file is part of the one stylesheet of the
+site, so scope every rule to `.hp-` classes.
 
 ## Shared pieces
 
@@ -98,7 +97,7 @@ default that preflight changed, the default is gone unless a rule restores it:
 
 - `svg` is `display:block` in preflight. Restored to `inline` inside the
   homepage, header and footer (end of `home.css`), because the mock-up's inline
-  icons (for example the chevron in `.hp-more`) sit on a text line. An svg that the
+  icons (for example `.hp-six .hp-ic`) sit on a text line. An svg that the
   mock-up styles explicitly is unaffected.
 - `img` is `display:block; max-width:100%; height:auto`. Not restored; the
   mock-up uses no `img`.
@@ -120,9 +119,7 @@ default that preflight changed, the default is gone unless a rule restores it:
 
 ## Header and footer
 
-They are restyled in place in `src/components/site-header.tsx` and
-`site-footer.tsx` and render on every page, so their styles are self-contained
-under `.hp-site-header` and `.hp-site-footer`. The header is `position: fixed`
-(the mock-up's is sticky) so inner pages keep their layout; on the homepage the
-hero slides under it as designed. The footer's curved spine end renders on the
-homepage only.
+`src/components/site-header.tsx` and `site-footer.tsx`, for the homepage only; the
+other pages have their own in `src/components/base/`. A link or an address that
+changes has to be changed in both. The header is `position: fixed` (the mock-up's is
+sticky); the hero slides under it as designed.

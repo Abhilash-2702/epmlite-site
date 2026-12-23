@@ -3,31 +3,18 @@ import { useEffect, type RefObject } from "react";
 // The left spine of each band fills as the band scrolls past. Port of the
 // mock-up's paintSpine(): one rAF-throttled scroll listener for every band,
 // a 120ms-debounced resize, and a repaint on window load and once the fonts
-// are ready. The band's line (.hp-spine) gets --hp-p, 0..1, and so does everything
-// in the band that lights up with it (data-with-line, the six systems on the
-// homepage). It is not set on the band itself: a custom property is inherited, so
-// the browser would work out the style of everything in the band again, every frame.
-type Entry = { targets: HTMLElement[]; last: string };
-const wraps = new Map<HTMLElement, Entry>();
+// are ready. Each band's .hp-wrap gets --hp-p (0..1), which .hp-spine i reads.
+const wraps = new Set<HTMLElement>();
 let ticking = false;
 let resizeTimer = 0;
 
 function paint() {
   const vh = window.innerHeight;
-  // Read every position first, then write: a write between two reads makes the
-  // browser lay the page out again for each band.
-  const changed: Entry[] = [];
-  wraps.forEach((entry, w) => {
+  wraps.forEach((w) => {
     const r = w.getBoundingClientRect();
     const p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
-    const next = (Number.isNaN(p) ? 0 : p).toFixed(4);
-    if (next === entry.last) return;
-    entry.last = next;
-    changed.push(entry);
+    w.style.setProperty("--hp-p", (Number.isNaN(p) ? 0 : p).toFixed(4));
   });
-  for (const { targets, last } of changed) {
-    for (const t of targets) t.style.setProperty("--hp-p", last);
-  }
 }
 
 function onScroll() {
@@ -66,13 +53,12 @@ export function useSpineProgress(ref: RefObject<HTMLElement | null>) {
     const el = ref.current;
     if (!el) return;
     if (wraps.size === 0) start();
-    const targets = [...el.querySelectorAll<HTMLElement>(":scope > .hp-spine, [data-with-line]")];
-    wraps.set(el, { targets, last: "" });
+    wraps.add(el);
     // First paint on the next frame, shared by every band mounting now.
     onScroll();
     return () => {
       wraps.delete(el);
-      targets.forEach((t) => t.style.removeProperty("--hp-p"));
+      el.style.removeProperty("--hp-p");
       if (wraps.size === 0) stop();
     };
   }, [ref]);

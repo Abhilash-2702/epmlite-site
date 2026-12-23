@@ -28,24 +28,24 @@ export function Plans({ items }: { items: Plan[] }) {
     <div className="pg-plans">
       {items.map((p, i) => {
         const vars: CssVars = { "--n": p.lines };
-        const button = p.badge ? "pg-btn-bone" : i ? "hp-btn-ghost" : "hp-btn-primary";
+        const button = p.badge ? "pg-btn-bone" : i ? "ns-btn-ghost" : "ns-btn-primary";
         return (
-          <article className={`pg-plan${p.badge ? " hp-navy pg-plan-on" : ""}`} key={p.name}>
+          <article className={`pg-plan${p.badge ? " ns-navy pg-plan-on" : ""}`} key={p.name}>
             <div className="pg-plan-lines" style={vars} aria-hidden="true" />
             <div className="pg-plan-name">
               <h2>{p.name}</h2>
-              {p.badge ? <span className="hp-badge">{p.badge}</span> : null}
+              {p.badge ? <span className="ns-badge">{p.badge}</span> : null}
             </div>
             <p className="pg-plan-blurb">{p.blurb}</p>
             <p className="pg-plan-price">{p.price}</p>
-            <ul className="hp-checks" role="list">
+            <ul className="ns-checks" role="list">
               {p.features.map((f) => (
                 <li key={f}>
                   <span>{noBreak(f)}</span>
                 </li>
               ))}
             </ul>
-            <Link to={p.to} className={`hp-btn ${button}`}>
+            <Link to={p.to} className={`ns-btn ${button}`}>
               {p.cta} <span aria-hidden="true">→</span>
             </Link>
           </article>

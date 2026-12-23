@@ -4,10 +4,11 @@ import { useSyncExternalStore } from "react";
 // header's top bar.
 //
 // Paused is what a device that asks for less motion has always got on this site:
-// no pulses, the homepage's two steppers wait for a click, entrances show their
-// end state. It holds for every page and is remembered on this device. The styles
-// follow the attribute data-motion="paused" on <html> (home.css); a small script
-// in the document head sets it before the first paint.
+// no pulses, the stepper waits for a click, entrances show their end state. It is
+// remembered on this device and holds for every page that has the button, which is
+// every page except the homepage. The styles follow the attribute
+// data-motion="paused" on <html> (base.css); a small script in the document head
+// sets it before the first paint.
 
 export const MOTION_KEY = "nashos-motion";
 

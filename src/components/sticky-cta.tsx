@@ -49,10 +49,10 @@ export function StickyCta({
   const show = past && !end;
 
   return (
-    <div aria-hidden={!show} className={`hp-home hp-navy pg-sticky${show ? " pg-sticky-on" : ""}`}>
-      <Link to={to} tabIndex={show ? undefined : -1} className="hp-btn hp-btn-primary">
+    <div aria-hidden={!show} className={`ns-home ns-navy pg-sticky${show ? " pg-sticky-on" : ""}`}>
+      <Link to={to} tabIndex={show ? undefined : -1} className="ns-btn ns-btn-primary">
         {label}
-        <ArrowRight className="hp-ic" aria-hidden="true" />
+        <ArrowRight className="ns-ic" aria-hidden="true" />
       </Link>
     </div>
   );

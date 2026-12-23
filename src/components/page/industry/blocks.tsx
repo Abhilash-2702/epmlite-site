@@ -269,7 +269,7 @@ export const Scenario = ({
 }) => (
   <>
     <div className="pg-head">
-      <p className="hp-eyebrow">{label}</p>
+      <p className="ns-eyebrow">{label}</p>
       <p className="pg-ind-scenario">{children}</p>
     </div>
     {scale}

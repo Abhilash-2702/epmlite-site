@@ -7,6 +7,7 @@
 The second line cuts the arrows, ticks and signs. The packages leave them out, so without these two files every device
 draws them in a font of its own (an iPhone shows U+2197 as an emoji). It needs the complete Inter-SemiBold.ttf and
 JetBrainsMono-Regular.ttf of the two projects' releases. Roboto has no arrows at all: it borrows Inter's (fonts.css).
+roboto-delta.woff2 is one sign, U+394, cut the same way from the complete Roboto-Regular.ttf for the homepage.
 
 Needs fontTools with brotli (pip install fonttools brotli). The source files are only read. Run it again when a page
 prints a character that is not in CORE or SYMBOLS: such a character still shows, but in the next font of the family's
@@ -34,15 +35,19 @@ def unicode_range(codes):
 
 if sys.argv[1] == "--symbols":
     src_dir, out_dir = sys.argv[2], sys.argv[3]
-    for name, out in (("Inter-SemiBold.ttf", "inter-symbols.woff2"), ("JetBrainsMono-Regular.ttf", "jetbrains-mono-symbols.woff2")):
+    for name, out, wanted in (
+        ("Inter-SemiBold.ttf", "inter-symbols.woff2", SYMBOLS),
+        ("JetBrainsMono-Regular.ttf", "jetbrains-mono-symbols.woff2", SYMBOLS),
+        ("Roboto-Regular.ttf", "roboto-delta.woff2", [0x394]),
+    ):
         o = subset.Options()
         o.flavor = "woff2"
         o.layout_features = []
-        o.hinting = False
+        o.hinting = out.startswith("roboto")
         o.name_IDs = ["*"]
         o.name_languages = ["*"]
         font = subset.load_font(f"{src_dir}/{name}", o)
-        there = [c for c in SYMBOLS if c in font.getBestCmap()]
+        there = [c for c in wanted if c in font.getBestCmap()]
         s = subset.Subsetter(o)
         s.populate(unicodes=there)
         s.subset(font)
@@ -55,7 +60,7 @@ os.makedirs(OUT, exist_ok=True)
 
 # ASCII, the no-break space, and the punctuation and signs finance copy uses.
 CORE = [*range(0x20, 0x7F), 0xA0, 0xA3, 0xA5, 0xA7, 0xA9, 0xAB, 0xAE, 0xB0, 0xB1, 0xB2, 0xB3, 0xB7, 0xBB, 0xBC, 0xBD, 0xBE,
-        0xD7, 0xE9, 0xF7, 0x2010, 0x2011, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x202F, 0x20AC, 0x2122, 0x2212]
+        0xD7, 0xE9, 0xF7, 0x2010, 0x2011, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x202F, 0x20AC, 0x2122, 0x2191, 0x2193, 0x2212]
 
 FACES = [
     ("inter", "inter-latin-600-normal"), ("inter", "inter-latin-700-normal"),

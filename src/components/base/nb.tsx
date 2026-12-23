@@ -9,7 +9,7 @@ import { Fragment, type ReactNode } from "react";
 export function nb(text: string): ReactNode {
   return text.split(/(\w+(?:-\w+)+[.,:;?!)]*)/).map((t, i) =>
     i % 2 ? (
-      <span key={i} className="hp-nb">
+      <span key={i} className="ns-nb">
         {t}
       </span>
     ) : (

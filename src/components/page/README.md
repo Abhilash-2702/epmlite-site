@@ -1,7 +1,7 @@
 # The inner-page kit
 
-Every page except the homepage is built from the parts in this folder. They continue the homepage's
-design (`src/components/home`, `src/styles/home.css`): same colours, fonts, bands, buttons and the
+Every page except the homepage is built from the parts in this folder. They stand on the shared base
+(`src/components/base`, `src/styles/base.css`): colours, fonts, header, footer, bands, buttons and the
 line that runs down the left side of the page. Styles are in `src/styles/pages.css`.
 
 ## The idea
@@ -97,7 +97,7 @@ on it by itself; anything else that should (a step, a date) uses these three.
 - Words are the owner's. Layout may split a paragraph at a sentence end when it lists things; it may
   not change, add or reorder words.
 - No em dashes, no sparkle marks, no pills, no glow, no gradient text, no floating cards.
-- Colours only through the `--hp-*` tokens, so every part works on navy and on light.
+- Colours only through the `--ns-*` tokens, so every part works on navy and on light.
 - Styles used by several pages stay in `src/styles/pages.css`. What belongs to one group of pages is in
   `src/styles/pages/<group>.css` and is imported by the component that needs it. Never import it in a
   route file or in `styles.css`: then every page on the site has to load it.

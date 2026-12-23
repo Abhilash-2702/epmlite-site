@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SecurityFigure } from "@/components/page/figures/security";
-import { Band } from "@/components/home/band";
+import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { Doc, DocSection, Facts, Notice } from "@/components/page/doc";
 import { seo, type Crumb } from "@/lib/seo";

@@ -101,7 +101,12 @@ export function Figure({
       aria-hidden="true"
       data-words-skip
     >
-      <svg viewBox={`0 0 ${w} ${h}`} fill="none" focusable="false">
+      <svg
+        viewBox={`0 0 ${w} ${h}`}
+        preserveAspectRatio="xMidYMax meet"
+        fill="none"
+        focusable="false"
+      >
         <TailContext.Provider value={tail}>{children}</TailContext.Provider>
       </svg>
       {labels}

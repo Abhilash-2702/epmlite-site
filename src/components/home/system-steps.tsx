@@ -1,13 +1,12 @@
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { nb } from "./nb";
 import { BEFORE, BEFORE_STATS, IMPACT, LEGACY, NASH, NOW, NOW_STATS } from "./system-data";
 
 // The three bodies of the System canvas, ported from the mock-up's
-// mountCollapse, mountCompression and mountImpact. The stepper (system.tsx)
+// mountCollapse, mountCompression and mountImpact. The band (system.tsx)
 // remounts the open body every time the mock-up would rebuild it with
 // innerHTML (a step change, a click, the band scrolling back into view), so
-// each body's entry animations replay and its observers start from scratch.
-// The two bodies that wait are mounted too, hidden and without motion.
+// each body's entry animations replay and its timers and observers start from
+// scratch.
 
 /* ---------- 01 Collapse ---------- */
 
@@ -18,22 +17,18 @@ type Figure = {
   gen: number;
   W: number;
   H: number;
-  /** One column: the lines run downwards, so hl/hr are the hub's top and bottom. */
-  down: boolean;
   hl: number;
   hr: number;
+  hx: number;
+  hy: number;
   ins: Flow[];
   outs: Flow[];
-  /** Where the lines start and end, along the direction they run. */
-  top: number;
-  end: number;
 };
 
 /**
  * 8 legacy modules on the left, the "8 → 5" hub in the middle, the five Nash
- * systems on the right, and an svg behind them with a curve from every box to
- * the hub and a pulse travelling along each curve. On one column (below 1024px)
- * the same eight and five lines run downwards: into the hub, and out of it.
+ * systems on the right, and (from 1024px up) an svg behind them with a curve
+ * from every box to the hub and a pulse travelling along each curve.
  *
  * The curves are measured from the laid-out boxes with offsetLeft/offsetTop
  * (which ignore the boxes' own entry transforms), redrawn by a ResizeObserver
@@ -43,7 +38,6 @@ type Figure = {
 export function CollapseStep() {
   const boxRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLSpanElement>(null);
-  const hubCellRef = useRef<HTMLDivElement>(null);
   const legacyRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const nashRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [fig, setFig] = useState<Figure | null>(null);
@@ -51,8 +45,7 @@ export function CollapseStep() {
   useLayoutEffect(() => {
     const c = boxRef.current;
     const hubEl = hubRef.current;
-    const hubCell = hubCellRef.current;
-    if (!c || !hubEl || !hubCell) return;
+    if (!c || !hubEl) return;
     const legacyEls = legacyRefs.current.filter((el): el is HTMLSpanElement => !!el);
     const nashEls = nashRefs.current.filter((el): el is HTMLDivElement => !!el);
     // Position of el inside the figure, summed up the offsetParent chain.
@@ -71,39 +64,20 @@ export function CollapseStep() {
     let gen = 0;
     const draw = () => {
       if (!c.isConnected) return;
+      if (window.innerWidth < 1024) {
+        setFig(null);
+        lastW = "";
+        return;
+      }
       const W = c.offsetWidth;
       const H = c.offsetHeight;
       if (`${W}x${H}` === lastW) return;
       lastW = `${W}x${H}`;
       const hb = off(hubEl);
-      if (window.innerWidth < 1024) {
-        const cell = off(hubCell);
-        const hx = hb.x + hb.w / 2;
-        const flow = (x: number, y: number, x2: number, y2: number) => ({
-          d: `M ${x} ${y} C ${x} ${(y + y2) / 2}, ${x2} ${(y + y2) / 2}, ${x2} ${y2}`,
-          len: Math.ceil(Math.abs(x2 - x) + Math.abs(y2 - y) + 40),
-        });
-        const at = (i: number, n: number) => Math.round((W * (i + 0.5)) / n) + 0.5;
-        gen += 1;
-        setFig({
-          gen,
-          W,
-          H,
-          down: true,
-          hl: hb.y,
-          hr: hb.y + hb.h,
-          ins: legacyEls.map((_, i) => flow(at(i, legacyEls.length), cell.y, hx, hb.y)),
-          outs: nashEls.map((_, i) =>
-            flow(hx, hb.y + hb.h, at(i, nashEls.length), cell.y + cell.h),
-          ),
-          top: cell.y,
-          end: cell.y + cell.h,
-        });
-        return;
-      }
       const hy = hb.y + hb.h / 2;
       const hl = hb.x;
       const hr = hb.x + hb.w;
+      const hx = hb.x + hb.w / 2;
       const ins = legacyEls.map((el) => {
         const r = off(el);
         const x = r.x + r.w;
@@ -125,7 +99,7 @@ export function CollapseStep() {
         };
       });
       gen += 1;
-      setFig({ gen, W, H, down: false, hl, hr, ins, outs, top: 0, end: W });
+      setFig({ gen, W, H, hl, hr, hx, hy, ins, outs });
     };
     draw();
     let ro: ResizeObserver | undefined;
@@ -149,9 +123,9 @@ export function CollapseStep() {
                   id="hp-flowIn"
                   gradientUnits="userSpaceOnUse"
                   x1="0"
-                  y1={fig.down ? fig.top : 0}
-                  x2={fig.down ? 0 : fig.hl}
-                  y2={fig.down ? fig.hl : 0}
+                  y1="0"
+                  x2={fig.hl}
+                  y2="0"
                 >
                   <stop offset="0%" stopColor="#999999" stopOpacity=".15" />
                   <stop offset="100%" stopColor="#B5D4F8" stopOpacity=".9" />
@@ -159,15 +133,20 @@ export function CollapseStep() {
                 <linearGradient
                   id="hp-flowOut"
                   gradientUnits="userSpaceOnUse"
-                  x1={fig.down ? 0 : fig.hr}
-                  y1={fig.down ? fig.hr : 0}
-                  x2={fig.down ? 0 : fig.W}
-                  y2={fig.down ? fig.end : 0}
+                  x1={fig.hr}
+                  y1="0"
+                  x2={fig.W}
+                  y2="0"
                 >
                   <stop offset="0%" stopColor="#B5D4F8" stopOpacity=".9" />
                   <stop offset="100%" stopColor="#999999" stopOpacity=".2" />
                 </linearGradient>
+                <radialGradient id="hp-hubGlow">
+                  <stop offset="0%" stopColor="#B5D4F8" stopOpacity=".4" />
+                  <stop offset="100%" stopColor="#B5D4F8" stopOpacity="0" />
+                </radialGradient>
               </defs>
+              <circle cx={fig.hx} cy={fig.hy} r="70" fill="url(#hp-hubGlow)" />
               {fig.ins.map((f, i) => (
                 <Fragment key={`in-${i}`}>
                   <path
@@ -239,7 +218,7 @@ export function CollapseStep() {
               <span>sync issues</span>
             </div>
           </div>
-          <div className="hp-hub-cell" ref={hubCellRef}>
+          <div className="hp-hub-cell">
             <span className="hp-hub hp-node-pop" ref={hubRef} style={{ animationDelay: "400ms" }}>
               8 → 5
             </span>
@@ -253,7 +232,7 @@ export function CollapseStep() {
                   ref={(el) => {
                     nashRefs.current[i] = el;
                   }}
-                  // "Agentic Execution" is the highlighted one, with no mark before its name.
+                  // "Agentic Execution" keeps the highlighted border, with no mark before its name.
                   className={`hp-merge-in${i === 4 ? " hp-star" : ""}`}
                   style={{ animationDelay: `${800 + i * 120}ms` }}
                 >
@@ -289,39 +268,26 @@ function Stats({ rows }: { rows: [string, string][] }) {
 }
 
 /**
- * A driver change, two ways. By hand it goes through the five steps of "Before" and back
- * to the first one. In Nash it stays where it is made: one point, recomputed in place. The
- * way back draws itself when the step opens, then the straight line does (home.css). It is
- * not to scale.
+ * The compression bar shrinks from 100% to 0.7% (CSS transition, 2200ms),
+ * starting 250ms after the step opens. Under reduced motion it opens at 0.7%.
+ * The width is settled in a layout effect, before the first paint, so the
+ * reduced-motion case never shows the full bar.
  */
-function TwoWays() {
-  return (
-    <svg className="hp-cbar-track" aria-hidden="true" focusable="false">
-      <svg width="40%" height="40" viewBox="0 0 100 40" preserveAspectRatio="none">
-        <path className="hp-back" d="M97.5 26C97.5 -5 2.5 -5 2.5 25" />
-      </svg>
-      <svg x="1%" y="25">
-        <path className="hp-back hp-tip" d="M-4 -5L0 0L5.5 -3.5" />
-      </svg>
-      <line x1="1%" x2="39%" y1="31" y2="31" />
-      {BEFORE.map((b, i) => (
-        <circle key={b} cx={`${1 + i * 9.5}%`} cy="31" r="3" />
-      ))}
-      <line className="hp-in-place" x1="50%" x2="100%" y1="31" y2="31" pathLength={1} />
-      <circle className="hp-in-place" cx="75%" cy="31" r="8" pathLength={1} />
-      <circle className="hp-in-place hp-spot" cx="75%" cy="31" r="3" />
-    </svg>
-  );
-}
-
 export function CompressionStep() {
+  const [fill, setFill] = useState(100);
+
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFill(0.7);
+      return;
+    }
+    const t = window.setTimeout(() => setFill(0.7), 250);
+    return () => window.clearTimeout(t);
+  }, []);
+
   return (
     <>
-      <h3>
-        {/* The arrow ends the first line, and the compound does not break. */}
-        {"From workflows\u00a0→ "}
-        {nb("intent-driven execution.")}
-      </h3>
+      <h3>From workflows → intent-driven execution.</h3>
       <p className="hp-sub">
         Old way: build, model, scenario, export, rework. Nash way: ask, execute, commit.
       </p>
@@ -330,7 +296,9 @@ export function CompressionStep() {
           <span>Driver change → recomputed model</span>
           <b>Rework → recompute</b>
         </div>
-        <TwoWays />
+        <div className="hp-cbar-track">
+          <b style={{ width: `${fill}%` }} />
+        </div>
         <div className="hp-cbar-bot">
           <span>Rework by hand</span>
           <b>Recomputed in place</b>
@@ -343,14 +311,14 @@ export function CompressionStep() {
           </div>
           <div className="hp-flow">
             {BEFORE.map((b, i) => (
-              <span key={b} className="hp-cw">
+              <Fragment key={b}>
                 <span className={`hp-c${i === BEFORE.length - 1 ? " hp-bad" : ""}`}>{b}</span>
                 {i < BEFORE.length - 1 ? (
                   <span className="hp-ar" aria-hidden="true">
                     →
                   </span>
                 ) : null}
-              </span>
+              </Fragment>
             ))}
           </div>
           <Stats rows={BEFORE_STATS} />
