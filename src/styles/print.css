@@ -148,3 +148,8 @@ main a[href^="http"]::after {
   font-size: 0.85em;
   overflow-wrap: anywhere;
 }
+/* nothing waits on paper */
+.hp-band,
+.hp-site-footer {
+  content-visibility: visible !important;
+}

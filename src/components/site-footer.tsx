@@ -176,7 +176,9 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
             <ul className="hp-links" role="list">
               {productHashLinks.map((l) => (
                 <li key={l.hash}>
-                  <a href={`/#${l.hash}`}>{l.label}</a>
+                  <Link to="/" hash={l.hash}>
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>

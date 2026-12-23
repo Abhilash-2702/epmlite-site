@@ -119,7 +119,7 @@ export function SiteHeader() {
 
   const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
     setOpen(false);
-    if (!onHome) return; // let the browser handle "/#hash" cross-route nav
+    if (!onHome) return; // from another page the router goes to "/#hash"
     if (scrollToHash(hash)) e.preventDefault();
   };
 
@@ -164,13 +164,15 @@ export function SiteHeader() {
 
         <nav className="hp-nav" aria-label="Primary">
           {hashLinks.map((l) => (
-            <a
+            <Link
               key={l.hash}
-              href={onHome ? `#${l.hash}` : `/#${l.hash}`}
+              to="/"
+              hash={l.hash}
+              activeOptions={{ includeHash: true }}
               onClick={(e) => handleHashClick(e, l.hash)}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           {pageLinks.map((l) => (
             <Link key={l.to} to={l.to} data-active={pathname === l.to}>
@@ -210,13 +212,15 @@ export function SiteHeader() {
       <div className="hp-mobile-menu" id="mobileMenu" ref={menuRef} hidden={!open}>
         <nav aria-label="Mobile">
           {hashLinks.map((l) => (
-            <a
+            <Link
               key={l.hash}
-              href={onHome ? `#${l.hash}` : `/#${l.hash}`}
+              to="/"
+              hash={l.hash}
+              activeOptions={{ includeHash: true }}
               onClick={(e) => handleHashClick(e, l.hash)}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           {pageLinks.map((l) => (
             <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>

@@ -950,3 +950,8 @@ details.hp-more>summary{padding:8px 0}
 @media (forced-colors:active){
   .hp-loop-tab[aria-selected="true"],.hp-step-btn[aria-current],.hp-ask-chip[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-4px}
 }
+
+/* On a fresh visit the bands after the first wait until the words at the top are drawn: src/lib/waiting.ts. 2000px is the
+   guess for a band that has not been laid out: more than any band has, so that the third one starts outside the stretch
+   the browser prepares for the first frame (the window and one and a half times its height below it). */
+html:not([data-settled]) :is(.hp-band ~ .hp-band,.hp-site-footer){content-visibility:auto;contain-intrinsic-block-size:auto 2000px}

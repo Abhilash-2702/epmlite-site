@@ -500,6 +500,16 @@ export function money(v: number, cur: Currency): string {
   const sign = cur === "USD" ? "$" : `${cur}\u00a0`;
   return n >= 999.5 ? `${sign}${three(n / 1000)}M` : `${sign}${Math.round(n)}k`;
 }
+/** The same inside a drawing, where there is no room to repeat the currency: $119k, 437k, 1.07 cr. */
+export const brief = (v: number, cur: Currency) =>
+  money(v, cur)
+    .replace(/^[A-Z]{3}\u00a0/, "")
+    .replace("crore", "cr");
+/** A round amount on an axis: $1.5M where brief() says $1.50M. */
+export const round = (v: number, cur: Currency) =>
+  brief(v, cur)
+    .replace(/(\.\d*?)0+(?=\D|$)/, "$1")
+    .replace(/\.(?=\D|$)/, "");
 /** Three figures that count. */
 function three(n: number): string {
   return n >= 100 ? grouped(n) : n.toFixed(n >= 10 ? 1 : 2);

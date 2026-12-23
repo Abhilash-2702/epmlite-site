@@ -1,4 +1,5 @@
 import { still } from "@/lib/motion";
+import { settle } from "@/lib/waiting";
 
 // Smooth in-page scroll to a section by id, used for the homepage's hash links
 // (header "From Q to D", hero "Explore Nash", and any band that links to
@@ -11,6 +12,7 @@ import { still } from "@/lib/motion";
 export function scrollToHash(hash: string): boolean {
   const el = document.getElementById(hash);
   if (!el) return false;
+  settle();
   el.scrollIntoView({ behavior: still() ? "auto" : "smooth", block: "start" });
   // The keyboard goes along: the next Tab is the first control of that section.
   if (!el.hasAttribute("tabindex")) el.tabIndex = -1;

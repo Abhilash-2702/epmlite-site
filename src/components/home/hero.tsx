@@ -185,15 +185,17 @@ export function HomeHero() {
     const onMove = (e: MouseEvent) => {
       tx = (e.clientX / window.innerWidth - 0.5) * 22;
       ty = (e.clientY / window.innerHeight - 0.5) * 16;
+      if (!raf && window.scrollY < window.innerHeight) raf = requestAnimationFrame(tick);
     };
     const tick = () => {
       cx += (tx - cx) * 0.06;
       cy += (ty - cy) * 0.06;
       grid.style.transform = `translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0)`;
       mark.style.transform = `translate3d(${(-cx * 0.7).toFixed(2)}px,${(-cy * 0.7).toFixed(2)}px,0)`;
-      raf = requestAnimationFrame(tick);
+      // Rest once the grid has caught up with the pointer.
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.02 ? requestAnimationFrame(tick) : 0;
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
     tick();
     return () => {
       window.removeEventListener("mousemove", onMove);

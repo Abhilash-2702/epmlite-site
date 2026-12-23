@@ -566,7 +566,7 @@ html:has(.fr-follow) {
   bottom: 27px;
   translate: -50%;
   color: #b23a2a;
-  font-weight: 600;
+  font: 600 15px/1.2 var(--font-sans);
 }
 .fr-net figcaption {
   display: grid;
@@ -1011,6 +1011,11 @@ html:has(.fr-follow) {
 }
 .fr-field em[data-edge="right"] {
   transform: translate(-100%, -50%);
+}
+@media (max-width: 599px) {
+  .fr-field em[data-edge="top"][data-tight] {
+    display: none;
+  }
 }
 .fr-field em[data-zero] {
   font-family: var(--font-sans);

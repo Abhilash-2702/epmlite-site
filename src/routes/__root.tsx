@@ -22,6 +22,7 @@ import { SOCIAL_SAME_AS } from "@/lib/social";
 import { ORG_POSTAL_ADDRESS } from "@/lib/org";
 import { MOTION_KEY } from "@/lib/motion";
 import { ogPicture } from "@/lib/seo";
+import { restOutOfSight, settleWhenIdle, START_WAITING } from "@/lib/waiting";
 
 // Where a visitor who hit a dead URL most likely wanted to go. Kept short on
 // purpose - a 404 that dumps the whole sitemap is just another dead end.
@@ -262,7 +263,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
-        <script dangerouslySetInnerHTML={{ __html: PAUSED_MOTION }} />
+        <script dangerouslySetInnerHTML={{ __html: PAUSED_MOTION + START_WAITING }} />
         <HeadContent />
       </head>
       <body>
@@ -275,6 +276,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const router = useRouter();
+
+  useEffect(() => settleWhenIdle(router), [router]);
+  useEffect(() => restOutOfSight(router), [router]);
 
   // After a change of page the focus is on the new headline (or on the section the
   // link names): a screen reader reads it out, and the Tab key goes on from there

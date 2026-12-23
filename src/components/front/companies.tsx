@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Band, SectionHead } from "@/components/home/band";
 import {
+  brief,
   companyName,
   COMPANIES,
   eliminated,
@@ -124,14 +125,14 @@ export function CompaniesBand() {
             <b style={{ right: 0 }}>Retail</b>
             {PAIRS.slice(1).map((p) => (
               <span key={p.id} data-at={p.buyer === "dist" ? "left" : "right"}>
-                <em>{money(p.sold, cur)}</em>
-                <em>{money(p.booked, cur)}</em>
+                <em>{brief(p.sold, cur)}</em>
+                <em>{brief(p.booked, cur)}</em>
               </span>
             ))}
             <span data-at="base">
-              <em>{money(GOODS.sold, cur)}</em>
-              <em className="fr-apart">{money(apart, cur)} apart</em>
-              <em>{money(GOODS.booked, cur)}</em>
+              <em>{brief(GOODS.sold, cur)}</em>
+              <em className="fr-apart">{brief(apart, cur)} apart</em>
+              <em>{brief(GOODS.booked, cur)}</em>
             </span>
           </div>
           <figcaption>

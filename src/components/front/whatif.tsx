@@ -1,7 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo, useState, type PointerEvent } from "react";
+import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { Band, SectionHead } from "@/components/home/band";
-import { changed, lineOf, money, nextYear, RATE, type Change, type Currency } from "./model";
+import {
+  brief,
+  changed,
+  lineOf,
+  money,
+  nextYear,
+  RATE,
+  round,
+  type Change,
+  type Currency,
+} from "./model";
 import { N, Note, upper, type Vars } from "./parts";
 import { useFront } from "./state";
 
@@ -50,6 +60,10 @@ const move = (n: number) => (n > 0 ? `rise ${n}%` : n < 0 ? `fall ${-n}%` : "sta
 export function WhatIfBand() {
   const { line, cur, posted, choice } = useFront();
   const [by, setBy] = useState<Change>({ sales: 5, costs: 10 });
+  // A finger that only scrolls past also touches: the browser then calls the touch off, and what
+  // it changed goes back.
+  const before = useRef(by);
+  const onPointerCancel = () => setBy(before.current);
   const year = useMemo(() => nextYear(posted, choice), [posted, choice]);
   const base = changed(year, line, { sales: 0, costs: 0 });
   const then = changed(year, line, by);
@@ -63,12 +77,14 @@ export function WhatIfBand() {
   const lines = useMemo(() => {
     const range = LIMIT * (Math.abs(a) + Math.abs(b));
     const step = stepFor(range, cur);
-    const out: { k: number; p: Point[]; end: Point }[] = [];
+    // On a phone every second label along the top goes when the lines are close.
+    const close = a !== 0 && step / Math.abs(a) < LIMIT / 2;
+    const out: { k: number; p: Point[]; end: Point; tight?: true }[] = [];
     for (let i = -8; i <= 8; i++) {
       const p = level(a, b, i * step);
       if (p.length < 2) continue;
       const end = p.reduce((x, y) => (y[0] + y[1] > x[0] + x[1] ? y : x));
-      out.push({ k: i * step, p, end });
+      out.push({ k: i * step, p, end, tight: (close && i % 2 !== 0) || undefined });
     }
     return out;
   }, [a, b, cur]);
@@ -85,7 +101,7 @@ export function WhatIfBand() {
   // A label makes room for the point: it goes when the two would touch.
   const free = ({ end }: { end: Point }) =>
     left(end[0]) > 14 &&
-    (Math.abs(left(end[0]) - left(by.sales)) > 34 || Math.abs(top(end[1]) - top(by.costs)) > 12);
+    (Math.abs(left(end[0]) - left(by.sales)) > 46 || Math.abs(top(end[1]) - top(by.costs)) > 13);
   const fill = (v: number): Vars => ({ "--v": `${left(v)}%` });
   const signed = (v: number) =>
     v ? `${v < 0 ? "(" : ""}${money(v, cur)}${v < 0 ? ")" : ""}` : "0";
@@ -115,6 +131,8 @@ export function WhatIfBand() {
                 value={by[k]}
                 style={fill(by[k])}
                 aria-valuetext={`${upper(k)} ${move(by[k])}`}
+                onPointerDown={() => (before.current = by)}
+                onPointerCancel={onPointerCancel}
                 onChange={(e) => setBy({ ...by, [k]: Number(e.target.value) })}
               />
             </label>
@@ -155,9 +173,11 @@ export function WhatIfBand() {
             className="fr-field"
             style={at}
             onPointerDown={(e) => {
+              before.current = by;
               e.currentTarget.setPointerCapture(e.pointerId);
               place(e);
             }}
+            onPointerCancel={onPointerCancel}
             onPointerMove={(e) => {
               if (e.currentTarget.hasPointerCapture(e.pointerId)) place(e);
             }}
@@ -176,10 +196,11 @@ export function WhatIfBand() {
               <em
                 key={l.k}
                 data-zero={l.k === 0 || undefined}
+                data-tight={l.tight}
                 data-edge={l.end[1] >= LIMIT - 0.01 ? "top" : "right"}
                 style={{ left: `${left(l.end[0])}%`, top: `${top(l.end[1])}%` }}
               >
-                {l.k === 0 ? "as forecast" : `${l.k > 0 ? "+" : "−"}${money(l.k, cur)}`}
+                {l.k === 0 ? "as forecast" : `${l.k > 0 ? "+" : "−"}${round(l.k, cur)}`}
               </em>
             ))}
             <i className="fr-cross" />
@@ -188,7 +209,7 @@ export function WhatIfBand() {
               data-left={by.sales > 7 || undefined}
               data-low={by.costs > 15 || undefined}
             >
-              <N>{diff ? `${diff > 0 ? "+" : "−"}${money(diff, cur)}` : "as forecast"}</N>
+              <N>{diff ? `${diff > 0 ? "+" : "−"}${brief(diff, cur)}` : "as forecast"}</N>
             </span>
           </div>
           <span className="fr-axis" data-of="sales">

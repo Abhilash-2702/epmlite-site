@@ -1,4 +1,4 @@
-import { LINES, lineOf, money, RATE, type Currency, type LineId } from "./model";
+import { brief, LINES, lineOf, money, RATE, type Currency, type LineId } from "./model";
 import { gap, N, upper } from "./parts";
 import { useFront } from "./state";
 
@@ -32,7 +32,7 @@ export function FollowBar() {
         </label>
         <p>
           <N className="fr-md">{money(now, cur)}</N>
-          <N className="fr-sm">{money(now, cur).replace(/^\$|^[A-Z]{3} /, "")}</N>
+          <N className="fr-sm">{brief(now, cur)}</N>
           <span className="fr-md">
             {way === "on" ? "on budget" : `${money(diff, cur)} ${way} budget`}
           </span>

@@ -7,7 +7,7 @@ import { useEffect, type RefObject } from "react";
 // in the band that lights up with it (data-with-line, the six systems on the
 // homepage). It is not set on the band itself: a custom property is inherited, so
 // the browser would work out the style of everything in the band again, every frame.
-type Entry = { targets: HTMLElement[]; last: string };
+type Entry = { band: HTMLElement; targets: HTMLElement[]; last: string };
 const wraps = new Map<HTMLElement, Entry>();
 let ticking = false;
 let resizeTimer = 0;
@@ -18,8 +18,13 @@ function paint() {
   // browser lay the page out again for each band.
   const changed: Entry[] = [];
   wraps.forEach((entry, w) => {
-    const r = w.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
+    // Not begun or already done: the band's own box says so, without laying out what is in it.
+    const b = entry.band.getBoundingClientRect();
+    let p = b.top > vh * 0.55 ? 0 : 1;
+    if (p && b.bottom > 0) {
+      const r = w.getBoundingClientRect();
+      p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
+    }
     const next = (Number.isNaN(p) ? 0 : p).toFixed(4);
     if (next === entry.last) return;
     entry.last = next;
@@ -67,7 +72,7 @@ export function useSpineProgress(ref: RefObject<HTMLElement | null>) {
     if (!el) return;
     if (wraps.size === 0) start();
     const targets = [...el.querySelectorAll<HTMLElement>(":scope > .hp-spine, [data-with-line]")];
-    wraps.set(el, { targets, last: "" });
+    wraps.set(el, { band: el.closest<HTMLElement>("section, footer") ?? el, targets, last: "" });
     // First paint on the next frame, shared by every band mounting now.
     onScroll();
     return () => {

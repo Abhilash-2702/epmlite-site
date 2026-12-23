@@ -12,6 +12,7 @@ import {
   NOW,
   percent,
   RATE,
+  round,
   series,
   trials,
   type Choice,
@@ -126,7 +127,7 @@ export function AheadBand() {
             </svg>
             {chart.ticks.map((t) => (
               <span key={t.v} className="fr-tick" style={{ top: `${t.at}%` }}>
-                <b>{money(t.v, cur)}</b>
+                <b>{round(t.v, cur)}</b>
               </span>
             ))}
             <span className="fr-today" style={{ left: `${chart.now}%` }}>
