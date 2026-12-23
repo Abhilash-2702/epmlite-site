@@ -43,6 +43,9 @@ Pick the part that matches what the text already says. Do not use the same part 
 - Blocks inside a band space themselves. No spacer elements, no inline margins.
 - `crumbs` and `seo({ breadcrumbs })` get the same array; `Questions` and `seo({ faq })` get the same
   array. Search engines compare them.
+- `Page` ends with "More like this": up to three related pages, chosen in `src/lib/pages.ts`. That file
+  is the one list of public pages. A new page goes in there, in `public/sitemap.xml` and in
+  `src/lib/og-pictures.ts`, and is then in the site map, in the automatic links and in the related row.
 - `title` and `highlight` are the h1. If a page's h1 has to stay an exact phrase, put the brand line
   in `subtitle`.
 
@@ -59,6 +62,10 @@ stand on that page. It has to be complete without motion.
   not change, add or reorder words.
 - No em dashes, no sparkle marks, no pills, no glow, no gradient text, no floating cards.
 - Colours only through the `--hp-*` tokens, so every part works on navy and on light.
+- Styles used by several pages stay in `src/styles/pages.css`; what belongs to one group of pages is in
+  `src/styles/pages/<group>.css`.
+- Two texts next to each other in a headline (`title` and `highlight`) get their space inside the first
+  string. A space of its own is dropped from the name that screen readers get.
 - Classes start with `pg-`. No Tailwind utilities on these pages: the rules here are unlayered and
   win over them anyway.
 - Phones first: nothing scrolls sideways at 320 px, targets are at least 44 px high, and a table
