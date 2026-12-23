@@ -31,7 +31,7 @@ function Index() {
   return (
     <div className="hp-home">
       <SiteHeader />
-      <main>
+      <main id="main" tabIndex={-1}>
         <HomeHero />
         <FromQtoDBand />
         <SystemBand />

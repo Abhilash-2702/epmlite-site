@@ -1,0 +1,148 @@
+import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import type { Crumb } from "@/lib/seo";
+import { noBreak } from "./no-break";
+
+/**
+ * The outer frame of every inner page: header, main and footer as separate
+ * landmarks. `hp-home` switches on the shared design system (tokens, element
+ * rules) from styles/home.css; `pg` switches on styles/pages.css.
+ */
+export function Page({ children }: { children: ReactNode }) {
+  return (
+    <div className="hp-home pg">
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+export type CtaLink = { label: string; to?: string; href?: string };
+
+/** The site's button. Only the primary one carries an arrow, as in the homepage hero. */
+export function Cta({
+  label,
+  to,
+  href,
+  variant = "primary",
+}: CtaLink & { variant?: "primary" | "ghost" }) {
+  const className = `hp-btn hp-btn-${variant}`;
+  const body = (
+    <>
+      {label}
+      {variant === "primary" ? <ArrowRight className="hp-ic" aria-hidden="true" /> : null}
+    </>
+  );
+  return href ? (
+    <a href={href} className={className}>
+      {body}
+    </a>
+  ) : (
+    <Link to={to as string} className={className}>
+      {body}
+    </Link>
+  );
+}
+
+/**
+ * The visible trail. The matching BreadcrumbList schema comes from
+ * seo({ breadcrumbs }) in the route's head(): give both the same array so they
+ * cannot drift. Home is prepended here exactly as it is in the schema.
+ */
+function Crumbs({ items }: { items: Crumb[] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="pg-crumbs">
+      <ol>
+        <li>
+          <Link to="/">Home</Link>
+        </li>
+        {items.map((c, i) => (
+          <li key={c.path}>
+            <ChevronRight className="hp-ic" aria-hidden="true" />
+            {i === items.length - 1 ? (
+              <span aria-current="page">{c.name}</span>
+            ) : (
+              <Link to={c.path as string}>{c.name}</Link>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/**
+ * The top of every inner page.
+ *
+ * `figure` is the page's own line figure (components/page/figures). It sits at
+ * the right on wide screens and under the buttons on a phone, and its line
+ * leaves through `.pg-hero-line` into the spine.
+ *
+ * `title` + `highlight` are the h1. `subtitle` is a second line OUTSIDE the h1:
+ * pages whose h1 must stay an exact keyword phrase use it for their brand line.
+ */
+export function PageHero({
+  crumbs,
+  eyebrow,
+  title,
+  highlight,
+  subtitle,
+  lede,
+  primaryCta,
+  secondaryCta,
+  figure,
+  long = false,
+  children,
+}: {
+  crumbs?: Crumb[];
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  highlight?: ReactNode;
+  subtitle?: ReactNode;
+  lede?: ReactNode;
+  primaryCta?: CtaLink;
+  secondaryCta?: CtaLink;
+  figure?: ReactNode;
+  /** A long sentence as the h1: one size smaller. */
+  long?: boolean;
+  /** Anything that belongs under the buttons (a note, a small form). */
+  children?: ReactNode;
+}) {
+  return (
+    <section className={`pg-hero hp-navy${figure ? "" : " pg-hero-plain"}`}>
+      <div className="hp-hero-grid" aria-hidden="true" />
+      <div className="hp-wrap pg-hero-in">
+        <div className="pg-hero-text">
+          {crumbs?.length ? <Crumbs items={crumbs} /> : null}
+          {eyebrow ? <span className="hp-eyebrow">{eyebrow}</span> : null}
+          <h1 className={long ? "pg-h1-long" : undefined}>
+            {noBreak(title)}
+            {highlight ? (
+              <>
+                <br />
+                <span className="hp-em">{noBreak(highlight)}</span>
+              </>
+            ) : null}
+          </h1>
+          {subtitle ? <p className="pg-hero-sub">{noBreak(subtitle)}</p> : null}
+          {lede ? <p className="pg-hero-lede">{lede}</p> : null}
+          {primaryCta || secondaryCta ? (
+            <div className="hp-hero-cta">
+              {primaryCta ? <Cta {...primaryCta} /> : null}
+              {secondaryCta ? <Cta {...secondaryCta} variant="ghost" /> : null}
+            </div>
+          ) : null}
+          {children}
+        </div>
+        {figure ? <div className="pg-hero-fig">{figure}</div> : null}
+        <div className="pg-hero-line" aria-hidden="true" />
+      </div>
+    </section>
+  );
+}

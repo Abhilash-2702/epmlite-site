@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section } from "@/components/page-sections";
+import { Band } from "@/components/home/band";
+import { Page, PageHero } from "@/components/page/page";
+import { Doc, DocSection, Facts, Notice } from "@/components/page/doc";
 import { seo, type Crumb } from "@/lib/seo";
 
 const CRUMBS: Crumb[] = [{ name: "Security", path: "/security" }];
@@ -55,88 +56,55 @@ const SECTIONS = [
 type SectionId = (typeof SECTIONS)[number]["id"];
 
 function Block({ id, children }: { id: SectionId; children: ReactNode }) {
-  const label = SECTIONS.find((s) => s.id === id)?.label;
   return (
-    <section id={id} className="scroll-mt-28">
-      <h2 className="text-xl font-semibold text-foreground mb-3">{label}</h2>
-      <div className="space-y-3">{children}</div>
-    </section>
-  );
-}
-
-function Facts({ items }: { items: ReactNode[] }) {
-  return (
-    <ul className="space-y-3">
-      {items.map((it, i) => (
-        <li key={i} className="flex items-start gap-3">
-          <span className="mt-2.5 h-1.5 w-1.5 rounded-full shrink-0 bg-gold" />
-          <span>{it}</span>
-        </li>
-      ))}
-    </ul>
+    <DocSection id={id} heading={SECTIONS.find((s) => s.id === id)?.label}>
+      {children}
+    </DocSection>
   );
 }
 
 function Code({ children }: { children: ReactNode }) {
-  return <code className="text-foreground font-mono text-[0.9em]">{children}</code>;
+  return <code>{children}</code>;
 }
 
 function Mail({ to }: { to: string }) {
-  return (
-    <a href={`mailto:${to}`} className="text-gold hover:underline">
-      {to}
-    </a>
-  );
+  return <a href={`mailto:${to}`}>{to}</a>;
 }
 
 function SubprocessorsLink({ children }: { children: ReactNode }) {
-  return (
-    <Link to="/security/subprocessors" className="text-gold hover:underline">
-      {children}
-    </Link>
-  );
+  return <Link to="/security/subprocessors">{children}</Link>;
 }
 
 function SecurityPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Security"
         title="Security"
         highlight="at NashOS."
         lede="The security controls running in the NashOS application today, each written so your security team can check it, and how to report a vulnerability to us."
       />
 
-      <Section className="max-w-3xl mx-0">
-        <div className="surface-card p-5 text-sm text-muted-foreground leading-relaxed">
-          <strong className="text-foreground">What this page covers.</strong> The NashOS application
-          as it runs at app.nashos.ai, last checked on {SECURITY_CHECKED}. It does not cover the
-          onboarding wizard at wizard.nashos.ai. Customer environments are deployed from the same
-          codebase on their own release schedule; ask us which release yours runs. Security
-          questions:{" "}
-          <Mail to="security@nashos.ai" />.
-        </div>
-
-        <nav aria-label="On this page" className="mt-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-gold mb-3 font-semibold">
-            On this page
-          </p>
-          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
-            {SECTIONS.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="text-muted-foreground hover:text-foreground">
-                  {s.label}
-                </a>
-              </li>
-            ))}
+      <Band tone="light">
+        <Doc
+          entries={[...SECTIONS]}
+          more={
             <li>
               <SubprocessorsLink>Sub-processors</SubprocessorsLink>
             </li>
-          </ul>
-        </nav>
+          }
+        >
+          <Notice>
+            <p>
+              <strong>What this page covers.</strong> The NashOS application as it runs at
+              app.nashos.ai, last checked on {SECURITY_CHECKED}. It does not cover the onboarding
+              wizard at wizard.nashos.ai. Customer environments are deployed from the same codebase
+              on their own release schedule; ask us which release yours runs. Security questions:{" "}
+              <Mail to="security@nashos.ai" />.
+            </p>
+          </Notice>
 
-        <div className="mt-10 space-y-10 text-muted-foreground leading-relaxed">
           <Block id="isolation">
             <Facts
               items={[
@@ -199,11 +167,11 @@ function SecurityPage() {
                   characters long and may not contain the username or email address.
                 </>,
                 <>
-                  A password a person chooses — when an account is created, when an administrator
-                  resets it, or when a user changes their own — is checked against Have I Been
-                  Pwned's list of breached passwords whenever the service responds, through its range
-                  API, which receives only the first five characters of the password's SHA-1 hash.
-                  Invited users receive a randomly generated one-time password.
+                  A password a person chooses (when an account is created, when an administrator
+                  resets it, or when a user changes their own) is checked against Have I Been
+                  Pwned's list of breached passwords whenever the service responds, through its
+                  range API, which receives only the first five characters of the password's SHA-1
+                  hash. Invited users receive a randomly generated one-time password.
                 </>,
                 <>
                   Five failed sign-ins within 15 minutes lock the account for 30 minutes. The lock
@@ -260,9 +228,9 @@ function SecurityPage() {
                   Loads made by a close run or a connector run are written by the load pipeline and
                   governed by its load controls: close-run loads go through the hold policy and
                   administrator approval described below, and setting up, scheduling or running a
-                  connector directly needs administrator rights. Starting a close run needs both
-                  the run-agents and the write-data permissions, which planners and administrators
-                  hold by default and analysts and viewers do not. A close run collects from the
+                  connector directly needs administrator rights. Starting a close run needs both the
+                  run-agents and the write-data permissions, which planners and administrators hold
+                  by default and analysts and viewers do not. A close run collects from the
                   connectors it names, or from the file it is started with, registering an inbound
                   connector for each sheet it loads.
                 </>,
@@ -302,14 +270,14 @@ function SecurityPage() {
                 <>
                   Nash works with the permissions of the user who asks. Its tools go through the
                   same server-side permission checks as the app and run on the server under that
-                  user's session, and the model is never given a session token. Credentials are
-                  not taken through Nash: the one-time password for a new or reset user is
-                  generated by the server when the administrator confirms the card and shown
-                  once; a connector's credentials are typed into the card's own form and posted
-                  to the server, never to the model; and everything the model reads — tool
-                  results, the conversation, the saved transcript and Nash's memory — is masked
-                  for credential-shaped values: card fields, known token formats and URL
-                  credentials. Nash asks for credentials only through a card.
+                  user's session, and the model is never given a session token. Credentials are not
+                  taken through Nash: the one-time password for a new or reset user is generated by
+                  the server when the administrator confirms the card and shown once; a connector's
+                  credentials are typed into the card's own form and posted to the server, never to
+                  the model; and everything the model reads (tool results, the conversation, the
+                  saved transcript and Nash's memory) is masked for credential-shaped values: card
+                  fields, known token formats and URL credentials. Nash asks for credentials only
+                  through a card.
                 </>,
                 <>
                   Nash does not change data by itself. Every change it proposes is shown as a draft
@@ -463,8 +431,8 @@ function SecurityPage() {
                 </>,
                 <>
                   Data export: we can export your environment's data as JSON Lines files, with a
-                  manifest of row counts, sizes and SHA-256 checksums. Sign-in secrets are left
-                  out, and connector credentials are redacted.
+                  manifest of row counts, sizes and SHA-256 checksums. Sign-in secrets are left out,
+                  and connector credentials are redacted.
                 </>,
                 <>
                   Deletion: at the end of your contract we can delete your environment, meaning its
@@ -494,29 +462,26 @@ function SecurityPage() {
             />
             <p>
               The same contact is published in machine-readable form at{" "}
-              <a href="/.well-known/security.txt" className="text-gold hover:underline">
-                nashos.ai/.well-known/security.txt
-              </a>{" "}
-              and at app.nashos.ai/.well-known/security.txt.
+              <a href="/.well-known/security.txt">nashos.ai/.well-known/security.txt</a> and at
+              app.nashos.ai/.well-known/security.txt.
             </p>
           </Block>
 
-          <section id="subprocessors" className="scroll-mt-28">
-            <h2 className="text-xl font-semibold text-foreground mb-3">Sub-processors</h2>
+          <DocSection id="subprocessors" heading="Sub-processors">
             <p>
               The third parties that process customer data, what each one does and the data it
               receives are listed on our <SubprocessorsLink>sub-processors page</SubprocessorsLink>.
             </p>
-          </section>
+          </DocSection>
 
-          <section className="surface-card p-5 text-sm">
+          <Notice>
             <p>
               Security questions and vulnerability reports: <Mail to="security@nashos.ai" />.
               Everything else: <Mail to="admin@nashos.ai" />.
             </p>
-          </section>
-        </div>
-      </Section>
-    </PageShell>
+          </Notice>
+        </Doc>
+      </Band>
+    </Page>
   );
 }

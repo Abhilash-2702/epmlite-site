@@ -14,7 +14,7 @@ export function Band({
   className,
   children,
 }: {
-  id: string;
+  id?: string;
   tone: BandTone;
   className?: string;
   children: ReactNode;

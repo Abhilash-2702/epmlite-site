@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import { Section } from "@/components/page-sections";
+import { ArrowLeft } from "lucide-react";
+import { Band } from "@/components/home/band";
+import { Page, PageHero } from "@/components/page/page";
+import { ArticleBody } from "@/components/page/article";
+import { Head } from "@/components/page/blocks";
+import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
 import { StickyCta } from "@/components/sticky-cta";
 import { absoluteUrl, DEFAULT_OG_IMAGE, seo } from "@/lib/seo";
@@ -61,7 +64,10 @@ export const Route = createFileRoute("/blog/$slug")({
     };
     return {
       ...base,
-      scripts: [...base.scripts, { type: "application/ld+json", children: JSON.stringify(article) }],
+      scripts: [
+        ...base.scripts,
+        { type: "application/ld+json", children: JSON.stringify(article) },
+      ],
     };
   },
   // Unknown slugs used to render a friendly "being rebuilt" page with HTTP 200
@@ -84,83 +90,57 @@ function BlogPostPage() {
   const author = TEAM_BY_ID[post.author];
 
   return (
-    // Same trail the head() passes to seo({ breadcrumbs }) — Google requires the
-    // markup to reflect something the page actually shows.
-    <PageShell
-      crumbs={[
-        { name: "Blog", path: "/blog" },
-        { name: post.title, path: `/blog/${post.slug}` },
-      ]}
-    >
-      <article className="relative mx-auto max-w-3xl px-6 lg:px-10 pt-8 pb-12">
-        <Link
-          to="/blog"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-gold mb-6 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to blog
-        </Link>
-        <p className="text-xs uppercase tracking-[0.2em] text-gold mb-3 font-semibold">
-          {CATEGORY_LABEL[post.category] ?? post.category}
-        </p>
-        <h1 className="text-3xl lg:text-5xl font-semibold tracking-tight leading-[1.1]">
-          {post.title}
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{post.description}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+    <Page>
+      <PageHero
+        // Same trail the head() passes to seo({ breadcrumbs }): Google requires the
+        // markup to reflect something the page actually shows.
+        crumbs={[
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
+        eyebrow={CATEGORY_LABEL[post.category] ?? post.category}
+        title={post.title}
+        lede={post.description}
+        long
+      >
+        <div className="pg-byline">
           <span>
             By{" "}
-            <Link
-              to="/about"
-              hash="team"
-              className="font-medium text-foreground/90 hover:text-gold transition-colors"
-            >
+            <Link to="/about" hash="team">
               {author.name}
             </Link>
             , {author.role}
           </span>
-          <span>·</span>
-          <time className="font-mono tabular-nums">{post.date}</time>
-          <span>·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
-            {post.readingTimeMin} min read
-          </span>
+          <time dateTime={post.date}>{post.date}</time>
+          <span className="pg-mono">{post.readingTimeMin} min read</span>
         </div>
-        <div className="prose prose-invert mt-8 max-w-none text-foreground/85 leading-relaxed space-y-5">
-          {post.body.split("\n\n").map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
-      </article>
+      </PageHero>
 
-      {others.length > 0 && (
-        <Section>
-          <h2 className="text-2xl font-semibold mb-6">More like this</h2>
-          <div className="space-y-4 max-w-3xl">
-            {others.map((o) => (
-              <Link
-                key={o.slug}
-                to="/blog/$slug"
-                params={{ slug: o.slug }}
-                className="block surface-card p-5 hover:border-gold/40 transition-colors group"
-              >
-                <h3 className="font-semibold group-hover:text-gold transition-colors">
-                  {o.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                  {o.description}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-gold text-sm font-semibold">
-                  Read
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Band tone="light">
+        <article>
+          <ArticleBody body={post.body} />
+        </article>
+      </Band>
+
+      {others.length > 0 ? (
+        <Band tone="navy">
+          <Head title="More like this" />
+          <LinkRows
+            items={others.map((o) => ({
+              to: "/blog/$slug",
+              params: { slug: o.slug },
+              title: o.title,
+              body: o.description,
+              go: "Read",
+            }))}
+          />
+          <Link to="/blog" className="pg-back">
+            <ArrowLeft className="hp-ic" aria-hidden="true" />
+            Back to blog
+          </Link>
+        </Band>
+      ) : null}
       <StickyCta label="Try with your data" to="/try" />
-    </PageShell>
+    </Page>
   );
 }

@@ -6,6 +6,8 @@
    the homepage and the header and footer of every page. See
    src/components/home/README.md. */
 @import "./styles/home.css";
+/* Inner pages (2026-12): the same design system, extended. */
+@import "./styles/pages.css";
 
 @custom-variant dark (&:is(.dark *));
 

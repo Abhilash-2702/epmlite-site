@@ -70,6 +70,9 @@ export function SiteHeader() {
 
   return (
     <header className={`hp-site-header hp-navy${scrolled || open ? " hp-is-solid" : ""}`}>
+      <a className="pg-skip" href="#main">
+        Skip to content
+      </a>
       {/* Utility bar: direct contact above the fold on every page. */}
       <div className="hp-util">
         <div className="hp-wrap hp-util-in">

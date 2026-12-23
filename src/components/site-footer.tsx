@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Linkedin } from "lucide-react";
 import { NashLockup, NashMonogram } from "@/components/nash-marks";
 import { XMark } from "@/components/social-links";
@@ -86,10 +86,6 @@ const COLUMNS: { heading: string; links: { to: string; label: string }[] }[] = [
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
-  // The curved end of the homepage's left spine. Inner pages have no spine
-  // above the footer, so the curve would be a stray bracket there.
-  const { pathname } = useLocation();
-  const onHome = pathname === "/";
 
   return (
     <footer className="hp-site-footer hp-navy">
@@ -99,7 +95,8 @@ export function SiteFooter() {
       </div>
 
       <div className="hp-wrap">
-        {onHome && <div className="hp-foot-spine" aria-hidden="true" />}
+        {/* The curved end of the left spine that runs through every page. */}
+        <div className="hp-foot-spine" aria-hidden="true" />
 
         {/* CTA band */}
         <div className="hp-closing">
