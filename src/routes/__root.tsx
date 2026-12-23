@@ -210,14 +210,8 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: printCss, media: "print" },
     ],
     scripts: [
-      // Structured data is for search engines, who read it in the HTML the server sends. The
-      // browser keeps what was sent, so its copy of the script does not carry it a second time.
-      ...(import.meta.env.SSR
-        ? [ORG_JSON_LD, WEBSITE_JSON_LD, SOFTWARE_JSON_LD].map((data) => ({
-            type: "application/ld+json",
-            children: JSON.stringify(data),
-          }))
-        : []),
+      // First in the list, and it has to stay there: React takes the first script tag of the page for this
+      // one and removes it once the page is ready, so a tag standing before it would be lost.
       ...(GA4_ID
         ? [
             {
@@ -227,6 +221,14 @@ export const Route = createRootRoute({
               children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA4_ID}';document.head.appendChild(s)},1000)});`,
             },
           ]
+        : []),
+      // Structured data is for search engines, who read it in the HTML the server sends. The
+      // browser keeps what was sent, so its copy of the script does not carry it a second time.
+      ...(import.meta.env.SSR
+        ? [ORG_JSON_LD, WEBSITE_JSON_LD, SOFTWARE_JSON_LD].map((data) => ({
+            type: "application/ld+json",
+            children: JSON.stringify(data),
+          }))
         : []),
     ],
   }),
