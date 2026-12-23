@@ -14,6 +14,7 @@ import printCss from "../styles/print.css?url";
 import inter600 from "../assets/fonts/inter-600.woff2?url";
 import roboto400 from "../assets/fonts/roboto-400.woff2?url";
 import { Band } from "@/components/home/band";
+import { LoadingLine } from "@/components/loading-line";
 import { Page, PageHero } from "@/components/page/page";
 import { LinkRows } from "@/components/page/links";
 import { NotFoundFigure } from "@/components/page/figures/not-found";
@@ -295,5 +296,10 @@ function RootComponent() {
     [router],
   );
 
-  return <Outlet />;
+  return (
+    <>
+      <LoadingLine />
+      <Outlet />
+    </>
+  );
 }

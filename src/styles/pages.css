@@ -87,6 +87,35 @@ main {
   }
 }
 
+/* The next page is on its way (components/loading-line.tsx). The line never reaches the end by itself: the
+   page that follows does that. Without motion it stands there, whole. */
+.pg-loading {
+  position: fixed;
+  z-index: 100;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #b5d4f8;
+  transform-origin: 0 50%;
+  animation: pg-loading 9s cubic-bezier(0.08, 0.72, 0.2, 1) 0.2s both;
+}
+@keyframes pg-loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-loading {
+    animation-duration: 1ms;
+  }
+}
+/* The pause button takes the delay out of every animation (home.css). This one needs it. */
+[data-motion="paused"] .pg-loading {
+  animation-delay: 0.2s !important;
+}
+
 /* A hyphenated word in a headline stays on one line. */
 .pg-nb {
   /* It moves to the next line as a whole, and breaks only if it is wider than that. */
