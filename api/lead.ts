@@ -493,7 +493,7 @@ export default async function handler(req: LeadRequest, res: LeadResponse) {
     });
     return res.status(403).json({
       ok: false,
-      error: `We couldn't confirm this came from a browser. Reload the page and try again, or email admin@nashos.ai.`,
+      error: `We couldn't confirm this came from a browser. Press the button again, or email admin@nashos.ai.`,
     });
   }
   if (turnstile === "unavailable") {

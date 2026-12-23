@@ -988,6 +988,19 @@
   position: absolute;
   inset-inline: var(--pad);
 }
+/* From then on it keeps the height of the box, also while the check starts again. */
+.pg-form-check[data-asks] {
+  min-height: 65px;
+  /* the box is a frame in a line of text: no gap of that line under it */
+  line-height: 0;
+}
+.pg-form-check[data-asks="compact"] {
+  min-height: 140px;
+}
+/* A message brings the button under it into view. */
+.pg-form-error {
+  scroll-margin-bottom: 92px;
+}
 .pg-form {
   position: relative;
 }

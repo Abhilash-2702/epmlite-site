@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
+import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/base/site-header";
 import { SiteFooter } from "@/components/base/site-footer";
@@ -103,6 +103,7 @@ function Try() {
                 type="email"
                 placeholder="jane@company.com"
                 maxLength={LEAD_LIMITS.email}
+                enterKeyHint="next"
                 required
               />
               <Field
@@ -138,11 +139,7 @@ function Try() {
             />
             {/* Cloudflare Turnstile: empty unless VITE_TURNSTILE_SITE_KEY is set. */}
             <div className="pg-form-check" ref={turnstile.containerRef} />
-            {error && (
-              <p className="pg-form-error" role="alert">
-                <Message text={error} />
-              </p>
-            )}
+            {error && <FormError text={error} />}
             <div className="pg-form-foot">
               <SendButton sending={sending}>
                 Request pilot <span aria-hidden="true">→</span>

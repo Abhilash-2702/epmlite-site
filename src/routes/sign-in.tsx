@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
+import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
 import { GateFigure } from "@/components/page/figures/gate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/base/site-header";
@@ -98,11 +98,7 @@ function SignIn() {
                 />
                 {/* Cloudflare Turnstile: empty unless VITE_TURNSTILE_SITE_KEY is set. */}
                 <div className="pg-form-check" ref={turnstile.containerRef} />
-                {error && (
-                  <p className="pg-form-error" role="alert">
-                    <Message text={error} />
-                  </p>
-                )}
+                {error && <FormError text={error} />}
                 <SendButton sending={sending}>Request access</SendButton>
                 <p className="pg-form-note">
                   New to Nash? <Link to="/try">Try with your data</Link>

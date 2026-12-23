@@ -130,12 +130,17 @@ Failure modes are deliberately visible:
 | Resend rejects the send | `502` | same |
 | Delivered | `200` | confirmation panel |
 | Form name not `try` / `sign-in`, invalid email, non-text or over-length field | `400` | the specific reason |
-| Turnstile token missing or rejected (only once `TURNSTILE_SECRET_KEY` is set) | `403` | "Reload the page and try again, or email admin@nashos.ai" |
+| Turnstile token missing or rejected (only once `TURNSTILE_SECRET_KEY` is set) | `403` | "Press the button again, or email admin@nashos.ai" |
 | Turnstile unreachable or its secret is wrong | `503` | "Please email admin@nashos.ai" |
 | Same submission still being sent | `409` | "That is already being sent" |
 | Too many submissions from one IP address | `429` | "Please try again later, or email admin@nashos.ai" |
 | Identical submission already delivered in the last 24 hours | `200` + `duplicate: true` | confirmation panel, no second email |
 | Honeypot field filled | `200` | confirmation panel, nothing sent |
+
+Two more messages come from the page itself, before anything is sent, and only once Turnstile is on
+(`src/lib/turnstile.ts`): "One step is missing: confirm in the box above that you are human …" while
+Cloudflare's box waits for the visitor, and "We couldn't run our spam check in your browser …" when
+the check failed or was blocked. Both name admin@nashos.ai, so nobody is left without a way to write.
 
 The exact Resend rejection is written to `console.error`, so Vercel's runtime logs give the real
 reason rather than a generic failure.
@@ -169,11 +174,14 @@ in `api/lead.ts`; `npm test` exercises each control without touching the network
 3. In Vercel, add `VITE_TURNSTILE_SITE_KEY` (the site key) and `TURNSTILE_SECRET_KEY` (the secret
    key, Sensitive), **both in the same change**, then redeploy.
 
+The check normally runs unseen. Only when Cloudflare is not sure does a box appear above the button,
+and the form then asks the visitor to confirm there first.
+
 Set both or neither. The secret alone rejects every submission (the page sends no token); the site
-key alone shows the widget but nothing checks it. To rehearse on a preview deployment first, use
+key alone runs the check in the browser but nothing verifies it. To rehearse on a preview deployment first, use
 Cloudflare's test keys: site key `1x00000000000000000000AA` with secret
 `1x0000000000000000000000000000000AA` always passes; secret `2x0000000000000000000000000000000AA`
-always fails.
+always fails. To see the box, use site key `3x00000000000000000000FF`, which always asks.
 
 Turnstile sends the visitor's IP address and browser signals to Cloudflare. `/privacy` says so.
 
