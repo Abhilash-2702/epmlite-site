@@ -3,18 +3,35 @@ import { useEffect, type RefObject } from "react";
 // The left spine of each band fills as the band scrolls past. Port of the
 // mock-up's paintSpine(): one rAF-throttled scroll listener for every band,
 // a 120ms-debounced resize, and a repaint on window load and once the fonts
-// are ready. Each band's .hp-wrap gets --hp-p (0..1), which .hp-spine i reads.
-const wraps = new Set<HTMLElement>();
+// are ready. The band's line (.hp-spine) gets --hp-p, 0..1. Not the band itself: a
+// custom property is inherited, so the browser would work out the style of
+// everything in the band again, every frame.
+type Entry = { band: HTMLElement; targets: HTMLElement[]; last: string };
+const wraps = new Map<HTMLElement, Entry>();
 let ticking = false;
 let resizeTimer = 0;
 
 function paint() {
   const vh = window.innerHeight;
-  wraps.forEach((w) => {
-    const r = w.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
-    w.style.setProperty("--hp-p", (Number.isNaN(p) ? 0 : p).toFixed(4));
+  // Read every position first, then write: a write between two reads makes the
+  // browser lay the page out again for each band.
+  const changed: Entry[] = [];
+  wraps.forEach((entry, w) => {
+    // Not begun or already done: the band's own box says so, without laying out what is in it.
+    const b = entry.band.getBoundingClientRect();
+    let p = b.top > vh * 0.55 ? 0 : 1;
+    if (p && b.bottom > 0) {
+      const r = w.getBoundingClientRect();
+      p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height));
+    }
+    const next = (Number.isNaN(p) ? 0 : p).toFixed(4);
+    if (next === entry.last) return;
+    entry.last = next;
+    changed.push(entry);
   });
+  for (const { targets, last } of changed) {
+    for (const t of targets) t.style.setProperty("--hp-p", last);
+  }
 }
 
 function onScroll() {
@@ -53,12 +70,13 @@ export function useSpineProgress(ref: RefObject<HTMLElement | null>) {
     const el = ref.current;
     if (!el) return;
     if (wraps.size === 0) start();
-    wraps.add(el);
+    const targets = [...el.querySelectorAll<HTMLElement>(":scope > .hp-spine")];
+    wraps.set(el, { band: el.closest<HTMLElement>("section, footer") ?? el, targets, last: "" });
     // First paint on the next frame, shared by every band mounting now.
     onScroll();
     return () => {
       wraps.delete(el);
-      el.style.removeProperty("--hp-p");
+      targets.forEach((t) => t.style.removeProperty("--hp-p"));
       if (wraps.size === 0) stop();
     };
   }, [ref]);
