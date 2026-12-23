@@ -6,9 +6,11 @@
 @page {
   margin: 16mm 15mm;
 }
+/* light, or a browser that prints backgrounds makes the margins of the paper black */
 html,
 body {
   background: #ffffff !important;
+  color-scheme: light !important;
 }
 .hp-home,
 .hp-navy,
@@ -33,6 +35,9 @@ body {
 .hp-site-header,
 .hp-site-footer .hp-closing,
 .hp-site-footer nav,
+.hp-site-footer .hp-social,
+.hp-site-footer .hp-foot-head,
+.hp-site-footer .hp-links,
 .hp-foot-spine,
 .hp-spine,
 .hp-spine-anchor,
@@ -65,9 +70,22 @@ body {
   overflow: visible !important;
 }
 .pg-hero .hp-wrap,
-.hp-hero .hp-wrap {
+.hp-hero .hp-wrap,
+.hp-band > .hp-wrap {
   min-height: 0 !important;
   padding-block: 0 !important;
+}
+/* names in a drawing on navy have a colour of their own */
+.pg-fl-muted {
+  color: #4a4a50 !important;
+}
+/* the sender, in one piece at the end */
+.hp-site-footer .hp-wrap,
+.hp-site-footer .hp-foot-grid {
+  padding-block: 0 !important;
+}
+.hp-site-footer {
+  break-inside: avoid;
 }
 .hp-eyebrow {
   padding-left: 0 !important;
@@ -93,8 +111,23 @@ main li {
 }
 main tr,
 main li,
-main figure {
+main figure,
+.pg-fig,
+.hp-canvas,
+.hp-lens {
   break-inside: avoid;
+}
+/* a row of this table can be longer than a page; the other list would leave half a page empty */
+.pg-table tr,
+.pg-drawn > li {
+  break-inside: auto;
+}
+/* the lines between these boxes are the ground behind them, which a page break lays bare */
+.hp-lenses {
+  background: none !important;
+}
+.pg .pg-names {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)) !important;
 }
 /* closed questions and "more detail" are part of the text */
 details::details-content {
