@@ -1,8 +1,17 @@
+import { useEffect, useRef } from "react";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import { PageHero } from "./page";
 
 // Form parts of /try and /sign-in. The label wraps its field, so no ids are
 // needed; the text inside a field is 16px, because iOS zooms the page in on
 // anything smaller.
+
+// What a browser may fill in by itself, by field name.
+const AUTOFILL: Record<string, string> = {
+  name: "name",
+  email: "email",
+  company: "organization",
+};
 
 export function Field({
   label,
@@ -11,7 +20,7 @@ export function Field({
   return (
     <label className="pg-field">
       <span>{label}</span>
-      <input {...rest} />
+      <input autoComplete={rest.name ? AUTOFILL[rest.name] : undefined} {...rest} />
     </label>
   );
 }
@@ -28,10 +37,46 @@ export function TextField({
   );
 }
 
-export function FormError({ children }: { children: ReactNode }) {
+/**
+ * A page whose subject is its form: the words on the left, the form (children)
+ * on the right, under the words on a phone.
+ */
+export function FormPage({
+  eyebrow,
+  title,
+  highlight,
+  lede,
+  children,
+}: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  highlight?: ReactNode;
+  lede?: ReactNode;
+  children: ReactNode;
+}) {
   return (
-    <p className="pg-form-error" role="alert">
+    <main id="main" tabIndex={-1}>
+      <PageHero
+        eyebrow={eyebrow}
+        title={title}
+        highlight={highlight}
+        lede={lede}
+        panel={children}
+      />
+    </main>
+  );
+}
+
+/**
+ * Takes the place of a form that was sent. It takes the focus too: the button
+ * that had it is gone, and a screen reader then reads the message out.
+ */
+export function FormDone({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <div className="hp-light pg-form pg-form-done" ref={ref} tabIndex={-1} role="status">
       {children}
-    </p>
+    </div>
   );
 }

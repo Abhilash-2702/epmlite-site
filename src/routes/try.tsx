@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Field, FormDone, FormPage } from "@/components/page/form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -47,42 +48,27 @@ function Try() {
   }
 
   return (
-    <main className="relative min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="hp-home pg">
       <SiteHeader />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[700px] w-[700px] rounded-full"
-        style={{ background: "var(--gradient-radial-gold)" }}
-      />
-      <section className="relative mx-auto max-w-3xl px-6 lg:px-10 pt-40 pb-24">
-        <span className="chip"><span className="chip-dot pulse-dot" />Pilot intake</span>
-        <h1 className="mt-8 text-5xl font-semibold tracking-tight leading-[1.05]">
-          See NashOS run on <span className="text-gradient-gold">your numbers.</span>
-        </h1>
-        <p className="mt-6 text-muted-foreground">
-          Tell us about your finance stack. We'll line up a pilot in days.
-        </p>
-
+      <FormPage
+        eyebrow="Pilot intake"
+        title="See NashOS run on"
+        highlight="your numbers."
+        lede="Tell us about your finance stack. We'll line up a pilot in days."
+      >
         {sent ? (
-          <div className="surface-card mt-10 p-8">
-            <h2 className="text-2xl font-semibold">Got it — that's with us.</h2>
-            <p className="mt-3 text-muted-foreground">
-              We'll come back within one business day to line up a walkthrough on your data. If
-              it's urgent, write straight to{" "}
-              <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
-                admin@nashos.ai
-              </a>
-              .
+          <FormDone>
+            <h2>Got it, that's with us.</h2>
+            <p>
+              We'll come back within one business day to line up a walkthrough on your data. If it's
+              urgent, write straight to <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>.
             </p>
-            <Link
-              to="/"
-              className="mt-6 inline-block text-sm text-muted-foreground hover:text-foreground"
-            >
-              ← Back home
+            <Link to="/" className="pg-form-back">
+              <span aria-hidden="true">←</span> Back home
             </Link>
-          </div>
+          </FormDone>
         ) : (
-          <form onSubmit={handleSubmit} className="surface-card mt-10 p-8 space-y-5">
+          <form onSubmit={handleSubmit} className="hp-light pg-form">
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Full name" name="name" placeholder="Jane Doe" required />
               <Field
@@ -95,13 +81,12 @@ function Try() {
               <Field label="Company" name="company" placeholder="Acme Inc." />
               <Field label="Entities" name="entities" placeholder="e.g. 3" />
             </div>
-            <label className="block">
-              <span className="text-xs tracking-wider uppercase text-muted-foreground">What would you like Nash to model first?</span>
+            <label className="pg-field">
+              <span>What would you like Nash to model first?</span>
               <textarea
                 name="message"
                 rows={4}
                 placeholder="Cash forecast, headcount plan, consolidation…"
-                className="mt-2 w-full rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-foreground outline-none focus:border-gold/60 focus:ring-2 focus:ring-gold/30 transition"
               />
             </label>
             {/* Honeypot — hidden from users, filled by bots. */}
@@ -114,36 +99,28 @@ function Try() {
               className="hidden"
             />
             {error && (
-              <p className="text-sm text-destructive" role="alert">
+              <p className="pg-form-error" role="alert">
                 {error}
               </p>
             )}
-            <div className="flex items-center justify-between gap-3 pt-2">
-              <Link to="/" className="text-sm text-muted-foreground hover:text-foreground">← Back home</Link>
-              <button
-                className="btn-gold rounded-full px-7 py-3 text-sm font-semibold disabled:opacity-60"
-                type="submit"
-                disabled={sending}
-              >
-                {sending ? "Sending…" : "Request pilot →"}
+            <div className="pg-form-foot">
+              <Link to="/" className="pg-form-back">
+                <span aria-hidden="true">←</span> Back home
+              </Link>
+              <button className="hp-btn hp-btn-primary" type="submit" disabled={sending}>
+                {sending ? (
+                  "Sending…"
+                ) : (
+                  <>
+                    Request pilot <span aria-hidden="true">→</span>
+                  </>
+                )}
               </button>
             </div>
           </form>
         )}
-      </section>
-      <SiteFooter />
-    </main>
-  );
-}
-
-function Field({ label, ...rest }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <label className="block">
-      <span className="text-xs tracking-wider uppercase text-muted-foreground">{label}</span>
-      <input
-        {...rest}
-        className="mt-2 w-full rounded-lg border border-border bg-background/60 px-4 py-3 text-sm text-foreground outline-none focus:border-gold/60 focus:ring-2 focus:ring-gold/30 transition"
-      />
-    </label>
+      </FormPage>
+      <SiteFooter closing={false} />
+    </div>
   );
 }

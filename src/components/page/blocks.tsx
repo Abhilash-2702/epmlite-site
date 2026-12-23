@@ -102,13 +102,21 @@ export function Tallies({ items }: { items: Tally[] }) {
 export type Item = { title: ReactNode; body: ReactNode; Icon?: LucideIcon };
 
 /** Statements: the headline on the left, what it means on the right. */
-export function Rows({ items }: { items: Item[] }) {
+export function Rows({
+  items,
+  as: Heading = "h3",
+}: {
+  /** A body that is more than one paragraph brings its own <p> and <ul>. */
+  items: Item[];
+  /** h2 when the rows stand directly under the page's h1. */
+  as?: "h2" | "h3";
+}) {
   return (
     <div className="pg-rows">
       {items.map((it, i) => (
         <div className="pg-row" key={i}>
-          <h3>{noBreak(it.title)}</h3>
-          <p>{it.body}</p>
+          <Heading>{noBreak(it.title)}</Heading>
+          {typeof it.body === "string" ? <p>{it.body}</p> : <div>{it.body}</div>}
         </div>
       ))}
     </div>

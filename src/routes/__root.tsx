@@ -10,7 +10,10 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
-import { PageShell } from "@/components/page-shell";
+import { Band } from "@/components/home/band";
+import { Page, PageHero } from "@/components/page/page";
+import { LinkRows } from "@/components/page/links";
+import { LostFigure } from "@/components/page/figures/lost";
 import { SOCIAL_SAME_AS } from "@/lib/social";
 import { ORG_POSTAL_ADDRESS } from "@/lib/org";
 
@@ -25,48 +28,30 @@ const NOT_FOUND_LINKS: { to: string; label: string; blurb: string }[] = [
   { to: "/contact", label: "Contact", blurb: "Reply within one business day." },
 ];
 
-// The old 404 was a bare centred block with no header, footer or navigation -
-// a dead end for anyone who landed on a stale link. It now renders inside the
-// standard shell so the nav, footer and these links are all reachable.
+// Inside the standard frame, so the nav, the footer and these links are all
+// reachable for anyone who landed on a stale link.
 function NotFoundComponent() {
   return (
-    <PageShell>
-      <section className="relative mx-auto max-w-[1400px] px-6 lg:px-10 pt-40 pb-16">
-        <div className="max-w-3xl">
-          <span className="chip">
-            <span className="chip-dot" />
-            404
-          </span>
-          <h1 className="mt-8 text-4xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
-            That page isn't here.
-            <br />
-            <span className="text-gradient-gold">Here's what is.</span>
-          </h1>
-          <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            The link may be out of date, or the page may have moved as the site was rebuilt.
-            Nothing is lost - pick up from one of these.
-          </p>
-        </div>
-      </section>
-
-      <section className="relative mx-auto max-w-[1400px] px-6 lg:px-10 pb-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {NOT_FOUND_LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="block surface-card p-5 hover:border-gold/40 transition-colors group"
-            >
-              <span className="text-xs font-mono text-muted-foreground">{l.to}</span>
-              <h2 className="mt-1.5 font-semibold text-foreground group-hover:text-gold transition-colors">
-                {l.label}
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{l.blurb}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </PageShell>
+    <Page>
+      <PageHero
+        eyebrow="404"
+        title="That page isn't here."
+        highlight="Here's what is."
+        lede="The link may be out of date, or the page may have moved as the site was rebuilt. Nothing is lost - pick up from one of these."
+        figure={<LostFigure />}
+      />
+      <Band tone="light">
+        <LinkRows
+          as="h2"
+          items={NOT_FOUND_LINKS.map((l) => ({
+            to: l.to,
+            meta: <span className="pg-mono">{l.to}</span>,
+            title: l.label,
+            body: l.blurb,
+          }))}
+        />
+      </Band>
+    </Page>
   );
 }
 
@@ -74,34 +59,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
+  // Plain markup, no shared components: one of them may be what failed.
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
+    <main className="hp-home pg pg-oops">
+      <h1>This page didn't load</h1>
+      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+      <div className="hp-hero-cta">
+        <button
+          type="button"
+          className="hp-btn hp-btn-primary"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+        >
+          Try again
+        </button>
+        <a href="/" className="hp-btn hp-btn-ghost">
+          Go home
+        </a>
       </div>
-    </div>
+    </main>
   );
 }
 

@@ -97,6 +97,7 @@ export function PageHero({
   primaryCta,
   secondaryCta,
   figure,
+  panel,
   long = false,
   children,
 }: {
@@ -109,13 +110,17 @@ export function PageHero({
   primaryCta?: CtaLink;
   secondaryCta?: CtaLink;
   figure?: ReactNode;
+  /** Something to use, instead of a figure: a form, a calculator. The line starts at its side. */
+  panel?: ReactNode;
   /** A long sentence as the h1: one size smaller. */
   long?: boolean;
   /** Anything that belongs under the buttons (a note, a small form). */
   children?: ReactNode;
 }) {
   return (
-    <section className={`pg-hero hp-navy${figure ? "" : " pg-hero-plain"}`}>
+    <section
+      className={`pg-hero hp-navy${panel ? " pg-hero-with" : figure ? "" : " pg-hero-plain"}`}
+    >
       <div className="hp-hero-grid" aria-hidden="true" />
       <div className="hp-wrap pg-hero-in">
         <div className="pg-hero-text">
@@ -141,6 +146,7 @@ export function PageHero({
           {children}
         </div>
         {figure ? <div className="pg-hero-fig">{figure}</div> : null}
+        {panel ? <div className="pg-hero-panel">{panel}</div> : null}
         <div className="pg-hero-line" aria-hidden="true" />
       </div>
     </section>

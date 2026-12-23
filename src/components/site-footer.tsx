@@ -84,11 +84,15 @@ const COLUMNS: { heading: string; links: { to: string; label: string }[] }[] = [
   },
 ];
 
-export function SiteFooter() {
+/**
+ * `closing={false}` leaves out the closing block, for the page it points to:
+ * the spine then ends at the logo.
+ */
+export function SiteFooter({ closing = true }: { closing?: boolean }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="hp-site-footer hp-navy">
+    <footer className={`hp-site-footer hp-navy${closing ? "" : " hp-foot-short"}`}>
       {/* Outline N watermark */}
       <div className="hp-watermark" aria-hidden="true">
         <NashMonogram />
@@ -99,22 +103,24 @@ export function SiteFooter() {
         <div className="hp-foot-spine" aria-hidden="true" />
 
         {/* CTA band */}
-        <div className="hp-closing">
-          <div>
-            <h3>
-              Run finance as <span className="hp-em">one system</span>.
-            </h3>
-            <p>See NashOS plan, forecast and decide on your own data in minutes, not months.</p>
+        {closing ? (
+          <div className="hp-closing">
+            <div>
+              <h3>
+                Run finance as <span className="hp-em">one system</span>.
+              </h3>
+              <p>See NashOS plan, forecast and decide on your own data in minutes, not months.</p>
+            </div>
+            <div className="hp-closing-cta">
+              <Link to="/try" className="hp-btn hp-btn-primary">
+                Try with your data <span aria-hidden="true">→</span>
+              </Link>
+              <Link to="/pricing" className="hp-btn hp-btn-ghost">
+                See pricing
+              </Link>
+            </div>
           </div>
-          <div className="hp-closing-cta">
-            <Link to="/try" className="hp-btn hp-btn-primary">
-              Try with your data <span aria-hidden="true">→</span>
-            </Link>
-            <Link to="/pricing" className="hp-btn hp-btn-ghost">
-              See pricing
-            </Link>
-          </div>
-        </div>
+        ) : null}
 
         {/* Brand + link grid */}
         <div className="hp-foot-grid">

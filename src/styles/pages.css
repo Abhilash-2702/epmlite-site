@@ -30,6 +30,11 @@
   margin-top: 0;
 }
 
+/* No single word left alone on a paragraph's last line. */
+.pg :where(p, li, dd, td) {
+  text-wrap: pretty;
+}
+
 /* A hyphenated word in a headline stays on one line. */
 .pg-nb {
   white-space: nowrap;
@@ -201,6 +206,69 @@
   .pg-hero-in {
     padding-left: calc(var(--pg-gutter) + 64px);
   }
+}
+
+/* Something to use in the figure's place: a form on a light panel. The line
+   comes out of the panel's side, near its foot. */
+.pg-hero-panel {
+  position: relative;
+  z-index: 1;
+  margin-top: 30px;
+  padding-bottom: var(--pg-exit);
+}
+.pg-hero-with .pg-hero-line {
+  width: 1px;
+  border-top: 0;
+  border-top-left-radius: 0;
+}
+@media (min-width: 760px) {
+  .pg-hero-with {
+    --pg-fig: min(580px, 48vw);
+  }
+  .pg-hero-with .pg-hero-in {
+    min-height: min(620px, 82vh);
+    align-items: end;
+  }
+  .pg-hero-with .pg-hero-text {
+    align-self: start;
+  }
+  .pg-hero-with .pg-hero-text > :first-child {
+    margin-top: clamp(26px, 4.4vw, 64px);
+  }
+  .pg-hero-panel {
+    margin-top: clamp(26px, 3.6vw, 52px);
+    padding-bottom: calc(var(--pg-exit) - 34px);
+  }
+  .pg-hero-with .pg-hero-line {
+    width: auto;
+    border-top: 1px solid rgba(181, 212, 248, 0.62);
+    border-top-left-radius: 28px;
+  }
+}
+
+/* The page that says a page failed. */
+.pg-oops {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px max(20px, env(safe-area-inset-right, 0px)) 40px var(--pg-gutter);
+}
+.pg-oops h1 {
+  font-size: clamp(2.05rem, 3.8vw, 3.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+.pg-oops p {
+  font-size: 1.125rem;
+  color: var(--hp-fg-2);
+}
+.pg-oops .hp-hero-cta {
+  margin-top: 12px;
 }
 
 /* ---------- line figures ---------- */
@@ -425,6 +493,7 @@
   color: var(--hp-fg);
 }
 .pg-link,
+.pg-row a,
 .pg-prose a {
   color: var(--hp-accent);
   text-decoration: underline;
@@ -434,6 +503,7 @@
   transition: text-decoration-color 0.24s ease-out;
 }
 .pg-link:hover,
+.pg-row a:hover,
 .pg-prose a:hover {
   text-decoration-color: currentColor;
 }
@@ -506,15 +576,24 @@
   padding: clamp(24px, 2.6vw, 34px) 0;
   border-bottom: 1px solid var(--hp-line);
 }
+.pg-row h2,
 .pg-row h3 {
   font-size: clamp(1.25rem, 1.9vw, 1.6rem);
   line-height: 1.22;
   letter-spacing: -0.025em;
 }
-.pg-row p {
+.pg-row p,
+.pg-row li {
   font-size: 1.0625rem;
   line-height: 1.62;
   color: var(--hp-muted);
+}
+.pg-row p + p {
+  margin-top: 0.8em;
+}
+.pg-row strong {
+  font-weight: 700;
+  color: var(--hp-fg);
 }
 .pg-row .hp-ic {
   font-size: 26px;
@@ -1015,7 +1094,10 @@
   letter-spacing: -0.01em;
 }
 .pg-table tbody td {
-  color: var(--hp-muted);
+  color: var(--hp-fg-2);
+}
+.pg-table tbody p + p {
+  margin-top: 0.7em;
 }
 .pg-table-lab {
   display: none;
@@ -1344,14 +1426,11 @@
   border-radius: 14px;
   background: var(--hp-panel);
 }
-.pg-form-2 {
+/* Short fields in pairs, wherever two of them fit. */
+.pg-form > .grid {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 20px;
-}
-@media (min-width: 560px) {
-  .pg-form-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 .pg-field {
   display: block;
@@ -1409,6 +1488,60 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px 20px;
+}
+
+.pg-form-foot .hp-btn {
+  min-height: 48px;
+  padding-inline: 24px;
+}
+.pg-form > .hp-btn {
+  width: 100%;
+  min-height: 50px;
+}
+.pg-form .hp-btn[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.pg-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 500 14.5px/1.3 var(--font-display);
+  text-decoration: none;
+  color: var(--hp-muted);
+}
+.pg-form-back:hover {
+  color: var(--hp-fg);
+}
+.pg-form-note {
+  text-align: center;
+  font-size: 15px;
+  color: var(--hp-muted);
+}
+.pg-form-note a,
+.pg-form-done p a {
+  color: var(--hp-accent);
+  font-weight: 600;
+}
+.pg-form-done {
+  outline: none;
+}
+.pg-form-done h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.pg-form-done p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+@media (min-width: 760px) {
+  .pg-form-narrow {
+    max-width: 440px;
+    margin-left: auto;
+  }
 }
 
 /* ---------- phones: the call to action in thumb reach ---------- */

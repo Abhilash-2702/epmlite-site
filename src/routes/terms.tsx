@@ -30,9 +30,9 @@ function TermsPage() {
     >
       <LegalSection heading="Using this website">
         <p>
-          This website describes the NashOS product. Content on it is provided for information
-          and may change as the product changes; figures quoted in examples illustrate typical
-          outcomes rather than guaranteed results.
+          This website describes the NashOS product. Content on it is provided for information and
+          may change as the product changes; figures quoted in examples illustrate typical outcomes
+          rather than guaranteed results.
         </p>
       </LegalSection>
 
@@ -40,10 +40,7 @@ function TermsPage() {
         <p>
           Access to a NashOS workspace is governed by the commercial agreement signed for that
           workspace, not by this page. To see the current agreement before committing, email{" "}
-          <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
-            admin@nashos.ai
-          </a>{" "}
-          and we will send it.
+          <a href="mailto:admin@nashos.ai">admin@nashos.ai</a> and we will send it.
         </p>
         {/* TODO(counsel): subscription terms, acceptable use, uptime commitments,
             liability caps, termination, governing law and jurisdiction. */}
@@ -51,11 +48,7 @@ function TermsPage() {
 
       <LegalSection heading="Contact">
         <p>
-          Questions about these terms:{" "}
-          <a href="mailto:admin@nashos.ai" className="text-gold hover:underline">
-            admin@nashos.ai
-          </a>
-          .
+          Questions about these terms: <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>.
         </p>
       </LegalSection>
     </LegalPage>
