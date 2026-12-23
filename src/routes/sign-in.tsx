@@ -55,7 +55,7 @@ function SignIn() {
             : "Accounts are set up by the NashOS team. Drop your email and we'll set you up."
         }
       >
-        <div className="pg-form-narrow">
+        <div>
           {!submitted ? (
             <>
               <form className="hp-light pg-form" onSubmit={handleSubmit}>

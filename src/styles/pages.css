@@ -255,7 +255,6 @@
     --pg-fig: min(580px, 48vw);
   }
   .pg-hero-with .pg-hero-in {
-    min-height: min(620px, 82vh);
     align-items: end;
   }
   .pg-hero-with .pg-hero-text {
@@ -1566,12 +1565,6 @@
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--hp-fg-2);
-}
-@media (min-width: 760px) {
-  .pg-form-narrow {
-    max-width: 440px;
-    margin-left: auto;
-  }
 }
 
 /* ---------- phones: the call to action in thumb reach ---------- */
