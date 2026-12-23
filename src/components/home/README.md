@@ -1,128 +1,38 @@
-# Homepage (2026-11 redesign): how this folder works
+# Pieces every page shares
 
-The homepage is a port of the mock-up the owner approved on 2026-11-27
-(`Website/redesign-2026-11/index.html` in the NashOS monorepo, brief in `BRIEF.md`
-beside it). The mock-up is the specification: a change to the homepage's look
-starts there.
+This folder held the homepage of 2026-11. The homepage of 2026-12 is in
+`src/components/front/`; what stays here is used by it, by the inner pages
+(`src/components/page/`) and by the header and footer.
 
-| Band                                            | Files                                                             |
-| ----------------------------------------------- | ----------------------------------------------------------------- |
-| Hero                                            | `hero.tsx`                                                        |
-| From Q to D (Ask / Test / Commit console)       | `from-q-to-d.tsx`, `from-q-to-d-panes.tsx`, `from-q-to-d-data.ts` |
-| System (stepper: Collapse, Compression, Impact) | `system.tsx`, `system-steps.tsx`, `system-data.ts`                |
-| Inside Nash                                     | `inside-nash.tsx`                                                 |
-| For Leaders                                     | `for-leaders.tsx`                                                 |
-| What NashOS is                                  | `what-nashos-is.tsx`                                              |
-| FAQ                                             | `faq.tsx`, `faq-data.ts`                                          |
+| Piece                                        | Use                                                                                                                                                                                          |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Band` (`band.tsx`)                          | `<Band id="..." tone="navy">...</Band>`: `<section class="hp-band hp-navy">` > `.hp-wrap` > the line down the page, then your children. `tone` is `"navy"` or `"light"`; the two take turns. |
+| `SectionHead` (`band.tsx`)                   | `<SectionHead eyebrow="..." title={...} lede="..." side={...} />`: label on the line, headline, optional sentence and optional button or switch on the right.                                |
+| `useSpineProgress` (`use-spine-progress.ts`) | Fills the line as far as the reader is (`--hp-p`, 0 to 1), with one scroll listener for all bands.                                                                                           |
+| `HashLink` (`hash-link.tsx`)                 | A link to a section of the same page: smooth scroll, a jump under reduced motion.                                                                                                            |
+| `nb` (`nb.tsx`)                              | Keeps words such as "Holt-Winters" on one line.                                                                                                                                              |
+| `FaqBand`, `HOME_FAQ` (`faq*.ts*`)           | The homepage's questions. The answers stand once, for the page and for search engines.                                                                                                       |
+| `SystemStepper` (`system*.ts*`)              | The three steps on `/system`.                                                                                                                                                                |
+| `six-figures.tsx`                            | The six small drawings on `/inside-nash`.                                                                                                                                                    |
 
-Only the homepage uses these, with one exception: the stepper (`system-steps.tsx`)
-also stands on `/system`. The inner pages have their own kit in
-`src/components/page/` (see its README).
+## Styles
 
-There is no separate closing call-to-action band: the mock-up's closing block
-("Run finance as one system.") is part of the footer, `src/components/site-footer.tsx`.
+`src/styles/home.css` loads on every page, because the header and footer need
+it. Classes are `hp-*`, custom properties `--hp-*`. Use no Tailwind utility
+inside a band: the rules here are unlayered and win over every Tailwind layer.
 
-## Naming rule: every class is `hp-` + the mock-up's class
+Tailwind's preflight is loaded before it. What differs from a browser's own
+defaults: headings have no size or weight unless a rule gives one, lists have no
+marks and no padding, buttons have no border and no background, borders are
+`0 solid` in the site's border colour (always write the colour with the width),
+and `svg` is set back to `inline` inside the three roots.
 
-- `src/styles/home.css` is the mock-up's whole `<style>` block, converted by a
-  script, rule order unchanged. Every class is prefixed: `class="wrap"` becomes
-  `className="hp-wrap"`, `collapse` becomes `hp-collapse`, `row` becomes
-  `hp-row`, and so on for every class, including the short ones (`k`, `v`, `n`,
-  `l`, `on`, `dim`, `neg`, `em`, `ln`...) and the state classes the mock-up
-  script toggles (`is-solid`, `has-signal`, `done`, `step-in`, `row-in`,
-  `border-flash`, `merge-out`, `merge-in`, `node-pop`, `flow-path`, `flow-pulse`).
-- Custom properties are prefixed too: `--bg` is `--hp-bg`, `--accent` is
-  `--hp-accent`, `--line` is `--hp-line`. The ones the mock-up script sets are
-  `--hp-p` (spine fill, already handled by `Band`), `--hp-f` (stepper connector
-  fill) and `--hp-len` (flow path length).
-- Keyframes are prefixed: `hp-step-in`, `hp-row-in`, `hp-ping`, `hp-pulse-soft`...
-  Use these names in any inline `animation` you set from code.
-- Fonts: `var(--font-display)` (Inter), `var(--font-sans)` (Roboto),
-  `var(--font-mono)` (JetBrains Mono). These are the site's tokens; the mock-up's
-  `--f-*` tokens were mapped onto them. Add no font.
-- Do not use Tailwind utilities inside the homepage bands. Tailwind would match
-  them, but the mock-up's rules are unlayered and win over every Tailwind layer,
-  so mixing the two gives confusing results. Plain `hp-` classes only.
-- Never use a bare mock-up class name (`collapse`, `grid`, `hidden`, `row`...):
-  Tailwind scans `src` and generates a utility for any name it recognises.
-
-## Where CSS goes
-
-`src/styles/home.css` holds everything: the mock-up's rules in the mock-up's
-order, then a short block of rules added by hand for the real site at the end.
-Add a new rule to that end block. The file loads on every page (the header and
-footer need it), so scope every rule to `.hp-` classes.
-
-## Shared pieces
-
-All in this folder.
-
-| Piece                                                          | Use                                                                                                                                                                                                                                                                       |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Band` (`band.tsx`)                                            | `<Band id="system" tone="navy">...</Band>` renders `<section class="hp-band hp-navy" id>` > `.hp-wrap` > the spine, then your children. The spine fill (`--hp-p`) is wired through `use-spine-progress.ts` (one shared scroll listener). `tone` is `"navy"` or `"light"`. |
-| `SectionHead` (`band.tsx`)                                     | `<SectionHead eyebrow="..." title={<>Line one.<br /><span className="hp-em">Line two.</span></>} lede="..." side={...} />` renders `.hp-sec-head` with `.hp-eyebrow`, optional `.hp-side`, `h2` and optional `.hp-lede`.                                                  |
-| `RiseIn` (`rise-in.tsx`)                                       | `<RiseIn as="article">...</RiseIn>` adds `hp-rise-in`, the mock-up's CSS scroll reveal (no script). You can also put `hp-rise-in` on an element yourself.                                                                                                                 |
-| `HashLink` (`hash-link.tsx`)                                   | `<HashLink hash="system" className="hp-btn hp-btn-ghost">See the system</HashLink>` for the mock-up's `href="#system"` links: smooth scroll, a jump under reduced motion.                                                                                                 |
-| `NashLockup`, `NashMonogram` (`src/components/nash-marks.tsx`) | The brand marks as inline SVG, `fill="currentColor"`.                                                                                                                                                                                                                     |
-| `HOME_FAQ` (`faq-data.ts`)                                     | The one source for the FAQ band and the FAQPage schema in `src/routes/index.tsx`. Render it; do not retype the answers.                                                                                                                                                   |
-
-Icons: use `lucide-react` with `className="hp-ic"` and `aria-hidden="true"`.
-The mock-up's sprite maps to: `i-mail` Mail, `i-menu` AlignRight, `i-x` X,
-`i-play` Play, `i-chev` ChevronDown, `i-brain` Brain, `i-activity` Activity,
-`i-workflow` Workflow (beside "Agentic Execution", not Sparkles),
-`i-shield` ShieldCheck, `i-database` Database, `i-plug` Plug,
-`i-linkedin` Linkedin. An inline style on the mock-up's `<svg>` carries over as
-a `style` prop (for example the Play icon's `fill: currentColor`).
-
-Links: the mock-up's absolute `https://nashos.ai/...` links are router links on
-the site (`<Link to="/try">`); its `#...` links are `HashLink`.
-
-## Porting the mock-up script
-
-- Port each block into effects with cleanup: timers, rAF, listeners and
-  observers are all released on unmount. Nothing may read `window`,
-  `document` or `matchMedia` during render (the page is server-rendered), and
-  the first client render must match the server's, so start from the mock-up's
-  initial state and change it in effects.
-- Keep every timing and constant as written (`AUTO_MS = 7000`, the 0.12
-  IntersectionObserver threshold, the hover pause, and so on) and the
-  reduced-motion handling as written.
-- Where the mock-up builds markup with `innerHTML`, render it with JSX
-  instead; React escapes text, so `esc()` is not needed.
-
-## Tailwind preflight: what is different from the mock-up's browser defaults
-
-Tailwind's preflight (a layer) is loaded before `home.css`. The mock-up's rules
-are unlayered, so they beat it, but where the mock-up relied on a browser
-default that preflight changed, the default is gone unless a rule restores it:
-
-- `svg` is `display:block` in preflight. Restored to `inline` inside the
-  homepage, header and footer (end of `home.css`), because the mock-up's inline
-  icons (for example the chevron in `.hp-more`) sit on a text line. An svg that the
-  mock-up styles explicitly is unaffected.
-- `img` is `display:block; max-width:100%; height:auto`. Not restored; the
-  mock-up uses no `img`.
-- Headings have `font-size:inherit; font-weight:inherit`. The mock-up gives
-  every heading an explicit size, and `home.css` restores weight 700 for h1-h4.
-  A heading you add without a size will be body size.
-- Lists have `list-style:none` and no padding; `margin` and `padding` are 0 on
-  every element; `button` has a transparent background, no border, radius 0 and
-  inherits colour and letter-spacing. The mock-up sets all of these where it
-  needs them.
-- Borders are `0 solid` everywhere, and the site sets `border-color` to its own
-  border colour on every element. Always write border colour with the width.
-- `a` inherits colour and text decoration (no underline unless set).
-- The site's body has `font-feature-settings: "cv11","ss01","ss03"`; the
-  homepage, header and footer reset it to `normal`, as in the mock-up.
-- `position: sticky` (the System stepper, the FAQ head) needs every ancestor to
-  be free of `overflow: hidden`. The wrapper uses `overflow-x: clip`, which is
-  safe; do not add `overflow: hidden` around a band.
+`position: sticky` needs every ancestor to be free of `overflow: hidden`. The
+wrapper uses `overflow-x: clip`, which is safe.
 
 ## Header and footer
 
-They are restyled in place in `src/components/site-header.tsx` and
-`site-footer.tsx` and render on every page, so their styles are self-contained
-under `.hp-site-header` and `.hp-site-footer`. The header is `position: fixed`
-(the mock-up's is sticky) so inner pages keep their layout; on the homepage the
-hero slides under it as designed. The footer's curved spine end renders on the
-homepage only.
+`src/components/site-header.tsx` and `site-footer.tsx`. The header is
+`position: fixed`; a page's first band leaves room for it (`--hp-header-h`). The
+closing block ("Run finance as one system.") is part of the footer; `/try` and
+`/sign-in` leave it out.

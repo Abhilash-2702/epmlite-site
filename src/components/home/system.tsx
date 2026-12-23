@@ -1,14 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Band, SectionHead } from "./band";
 import { onStillChange, still } from "@/lib/motion";
 import { AUTO_MS, SSTEPS } from "./system-data";
 import { CollapseStep, CompressionStep, ImpactStep } from "./system-steps";
 
 // The three-step stepper beside one canvas (Collapse, Compression, Impact),
-// ported from the mock-up's .sys block and the "System section" of its script.
-// SystemStepper is used twice: by the homepage's System band (navy, id="system":
-// the hero's "Explore Nash" scrolls there) and by /system, which puts its own
-// head above the steps.
+// for /system, which puts its own head above the steps.
 //
 // Behaviour:
 // - auto-advance: the connector under the open step fills over AUTO_MS, then
@@ -25,8 +21,7 @@ import { CollapseStep, CompressionStep, ImpactStep } from "./system-steps";
 // the canvas is as high as the highest of them and never changes its height, and
 // a search engine reads all three. Only the open one is visible.
 //
-// Every rebuild in the mock-up (renderSys) is a bump of view.run here, which
-// remounts the open step (its step-in replays, the body's animations and
+// Every rebuild is a bump of view.run, which remounts the open step (its step-in replays, the body's animations and
 // observers start over).
 
 const BODIES = [CollapseStep, CompressionStep, ImpactStep];
@@ -242,24 +237,5 @@ export function SystemStepper({ head }: { head?: ReactNode }) {
         </div>
       </div>
     </div>
-  );
-}
-
-export function SystemBand() {
-  return (
-    <Band id="system" tone="navy">
-      <SectionHead
-        eyebrow="Architecture"
-        title={
-          <>
-            From modules.
-            <br />
-            <span className="hp-em">To a system.</span>
-          </>
-        }
-        lede="Most EPM tools sell you modules. NashOS gives you one system that operates as one."
-      />
-      <SystemStepper />
-    </Band>
   );
 }
