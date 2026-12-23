@@ -140,7 +140,7 @@ export function People({ items, after }: { items: TeamMember[]; after?: ReactNod
                   </span>
                 )}
               </header>
-              <ul>
+              <ul role="list">
                 <li className="pg-person-years">
                   {years ? (
                     <>
@@ -269,7 +269,7 @@ export function Tracks({ items }: { items: { title: string; who: string; what: s
 /** Reserved places in one frame, drawn dashed because they are still free. */
 export function Vacant({ label, n }: { label: string; n: number }) {
   return (
-    <ul className="pg-vacant">
+    <ul className="pg-vacant" role="list">
       {Array.from({ length: n }, (_, i) => (
         <li key={i}>{label}</li>
       ))}
@@ -337,7 +337,7 @@ export const TEMPLATE_DRAWINGS = {
 /** The sheets of a pack in one frame: a drawing of what is on it, its name, what it does. */
 export function Sheets({ items }: { items: { name: string; desc: string; drawing: ReactNode }[] }) {
   return (
-    <ul className="pg-sheets">
+    <ul className="pg-sheets" role="list">
       {items.map((t) => (
         <li key={t.name}>
           {t.drawing}

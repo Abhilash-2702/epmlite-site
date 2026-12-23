@@ -166,7 +166,7 @@ function ChangelogPage() {
       />
 
       <Band tone="light">
-        <ol className="pg-log">
+        <ol className="pg-log" role="list">
           {ENTRIES.map((e) => (
             <li key={e.version}>
               <div className="pg-log-when">

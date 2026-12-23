@@ -149,7 +149,7 @@ export function FifteenFigure({
           <FigLabel x={0} y={Y + 24}>
             {from}
           </FigLabel>
-          <FigLabel x={END} y={Y + 24} align="end" tone="accent" i={10}>
+          <FigLabel x={END} y={Y - 38} align="end" tone="accent" i={10}>
             {after}
           </FigLabel>
           {results.map((r, i) => (

@@ -40,7 +40,7 @@ function SitemapPage() {
         <Band tone={i % 2 ? "navy" : "light"} key={g.heading}>
           <div className="pg-index">
             <Head title={g.heading} caption={g.caption} />
-            <ul>
+            <ul role="list">
               {g.pages.map((p) => (
                 <li key={p.to}>
                   <h3>

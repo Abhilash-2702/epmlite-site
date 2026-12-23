@@ -110,7 +110,7 @@ function RoadmapPage() {
               <h2>{s.label}</h2>
               <p className="pg-hz-when">{s.sub}</p>
             </div>
-            <ul className="pg-hz-list">
+            <ul className="pg-hz-list" role="list">
               {s.items.map((it) => (
                 <li key={it.title}>
                   <h3>{noBreak(it.title)}</h3>

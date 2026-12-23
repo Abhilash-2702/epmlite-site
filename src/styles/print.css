@@ -44,6 +44,8 @@ body {
 .pg-strip,
 .pg-rel,
 .pg-crumbs,
+.pg-toc,
+.pg-toc-fold,
 .pg-hero-fig,
 .pg-hero-line,
 .pg-hero-panel,
@@ -63,6 +65,17 @@ body {
   padding-block: 0 7mm !important;
   overflow: visible !important;
 }
+.pg-hero .hp-wrap,
+.hp-hero .hp-wrap {
+  min-height: 0 !important;
+  padding-block: 0 !important;
+}
+.hp-eyebrow {
+  padding-left: 0 !important;
+}
+.hp-eyebrow::before {
+  display: none !important;
+}
 main h1 {
   font-size: 24pt !important;
 }
@@ -80,7 +93,7 @@ main li {
   widows: 3;
 }
 main tr,
-main article,
+main li,
 main figure {
   break-inside: avoid;
 }
@@ -102,8 +115,7 @@ details::details-content {
   transform: none !important;
 }
 /* a link on paper can only be followed when its address is there */
-main a[href^="http"]::after,
-main a[href^="mailto:"]::after {
+main a[href^="http"]::after {
   content: " (" attr(href) ")";
   font-size: 0.85em;
   overflow-wrap: anywhere;

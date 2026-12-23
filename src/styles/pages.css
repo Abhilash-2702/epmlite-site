@@ -422,6 +422,15 @@ a .pg-nb {
   word-spacing: -0.22em;
   font-variant-numeric: tabular-nums;
 }
+/* Rather a second line than words past the edge of a narrow phone, or where a reader has widened the text. */
+.pg-fl-big.pg-fl-start {
+  white-space: normal;
+}
+@media (max-width: 359px) {
+  .pg-fl-big {
+    font-size: 1.45rem;
+  }
+}
 .pg-fl-middle {
   transform: translateX(-50%);
   text-align: center;
