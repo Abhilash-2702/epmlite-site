@@ -779,7 +779,6 @@ a .pg-nb {
   letter-spacing: -0.055em;
   word-spacing: -0.22em;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
   color: var(--ns-accent);
 }
 @media (max-width: 359px) {
