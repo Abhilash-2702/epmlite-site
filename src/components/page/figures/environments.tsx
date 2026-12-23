@@ -73,7 +73,6 @@ export function EnvironmentsFigure({
             ))}
             <Beat
               d={`M ${cx} ${y(0) + LAYER / 2} V ${y(2) + LAYER / 2} V ${y(0) + LAYER / 2}`}
-              dur={6}
               at={[0.3 + k * 1.1, 2.6 + k * 1.1]}
             />
           </g>

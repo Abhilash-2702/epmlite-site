@@ -9,7 +9,7 @@ type CssVars = CSSProperties & Record<`--${string}`, string | number>;
 const W = 520;
 const H = 420;
 const NOW = 150;
-const END = 384;
+const END = 356;
 const MID = (NOW + END) / 2;
 /** Where a line stands, and how far the knob can move it. */
 const LINES = [

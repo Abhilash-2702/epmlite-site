@@ -2,7 +2,7 @@
    Loaded after pages.css and written by the same rules: every class starts with pg-, colours
    only through the --hp-* tokens, complete without motion. */
 
-/* A Beat is a Pulse with a timetable (figure.tsx). No glow: many of them move at once. */
+/* A Beat is a Pulse that runs once (figure.tsx). No glow: many of them move at once. */
 .pg-beat {
   fill: #ffffff;
 }
@@ -12,6 +12,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-beat {
     display: none;
+  }
+}
+/* A figure further down draws itself when it comes into view, not while nobody sees it. */
+@media (scripting: enabled) {
+  .hp-band .pg-fig:not(.pg-in) :is(.pg-l-draw, .pg-l-fade, .pg-fl) {
+    animation-play-state: paused;
   }
 }
 /* The figure strokes were written for navy only. In tokens they work on a light band too. */
@@ -178,6 +184,8 @@
 }
 .pg-roi-tracks {
   position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
   padding-right: 26px;
 }
 /* The line runs 22 px above the foot of a row: the middle of the 44 px input. */
@@ -185,7 +193,7 @@
   position: relative;
   display: grid;
   align-content: end;
-  height: var(--row);
+  min-height: var(--row);
   cursor: pointer;
 }
 .pg-track-top {
@@ -259,8 +267,9 @@
     0 0 0 1.5px var(--hp-accent),
     0 0 0 9px var(--hp-tint);
 }
+/* The knob carries the focus ring. The transparent outline shows in forced-colour modes. */
 .pg-range:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
 }
 .pg-range:focus-visible::-webkit-slider-thumb {
   box-shadow:
@@ -288,23 +297,29 @@
   stroke-width: 2.5;
 }
 /* Phones and tablets: every line turns down at the right edge, into one. */
-.pg-track::after {
+.pg-track::after,
+.pg-roi-tracks::after {
   content: "";
   position: absolute;
-  right: -26px;
-  bottom: 22px;
+  right: 0;
   width: 26px;
-  height: 14px;
-  margin-bottom: -13.25px;
   border: solid var(--hp-accent);
   border-width: 1.5px 1.5px 0 0;
   border-top-right-radius: 14px;
   opacity: 0.55;
+  pointer-events: none;
+}
+.pg-track::after {
+  right: -26px;
+  bottom: 8.75px;
+  height: 14px;
 }
 .pg-track:first-child::after {
-  height: calc((var(--n) - 1) * var(--row) + 22.75px);
-  margin-bottom: 0;
-  bottom: calc(-1 * (var(--n) - 1) * var(--row));
+  display: none;
+}
+.pg-roi-tracks::after {
+  top: calc(100% / var(--n) - 22.75px);
+  bottom: 0;
 }
 .pg-track:has(:focus-visible, :active)::after {
   opacity: 1;
@@ -357,7 +372,8 @@
   .pg-roi-tracks {
     padding-right: 0;
   }
-  .pg-track::after {
+  .pg-track::after,
+  .pg-roi-tracks::after {
     display: none;
   }
   .pg-roi .pg-merge-side {
@@ -429,6 +445,12 @@
 @media (max-width: 600px) {
   .pg-roi {
     --row: 78px;
+  }
+}
+/* The number keeps the foot of the window: a slider reached with the keyboard stops above it. */
+@media (max-width: 999px) {
+  html:has(.pg-roi) {
+    scroll-padding-bottom: 110px;
   }
 }
 /* The total as a bar, split to scale, over its ledger. */
@@ -530,7 +552,7 @@
   position: absolute;
   left: 0;
   bottom: -26px;
-  width: calc(384 / 520 * 100%);
+  width: calc(356 / 520 * 100%);
   height: 52px;
 }
 .pg-whatif .pg-fig .pg-fl {
@@ -627,5 +649,344 @@
 @media (min-width: 1000px) {
   .pg-outro {
     grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  }
+}
+
+/* ---------- /contact ---------- */
+.pg-hero-lede a {
+  color: var(--hp-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.pg-hero-lede a:hover {
+  text-decoration-thickness: 2px;
+}
+.pg-fl-middle {
+  text-align: center;
+}
+/* Two ways to write, in one frame. The address is the first thing you see. */
+.pg-write {
+  display: grid;
+  overflow: clip;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-panel);
+}
+.pg-write > a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  padding: clamp(26px, 3.4vw, 48px) clamp(20px, 3.2vw, 46px);
+  text-decoration: none;
+  transition: background 0.24s ease-out;
+}
+.pg-write > a + a {
+  border-top: 1px solid var(--hp-line);
+}
+.pg-write > a:hover {
+  background: var(--hp-tint);
+}
+.pg-write > a:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+.pg-write h2 {
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.pg-write p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--hp-muted);
+}
+.pg-write .pg-write-addr {
+  margin: 6px 0 4px;
+  font: 600 clamp(1.72rem, 4.1vw, 3.4rem) / 1.1 var(--font-mono);
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  color: var(--hp-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--hp-line-2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.24s ease-out;
+}
+.pg-write-mail:hover .pg-write-addr {
+  text-decoration-color: currentColor;
+}
+/* Its first and last tick stand on the edges of the text, not half a step inside. */
+.pg-write .pg-ruler {
+  width: calc(100% * 30 / 28);
+  max-width: none;
+  margin: 0 0 14px calc(100% / -28);
+}
+@media (min-width: 760px) {
+  .pg-write {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .pg-write > a + a {
+    border-top: 0;
+    border-left: 1px solid var(--hp-line);
+  }
+}
+/* Two short statements side by side, a hairline between them. */
+.pg-pair {
+  display: grid;
+  gap: 36px;
+}
+.pg-pair h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+.pg-pair p,
+.pg-pair address {
+  margin-top: 12px;
+  max-width: 32rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+.pg-pair address {
+  font-style: normal;
+  color: var(--hp-fg);
+}
+.pg-pair address + p {
+  font-size: 15.5px;
+  color: var(--hp-muted);
+}
+.pg-pair .pg-social {
+  gap: 12px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+.pg-social a {
+  width: 48px;
+  height: 48px;
+  border-color: var(--hp-line-2);
+  color: var(--hp-fg-2);
+}
+.pg-social a:hover {
+  border-color: var(--hp-accent);
+  color: var(--hp-accent);
+}
+.pg-social svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 759px) {
+  .pg-pair > * + * {
+    padding-top: 34px;
+    border-top: 1px solid var(--hp-line-2);
+  }
+}
+@media (min-width: 760px) {
+  .pg-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+  .pg-pair > :first-child {
+    padding-right: clamp(28px, 4vw, 64px);
+  }
+  .pg-pair > * + * {
+    padding-left: clamp(28px, 4vw, 64px);
+    border-left: 1px solid var(--hp-line-2);
+  }
+}
+.pg-answers {
+  margin: 0;
+}
+.pg-answers > div {
+  display: grid;
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-answers > :first-child {
+  border-top-color: var(--hp-line-2);
+}
+.pg-answers > :last-child {
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-answers dt {
+  font: 600 1.2rem/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.pg-answers dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-muted);
+}
+
+/* ---------- /try and /sign-in ---------- */
+/* The edge of a field has to be seen: 3:1 against the panel. */
+.pg-field input,
+.pg-field textarea {
+  border-color: var(--hp-muted);
+}
+.pg-field input:hover,
+.pg-field textarea:hover {
+  border-color: var(--hp-fg-2);
+}
+.pg-form-error a {
+  color: var(--hp-accent);
+  font-weight: 600;
+}
+.pg-form .hp-btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+/* Not ready yet is not "switched off": it looks the same, it only does nothing. */
+.pg-form .hp-btn[disabled] {
+  opacity: 1;
+  cursor: progress;
+}
+/* The bot check's box (pull request 7) takes no room in the form while it is empty. */
+.pg-form > div:empty {
+  position: absolute;
+}
+.pg-form {
+  position: relative;
+}
+/* A page without a trail or an eyebrow: the headline keeps the same distance from the header. */
+.pg-hero-text > h1:first-child {
+  margin-top: clamp(20px, 3.6vw, 52px);
+}
+.pg-hero-lede {
+  text-wrap: pretty;
+}
+/* A form under the words, beside a figure. */
+.pg-form-under {
+  max-width: 30rem;
+  margin-top: clamp(24px, 2.6vw, 34px);
+}
+
+/* A form on the page's line. Every field is a node; a filled field lights its node; once
+   everything that is asked for is there, the line runs on into the page. */
+.pg-lined {
+  --out: 22px;
+  position: relative;
+  margin-left: var(--out);
+}
+.pg-lined::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--out));
+  top: 82px;
+  bottom: 0;
+  border-left: 1px solid rgba(181, 212, 248, 0.62);
+}
+.pg-lined .pg-field::before,
+.pg-lined .pg-form-foot::before,
+.pg-lined .pg-form-done::before {
+  --node: #0d1729;
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--out) - 7px);
+  width: calc(var(--out) + 6px);
+  height: 12px;
+  margin-top: 47px;
+  background:
+    radial-gradient(circle at 6px 6px, var(--node) 0 4px, #b5d4f8 4.5px 5.5px, transparent 6px),
+    linear-gradient(rgba(181, 212, 248, 0.62), rgba(181, 212, 248, 0.62)) 12px 5.5px / 100% 1px
+      no-repeat;
+}
+/* The button's middle, also where "Back home" has gone to a second row. */
+.pg-lined .pg-form-foot::before {
+  align-self: flex-start;
+  margin-top: 18px;
+}
+.pg-lined .pg-form-foot {
+  column-gap: 12px;
+}
+/* Sent: one node, beside the message's first line, and the line starts there. */
+.pg-lined:has(.pg-form-done) {
+  --first: calc(clamp(22px, 3vw, 36px) + 0.55 * clamp(1.5rem, 2.4vw, 2rem));
+}
+.pg-lined .pg-form-done::before {
+  --node: #b5d4f8;
+  top: var(--first);
+  margin-top: 0;
+}
+.pg-lined:has(.pg-form-done)::before {
+  top: calc(var(--first) + 7px);
+}
+.pg-lined .pg-field:has(:not(:placeholder-shown):valid)::before,
+.pg-lined .pg-form:valid .pg-form-foot::before {
+  --node: #b5d4f8;
+}
+.pg-lined:has(.pg-form:valid)::before,
+.pg-lined:has(.pg-form-done)::before,
+.pg-hero:has(.pg-lined .pg-form:valid) .pg-hero-line,
+.pg-hero:has(.pg-lined .pg-form-done) .pg-hero-line {
+  border-color: #b5d4f8;
+}
+/* It did not go out. The one place on the page where terracotta means what it says. */
+.pg-lined .pg-form:has(.pg-form-error) .pg-form-foot::before {
+  --node: var(--hp-alarm-dark, #ec6552);
+}
+@media (min-width: 760px) {
+  .pg-lined {
+    --out: 26px;
+    margin-left: 0;
+  }
+  /* Down along the fields, round the corner, and out to the left: into the spine. */
+  .pg-lined::before {
+    left: calc(-1 * var(--out) - 27px);
+    bottom: 34px;
+    width: 28px;
+    border: solid rgba(181, 212, 248, 0.62);
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 28px;
+  }
+  .pg-hero:has(.pg-lined) .pg-hero-line {
+    right: calc(max(20px, env(safe-area-inset-right, 0px)) + var(--pg-fig) + 26px + 27px);
+  }
+}
+/* Two fields side by side share a node, and it lights when both are filled. */
+.pg-hero-panel {
+  container-type: inline-size;
+}
+@container (min-width: 480px) {
+  .pg-lined .pg-form > .grid > .pg-field:nth-child(even)::before {
+    display: none;
+  }
+  .pg-lined
+    .pg-form
+    > .grid
+    > .pg-field:nth-child(odd):not(:has(+ .pg-field :not(:placeholder-shown):valid))::before {
+    --node: #0d1729;
+  }
+}
+/* On its way: a point runs out along the line until the answer is in. */
+@keyframes pg-send {
+  from {
+    right: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    right: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+  .pg-hero:has(.pg-lined [aria-busy="true"]) .pg-hero-line::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: pg-send 1.3s linear infinite;
   }
 }

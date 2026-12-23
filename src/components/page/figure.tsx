@@ -72,6 +72,27 @@ export function Figure({
     return () => ro.disconnect();
   }, [w, h]);
 
+  // What a figure does by itself starts when it comes into view: the drawing-in of
+  // a figure further down the page, and the Beats, which tell their order once
+  // each time. Nothing goes on for more than five seconds (WCAG 2.2.2).
+  useEffect(() => {
+    const el = ref.current;
+    const svg = el?.querySelector("svg");
+    if (!el || !svg) return;
+    const beats = svg.querySelector(".pg-beat") !== null;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.add("pg-in");
+        if (beats) svg.setCurrentTime(0);
+        else seen.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+
   const vars: CssVars = { "--w": w, "--h": h };
   return (
     <div
@@ -200,43 +221,19 @@ export function Pulse({ d, dur = 8, begin = 0 }: { d: string; dur?: number; begi
 }
 
 /**
- * A pulse that runs once per loop, between two moments (`at`, in seconds). Every
- * Beat with the same `dur` shares one clock, so several of them can tell an
- * order: first one line, then three, then nine. It stays inside the figure; use
- * Pulse for what runs on into the spine.
+ * A pulse that runs once, between two moments (`at`, in seconds, both under 5).
+ * All Beats of a figure share one clock, so several of them can tell an order:
+ * first one line, then three, then nine. The clock starts again each time the
+ * figure comes into view. A Beat stays inside the figure; use Pulse for what
+ * runs on into the spine.
  */
-export function Beat({
-  d,
-  dur,
-  at,
-  r = 2.5,
-}: {
-  d: string;
-  dur: number;
-  at: [number, number];
-  r?: number;
-}) {
-  const n = (seconds: number, plus = 0) =>
-    (Math.round(Math.min(seconds / dur + plus, 0.999) * 1000) / 1000).toString();
+export function Beat({ d, at, r = 2.5 }: { d: string; at: [number, number]; r?: number }) {
   const [from, to] = at;
+  const time = { begin: `${from}s`, dur: `${Math.round((to - from) * 100) / 100}s` };
   return (
     <circle r={r} className="pg-beat" opacity="0">
-      <animateMotion
-        dur={`${dur}s`}
-        repeatCount="indefinite"
-        calcMode="linear"
-        keyPoints="0;0;1;1"
-        keyTimes={`0;${n(from)};${n(to)};1`}
-        path={d}
-      />
-      <animate
-        attributeName="opacity"
-        dur={`${dur}s`}
-        repeatCount="indefinite"
-        calcMode="linear"
-        keyTimes={`0;${n(from)};${n(from, 0.012)};${n(to)};${n(to, 0.05)};1`}
-        values="0;0;1;1;0;0"
-      />
+      <animateMotion {...time} path={d} />
+      <animate attributeName="opacity" {...time} keyTimes="0;0.08;0.92;1" values="0;1;1;0" />
     </circle>
   );
 }

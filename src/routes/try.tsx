@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, FormDone, FormPage } from "@/components/page/form";
+import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -55,6 +55,8 @@ function Try() {
         title="See NashOS run on"
         highlight="your numbers."
         lede="Tell us about your finance stack. We'll line up a pilot in days."
+        long
+        lined
       >
         {sent ? (
           <FormDone>
@@ -68,7 +70,12 @@ function Try() {
             </Link>
           </FormDone>
         ) : (
-          <form onSubmit={handleSubmit} className="hp-light pg-form">
+          <form
+            onSubmit={handleSubmit}
+            className="hp-light pg-form"
+            method="post"
+            aria-busy={sending}
+          >
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Full name" name="name" placeholder="Jane Doe" required />
               <Field
@@ -98,24 +105,14 @@ function Try() {
               aria-hidden
               className="hidden"
             />
-            {error && (
-              <p className="pg-form-error" role="alert">
-                {error}
-              </p>
-            )}
+            {error && <FormError>{error}</FormError>}
             <div className="pg-form-foot">
+              <SendButton sending={sending}>
+                Request pilot <span aria-hidden="true">→</span>
+              </SendButton>
               <Link to="/" className="pg-form-back">
                 <span aria-hidden="true">←</span> Back home
               </Link>
-              <button className="hp-btn hp-btn-primary" type="submit" disabled={sending}>
-                {sending ? (
-                  "Sending…"
-                ) : (
-                  <>
-                    Request pilot <span aria-hidden="true">→</span>
-                  </>
-                )}
-              </button>
             </div>
           </form>
         )}

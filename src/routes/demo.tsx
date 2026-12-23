@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
-import { DrawnRows, Head, Outro, type DrawnRow } from "@/components/page/act";
+import { Head } from "@/components/page/blocks";
+import { DrawnRows, Outro, type DrawnRow } from "@/components/page/act";
 import {
   FifteenFigure,
   FiveFigure,

@@ -56,7 +56,7 @@ export function ToolsFigure({ tools }: { tools: number }) {
           <path key={i} className="pg-l pg-l-soft" d={`M ${x(i)} 82 V 62`} />
         ),
       )}
-      <Beat d="M 0 82 H 300" dur={5} at={[0.6, 3.6]} />
+      <Beat d="M 0 82 H 300" at={[0.4, 3]} />
     </Small>
   );
 }
@@ -122,7 +122,7 @@ export function FiveFigure() {
 }
 
 const START = 20;
-const MINUTE = 21;
+const MINUTE = 20;
 const MINUTES = 15;
 const END = START + MINUTE * MINUTES;
 const Y = 95;
@@ -138,7 +138,7 @@ export function FifteenFigure({
   results: [string, string, string];
 }) {
   const ends = [28, Y, 162];
-  const out = (y: number) => `M ${END} ${Y} C ${END + 34} ${Y} ${382} ${y} 414 ${y}`;
+  const out = (y: number) => `M ${END} ${Y} C ${END + 34} ${Y} 366 ${y} 398 ${y}`;
   return (
     <Figure
       w={520}
@@ -152,7 +152,7 @@ export function FifteenFigure({
             {after}
           </FigLabel>
           {results.map((r, i) => (
-            <FigLabel key={r} x={428} y={ends[i] - 7} i={14 + i}>
+            <FigLabel key={r} x={410} y={ends[i] - 7} i={14 + i}>
               {r}
             </FigLabel>
           ))}
@@ -174,12 +174,12 @@ export function FifteenFigure({
       {ends.map((y, i) => (
         <g key={y}>
           <Line d={out(y)} weight="strong" i={12 + i} />
-          <Dot x={414} y={y} r={4} i={14 + i} />
-          <Beat d={out(y)} dur={6} at={[3.2, 4]} />
+          <Dot x={398} y={y} r={4} i={14 + i} />
+          <Beat d={out(y)} at={[3.2, 4]} />
         </g>
       ))}
       <Dot x={4} y={Y} r={5} />
-      <Beat d={`M 0 ${Y} H ${END}`} dur={6} at={[0.6, 3.1]} />
+      <Beat d={`M 0 ${Y} H ${END}`} at={[0.6, 3.1]} />
     </Figure>
   );
 }

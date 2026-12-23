@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Field, FormDone, FormPage } from "@/components/page/form";
+import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
+import { GateFigure } from "@/components/page/figures/gate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -54,11 +55,17 @@ function SignIn() {
             ? undefined
             : "Accounts are set up by the NashOS team. Drop your email and we'll set you up."
         }
+        figure={<GateFigure open={submitted} you="Work email" keeper="NashOS team" />}
       >
         <div>
           {!submitted ? (
             <>
-              <form className="hp-light pg-form" onSubmit={handleSubmit}>
+              <form
+                className="hp-light pg-form"
+                onSubmit={handleSubmit}
+                method="post"
+                aria-busy={sending}
+              >
                 <Field
                   label="Work email"
                   name="email"
@@ -75,14 +82,8 @@ function SignIn() {
                   aria-hidden
                   className="hidden"
                 />
-                {error && (
-                  <p className="pg-form-error" role="alert">
-                    {error}
-                  </p>
-                )}
-                <button className="hp-btn hp-btn-primary" type="submit" disabled={sending}>
-                  {sending ? "Sending…" : "Request access"}
-                </button>
+                {error && <FormError>{error}</FormError>}
+                <SendButton sending={sending}>Request access</SendButton>
                 <p className="pg-form-note">
                   New to Nash? <Link to="/try">Try with your data</Link>
                 </p>
@@ -98,7 +99,7 @@ function SignIn() {
           )}
         </div>
       </FormPage>
-      <SiteFooter />
+      <SiteFooter closing={false} />
     </div>
   );
 }

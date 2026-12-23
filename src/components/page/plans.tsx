@@ -36,7 +36,7 @@ export function Plans({ items }: { items: Plan[] }) {
             </div>
             <p className="pg-plan-blurb">{p.blurb}</p>
             <p className="pg-plan-price">{p.price}</p>
-            <ul className="hp-checks">
+            <ul className="hp-checks" role="list">
               {p.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}

@@ -11,7 +11,6 @@ const OPERATE = 270;
 const ENTERPRISE = 506;
 const FIRST = 158;
 const SECOND = 338;
-const LOOP = 7;
 
 const row = (k: number) => H - k * STEP;
 /** A square turn: along `from` to the riser at x, up to `to`, on to `end`. */
@@ -62,13 +61,13 @@ export function HarnessFigure({
         <Line key={b} d={climb(SECOND - R, SECOND, row(a), row(b), ENTERPRISE)} i={13 + b * 0.6} />
       ))}
 
-      <Beat d={`M 0 ${H} H ${PILOT}`} dur={LOOP} at={[1.6, 2.4]} />
+      <Beat d={`M 0 ${H} H ${PILOT}`} at={[0.9, 1.5]} />
       {THREE.map((k) => (
         <Beat
           key={k}
           d={k ? climb(PILOT, FIRST, H, row(k), OPERATE) : `M ${PILOT} ${H} H ${OPERATE}`}
-          dur={LOOP}
-          at={[2.8, 3.9]}
+
+          at={[1.7, 2.7]}
         />
       ))}
       {NINE.map(([a, b]) => (
@@ -79,8 +78,8 @@ export function HarnessFigure({
               ? `M ${OPERATE} ${row(a)} H ${ENTERPRISE}`
               : climb(OPERATE, SECOND, row(a), row(b), ENTERPRISE)
           }
-          dur={LOOP}
-          at={[4.3, 5.5]}
+
+          at={[2.9, 4.2]}
         />
       ))}
 
