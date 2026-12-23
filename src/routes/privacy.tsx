@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PrivacyFigure } from "@/components/page/figures/privacy";
 import { LegalPage, LegalSection } from "@/components/legal-page";
+import { PrivacyFigure } from "@/components/page/figures/privacy";
 import { seo, type Crumb } from "@/lib/seo";
 
 const CRUMBS: Crumb[] = [{ name: "Privacy Policy", path: "/privacy" }];
@@ -34,8 +34,12 @@ function PrivacyPage() {
     >
       <LegalSection heading="Who we are">
         <p>
-          NashOS operates this website and the NashOS platform. For any question about this policy
-          or about data we hold, write to <a href="mailto:admin@nashos.ai">admin@nashos.ai</a>.
+          NashOS operates this website and the NashOS platform. For any question about this
+          policy or about data we hold, write to{" "}
+          <a href="mailto:admin@nashos.ai">
+            admin@nashos.ai
+          </a>
+          .
         </p>
         {/* TODO(counsel): registered entity name, company number and registered
             address go here, and must match the footer NAP and Organization schema. */}
@@ -44,14 +48,14 @@ function PrivacyPage() {
       <LegalSection heading="What this website collects">
         <p>
           If you submit one of our forms (the pilot request on <code>/try</code>, or the access
-          request on <code>/sign-in</code>) we receive the fields you complete (such as your name,
-          work email, company and what you'd like modelled). Those submissions are delivered to us
-          by email so we can reply.
+          request on <code>/sign-in</code>) we receive the fields you complete
+          (such as your name, work email, company and what you'd like modelled). Those
+          submissions are delivered to us by email so we can reply.
         </p>
         <p>
-          If website analytics are enabled, we use Google Analytics 4 to understand which pages are
-          read and how visitors arrive. That data is aggregated and is not used to identify you
-          personally.
+          If website analytics are enabled, we use Google Analytics 4 to understand which pages
+          are read and how visitors arrive. That data is aggregated and is not used to identify
+          you personally.
         </p>
         <p>
           We do not sell personal information, and we do not share form submissions with third
@@ -64,20 +68,27 @@ function PrivacyPage() {
             customer financial data. Needs retention periods, sub-processor list,
             transfer mechanism, deletion process and DPA reference. */}
         <p>
-          Financial data loaded into a NashOS workspace is handled under the agreement covering that
-          workspace rather than under this website policy. Ask us for the current data processing
-          terms before a pilot and we will send them.
+          Financial data loaded into a NashOS workspace is handled under the agreement covering
+          that workspace rather than under this website policy. Ask us for the current data
+          processing terms before a pilot and we will send them.
         </p>
         <p>
           The third parties that process workspace data are listed on our{" "}
-          <Link to="/security/subprocessors">sub-processors page</Link>.
+          <Link to="/security/subprocessors">
+            sub-processors page
+          </Link>
+          .
         </p>
       </LegalSection>
 
       <LegalSection heading="Your rights">
         <p>
-          You can ask us what we hold about you, ask us to correct it, or ask us to delete it. Email{" "}
-          <a href="mailto:admin@nashos.ai">admin@nashos.ai</a> and we will respond.
+          You can ask us what we hold about you, ask us to correct it, or ask us to delete it.
+          Email{" "}
+          <a href="mailto:admin@nashos.ai">
+            admin@nashos.ai
+          </a>{" "}
+          and we will respond.
         </p>
         {/* TODO(counsel): statutory response windows and supervisory-authority
             details depend on the registered jurisdiction. */}
