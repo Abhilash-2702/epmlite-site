@@ -20,8 +20,13 @@ pages speak the same language at every size:
 | A group of equals       | One shared frame with hairlines inside                      | `Frame`               |
 | Places to go            | Rows; the title is the link                                 | `LinkRows`            |
 | Something to be read    | Contents on the left, text on the right                     | `Doc`, `ArticleBody`  |
+| Things you can try      | One frame, a small drawing at the end of each row           | `DrawnRows`           |
+| A few short answers     | All of them in sight, nothing to open                       | `Answers`             |
+| What happens next       | Words and buttons left, the path drawn on the right         | `Outro`               |
 
 Pick the part that matches what the text already says. Do not use the same part twice in a row.
+The first eleven and `Outro`, `Answers`, `DrawnRows` (`act.tsx`) serve any page. Parts written for one
+page or one group are in a file or folder of that name (`company.tsx`, `plans.tsx`, `roi.tsx`, ...).
 
 ## A page
 
@@ -57,6 +62,17 @@ hero's line picks it up. A figure shows the page's main fact with words and numb
 stand on that page. It has to be complete without motion.
 
 Another height is fine (`<Figure h={420}>`, then everything ends at `(0, 420)`); keep the width.
+
+`Sheet` is a filled box, so that sheets can lie on each other. `Line` and `Ring` can be `dashed` (not
+yet: planned, a draft, an open place), a `Line` can be `dotted` (only a direction). A `Beat` is a pulse
+that runs once, in step with the figure's other Beats: for an order of events. The same parts work in
+a small drawing on a light band: the strokes take the band's blue.
+
+## An article
+
+`src/lib/posts.ts` holds the text. Four marks give it structure, none of them adds a word: `Step 1: ...`,
+`[Tools first.] An agent is ...` (the phrase hangs in the margin), `**bold**` and an indented formula.
+The header of `article.tsx` explains them.
 
 ## The line down the page
 
