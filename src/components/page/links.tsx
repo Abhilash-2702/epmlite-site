@@ -31,7 +31,7 @@ export function LinkRows({
   return (
     <ul className="pg-links">
       {items.map((it, i) => (
-        <li key={i} className={it.meta ? "pg-lr pg-lr-3" : "pg-lr"}>
+        <li key={i} className={`pg-lr${it.meta ? " pg-lr-3" : ""}${it.go ? "" : " pg-lr-bare"}`}>
           {it.meta ? <div className="pg-lr-meta">{it.meta}</div> : null}
           <div className="pg-lr-main">
             <Heading>

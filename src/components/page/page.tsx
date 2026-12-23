@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import type { Crumb } from "@/lib/seo";
 import { noBreak } from "./no-break";
+import { Related } from "./related";
 
 /**
  * The outer frame of every inner page: header, main and footer as separate
@@ -17,6 +18,7 @@ export function Page({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         {children}
+        <Related />
       </main>
       <SiteFooter />
     </div>
@@ -130,6 +132,8 @@ export function PageHero({
             {noBreak(title)}
             {highlight ? (
               <>
+                {/* The space keeps the two parts apart where line breaks are dropped:
+                    search results, screen readers, copied text. */}{" "}
                 <br />
                 <span className="hp-em">{noBreak(highlight)}</span>
               </>
