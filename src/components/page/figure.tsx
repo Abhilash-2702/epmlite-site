@@ -199,6 +199,48 @@ export function Pulse({ d, dur = 8, begin = 0 }: { d: string; dur?: number; begi
   );
 }
 
+/**
+ * A pulse that runs once per loop, between two moments (`at`, in seconds). Every
+ * Beat with the same `dur` shares one clock, so several of them can tell an
+ * order: first one line, then three, then nine. It stays inside the figure; use
+ * Pulse for what runs on into the spine.
+ */
+export function Beat({
+  d,
+  dur,
+  at,
+  r = 2.5,
+}: {
+  d: string;
+  dur: number;
+  at: [number, number];
+  r?: number;
+}) {
+  const n = (seconds: number, plus = 0) =>
+    (Math.round(Math.min(seconds / dur + plus, 0.999) * 1000) / 1000).toString();
+  const [from, to] = at;
+  return (
+    <circle r={r} className="pg-beat" opacity="0">
+      <animateMotion
+        dur={`${dur}s`}
+        repeatCount="indefinite"
+        calcMode="linear"
+        keyPoints="0;0;1;1"
+        keyTimes={`0;${n(from)};${n(to)};1`}
+        path={d}
+      />
+      <animate
+        attributeName="opacity"
+        dur={`${dur}s`}
+        repeatCount="indefinite"
+        calcMode="linear"
+        keyTimes={`0;${n(from)};${n(from, 0.012)};${n(to)};${n(to, 0.05)};1`}
+        values="0;0;1;1;0;0"
+      />
+    </circle>
+  );
+}
+
 /** A label placed in figure units. HTML, so it stays readable on a phone. */
 export function FigLabel({
   x,

@@ -1,0 +1,56 @@
+import type { ReactNode } from "react";
+import { Cta, type CtaLink } from "./page";
+import { noBreak } from "./no-break";
+
+// Blocks of the pages where a visitor acts: /demo and /contact.
+
+export { Head } from "./blocks";
+
+export type DrawnRow = { title: string; body: ReactNode; figure: ReactNode };
+
+/** Statements in one frame, each with its own small drawing at the end of the row. */
+export function DrawnRows({ items }: { items: DrawnRow[] }) {
+  return (
+    <ul className="pg-drawn">
+      {items.map((it) => (
+        <li key={it.title}>
+          <h3>{noBreak(it.title)}</h3> <p>{it.body}</p>
+          {it.figure}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A band that ends the page: what happens next on the left, drawn on the right. */
+export function Outro({
+  title,
+  highlight,
+  lede,
+  primaryCta,
+  secondaryCta,
+  figure,
+}: {
+  title: ReactNode;
+  highlight?: ReactNode;
+  lede?: ReactNode;
+  primaryCta: CtaLink;
+  secondaryCta?: CtaLink;
+  figure: ReactNode;
+}) {
+  return (
+    <div className="pg-outro">
+      <div>
+        <h2>
+          {title} {highlight ? <span className="hp-em">{highlight}</span> : null}
+        </h2>
+        {lede ? <p>{lede}</p> : null}
+        <div className="hp-hero-cta">
+          <Cta {...primaryCta} />
+          {secondaryCta ? <Cta {...secondaryCta} variant="ghost" /> : null}
+        </div>
+      </div>
+      {figure}
+    </div>
+  );
+}
