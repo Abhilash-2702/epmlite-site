@@ -8,6 +8,7 @@ import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
 import { StickyCta } from "@/components/sticky-cta";
 import { absoluteUrl, ogPicture, seo } from "@/lib/seo";
+import { relatedPages } from "@/lib/pages";
 import { TEAM_BY_ID, personId } from "@/lib/team";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -88,7 +89,10 @@ export const Route = createFileRoute("/blog/$slug")({
 function BlogPostPage() {
   const { slug } = useParams({ from: "/blog/$slug" });
   const post = POSTS.find((p) => p.slug === slug);
-  const others = post ? POSTS.filter((p) => p.slug !== slug).slice(0, 2) : [];
+  // The two posts that go with this one, chosen in lib/pages.ts.
+  const others = relatedPages(`/blog/${slug}`).flatMap((r) =>
+    POSTS.filter((p) => `/blog/${p.slug}` === r.to),
+  );
 
   // Unknown slugs never reach here — the loader throws notFound(). Type guard.
   if (!post) return null;
@@ -111,7 +115,7 @@ function BlogPostPage() {
         <div className="pg-byline">
           <span>
             By{" "}
-            <Link to="/about" hash="team">
+            <Link to="/about" hash={author.id}>
               {author.name}
             </Link>
             , {author.role}
