@@ -1,3 +1,4 @@
+import "@/styles/pages/act.css";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { PageHero } from "./page";

@@ -1,3 +1,4 @@
+import "@/styles/pages/act.css";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 

@@ -1,3 +1,4 @@
+import "@/styles/pages/act.css";
 import type { ReactNode } from "react";
 import { Beat, Dot, FigLabel, Figure, Line } from "../figure";
 

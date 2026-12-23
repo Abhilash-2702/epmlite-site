@@ -1,4 +1,6 @@
+import "@/styles/pages/act.css";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { still } from "@/lib/motion";
 import { FigLabel, Figure } from "../figure";
 
 // /demo: "Touch the product." The page's own line comes in from the left, and it
@@ -39,13 +41,14 @@ export function WhatIfFigure({
   const touched = useRef(false);
 
   // Once, a moment after the page opens, the knob moves up and back by itself, to
-  // show that it can be moved. Never again after a touch, never under reduced motion.
+  // show that it can be moved. Never again after a touch, never while things are to stay still.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (still()) return;
     let frame = 0;
     let start = 0;
     const step = (t: number) => {
       if (touched.current) return;
+      if (still()) return setKnob(REST);
       start ||= t;
       const p = Math.min((t - start) / 2200, 1);
       setKnob(Math.round((REST + 24 * Math.sin(Math.PI * p) ** 2) * 10) / 10);

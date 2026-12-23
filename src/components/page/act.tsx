@@ -1,3 +1,4 @@
+import "@/styles/pages/act.css";
 import type { ReactNode } from "react";
 import { Head } from "./blocks";
 import { Cta, type CtaLink } from "./page";

@@ -1,3 +1,4 @@
+import "@/styles/pages/act.css";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import type { RoiInput, printed } from "@/lib/roi";
 

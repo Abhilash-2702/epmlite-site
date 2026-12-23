@@ -409,6 +409,7 @@
 }
 .pg-fl-middle {
   transform: translateX(-50%);
+  text-align: center;
 }
 .pg-fl-end {
   transform: translateX(-100%);
@@ -457,6 +458,46 @@
   .pg-pulse {
     display: none;
   }
+}
+/* A Beat is a Pulse that runs once (figure.tsx). No glow: many of them move at once. */
+.pg-beat {
+  fill: #ffffff;
+}
+.hp-light .pg-beat {
+  fill: var(--hp-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-beat {
+    display: none;
+  }
+}
+[data-motion="paused"] .pg-beat {
+  display: none;
+}
+/* A figure further down draws itself when it comes into view, not while nobody sees it. */
+@media (scripting: enabled) {
+  .hp-band .pg-fig:not(.pg-in) :is(.pg-l-draw, .pg-l-fade, .pg-fl) {
+    animation-play-state: paused;
+  }
+}
+/* The figure strokes were written for navy only. In tokens they work on a light band too. */
+.hp-light .pg-l-faint {
+  stroke: var(--hp-accent);
+  stroke-opacity: 0.2;
+}
+.hp-light .pg-l-soft {
+  stroke: var(--hp-accent);
+  stroke-opacity: 0.38;
+}
+.hp-light .pg-l-mid {
+  stroke: var(--hp-accent);
+  stroke-opacity: 0.62;
+}
+.hp-light .pg-l-strong {
+  stroke: var(--hp-accent);
+}
+.hp-light .pg-d-strong {
+  fill: var(--hp-accent);
 }
 
 /* ---------- section heads ---------- */

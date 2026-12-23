@@ -1,3 +1,4 @@
+import "@/styles/pages/act.css";
 import { Beat, FigLabel, Figure, Line } from "../figure";
 
 // /pricing: "Every plan runs on its own dedicated environment". Three plans,
