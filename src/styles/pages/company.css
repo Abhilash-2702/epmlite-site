@@ -69,17 +69,17 @@
   border-width: 2px;
 }
 .pg-hz-next .hp-spine,
-.pg-hz-next .hp-spine i {
+.pg-hz-next .hp-spine::before {
   background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 7px, transparent 7px 13px);
 }
 .pg-hz-later .hp-spine,
-.pg-hz-later .hp-spine i {
+.pg-hz-later .hp-spine::before {
   background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 2px, transparent 2px 8px);
 }
-.pg-hz-next .hp-spine i {
+.pg-hz-next .hp-spine::before {
   background: repeating-linear-gradient(180deg, var(--hp-accent) 0 7px, var(--hp-bg) 7px 13px);
 }
-.pg-hz-later .hp-spine i {
+.pg-hz-later .hp-spine::before {
   background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, var(--hp-bg) 2px 8px);
 }
 .pg-l-dash-long .pg-l-dash {

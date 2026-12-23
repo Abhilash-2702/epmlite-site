@@ -113,13 +113,15 @@
 .hp-band{position:relative}
 .hp-band>.hp-wrap{padding-block:clamp(48px,6vw,84px)}
 .hp-spine{display:none;position:absolute;left:max(20px, env(safe-area-inset-left, 0px));top:0;bottom:0;width:1px;background:var(--hp-line)}
-.hp-spine i{position:absolute;left:0;top:0;width:1px;height:calc(var(--hp-p,0) * 100%);background:var(--hp-accent)}
+/* The filled part of the line (::before) and the dot at its end (i). One is uncovered, the other moved; neither is
+   resized, because a growing height would lay the page out again at every step of a scroll. --hp-min: the least it shows. */
+.hp-spine::before{content:"";position:absolute;inset:0;background:var(--hp-accent);clip-path:inset(0 0 min(100% - var(--hp-min,0px),(1 - var(--hp-p,0)) * 100%))}
+.hp-spine i{position:absolute;left:0;top:0;width:1px;height:100%;transform:translateY(max(var(--hp-min,0px) - 100%,(var(--hp-p,0) - 1) * 100%))}
 /* One dot on the whole line, where the reader is. It fades out at the end of a band and
    in at the start of the next, so no join cuts it in half. In the band under the hero,
    whose line leads to it, it waits just inside for the first scroll (--hp-s). */
 .hp-spine i::after{content:"";position:absolute;left:-3px;bottom:-3px;width:7px;height:7px;border-radius:50%;background:var(--hp-accent);box-shadow:0 0 0 4px var(--hp-tint);opacity:clamp(0,min(var(--hp-s,var(--hp-p,0)),1 - var(--hp-p,0))*60,1)}
-:is(.hp-hero,.pg-hero)+.hp-band>.hp-wrap>.hp-spine{--hp-s:1}
-:is(.hp-hero,.pg-hero)+.hp-band>.hp-wrap>.hp-spine i{min-height:12px}
+:is(.hp-hero+.fr-model>.hp-band:first-child,.pg-hero+.hp-band)>.hp-wrap>.hp-spine{--hp-s:1;--hp-min:12px}
 .hp-eyebrow{position:relative;display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--hp-accent)}
 .hp-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hp-accent);flex:none}
 .hp-sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:26px;align-items:center}
@@ -1060,4 +1062,4 @@ details.hp-more>summary{padding:8px 0}
 /* On a fresh visit the bands after the first wait until the words at the top are drawn: src/lib/waiting.ts. 2000px is the
    guess for a band that has not been laid out: more than any band has, so that the third one starts outside the stretch
    the browser prepares for the first frame (the window and one and a half times its height below it). */
-html:not([data-settled]) :is(.hp-band ~ .hp-band,.hp-site-footer){content-visibility:auto;contain-intrinsic-block-size:auto 2000px}
+html:not([data-settled]) :is(.hp-band ~ .hp-band,.fr-model ~ .hp-band,.hp-site-footer){content-visibility:auto;contain-intrinsic-block-size:auto 2000px}
