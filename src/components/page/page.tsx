@@ -60,7 +60,7 @@ export function Cta({
 function Crumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="pg-crumbs">
-      <ol>
+      <ol role="list">
         <li>
           <Link to="/">Home</Link>
         </li>

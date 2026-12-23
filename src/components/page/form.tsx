@@ -19,7 +19,11 @@ export function Field({
 }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="pg-field">
-      <span>{label}</span>
+      <span>
+        {label}
+        {/* The input's own `required` says it to a screen reader. */}
+        {rest.required ? <small aria-hidden="true"> required</small> : null}
+      </span>
       <input autoComplete={rest.name ? AUTOFILL[rest.name] : undefined} {...rest} />
     </label>
   );

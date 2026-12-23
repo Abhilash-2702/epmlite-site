@@ -29,6 +29,7 @@ function SignIn() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     setError(null);
     setSending(true);
 
@@ -80,7 +81,7 @@ function SignIn() {
                     {error}
                   </p>
                 )}
-                <button className="hp-btn hp-btn-primary" type="submit" disabled={sending}>
+                <button className="hp-btn hp-btn-primary" type="submit" aria-disabled={sending}>
                   {sending ? "Sending…" : "Request access"}
                 </button>
                 <p className="pg-form-note">

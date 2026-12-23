@@ -149,7 +149,7 @@ export function Sequence({
 }) {
   const vars: CssVars = { "--cols": items.length };
   return (
-    <ol className={`pg-seq${wide ? " pg-seq-wide" : ""}`} style={vars}>
+    <ol className={`pg-seq${wide ? " pg-seq-wide" : ""}`} role="list" style={vars}>
       {items.map((it, i) => (
         <li key={i}>
           {it.title ? <h3>{noBreak(it.title)}</h3> : null}

@@ -53,7 +53,7 @@ export function Doc({
 }) {
   const current = useCurrentSection(entries.map((e) => e.id));
   const list = (
-    <ul>
+    <ul role="list">
       {entries.map((e) => (
         <li key={e.id}>
           <a href={`#${e.id}`} aria-current={current === e.id ? "true" : undefined}>
@@ -104,7 +104,7 @@ export function DocSection({
 /** A list of facts, each on its own line with a small node in front. */
 export function Facts({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="pg-facts">
+    <ul className="pg-facts" role="list">
       {items.map((it, i) => (
         <li key={i}>{it}</li>
       ))}

@@ -92,6 +92,9 @@ const COLUMNS: { heading: string; links: { to: string; label: string }[] }[] = [
 export function SiteFooter({ closing = true }: { closing?: boolean }) {
   const year = new Date().getFullYear();
 
+  // The columns belong to the closing block. Without it they stand on their own.
+  const ColumnHead = closing ? "h3" : "h2";
+
   return (
     <footer className={`hp-site-footer hp-navy${closing ? "" : " hp-foot-short"}`}>
       {/* Outline N watermark */}
@@ -107,9 +110,9 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
         {closing ? (
           <div className="hp-closing">
             <div>
-              <h3>
+              <h2>
                 Run finance as <span className="hp-em">one system</span>.
-              </h3>
+              </h2>
               <p>See NashOS plan, forecast and decide on your own data in minutes, not months.</p>
             </div>
             <div className="hp-closing-cta">
@@ -150,14 +153,14 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
             </address>
             {/* Official profiles from lib/social.ts, the same list the
                 Organization sameAs emits and /contact renders. */}
-            <ul className="hp-social">
+            <ul className="hp-social" role="list">
               {SOCIAL_PROFILES.map((p) => (
                 <li key={p.url}>
                   <a
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    aria-label={`NashOS on ${p.name}`}
+                    aria-label={`NashOS on ${p.name} (opens in a new tab)`}
                     title={`NashOS on ${p.name}`}
                   >
                     {p.icon === "linkedin" ? (
@@ -169,8 +172,8 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
                 </li>
               ))}
             </ul>
-            <h4>On the home page</h4>
-            <ul className="hp-links">
+            <ColumnHead className="hp-foot-head">On the home page</ColumnHead>
+            <ul className="hp-links" role="list">
               {productHashLinks.map((l) => (
                 <li key={l.hash}>
                   <a href={`/#${l.hash}`}>{l.label}</a>
@@ -183,8 +186,8 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
           <nav className="hp-foot-cols" aria-label="Footer">
             {COLUMNS.map((col) => (
               <div key={col.heading}>
-                <h4>{col.heading}</h4>
-                <ul className="hp-links">
+                <ColumnHead className="hp-foot-head">{col.heading}</ColumnHead>
+                <ul className="hp-links" role="list">
                   {col.links.map((link) => (
                     <li key={link.to}>
                       <Link to={link.to as string}>{link.label}</Link>

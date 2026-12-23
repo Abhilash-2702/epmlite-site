@@ -28,6 +28,7 @@ function Try() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     setError(null);
     setSending(true);
 
@@ -107,7 +108,7 @@ function Try() {
               <Link to="/" className="pg-form-back">
                 <span aria-hidden="true">←</span> Back home
               </Link>
-              <button className="hp-btn hp-btn-primary" type="submit" disabled={sending}>
+              <button className="hp-btn hp-btn-primary" type="submit" aria-disabled={sending}>
                 {sending ? (
                   "Sending…"
                 ) : (

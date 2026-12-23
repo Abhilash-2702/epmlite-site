@@ -23,7 +23,7 @@ export function ForLeadersBand() {
               C
             </span>
             <div>
-              <div className="hp-lens-role">CFO</div>
+              <h3 className="hp-lens-role">CFO</h3>
               <div className="hp-mini">Control + Audit</div>
             </div>
           </div>
@@ -61,7 +61,7 @@ export function ForLeadersBand() {
               </div>
             </div>
           </div>
-          <ul className="hp-checks">
+          <ul className="hp-checks" role="list">
             <li>Every figure saved is recorded</li>
             <li>Defensible forecasts</li>
             <li>Board-grade governance</li>
@@ -77,7 +77,7 @@ export function ForLeadersBand() {
               F
             </span>
             <div>
-              <div className="hp-lens-role">FP&amp;A</div>
+              <h3 className="hp-lens-role">FP&amp;A</h3>
               <div className="hp-mini">Continuous Planning</div>
             </div>
           </div>
@@ -125,7 +125,7 @@ export function ForLeadersBand() {
               </div>
             </div>
           </div>
-          <ul className="hp-checks">
+          <ul className="hp-checks" role="list">
             <li>Scenarios update instantly</li>
             <li>No model rebuilds</li>
             <li>Driver-based multi-entity rollups</li>
@@ -140,7 +140,7 @@ export function ForLeadersBand() {
               F
             </span>
             <div>
-              <div className="hp-lens-role">Founder</div>
+              <h3 className="hp-lens-role">Founder</h3>
               <div className="hp-mini">Real-time clarity</div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export function ForLeadersBand() {
               </div>
             </div>
           </div>
-          <ul className="hp-checks">
+          <ul className="hp-checks" role="list">
             <li>Real-time clarity</li>
             <li>Decisions in minutes</li>
             <li>Self-serve burn + runway</li>

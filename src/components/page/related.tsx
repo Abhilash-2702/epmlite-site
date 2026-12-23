@@ -16,7 +16,7 @@ export function Related() {
     <Band tone="navy" className="pg-rel">
       <nav aria-labelledby="more-like-this">
         <h2 id="more-like-this">More like this</h2>
-        <ul>
+        <ul role="list">
           {pages.map((p) => (
             <li key={p.to}>
               <Link to={p.to as string}>
