@@ -1740,9 +1740,10 @@ main {
   min-height: 120px;
   resize: vertical;
 }
+/* 5:1 on the field. Said outright, because Firefox fades a placeholder by itself. */
 .pg-field ::placeholder {
   color: var(--hp-muted);
-  opacity: 0.85;
+  opacity: 1;
 }
 .pg-field input:hover,
 .pg-field textarea:hover {
