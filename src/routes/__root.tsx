@@ -161,8 +161,22 @@ const SOFTWARE_JSON_LD = {
 const GA4_ID = import.meta.env.VITE_GA4_ID as string | undefined;
 const GSC_TOKEN = import.meta.env.VITE_GSC_TOKEN as string | undefined;
 
+/* Google's analytics tag. The homepage carries it exactly as Google hands it out, and has to: Search Console
+   accepts nashos.ai as ours because it finds that tag, unchanged, in the homepage's <head>. With a Search
+   Console token of its own (docs/seo-setup.md) the homepage may do what every other page does: let Google's
+   file, which at 181 KB weighs more than everything of ours together, wait until the page has loaded. What
+   is measured before that is kept in dataLayer and sent, with its own time, when the file is there. */
+function analytics(homepage: boolean) {
+  if (!GA4_ID) return [];
+  const src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+  const setUp = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');`;
+  if (homepage && !GSC_TOKEN) return [{ src, async: true }, { children: setUp }];
+  const later = `addEventListener('load',function(){setTimeout(function(){if(document.querySelector('script[src="${src}"]'))return;var s=document.createElement('script');s.async=true;s.src='${src}';document.head.appendChild(s)},1000)});`;
+  return [{ children: setUp + later }];
+}
+
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -212,16 +226,7 @@ export const Route = createRootRoute({
     scripts: [
       // First in the list, and it has to stay there: React takes the first script tag of the page for this
       // one and removes it once the page is ready, so a tag standing before it would be lost.
-      ...(GA4_ID
-        ? [
-            {
-              // Google's file is 181 KB, more than everything of our own together, so it waits
-              // until the page has loaded. What is measured before that is kept in dataLayer and
-              // sent, with its own time, when the file is there.
-              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA4_ID}';document.head.appendChild(s)},1000)});`,
-            },
-          ]
-        : []),
+      ...analytics(matches.at(-1)?.pathname === "/"),
       // Structured data is for search engines, who read it in the HTML the server sends. The
       // browser keeps what was sent, so its copy of the script does not carry it a second time.
       ...(import.meta.env.SSR

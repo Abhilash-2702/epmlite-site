@@ -28,7 +28,7 @@ nothing to the running site.
 | `RESEND_API_KEY` | Sending lead emails | ✅ set (Sensitive) |
 | `LEAD_FROM_EMAIL` | `From:` on lead emails | ✅ `NashOS <sales@nashos.ai>` (was `hello@` — a mailbox that never existed; changed 6 Aug 2026) |
 | `LEAD_TO_EMAIL` | Where leads land | ✅ `admin@nashos.ai` |
-| `VITE_GSC_TOKEN` | Search Console meta tag | **Unused.** Verification happened via the GA4 tag instead. Kept in code as a fallback. |
+| `VITE_GSC_TOKEN` | Search Console meta tag | **Unused.** Verification happened via the GA4 tag instead. Setting it also lets the homepage load analytics later: see section 1 before you do. |
 
 > **The `From:` address must be a real mailbox.** Resend only verifies the
 > *domain*, so it will happily send as any `@nashos.ai` address — including one
@@ -55,6 +55,19 @@ needed, because GA4 was installed first under the same Google account.
 
 > ⚠️ Verification therefore **depends on the GA4 tag staying on the site**. If GA4 is ever removed,
 > add a second method under *Settings → Ownership verification* first, or the property lapses.
+
+The tag also has to stand there **unchanged**. Google's rule: "Use the Google Analytics code exactly as
+provided; do not modify it. If you modify it, verification will fail", and it must be in the homepage's
+`<head>`. That is why `analytics()` in `src/routes/__root.tsx` treats the homepage differently from every
+other page (December 2026): the homepage carries Google's snippet as it is, the other pages load Google's
+file (181 KB) one second after the page.
+
+**To make the homepage as light as the other pages**, and ownership independent of analytics:
+
+1. Search Console → *Settings → Ownership verification → HTML tag*: copy the `content="…"` value.
+2. Vercel → Environment Variables: add it as `VITE_GSC_TOKEN`, then redeploy.
+3. Back in Search Console, press **Verify** on the HTML tag method, on the same day. From step 2 on, the
+   homepage loads the analytics tag later too, and the old method no longer holds.
 
 Done on 1 Aug 2026:
 - `sitemap.xml` submitted and accepted (30 URLs)
@@ -87,6 +100,15 @@ Configuration chosen at setup, all editable in Admin:
   visitor reaches the site
 
 Realtime works immediately; all other reports need ~24–48 hours.
+
+**Moving from page to page inside the site is counted once.** The set-up line `gtag('config', …)` runs again
+on every in-site click, but the stream is set to ignore repeated set-up calls and to count page changes from
+the browser's history (*Enhanced measurement → Page views*). Both can be read in the public tag file
+(`vtp_ignoreDupeGtagConfigCalls` and `vtp_historyEvents`, checked 23 December 2026). Switching either off
+in Admin would lose or double those page views.
+
+**Trying out a build on your own computer**: build with a made-up ID (`VITE_GA4_ID=G-LOCALTEST00`). A build
+with the real one reports your test visits to the live property, with the host name `localhost`.
 
 ## 3. Lead delivery (Resend)
 
