@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import printCss from "../styles/print.css?url";
 import inter600 from "../assets/fonts/inter-600.woff2?url";
 import roboto400 from "../assets/fonts/roboto-400.woff2?url";
 import { Band } from "@/components/home/band";
@@ -165,7 +166,8 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#194071" },
+      // The colour of a phone's browser bar: the top edge of every page, so that no seam shows.
+      { name: "theme-color", content: "#0B0B0D" },
       ...(GSC_TOKEN ? [{ name: "google-site-verification", content: GSC_TOKEN }] : []),
       { title: "NashOS | Agentic Finance" },
       {
@@ -205,6 +207,7 @@ export const Route = createRootRoute({
         crossOrigin: "anonymous" as const,
       })),
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: printCss, media: "print" },
     ],
     scripts: [
       // Structured data is for search engines, who read it in the HTML the server sends. The
