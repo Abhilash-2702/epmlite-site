@@ -32,6 +32,8 @@
 .pg-plan-name {
   display: flex;
   flex-wrap: wrap;
+  /* The names stand level, also where the badge has gone to a second row. */
+  align-content: start;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
