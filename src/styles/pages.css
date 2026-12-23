@@ -35,6 +35,35 @@
   text-wrap: pretty;
 }
 
+/* From one page to the next: the header stays, the page fades. */
+.hp-site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root) {
+  animation: 0.12s ease-out both pg-out;
+}
+::view-transition-new(root) {
+  animation: 0.24s ease-out 0.04s both pg-fade;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes pg-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* A hyphenated word in a headline stays on one line. */
 .pg-nb {
   white-space: nowrap;
@@ -1232,7 +1261,8 @@
   margin-top: clamp(38px, 4vw, 52px);
 }
 .pg-doc-sec {
-  scroll-margin-top: calc(var(--hp-header-h) + 28px);
+  /* on top of the site's scroll-padding-top, which clears the header */
+  scroll-margin-top: 14px;
 }
 .pg-doc-sec h2 {
   font-size: clamp(1.45rem, 2.2vw, 1.85rem);
