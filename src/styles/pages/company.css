@@ -159,3 +159,468 @@
     margin: 0;
   }
 }
+
+/* ===== Blocks of the company pages: components/page/company.tsx. Append to styles/pages/company.css. ===== */
+
+/* Read by a screen reader and a search engine, not drawn: a separator that the
+   layout replaces (the comma between two list items). */
+.pg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}
+
+/* ---------- small drawings ---------- */
+.pg-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pg-mk {
+  stroke: var(--hp-line-2);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pg-mk-on {
+  stroke: var(--hp-accent);
+  stroke-width: 1.9;
+}
+.pg-mk-dash {
+  stroke-dasharray: 3 5;
+}
+.pg-mk-dot {
+  fill: var(--hp-accent);
+}
+.pg-mk-ring {
+  fill: var(--hp-bg);
+  stroke: var(--hp-accent);
+  stroke-width: 1.6;
+}
+.pg-mk-fill {
+  fill: var(--hp-tint);
+}
+
+/* ---------- beliefs that take a side ---------- */
+.pg-stands {
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-stand {
+  display: grid;
+  gap: 22px 48px;
+  padding: clamp(28px, 3.4vw, 46px) 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+/* The drawing's line comes straight out of the line down the page: it is drawn
+   too long and cut off there (--pg-out is negative, so the cut lies outside). */
+.pg-stand-draw {
+  max-width: 232px;
+  clip-path: inset(0 -8px 0 var(--pg-out));
+}
+.pg-stand h3 {
+  max-width: 17em;
+  font-size: clamp(1.6rem, 3.1vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.pg-stand h3 span {
+  font-weight: 500;
+  color: var(--hp-muted);
+}
+.pg-stand p {
+  margin-top: 14px;
+  max-width: 44rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+@media (min-width: 760px) {
+  .pg-stand {
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* ---------- people ---------- */
+.pg-people {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-line-2);
+}
+.pg-person {
+  padding: clamp(24px, 3vw, 42px);
+  background: var(--hp-panel);
+  scroll-margin-top: 24px;
+}
+.pg-person header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pg-person h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.pg-person-role,
+.pg-person-in {
+  font: 500 14px/1.6 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.pg-person-role {
+  margin-top: 6px;
+  color: var(--hp-accent);
+}
+.pg-person-in {
+  color: var(--hp-muted);
+}
+.pg-person img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.pg .pg-person ul {
+  margin-top: clamp(24px, 3vw, 40px);
+  padding: 0;
+  list-style: none;
+}
+.pg-person li {
+  padding: 15px 0;
+  border-top: 1px solid var(--hp-line);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--hp-fg-2);
+}
+.pg-person li:last-child {
+  padding-bottom: 0;
+}
+.pg-person .pg-person-years {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.pg-person-years strong {
+  font: 600 clamp(2.9rem, 5vw, 4.4rem) / 0.9 var(--font-mono);
+  letter-spacing: -0.07em;
+  color: var(--hp-accent);
+}
+.pg-person-years span {
+  max-width: 17em;
+}
+.pg-people-after {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--hp-fg-2);
+}
+.pg-people-after span {
+  display: inline-flex;
+  flex: none;
+  gap: 9px;
+}
+.pg-people-after i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--hp-accent);
+  border-radius: 50%;
+}
+@media (min-width: 760px) {
+  .pg-people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- counted things ---------- */
+.pg-counts {
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-count {
+  display: grid;
+  gap: 14px 48px;
+  padding: clamp(26px, 3vw, 40px) 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-count-num {
+  font: 600 clamp(3.4rem, 7vw, 5.6rem) / 0.86 var(--font-mono);
+  letter-spacing: -0.075em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--hp-accent);
+}
+.pg-count-num small {
+  font-size: 0.44em;
+  letter-spacing: -0.04em;
+}
+.pg-count-lab {
+  position: relative;
+  max-width: 34em;
+  font: 600 clamp(1.1rem, 1.5vw, 1.3rem) / 1.35 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.pg .pg-names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.pg-names li {
+  position: relative;
+  padding: 9px 0;
+  border-top: 1px solid var(--hp-line);
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--hp-fg-2);
+}
+.pg-names b {
+  font-weight: 500;
+  color: var(--hp-muted);
+}
+.pg-ticks {
+  display: block;
+  min-height: 15px;
+  margin-top: 20px;
+  background: linear-gradient(90deg, var(--hp-accent) 0 2px, transparent 2px) 0 0 /
+    calc(100% / var(--n)) 100%;
+}
+@media (min-width: 760px) {
+  .pg-count {
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr);
+  }
+  .pg .pg-names {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg .pg-names-x {
+    /* the last name is the longest: "Intercompany Partner" */
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr);
+  }
+}
+
+/* ---------- open places ---------- */
+.pg-opens {
+  border-top: 1px dashed var(--hp-line-2);
+}
+.pg-open {
+  --ring: 13px;
+  position: relative;
+  display: grid;
+  gap: 16px 64px;
+  padding: clamp(28px, 3.2vw, 44px) 0;
+  border-bottom: 1px dashed var(--hp-line-2);
+}
+.pg-open h3 {
+  position: relative;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+}
+/* An empty place on the line, as in the hero. */
+.pg-open h3::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pg-out) - var(--ring) / 2 + 0.5px);
+  top: 0.56em;
+  width: var(--ring);
+  height: var(--ring);
+  margin-top: calc(var(--ring) / -2);
+  border: 1.5px dashed var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-bg);
+}
+@media (min-width: 768px) {
+  .pg-open {
+    --ring: 26px;
+  }
+}
+@media (min-width: 1100px) {
+  .pg-open {
+    --ring: 36px;
+  }
+}
+.pg-open p {
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.66;
+  color: var(--hp-fg-2);
+}
+.pg-open code {
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  background: var(--hp-tint);
+  font: 500 0.88em/1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.pg-open .pg-open-ask {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--hp-accent);
+}
+@media (min-width: 901px) {
+  .pg-open {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---------- three tracks ---------- */
+.pg-track {
+  position: relative;
+  display: grid;
+  gap: 12px 48px;
+  padding: 44px 0 clamp(34px, 3.8vw, 52px);
+}
+.pg-track:last-child {
+  padding-bottom: 0;
+}
+/* Two rails and the sleepers between them. */
+.pg-track::before {
+  content: "";
+  position: absolute;
+  left: var(--pg-out);
+  right: 0;
+  top: 0;
+  height: 17px;
+  background:
+    linear-gradient(var(--hp-accent), var(--hp-accent)) 0 4px / 100% 1.5px no-repeat,
+    linear-gradient(var(--hp-accent), var(--hp-accent)) 0 12px / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, var(--hp-line-2) 0 1.5px, transparent 1.5px 15px);
+}
+.pg-track h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.pg-track p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+.pg-track .pg-track-what {
+  font-weight: 700;
+  color: var(--hp-accent);
+}
+@media (min-width: 760px) {
+  .pg-track {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4.4fr) minmax(0, 3.6fr);
+    column-gap: clamp(28px, 3.4vw, 48px);
+  }
+}
+
+/* ---------- reserved places ---------- */
+.pg .pg-vacant {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 1px 1px 0;
+  list-style: none;
+}
+.pg-vacant li {
+  display: grid;
+  place-items: center;
+  margin: 0 -1px -1px 0;
+  min-height: clamp(104px, 11vw, 150px);
+  border: 1px dashed var(--hp-line-2);
+  font: 500 13px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--hp-muted);
+}
+@media (min-width: 640px) {
+  .pg .pg-vacant {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .pg .pg-vacant {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* ---------- the sheets of a pack ---------- */
+.pg .pg-sheets {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-line-2);
+  list-style: none;
+}
+.pg-sheets li {
+  padding: clamp(22px, 2.8vw, 40px);
+  background: var(--hp-panel);
+  --hp-bg: var(--hp-panel);
+}
+.pg-sheets h3 {
+  margin-top: clamp(22px, 2.4vw, 32px);
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.25;
+  letter-spacing: -0.026em;
+}
+.pg-sheets p {
+  margin-top: 8px;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--hp-muted);
+}
+@media (min-width: 760px) {
+  .pg .pg-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The page's call to action brings its own rule. */
+.pg-stands:has(+ .pg-strip) > :last-child,
+.pg-counts:has(+ .pg-strip) > :last-child,
+.pg-opens:has(+ .pg-strip) > :last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* ---------- changelog: the kind of change as a mark ---------- */
+.pg-log-tag::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  border: 1.5px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-log-tag[data-tag="improvement"]::before {
+  background: transparent;
+}
+.pg-log-tag[data-tag="fix"]::before {
+  border-color: #ec6552;
+  background: #ec6552;
+}
+@media (min-width: 640px) {
+  .pg .pg-log ul li {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+}
+/* the pages an entry names are links */
+.pg-log ul a {
+  color: var(--hp-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.pg-log ul a:hover {
+  text-decoration-thickness: 2px;
+}

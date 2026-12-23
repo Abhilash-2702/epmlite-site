@@ -12,6 +12,8 @@ export type LinkRow = {
   body?: ReactNode;
   /** Dates, reading time, author: set small, in front of the title. */
   meta?: ReactNode;
+  /** A small drawing at the end of the row (wide screens only). */
+  art?: ReactNode;
   /** The words at the end of the row, e.g. "Read post". */
   go?: ReactNode;
 };
@@ -45,6 +47,7 @@ export function LinkRows({
             </Heading>
             {it.body ? <p>{it.body}</p> : null}
           </div>
+          {it.art ? <div className="pg-mini">{it.art}</div> : null}
           <span className="pg-lr-go" aria-hidden="true">
             {it.go}
             <ArrowRight className="hp-ic" />

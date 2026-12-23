@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Linkified } from "@/components/linkified";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { noBreak } from "@/components/page/no-break";
@@ -177,8 +178,12 @@ function ChangelogPage() {
                 <ul>
                   {e.items.map((it) => (
                     <li key={it.text}>
-                      <span className="pg-log-tag">{it.tag}</span>
-                      <span>{it.text}</span>
+                      <span className="pg-log-tag" data-tag={it.tag}>
+                        {it.tag}
+                      </span>
+                      <span>
+                        <Linkified text={it.text} />
+                      </span>
                     </li>
                   ))}
                 </ul>

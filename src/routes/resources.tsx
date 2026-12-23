@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileSpreadsheet, BookOpen } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import { PageHero, Section, CtaBand } from "@/components/page-sections";
+import { Band } from "@/components/home/band";
+import { Cta, Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Duo, Head, Prose } from "@/components/page/blocks";
+import { Sheets, TEMPLATE_DRAWINGS } from "@/components/page/company";
+import { noBreak } from "@/components/page/no-break";
+import { ResourcesFigure } from "@/components/page/figures/resources";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -22,113 +25,96 @@ export const Route = createFileRoute("/resources")({
 const TEMPLATES = [
   {
     name: "P&L · monthly · 12-period",
+    drawing: TEMPLATE_DRAWINGS.pnl,
     desc: "Revenue + COGS + OpEx structure with sub-totals, % of revenue columns, and budget vs actual side-by-side.",
   },
   {
     name: "Cash Flow · indirect method",
+    drawing: TEMPLATE_DRAWINGS.cash,
     desc: "Standard 3-statement cash flow tied to net income. Adjustments split out; ending cash auto-computed.",
   },
   {
     name: "Runway calculator",
+    drawing: TEMPLATE_DRAWINGS.runway,
     desc: "Burn rate (trailing 6mo) + cash on hand → months of runway. Stress-test with revenue/expense shocks.",
   },
   {
     name: "Variance pack template",
+    drawing: TEMPLATE_DRAWINGS.variance,
     desc: "Budget vs Actual table for the top 12 lines, with a one-paragraph commentary block per line.",
   },
 ];
 
+const MAIL = "mailto:admin@nashos.ai?subject=Starter%20pack";
+
 function ResourcesPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Resources"
-        title="FP&A starter pack —"
+        title="FP&A starter pack:"
         highlight="free."
-        lede="The model we wished existed when we were running close on Excel: P&L, Cash Flow, Runway, and Variance pack templates — clean, formula-driven, ready to drop your trial balance into."
+        lede="The model we wished existed when we were running close on Excel: P&L, Cash Flow, Runway, and Variance pack templates (clean, formula-driven, ready to drop your trial balance into)."
+        figure={<ResourcesFigure />}
       />
 
-      <Section>
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-6 items-start">
-          <div className="surface-card p-7">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-400/10 text-emerald-300">
-                <FileSpreadsheet className="w-5 h-5" />
-              </span>
-              <div>
-                <h2 className="font-semibold">What's inside</h2>
-                <p className="text-xs text-muted-foreground">
-                  4 templates · Excel + Google Sheets
-                </p>
-              </div>
-            </div>
-            <ul className="space-y-3 mt-5">
-              {TEMPLATES.map((t) => (
-                <li
-                  key={t.name}
-                  className="rounded-lg border border-border bg-card/40 p-4"
-                >
-                  <h3 className="font-semibold text-sm">{t.name}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">
-                    {t.desc}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Band tone="light">
+        <Head title="What's inside" caption="4 templates · Excel + Google Sheets" />
+        <Sheets items={TEMPLATES} />
+      </Band>
 
-          <div className="surface-card p-8">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Drop your email. Get the pack.
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              No drip. We'll send the download link, plus an occasional product update if
-              anything ships you'd care about. Unsubscribe in one click.
+      <Band tone="navy">
+        <Duo head={<Head title="Drop your email. Get the pack." />}>
+          <Prose>
+            <p>
+              No drip. We'll send the download link, plus an occasional product update if anything
+              ships you'd care about. Unsubscribe in one click.
             </p>
-            <p className="mt-6 text-sm text-muted-foreground">
-              For now, email{" "}
-              <a href="mailto:admin@nashos.ai?subject=Starter%20pack" className="text-gold hover:underline">
-                admin@nashos.ai
-              </a>{" "}
-              with subject line "Starter pack" and we'll send it within one business day.
+            <p>
+              For now, email <a href={MAIL}>admin@nashos.ai</a> with subject line "Starter pack" and
+              we'll send it within one business day.
             </p>
-            <a
-              href="mailto:admin@nashos.ai?subject=Starter%20pack"
-              className="mt-6 btn-gold inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
-            >
-              Request the pack
-            </a>
+          </Prose>
+          <div className="hp-hero-cta">
+            <Cta label="Request the pack" href={MAIL} />
           </div>
-        </div>
-      </Section>
+        </Duo>
+      </Band>
 
-      <Section>
-        <div className="surface-card p-7 flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-          <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gold/10 text-gold shrink-0">
-            <BookOpen className="w-6 h-6" />
-          </span>
-          <div className="flex-1">
-            <h3 className="font-semibold text-lg">More on the blog</h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              Practical FP&amp;A patterns: cutting close cycles, picking forecast algorithms, and
-              what driver-based planning actually means.
+      <Band tone="light">
+        <Duo head={<Head title="More on the blog" />}>
+          <Prose>
+            {/* The sentence already names three posts, so each name leads to its post. */}
+            <p>
+              Practical FP&amp;A patterns:{" "}
+              <Link to="/blog/$slug" params={{ slug: "cut-your-close-cycle-from-11-days-to-4" }}>
+                cutting close cycles
+              </Link>
+              ,{" "}
+              <Link
+                to="/blog/$slug"
+                params={{ slug: "picking-a-forecast-algorithm-without-a-data-science-team" }}
+              >
+                picking forecast algorithms
+              </Link>
+              , and{" "}
+              <Link to="/blog/$slug" params={{ slug: "what-driver-based-planning-actually-means" }}>
+                {noBreak("what driver-based planning actually means")}
+              </Link>
+              .
             </p>
+          </Prose>
+          <div className="hp-hero-cta">
+            <Cta label="Read the blog →" to="/blog" variant="ghost" />
           </div>
-          <Link
-            to="/blog"
-            className="btn-outline-gold inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium"
-          >
-            Read the blog →
-          </Link>
-        </div>
-      </Section>
-
-      <CtaBand
-        title="Want to see this on your"
-        highlight="own data?"
-        primaryCta={{ label: "Try with your data", to: "/try" }}
-      />
-    </PageShell>
+        </Duo>
+        <CtaStrip
+          title="Want to see this on your"
+          highlight="own data?"
+          primaryCta={{ label: "Try with your data", to: "/try" }}
+        />
+      </Band>
+    </Page>
   );
 }

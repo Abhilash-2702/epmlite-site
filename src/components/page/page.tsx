@@ -134,13 +134,22 @@ export function PageHero({
               <>
                 {/* The space keeps the two parts apart where line breaks are dropped:
                     search results, screen readers, copied text. */}{" "}
-                <br />
-                <span className="hp-em">{noBreak(highlight)}</span>
+                {typeof title === "string" &&
+                typeof highlight === "string" &&
+                title.length + highlight.length < 20 ? (
+                  // "Terms of Service.", "Privacy Policy.": one line, not two.
+                  <span className="hp-em pg-em-in">{highlight}</span>
+                ) : (
+                  <>
+                    <br />
+                    <span className="hp-em">{noBreak(highlight)}</span>
+                  </>
+                )}
               </>
             ) : null}
           </h1>
           {subtitle ? <p className="pg-hero-sub">{noBreak(subtitle)}</p> : null}
-          {lede ? <p className="pg-hero-lede">{lede}</p> : null}
+          {lede ? <p className="pg-hero-lede">{noBreak(lede)}</p> : null}
           {primaryCta || secondaryCta ? (
             <div className="hp-hero-cta">
               {primaryCta ? <Cta {...primaryCta} /> : null}

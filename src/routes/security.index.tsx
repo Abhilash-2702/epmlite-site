@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SecurityFigure } from "@/components/page/figures/security";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { Doc, DocSection, Facts, Notice } from "@/components/page/doc";
@@ -84,6 +85,7 @@ function SecurityPage() {
         title="Security"
         highlight="at NashOS."
         lede="The security controls running in the NashOS application today, each written so your security team can check it, and how to report a vulnerability to us."
+        figure={<SecurityFigure />}
       />
 
       <Band tone="light">

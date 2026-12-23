@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { POST_FIGURE } from "@/components/page/figures/posts";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { ArticleBody } from "@/components/page/article";
@@ -97,6 +98,7 @@ function BlogPostPage() {
   // Unknown slugs never reach here — the loader throws notFound(). Type guard.
   if (!post) return null;
   const author = TEAM_BY_ID[post.author];
+  const Fig = POST_FIGURE[post.slug];
 
   return (
     <Page>
@@ -110,6 +112,7 @@ function BlogPostPage() {
         eyebrow={CATEGORY_LABEL[post.category] ?? post.category}
         title={post.title}
         lede={post.description}
+        figure={Fig ? <Fig /> : undefined}
         long
       >
         <div className="pg-byline">

@@ -1,14 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Sparkles, History, GitBranch } from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import {
-  PageHero,
-  Section,
-  SectionHeader,
-  CardGrid,
-  StatGrid,
-  CtaBand,
-} from "@/components/page-sections";
+import { Band } from "@/components/home/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Head } from "@/components/page/blocks";
+import { BELIEF_DRAWINGS, Counts, People, Stands, type Stand } from "@/components/page/company";
+import { AboutFigure } from "@/components/page/figures/about";
 import { seo } from "@/lib/seo";
 import { TEAM, personId } from "@/lib/team";
 
@@ -60,35 +55,41 @@ const TEAM_JSON_LD = {
   })),
 };
 
-const beliefs = [
+const beliefs: Stand[] = [
   {
-    Icon: Sparkles,
     title: "Plain English beats formulas",
-    body:
-      "Most CFO questions are sentences, not VLOOKUPs. The product should answer in the same language the question was asked.",
+    side: "beats formulas",
+    drawing: BELIEF_DRAWINGS.sentence,
+    body: "Most CFO questions are sentences, not VLOOKUPs. The product should answer in the same language the question was asked.",
   },
   {
-    Icon: History,
     title: "An audit trail, not a version history",
-    body:
-      "Knowing who changed a figure, and when, is non-negotiable for finance. NashOS records every grid save and load with the user and the time, and most edits committed from a Nash draft card keep the value before and after.",
+    side: "not a version history",
+    drawing: BELIEF_DRAWINGS.trail,
+    body: "Knowing who changed a figure, and when, is non-negotiable for finance. NashOS records every grid save and load with the user and the time, and most edits committed from a Nash draft card keep the value before and after.",
   },
   {
-    Icon: GitBranch,
     title: "Drivers beat spreadsheet rebuilds",
-    body:
-      "Hire 5 engineers shouldn't trigger a 3-day model rework. Drivers + member formulas mean the plan recomputes itself.",
+    side: "beat spreadsheet rebuilds",
+    drawing: BELIEF_DRAWINGS.driver,
+    body: "Hire 5 engineers shouldn't trigger a 3-day model rework. Drivers + member formulas mean the plan recomputes itself.",
   },
 ];
 
+// "Head · a, b, c" and "Head · a × b × c" are drawn as lists (see Counts).
+// `ticks` draws one mark per thing where the label does not name them.
 const stats = [
   {
     num: "9",
     label:
       "Product pillars · Executive Dashboard, P&L/BS/CF, Driver-Based Planning, What-If Scenarios, AI Agent, Forecasting, Alerts, Connectors, Audit + RBAC",
   },
-  { num: "45", label: "AI tools that run the day-to-day work in plain English" },
-  { num: "15", label: "Forecasting algorithms — statistical, time-series and ML — compared on R²/RMSE/MAE/MAPE" },
+  { num: "45", label: "AI tools that run the day-to-day work in plain English", ticks: 45 },
+  {
+    num: "15",
+    label: "Forecasting algorithms (statistical, time-series and ML) compared on R²/RMSE/MAE/MAPE",
+    ticks: 15,
+  },
   {
     num: "10-dim",
     label:
@@ -98,83 +99,39 @@ const stats = [
 
 function AboutPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Who we are"
-        title={<>The FP&amp;A platform we couldn't buy.</>}
+        title="The FP&A platform we couldn't buy."
         highlight="So we built it."
-        lede={
-          <>
-            We'd spent enough Sundays reconciling the close, enough Mondays explaining why
-            EBITDA was off, enough Tuesdays rebuilding the variance pack one broken VLOOKUP at
-            a time. The tools we evaluated — Excel, Anaplan, Adaptive — each fixed one thing
-            and broke two others. We wanted the close in days, the variance pack in minutes,
-            and an AI agent that read AND wrote the cube safely. Nothing on the market did all
-            three. So we built it.
-          </>
-        }
+        lede="We'd spent enough Sundays reconciling the close, enough Mondays explaining why EBITDA was off, enough Tuesdays rebuilding the variance pack one broken VLOOKUP at a time. The tools we evaluated (Excel, Anaplan, Adaptive) each fixed one thing and broke two others. We wanted the close in days, the variance pack in minutes, and an AI agent that read AND wrote the cube safely. Nothing on the market did all three. So we built it."
+        figure={<AboutFigure />}
       />
 
-      <Section>
-        <SectionHeader title="What we believe" />
-        <CardGrid items={beliefs} cols={3} />
-      </Section>
+      <Band tone="light">
+        <Head title="What we believe" />
+        <Stands items={beliefs} />
+      </Band>
 
-      <Section id="team" className="scroll-mt-32">
-        <SectionHeader
-          eyebrow="The team"
-          title="Building the next-generation financial operating system."
+      <Band tone="navy" id="team">
+        <Head eyebrow="The team" title="Building the next-generation financial operating system." />
+        <People
+          items={TEAM}
+          after="Backed by four more senior engineers with deep ERP and EPM experience."
         />
-        <div className="grid gap-6 md:grid-cols-2">
-          {TEAM.map((m) => (
-            <div key={m.id} id={m.id} className="surface-card p-7 scroll-mt-32">
-              <div className="flex items-center gap-4">
-                {m.photo ? (
-                  <img
-                    src={m.photo}
-                    alt={`${m.name}, ${m.role} of NashOS`}
-                    width={56}
-                    height={56}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-gold/20"
-                  />
-                ) : (
-                <span
-                  aria-hidden
-                  className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold/10 text-lg font-semibold text-gold"
-                >
-                  {m.initials}
-                </span>
-                )}
-                <div>
-                  <h3 className="text-xl font-semibold text-foreground">{m.name}</h3>
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                    {m.role}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{m.bio}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          Backed by four more senior engineers with deep ERP and EPM experience.
-        </p>
-      </Section>
+      </Band>
 
-      <Section>
-        <SectionHeader title="What we've built so far" />
-        <StatGrid items={stats} cols={2} />
-      </Section>
-
-      <CtaBand
-        title="See the product"
-        highlight="that runs your finance."
-        primaryCta={{ label: "See products", to: "/products" }}
-        secondaryCta={{ label: "Talk to us", to: "/try" }}
-      />
-    </PageShell>
+      <Band tone="light">
+        <Head title="What we've built so far" />
+        <Counts items={stats} />
+        <CtaStrip
+          title="See the product"
+          highlight="that runs your finance."
+          primaryCta={{ label: "See products", to: "/products" }}
+          secondaryCta={{ label: "Talk to us", to: "/try" }}
+        />
+      </Band>
+    </Page>
   );
 }

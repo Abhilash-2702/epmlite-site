@@ -363,9 +363,17 @@ main {
 }
 .pg-l-alarm {
   stroke: var(--hp-alarm);
+  stroke-width: 1.75;
 }
 .pg-l-dash {
   stroke-dasharray: 3 5;
+}
+.pg-l-dot {
+  stroke-width: 2.2;
+  stroke-dasharray: 0.1 7;
+}
+.pg-sheet {
+  fill: #101d35;
 }
 .pg-d-faint {
   fill: rgba(181, 212, 248, 0.34);
@@ -384,8 +392,11 @@ main {
 }
 .pg-ring {
   fill: #0d1729;
-  stroke: #b5d4f8;
   stroke-width: 1.5;
+}
+/* An open place is empty: the ground shows through. */
+.pg-ring.pg-l-dash {
+  fill: none;
 }
 .pg-pulse {
   fill: #b5d4f8;
@@ -1991,4 +2002,140 @@ main {
 }
 .pg-back:hover .hp-ic {
   transform: translateX(-5px);
+}
+
+/* ===== Additions to the kit. Append to styles/pages.css. ===== */
+
+/* ---------- a line figure outside a hero ---------- */
+/* On light the strokes take the band's blue. */
+.hp-light .pg-l-faint {
+  stroke: rgba(25, 64, 113, 0.24);
+}
+.hp-light .pg-l-soft {
+  stroke: rgba(25, 64, 113, 0.42);
+}
+.hp-light .pg-l-mid {
+  stroke: rgba(25, 64, 113, 0.68);
+}
+.hp-light .pg-l-strong {
+  stroke: #194071;
+}
+.hp-light .pg-l-alarm {
+  stroke: #ec6552;
+}
+.hp-light .pg-d {
+  fill: #194071;
+}
+.hp-light .pg-d-alarm {
+  fill: #ec6552;
+}
+.hp-light .pg-ring {
+  fill: var(--hp-bg);
+}
+.hp-light .pg-sheet {
+  fill: var(--hp-panel-2);
+}
+/* Small: no words, no movement, strokes and dots at their full size. */
+.pg-mini {
+  display: none;
+  width: 200px;
+}
+.pg-mini .pg-fl,
+.pg-mini .pg-pulse {
+  display: none;
+}
+.pg-mini .pg-l,
+.pg-mini .pg-ring {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.1;
+}
+.pg-mini .pg-l-strong {
+  stroke-width: 1.6;
+}
+.pg-mini .pg-l-draw,
+.pg-mini .pg-l-fade {
+  animation: none;
+}
+.pg-mini .pg-l-draw {
+  stroke-dasharray: none;
+}
+.pg-mini .pg-d {
+  r: 5.5px;
+}
+@media (min-width: 1000px) {
+  .pg-mini {
+    display: block;
+  }
+  .pg-lr:has(.pg-mini) {
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr) 200px;
+  }
+  .pg-lr:has(.pg-mini) .pg-mini {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+  .pg-lr:has(.pg-mini) .pg-lr-go {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 0;
+  }
+}
+
+/* ---------- articles: phrases of the text as side headings ---------- */
+.pg-art-row + .pg-art-side,
+.pg-art-side + .pg-art-row {
+  margin-top: clamp(26px, 2.6vw, 36px);
+}
+.pg-art-lead {
+  position: relative;
+  max-width: 24em;
+  margin-bottom: 6px;
+  font: 700 1.125rem/1.35 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--hp-accent);
+}
+@media (min-width: 901px) {
+  .pg-art-side {
+    position: relative;
+  }
+  .pg-art-lead {
+    position: absolute;
+    left: calc(24.6 / 75.4 * -100%);
+    top: 0.2em;
+    /* the margin column without its gap */
+    width: calc(24.6 / 75.4 * 100% - 48px);
+    margin: 0;
+    font-size: 1.0625rem;
+  }
+}
+/* A short tick on the line, without a node: the text goes on. */
+.pg-art-lead::before {
+  content: "";
+  position: absolute;
+  left: var(--pg-out);
+  top: 0.68em;
+  width: calc(var(--pg-tick) + 4px);
+  height: 1px;
+  background: var(--hp-line-2);
+}
+
+/* ---------- small repairs in the kit (belong in pages.css) ---------- */
+/* The second colour of a headline is balanced for itself: no lonely last word. */
+.pg-hero h1 .hp-em:not(.pg-em-in) {
+  display: block;
+  text-wrap: balance;
+}
+/* Short titles stay on one line; without room they break before the second colour. */
+.pg-hero h1 .pg-em-in {
+  white-space: nowrap;
+}
+@media (min-width: 901px) {
+  /* Link rows with meta, text and a bare arrow: the meta keeps its own column. */
+  .pg-lr-3.pg-lr-bare .pg-lr-meta {
+    grid-column: auto;
+  }
+  /* Tables: heads and names stay in one piece. */
+  .pg-table thead th,
+  .pg-table tbody th {
+    white-space: nowrap;
+  }
 }

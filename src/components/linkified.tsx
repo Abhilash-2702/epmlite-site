@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { Link } from "@tanstack/react-router";
+import { noBreak } from "@/components/page/no-break";
 import { PAGE_PATHS } from "@/lib/pages";
 
 // The generated landing-page prose and FAQ answers reference sibling pages as
@@ -23,7 +24,7 @@ export function Linkified({ text }: { text: string }) {
             {part}
           </Link>
         ) : (
-          <Fragment key={i}>{part}</Fragment>
+          <Fragment key={i}>{noBreak(part)}</Fragment>
         ),
       )}
     </>

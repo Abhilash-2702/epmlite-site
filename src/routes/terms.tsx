@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { TermsFigure } from "@/components/page/figures/terms";
 import { LegalPage, LegalSection } from "@/components/legal-page";
 import { seo, type Crumb } from "@/lib/seo";
 
@@ -27,6 +28,7 @@ function TermsPage() {
       highlight="Service."
       lede="The terms covering use of this website and the NashOS platform."
       crumbs={CRUMBS}
+      figure={<TermsFigure />}
     >
       <LegalSection heading="Using this website">
         <p>

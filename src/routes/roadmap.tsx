@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { noBreak } from "@/components/page/no-break";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip } from "@/components/page/blocks";
@@ -112,8 +113,8 @@ function RoadmapPage() {
             <ul className="pg-hz-list">
               {s.items.map((it) => (
                 <li key={it.title}>
-                  <h3>{it.title}</h3>
-                  <p>{it.body}</p>
+                  <h3>{noBreak(it.title)}</h3>
+                  <p>{noBreak(it.body)}</p>
                 </li>
               ))}
             </ul>

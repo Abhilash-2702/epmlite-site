@@ -100,6 +100,7 @@ export function Figure({
       className={`pg-fig${className ? ` ${className}` : ""}`}
       style={vars}
       aria-hidden="true"
+      data-words-skip
     >
       <svg viewBox={`0 0 ${w} ${h}`} fill="none" focusable="false">
         <TailContext.Provider value={tail}>{children}</TailContext.Provider>
@@ -122,21 +123,26 @@ export function Line({
   i = 0,
   still = false,
   dashed = false,
+  dotted = false,
 }: {
   d: string;
   weight?: Weight;
   i?: number;
   still?: boolean;
+  /** Not yet: planned, asked for, a draft. */
   dashed?: boolean;
+  /** A direction, nothing more. */
+  dotted?: boolean;
 }) {
   // A dashed line cannot also draw itself with a dash offset, so it fades in.
-  const motion = still ? "" : dashed ? " pg-l-fade" : " pg-l-draw";
+  const broken = dashed || dotted;
+  const motion = still ? "" : broken ? " pg-l-fade" : " pg-l-draw";
   const vars: CssVars = { "--i": i };
   return (
     <path
       d={d}
-      className={`pg-l pg-l-${weight}${motion}${dashed ? " pg-l-dash" : ""}`}
-      pathLength={dashed ? undefined : 1}
+      className={`pg-l pg-l-${weight}${motion}${dashed ? " pg-l-dash" : ""}${dotted ? " pg-l-dot" : ""}`}
+      pathLength={broken ? undefined : 1}
       style={vars}
     />
   );
@@ -199,13 +205,81 @@ export function Dot({
 }
 
 /** The open node of the homepage: the point where many become one. */
-export function Ring({ x, y, r = 5, i = 0 }: { x: number; y: number; r?: number; i?: number }) {
+export function Ring({
+  x,
+  y,
+  r = 5,
+  i = 0,
+  weight = "strong",
+  dashed = false,
+}: {
+  x: number;
+  y: number;
+  r?: number;
+  i?: number;
+  weight?: Weight;
+  /** An open place: nobody and nothing there yet. */
+  dashed?: boolean;
+}) {
   const vars: CssVars = { "--i": i };
-  return <circle cx={x} cy={y} r={r} className="pg-ring pg-l-fade" style={vars} />;
+  return (
+    <circle
+      cx={x}
+      cy={y}
+      r={r}
+      className={`pg-ring pg-l-${weight} pg-l-fade${dashed ? " pg-l-dash" : ""}`}
+      style={vars}
+    />
+  );
+}
+
+/** A sheet of paper or a sealed cell: a filled box, so that sheets can overlap. */
+export function Sheet({
+  x,
+  y,
+  w,
+  h,
+  r = 5,
+  weight = "soft",
+  dashed = false,
+  i = 0,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  r?: number;
+  weight?: Weight;
+  dashed?: boolean;
+  i?: number;
+}) {
+  const vars: CssVars = { "--i": i };
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={w}
+      height={h}
+      rx={r}
+      className={`pg-l pg-sheet pg-l-${weight} pg-l-fade${dashed ? " pg-l-dash" : ""}`}
+      style={vars}
+    />
+  );
 }
 
 /** A travelling pulse. Its path must end at the figure's corner, (0, h). */
-export function Pulse({ d, dur = 8, begin = 0 }: { d: string; dur?: number; begin?: number }) {
+export function Pulse({
+  d,
+  dur = 8,
+  begin = 0,
+  stay = false,
+}: {
+  d: string;
+  dur?: number;
+  begin?: number;
+  /** Goes round inside the figure and never leaves it (a sealed cell). */
+  stay?: boolean;
+}) {
   const tail = useContext(TailContext);
   return (
     <circle r="2.5" className="pg-pulse">
@@ -214,7 +288,7 @@ export function Pulse({ d, dur = 8, begin = 0 }: { d: string; dur?: number; begi
         dur={`${dur}s`}
         begin={`${-begin}s`}
         repeatCount="indefinite"
-        path={`${d}${tail}`}
+        path={stay ? d : `${d}${tail}`}
       />
     </circle>
   );

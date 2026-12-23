@@ -51,12 +51,15 @@ export function LegalPage({
   highlight,
   lede,
   crumbs,
+  figure,
   children,
 }: {
   title: string;
   highlight?: string;
   lede: string;
   crumbs: Crumb[];
+  /** The page's line figure. */
+  figure?: ReactNode;
   /** <LegalSection>s: the contents list is made from their headings. */
   children: ReactNode;
 }) {
@@ -65,7 +68,14 @@ export function LegalPage({
     .map((c) => ({ id: slug(c.props.heading), label: c.props.heading }));
   return (
     <Page>
-      <PageHero crumbs={crumbs} eyebrow="Legal" title={title} highlight={highlight} lede={lede} />
+      <PageHero
+        crumbs={crumbs}
+        eyebrow="Legal"
+        title={title}
+        highlight={highlight}
+        lede={lede}
+        figure={figure}
+      />
       <Band tone="light">
         <Doc entries={entries}>
           <DraftNotice />

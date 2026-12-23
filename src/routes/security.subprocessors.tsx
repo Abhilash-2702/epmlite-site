@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SubprocessorsFigure } from "@/components/page/figures/subprocessors";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { Note, Rows } from "@/components/page/blocks";
@@ -167,6 +168,7 @@ function SubprocessorsPage() {
         eyebrow="Security"
         title="Sub-processors"
         lede="The third parties that process customer data for the NashOS application, what each one does, and the data it receives."
+        figure={<SubprocessorsFigure />}
       />
 
       <Band tone="light">

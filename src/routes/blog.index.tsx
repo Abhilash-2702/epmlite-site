@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { POST_FIGURE } from "@/components/page/figures/posts";
+import { BlogFigure } from "@/components/page/figures/blog";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { LinkRows } from "@/components/page/links";
@@ -31,26 +33,31 @@ function BlogIndexPage() {
         title="FP&A patterns."
         highlight="No fluff."
         lede="We write what we know: close cycles, forecasting, drivers, audit. If you've wrestled with the same Excel model for the last 3 months, you're the audience."
+        figure={<BlogFigure />}
       />
 
       <Band tone="light">
         <LinkRows
           as="h2"
-          items={sorted.map((p) => ({
-            to: "/blog/$slug",
-            params: { slug: p.slug },
-            title: p.title,
-            body: p.description,
-            go: "Read post",
-            meta: (
-              <>
-                <time dateTime={p.date}>{p.date}</time>
-                <span>{p.readingTimeMin} min read</span>
-                <span>By {TEAM_BY_ID[p.author].name}</span>
-                <span className="hp-em">{CATEGORY_LABEL[p.category] ?? p.category}</span>
-              </>
-            ),
-          }))}
+          items={sorted.map((p) => {
+            const Art = POST_FIGURE[p.slug];
+            return {
+              to: "/blog/$slug",
+              params: { slug: p.slug },
+              title: p.title,
+              body: p.description,
+              go: "Read post",
+              art: Art ? <Art /> : undefined,
+              meta: (
+                <>
+                  <time dateTime={p.date}>{p.date}</time>
+                  <span>{p.readingTimeMin} min read</span>
+                  <span>By {TEAM_BY_ID[p.author].name}</span>
+                  <span className="hp-em">{CATEGORY_LABEL[p.category] ?? p.category}</span>
+                </>
+              ),
+            };
+          })}
         />
       </Band>
     </Page>
