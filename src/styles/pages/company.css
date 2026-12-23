@@ -1,4 +1,4 @@
-/* /roadmap, /changelog, /about, /careers, /partners, /contact.
+/* /roadmap, /changelog, /about, /careers, /partners, /resources, /sitemap, /contact.
    Loaded after pages.css; same rules: pg- classes, colours only through --hp-*. */
 
 /* ---------- roadmap: a horizon's certainty is the way its lines are drawn ---------- */
@@ -88,6 +88,22 @@
 .pg-l-dots .pg-l-dash {
   stroke-dasharray: 0.1 6;
   stroke-width: 1.8;
+}
+.pg-l-dots .pg-ring.pg-l-dash {
+  /* 8 dots round, and the line does not show through */
+  fill: var(--hp-bg);
+  stroke-dasharray: 0.1 4.22;
+  stroke-linecap: round;
+  stroke-width: 2.1;
+}
+
+/* ---------- site map: the name of a group stays beside its pages ---------- */
+@media (min-width: 901px) {
+  .pg-index > .pg-head {
+    position: sticky;
+    top: calc(var(--hp-header-h) + 32px);
+    align-self: start;
+  }
 }
 
 /* ---------- changelog: releases hang on the spine ---------- */
@@ -203,6 +219,37 @@
 }
 .pg-mk-fill {
   fill: var(--hp-tint);
+}
+.pg-mk-label {
+  fill: var(--hp-panel);
+  stroke-dasharray: 3 5;
+}
+
+/* ---------- names in the opening figures ---------- */
+/* Level with their line or node, however small the figure gets. */
+.pg-fig-level .pg-fl {
+  translate: 0 -50%;
+}
+/* Or standing on their line. */
+.pg-fig-above .pg-fl {
+  translate: 0 -100%;
+}
+.pg-fig-about .pg-fl b {
+  font-weight: 500;
+  color: var(--hp-accent);
+}
+@media (min-width: 1100px) {
+  .pg-fig-about .pg-fl {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+/* The longest name just fits a narrow phone, and may break where a reader has widened the text. */
+@media (max-width: 359px) {
+  .pg-fig-about .pg-fl {
+    letter-spacing: 0.03em;
+    white-space: normal;
+  }
 }
 
 /* ---------- beliefs that take a side ---------- */
@@ -393,10 +440,15 @@
 }
 .pg-ticks {
   display: block;
-  min-height: 15px;
+  height: 15px;
   margin-top: 20px;
-  background: linear-gradient(90deg, var(--hp-accent) 0 2px, transparent 2px) 0 0 /
-    calc(100% / var(--n)) 100%;
+  overflow: visible;
+}
+.pg-ticks path {
+  stroke: var(--hp-accent);
+  stroke-width: 2px;
+  shape-rendering: crispEdges;
+  vector-effect: non-scaling-stroke;
 }
 @media (min-width: 760px) {
   .pg-count {
@@ -405,8 +457,15 @@
   .pg .pg-names {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+/* Five columns where every name fits on one line; the last is the longest. */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .pg-names-x li:last-child {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
   .pg .pg-names-x {
-    /* the last name is the longest: "Intercompany Partner" */
     grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr);
   }
 }
@@ -441,6 +500,10 @@
   border: 1.5px dashed var(--hp-accent);
   border-radius: 50%;
   background: var(--hp-bg);
+}
+.pg-open-draw {
+  width: 208px;
+  margin-top: 20px;
 }
 @media (min-width: 768px) {
   .pg-open {
@@ -477,34 +540,27 @@
 }
 
 /* ---------- three tracks ---------- */
-.pg-track {
-  position: relative;
+.pg-tracks {
   display: grid;
-  gap: 12px 48px;
-  padding: 44px 0 clamp(34px, 3.8vw, 52px);
+  gap: 40px 0;
 }
-.pg-track:last-child {
-  padding-bottom: 0;
+.pg-track > :not(.pg-track-draw) {
+  padding-right: clamp(0px, 3.4vw, 48px);
 }
-/* Two rails and the sleepers between them. */
-.pg-track::before {
-  content: "";
-  position: absolute;
-  left: var(--pg-out);
-  right: 0;
-  top: 0;
-  height: 17px;
-  background:
-    linear-gradient(var(--hp-accent), var(--hp-accent)) 0 4px / 100% 1.5px no-repeat,
-    linear-gradient(var(--hp-accent), var(--hp-accent)) 0 12px / 100% 1.5px no-repeat,
-    repeating-linear-gradient(90deg, var(--hp-line-2) 0 1.5px, transparent 1.5px 15px);
+/* The line comes out of the line down the page, as in .pg-stand-draw. One above
+   the other, each drawing is cut to its ink: 270 px wide is 0.75 px per unit. */
+.pg-track-draw {
+  width: 270px;
+  margin: calc(var(--from) * -0.75px) 0 calc(18px - (124 - var(--to)) * 0.75px);
+  clip-path: inset(-8px 0 -8px var(--pg-out));
 }
 .pg-track h3 {
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  line-height: 1.15;
+  font-size: clamp(1.4rem, 1.8vw, 1.6rem);
+  line-height: 1.18;
   letter-spacing: -0.03em;
 }
 .pg-track p {
+  margin-top: 12px;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--hp-fg-2);
@@ -514,16 +570,30 @@
   color: var(--hp-accent);
 }
 @media (min-width: 760px) {
+  /* Side by side: no gap between the drawings, so the line is one line. Names,
+     people and terms start at the same height in all three. */
+  .pg-tracks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
   .pg-track {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 4.4fr) minmax(0, 3.6fr);
-    column-gap: clamp(28px, 3.4vw, 48px);
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+  .pg-track-draw {
+    width: auto;
+    margin: 0 0 clamp(20px, 2.4vw, 32px);
+  }
+  .pg-track + .pg-track .pg-track-draw {
+    clip-path: inset(-8px 0 -8px 0);
   }
 }
 
 /* ---------- reserved places ---------- */
 .pg .pg-vacant {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 0 1px 1px 0;
   list-style: none;
 }
@@ -531,18 +601,12 @@
   display: grid;
   place-items: center;
   margin: 0 -1px -1px 0;
-  min-height: clamp(104px, 11vw, 150px);
+  min-height: clamp(62px, 6.4vw, 92px);
   border: 1px dashed var(--hp-line-2);
   font: 500 13px/1.4 var(--font-mono);
-  letter-spacing: 0.04em;
   color: var(--hp-muted);
 }
-@media (min-width: 640px) {
-  .pg .pg-vacant {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1100px) {
+@media (min-width: 760px) {
   .pg .pg-vacant {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -563,6 +627,31 @@
   padding: clamp(22px, 2.8vw, 40px);
   background: var(--hp-panel);
   --hp-bg: var(--hp-panel);
+}
+/* A template names its parts. Each word is centred on its height. */
+.pg-tpl {
+  position: relative;
+}
+.pg-tpl span {
+  position: absolute;
+  translate: 0 -50%;
+  font: 500 12px/1.2 var(--font-mono);
+  white-space: nowrap;
+  color: var(--hp-muted);
+}
+.pg-tpl .pg-tpl-middle {
+  translate: -50% -50%;
+}
+.pg-tpl .pg-tpl-end {
+  translate: -100% -50%;
+}
+.pg-tpl .pg-tpl-on {
+  color: var(--hp-accent);
+}
+@media (max-width: 639px) {
+  .pg-tpl .pg-tpl-wide {
+    display: none;
+  }
 }
 .pg-sheets h3 {
   margin-top: clamp(22px, 2.4vw, 32px);
@@ -606,8 +695,8 @@
   background: transparent;
 }
 .pg-log-tag[data-tag="fix"]::before {
-  border-color: #ec6552;
-  background: #ec6552;
+  border-color: var(--hp-alarm);
+  background: var(--hp-alarm);
 }
 @media (min-width: 640px) {
   .pg .pg-log ul li {

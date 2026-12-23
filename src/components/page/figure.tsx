@@ -320,6 +320,7 @@ export function FigLabel({
   align = "start",
   size = "small",
   tone = "muted",
+  level = false,
   i = 0,
   children,
 }: {
@@ -328,13 +329,15 @@ export function FigLabel({
   align?: "start" | "middle" | "end";
   size?: "small" | "big";
   tone?: "muted" | "accent" | "alarm";
+  /** The text stands centred on y instead of hanging from it: for a label at the end of a line. */
+  level?: boolean;
   i?: number;
   children: ReactNode;
 }) {
   const vars: CssVars = { "--x": x, "--y": y, "--i": i };
   return (
     <span
-      className={`pg-fl pg-fl-${align} pg-fl-${size} pg-fl-${tone}`}
+      className={`pg-fl pg-fl-${align} pg-fl-${size} pg-fl-${tone}${level ? " pg-fl-level" : ""}`}
       style={vars}
       aria-hidden="true"
     >

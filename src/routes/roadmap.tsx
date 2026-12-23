@@ -100,7 +100,12 @@ function RoadmapPage() {
             what design partners ask for first.
           </>
         }
-        figure={<HorizonFigure labels={["Now", "Next", "Later"]} />}
+        figure={
+          <HorizonFigure
+            labels={["Now", "Next", "Later"]}
+            items={[NOW.length, NEXT.length, LATER.length]}
+          />
+        }
       />
 
       {SECTIONS.map((s) => (

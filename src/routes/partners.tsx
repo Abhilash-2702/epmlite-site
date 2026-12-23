@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head } from "@/components/page/blocks";
-import { Tracks, Vacant } from "@/components/page/company";
+import { TRACK_DRAWINGS, Tracks, Vacant } from "@/components/page/company";
 import { PartnersFigure } from "@/components/page/figures/partners";
 import { seo } from "@/lib/seo";
 
@@ -25,16 +25,19 @@ export const Route = createFileRoute("/partners")({
 const tracks = [
   {
     title: "Implementation partners",
+    drawing: TRACK_DRAWINGS.rollout,
     who: "FP&A and finance-transformation consultants who help teams roll out NashOS.",
     what: "Revenue-share on referred deals, co-marketing, joint case studies.",
   },
   {
     title: "Platform & data partners",
+    drawing: TRACK_DRAWINGS.layer,
     who: "ERPs (NetSuite, Oracle, SAP, QuickBooks), data warehouses, and BI tools that need a thin EPM layer on top.",
     what: "Connector co-development welcome.",
   },
   {
     title: "Resellers & MSPs",
+    drawing: TRACK_DRAWINGS.label,
     who: "Managed service providers in finance and accounting.",
     what: "White-label option available on the Enterprise tier; volume pricing on request.",
   },

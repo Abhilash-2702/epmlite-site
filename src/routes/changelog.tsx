@@ -3,7 +3,7 @@ import { Linkified } from "@/components/linkified";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { noBreak } from "@/components/page/no-break";
-import { ReleasesFigure } from "@/components/page/figures/releases";
+import { ReleasesFigure, type Tag } from "@/components/page/figures/releases";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -21,7 +21,6 @@ export const Route = createFileRoute("/changelog")({
   component: ChangelogPage,
 });
 
-type Tag = "feature" | "improvement" | "fix";
 type Entry = {
   date: string;
   version: string;
@@ -158,7 +157,7 @@ function ChangelogPage() {
           <ReleasesFigure
             entries={ENTRIES.map((e) => ({
               date: e.date,
-              items: e.items.length,
+              items: e.items.map((it) => it.tag),
               label: e.version.split(" ")[0],
             }))}
           />
@@ -175,7 +174,7 @@ function ChangelogPage() {
               </div>
               <div>
                 <h2>{noBreak(e.title)}</h2>
-                <ul>
+                <ul role="list">
                   {e.items.map((it) => (
                     <li key={it.text}>
                       <span className="pg-log-tag" data-tag={it.tag}>

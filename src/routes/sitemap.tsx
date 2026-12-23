@@ -33,7 +33,11 @@ function SitemapPage() {
             machine-readable version? It's at <a href="/sitemap.xml">/sitemap.xml</a>.
           </>
         }
-        figure={<EveryPageFigure groups={PAGE_GROUPS.map((g) => g.pages.length)} />}
+        figure={
+          <EveryPageFigure
+            groups={PAGE_GROUPS.map((g) => ({ name: g.heading, pages: g.pages.length }))}
+          />
+        }
       />
 
       {PAGE_GROUPS.map((g, i) => (

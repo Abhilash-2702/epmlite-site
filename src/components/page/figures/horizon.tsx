@@ -1,51 +1,60 @@
 import "@/styles/pages/company.css";
-import { Dot, FigLabel, Figure, Line, Pulse } from "../figure";
+import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 
-// /roadmap: every planned item is a line that comes in from the right. It is
-// dotted while it is directional, dashed once it is next, solid once it is being
-// built, and only then does it reach the line everything else hangs on.
-// The curves run from (480, y) to (40, 360), cut where they cross x = 320 and 168.
-const LINES = [
-  {
-    later: "M480 58 C423.9 58 371.9 100.3 320 153.2",
-    next: "M320 153.2 C270.5 203.7 221.1 263.7 168 306.1",
-    now: "M168 306.1 C127.9 338.1 85.8 360 40 360",
-  },
-  {
-    later: "M480 112 C423.9 112 371.9 146.7 320 190.2",
-    next: "M320 190.2 C270.5 231.6 221.1 281 168 315.7",
-    now: "M168 315.7 C127.9 342 85.8 360 40 360",
-  },
-  {
-    later: "M480 166 C423.9 166 371.9 193.2 320 227.2",
-    next: "M320 227.2 C270.5 259.6 221.1 298.2 168 325.4",
-    now: "M168 325.4 C127.9 345.9 85.8 360 40 360",
-  },
-  {
-    later: "M480 220 C423.9 220 371.9 239.6 320 264.1",
-    next: "M320 264.1 C270.5 287.5 221.1 315.4 168 335",
-    now: "M168 335 C127.9 349.9 85.8 360 40 360",
-  },
-  {
-    later: "M480 274 C423.9 274 371.9 286 320 301.1",
-    next: "M320 301.1 C270.5 315.5 221.1 332.6 168 344.7",
-    now: "M168 344.7 C127.9 353.8 85.8 360 40 360",
-  },
+type P = [x: number, y: number];
+
+const mix = (p: P, q: P, t: number): P => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+/** De Casteljau, one parameter per step: the points that a piece of a curve is made of. */
+const point = (curve: P[], ...ts: number[]) =>
+  ts
+    .reduce((ps, t) => ps.slice(1).map((q, i) => mix(ps[i], q, t)), curve)[0]
+    .map((v) => Math.round(v * 10) / 10) as P;
+const piece = (c: P[], a: number, b: number) =>
+  `M${point(c, a, a, a)} C${point(c, a, a, b)} ${point(c, a, b, b)} ${point(c, b, b, b)}`;
+
+// Every line sweeps in from the right and meets the others at (60, 322).
+const line = (y: number): P[] => [
+  [480, y],
+  [250, y],
+  [60, y + (322 - y) * 0.36],
+  [60, 322],
 ];
-const PULSE = "M480 166 C330 166 210 360 40 360 L0 360";
+// Where a line crosses the two uprights (x = 320, 168), and where its marks sit.
+// The same for all of them: they differ in height only.
+const NEXT_FROM = 0.2456;
+const NOW_FROM = 0.5354;
+const MARK = { now: 0.6783, next: 0.3788, later: 0.1188 };
+const OUT = "M60 322 C60 348 48 360 22 360 H0";
 
-export function HorizonFigure({ labels }: { labels: [now: string, next: string, later: string] }) {
+/**
+ * /roadmap: the three lists of the page in small, with their marks and their
+ * strokes. What is being built stands on a solid line that reaches the page,
+ * what comes next on a dashed one, and what is only a direction on a dotted one.
+ */
+export function HorizonFigure({
+  labels,
+  items,
+}: {
+  labels: [now: string, next: string, later: string];
+  /** How many things stand under each heading. */
+  items: [now: number, next: number, later: number];
+}) {
+  const [now, next, later] = items;
+  const n = Math.max(...items);
+  const lines = Array.from({ length: n }, (_, k) => line(54 + (k * 204) / (n - 1)));
+  // Nearest to the exit first, so an empty place is at the far side.
+  const has = (count: number, k: number) => k >= n - count;
   return (
     <Figure
       labels={
         <>
-          <FigLabel x={84} y={8} align="middle" tone="accent" i={4}>
+          <FigLabel x={114} y={4} align="middle" tone="accent" i={4}>
             {labels[0]}
           </FigLabel>
-          <FigLabel x={244} y={8} align="middle" i={10}>
+          <FigLabel x={244} y={4} align="middle" i={10}>
             {labels[1]}
           </FigLabel>
-          <FigLabel x={400} y={8} align="middle" i={16}>
+          <FigLabel x={400} y={4} align="middle" i={16}>
             {labels[2]}
           </FigLabel>
         </>
@@ -53,20 +62,38 @@ export function HorizonFigure({ labels }: { labels: [now: string, next: string, 
     >
       <Line d="M168 6 V360" weight="faint" still />
       <Line d="M320 6 V360" weight="faint" still />
-      {LINES.map((l, i) => (
-        <g key={l.now}>
-          <Line d={l.now} weight="mid" i={i} />
-          <g className="pg-l-dash-long">
-            <Line d={l.next} weight="mid" dashed i={8 + i} />
-          </g>
+      {lines.map((c, k) => (
+        <g key={k}>
           <g className="pg-l-dots">
-            <Line d={l.later} weight="mid" dashed i={14 + i} />
+            <Line d={piece(c, 0, NEXT_FROM)} weight="mid" dashed i={14 + k} />
           </g>
+          <g className="pg-l-dash-long">
+            <Line
+              d={piece(c, NEXT_FROM, has(now, k) ? NOW_FROM : 1)}
+              weight="mid"
+              dashed
+              i={8 + k}
+            />
+          </g>
+          {has(now, k) ? <Line d={piece(c, NOW_FROM, 1)} weight="strong" i={k} /> : null}
         </g>
       ))}
-      <Line d="M40 360 H0" weight="strong" i={0} />
-      <Dot x={40} y={360} r={3} i={2} />
-      <Pulse d={PULSE} dur={9} begin={3} />
+      <Line d={OUT} weight="strong" i={0} />
+      {lines.map((c, k) => {
+        const [a, b, d] = [MARK.now, MARK.next, MARK.later].map((t) => point(c, t, t, t));
+        return (
+          <g key={k}>
+            {has(now, k) ? <Dot x={a[0]} y={a[1]} r={6} i={4 + k} /> : null}
+            {has(next, k) ? <Ring x={b[0]} y={b[1]} r={5.5} i={10 + k} /> : null}
+            {has(later, k) ? (
+              <g className="pg-l-dots">
+                <Ring x={d[0]} y={d[1]} r={5.5} dashed i={16 + k} />
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+      <Pulse d="M480 190 C250 190 60 237.5 60 322 C60 348 48 360 22 360 L0 360" dur={9} begin={3} />
     </Figure>
   );
 }

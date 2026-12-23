@@ -1,4 +1,4 @@
-import { FigLabel, Figure, Line, Pulse, Ring } from "../figure";
+import { Beat, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 
 // The 404 page: "That page isn't here. Here's what is." The line you followed
 // stops. Six others start, one for each link below. Give it the page's own list.
@@ -12,21 +12,21 @@ export function NotFoundFigure({ paths }: { paths: string[] }) {
       h={420}
       labels={
         <>
-          <FigLabel x={232} y={50} size="big" tone="alarm" i={6}>
+          <FigLabel x={289} y={50} align="middle" size="big" tone="alarm" i={6}>
             404
           </FigLabel>
           {paths.map((p, k) => (
-            <FigLabel key={p} x={368} y={y(k) - 8} i={12 + k * 2}>
+            <FigLabel key={p} x={368} y={y(k)} level i={12 + k * 2}>
               {p}
             </FigLabel>
           ))}
         </>
       }
     >
-      {/* the line that ends */}
+      {/* The line that ends. What comes along it comes no further. */}
       <Line d="M516 78H372" weight="strong" i={0} />
-      <Line d="M372 66V90" weight="alarm" i={4} />
-      <Line d="M372 78l-14 -9M372 78l-14 9" weight="alarm" i={4} />
+      <Line d="M372 63V93" weight="alarm" i={4} />
+      <Beat d="M516 78H376" at={[0.9, 2.4]} />
       <Line d="M206 78H114Q84 78 84 108V214" weight="faint" dashed i={5} />
       {paths.map((p, k) => (
         <Line key={p} d={join(k)} weight="mid" i={10 + k * 2} />

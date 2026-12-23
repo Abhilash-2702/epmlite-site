@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head } from "@/components/page/blocks";
-import { OpenPlaces } from "@/components/page/company";
+import { OpenPlaces, PROFILE_DRAWINGS } from "@/components/page/company";
 import { CareersFigure } from "@/components/page/figures/careers";
 import { seo } from "@/lib/seo";
 
@@ -25,6 +25,7 @@ export const Route = createFileRoute("/careers")({
 const profiles = [
   {
     title: "FP&A operator who codes",
+    drawing: PROFILE_DRAWINGS.chain,
     body: (
       <>
         You've owned the close, the variance pack, the budget cycle. You know what an{" "}
@@ -36,11 +37,13 @@ const profiles = [
   },
   {
     title: "Designer who's allergic to lorem",
+    drawing: PROFILE_DRAWINGS.table,
     body: "You've designed dense data UIs (BI, EPM, finance tools, observability). You think tables are not boring. You can hold an argument about table density and number alignment.",
     ask: "Help us make finance not feel like a chore.",
   },
   {
     title: "Founding engineer (full-stack)",
+    drawing: PROFILE_DRAWINGS.week,
     body: "TypeScript / React / Postgres + an opinion about LLM agent architecture. Comfortable shipping the database schema, the React tree, and the prompt in the same week.",
     ask: "Bonus: built a side-project nobody asked for.",
   },

@@ -1,44 +1,52 @@
+import "@/styles/pages/company.css";
 import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
-import { OUT } from "./shapes";
 
 // /about: "The tools we evaluated each fixed one thing and broke two others.
 // Nothing on the market did all three. So we built it."
-// Three levels to pass. Each of the three tools passes one and breaks at two;
-// the fourth line passes all three and leaves. The tools are labelled as a
-// group: the page does not say which one fixed what, so neither may the figure.
-const LEVEL = [116, 212, 308];
-const TOOLS = [250, 345, 440];
-const GAP = 15;
+// Three lines that hold at one place and break at two, and a fourth that is
+// whole: it turns down, passes the three things that were wanted, and leaves.
+// The places on the tools' lines have no names, because the page does not say
+// which tool fixed what.
+const TOOLS = [
+  { name: "Excel", y: 28 },
+  { name: "Anaplan", y: 66 },
+  { name: "Adaptive", y: 104 },
+];
+const PLACES = [266, 358, 450];
+const GAP = 13;
+// The names end here, so each stands right at its line however small the figure gets.
+const NAME_END = 194;
+const WANTED = [
+  { y: 262, what: "the close", how: "in days" },
+  { y: 342, what: "the variance pack", how: "in minutes" },
+  { y: 422, what: "an AI agent that read", how: "AND wrote the cube safely" },
+];
+const OURS = "M510 180H112Q84 180 84 208V490Q84 520 54 520H0";
 
-function Tool({ x, holds, i }: { x: number; holds: number; i: number }) {
-  // The line runs from the top and stops short of every level it does not pass.
+function Tool({ y, holds, i }: { y: number; holds: number; i: number }) {
+  // The line runs from its name to the right and stops short of every place it does not pass.
   const parts: [number, number][] = [];
-  let y = 54;
-  LEVEL.forEach((l, k) => {
+  let x = NAME_END + 14;
+  PLACES.forEach((p, k) => {
     if (k === holds) return;
-    parts.push([y, l - GAP]);
-    y = l + GAP;
+    parts.push([x, p - GAP]);
+    x = p + GAP;
   });
-  parts.push([y, 366]);
+  parts.push([x, 510]);
   return (
     <g>
       {parts.map(([a, b], k) => (
-        <Line
-          key={k}
-          d={`M${x} ${a}V${b}`}
-          weight={k === parts.length - 1 ? "faint" : "mid"}
-          i={i + k * 3}
-        />
+        <Line key={k} d={`M${a} ${y}H${b}`} weight="mid" i={i + k * 2} />
       ))}
-      {LEVEL.map((l, k) =>
+      {PLACES.map((p, k) =>
         k === holds ? (
-          <Dot key={k} x={x} y={l} r={4.5} i={i + 2 + k * 3} />
+          <Dot key={k} x={p} y={y} r={5} i={i + 1 + k * 2} />
         ) : (
           <Line
             key={k}
-            d={`M${x - 10} ${l - GAP}h20M${x - 10} ${l + GAP}h20`}
+            d={`M${p - GAP} ${y - 9}v18M${p + GAP} ${y - 9}v18`}
             weight="alarm"
-            i={i + 2 + k * 3}
+            i={i + 1 + k * 2}
           />
         ),
       )}
@@ -47,37 +55,40 @@ function Tool({ x, holds, i }: { x: number; holds: number; i: number }) {
 }
 
 export function AboutFigure() {
-  const ours = "M84 30V388";
   return (
     <Figure
       w={520}
-      h={420}
+      h={520}
+      className="pg-fig-level pg-fig-about"
       labels={
         <>
-          <FigLabel x={345} y={18} align="middle">
-            Excel, Anaplan, Adaptive
-          </FigLabel>
-          <FigLabel x={106} y={350} tone="accent" i={26}>
-            all three
-          </FigLabel>
+          {TOOLS.map((t, k) => (
+            <FigLabel key={t.name} x={NAME_END} y={t.y} align="end" i={k * 2}>
+              {t.name}
+            </FigLabel>
+          ))}
+          {WANTED.map((w, k) => (
+            <FigLabel key={w.what} x={112} y={w.y} i={19 + k * 4}>
+              {w.what}
+              <br />
+              <b>{w.how}</b>
+            </FigLabel>
+          ))}
         </>
       }
     >
-      {LEVEL.map((y, k) => (
-        <Line key={y} d={`M40 ${y}H484`} weight="faint" i={k * 2} />
+      {TOOLS.map((t, k) => (
+        <Tool key={t.name} y={t.y} holds={k} i={2 + k * 2} />
       ))}
-      {TOOLS.map((x, k) => (
-        <Tool key={x} x={x} holds={k} i={4 + k * 2} />
+      <Line d={OURS} weight="strong" i={12} />
+      {WANTED.map((w, k) => (
+        <g key={w.y}>
+          <Ring x={84} y={w.y} r={7} i={18 + k * 4} />
+          <Dot x={84} y={w.y} r={3} i={18 + k * 4} />
+        </g>
       ))}
-      <Line d={`${ours}${OUT}`} weight="strong" i={14} />
-      {LEVEL.map((y, k) => (
-        <Ring key={y} x={84} y={y} r={7} i={18 + k * 3} />
-      ))}
-      {LEVEL.map((y, k) => (
-        <Dot key={y} x={84} y={y} r={3} i={18 + k * 3} />
-      ))}
-      <Pulse d={`M84 30${OUT}`} dur={7} begin={1} />
-      <Pulse d={`M84 30${OUT}`} dur={7} begin={4.5} />
+      <Pulse d={OURS} dur={9} begin={1} />
+      <Pulse d={OURS} dur={9} begin={5.5} />
     </Figure>
   );
 }
