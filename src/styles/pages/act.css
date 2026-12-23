@@ -561,8 +561,10 @@
   width: calc(356 / 520 * 100%);
   height: 52px;
 }
+/* A label may take a second line where a reader has widened the text. */
 .pg-whatif .pg-fig .pg-fl {
   animation: none;
+  white-space: normal;
 }
 .pg-before {
   stroke-dasharray: 2 6;
