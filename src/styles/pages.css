@@ -1366,9 +1366,6 @@
   border-top: 1px solid var(--hp-line);
 }
 .pg-rel a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
   font: 600 1.0625rem/1.35 var(--font-display);
   letter-spacing: -0.015em;
   text-decoration: none;
@@ -1379,9 +1376,13 @@
   position: absolute;
   inset: 0;
 }
+.pg-rel a span {
+  white-space: nowrap;
+}
 .pg-rel a .hp-ic {
-  flex: none;
-  align-self: center;
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: -0.14em;
   font-size: 16px;
   color: var(--hp-accent);
   transition: transform 0.24s ease-out;
@@ -1401,12 +1402,22 @@
     transform: translateX(4px);
   }
 }
-@media (min-width: 760px) {
+/* Three in one row, or rows of four where a page offers more (/products). */
+@media (min-width: 700px) {
   .pg .pg-rel ul {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 40px);
+  }
+  .pg .pg-rel ul:has(li:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pg-rel li + li {
     border-top: 0;
+  }
+}
+@media (min-width: 1000px) {
+  .pg .pg-rel ul:has(li:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

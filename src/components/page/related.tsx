@@ -20,8 +20,12 @@ export function Related() {
           {pages.map((p) => (
             <li key={p.to}>
               <Link to={p.to as string}>
-                {p.title}
-                <ArrowRight className="hp-ic" aria-hidden="true" />
+                {/* The arrow stays with the last word, also when the title wraps. */}
+                {p.title.slice(0, p.title.lastIndexOf(" ") + 1)}
+                <span>
+                  {p.title.slice(p.title.lastIndexOf(" ") + 1)}
+                  <ArrowRight className="hp-ic" aria-hidden="true" />
+                </span>
               </Link>
               <p>{p.blurb}</p>
             </li>

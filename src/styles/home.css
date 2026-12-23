@@ -60,7 +60,7 @@
 /* header */
 .hp-site-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .3s ease-out,border-color .3s ease-out}
 /* Opaque: a see-through header lets lines of text shine through while the page scrolls. */
-.hp-site-header.hp-is-solid{background:#0D1729;border-bottom-color:var(--hp-line)}
+.hp-site-header.hp-is-solid{background:#0D1729;border-bottom-color:var(--hp-line);transition-duration:.12s}
 .hp-util{border-bottom:1px solid rgba(153,153,153,.14);font-size:12px;color:var(--hp-muted)}
 .hp-util-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:34px}
 .hp-util-in>div{display:flex;align-items:center;gap:20px}
