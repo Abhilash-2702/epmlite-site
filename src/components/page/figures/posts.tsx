@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
-import { OUT, range, ticksX, ticksY } from "./shapes";
+import { OUT, range, ticksX } from "./shapes";
 
 // The five posts. Each figure is the post's argument, not its topic.
 
@@ -155,11 +155,12 @@ const ROW = [70, 146, 214, 282, 350];
 function Drivers() {
   const head = (n: number) => 168 + n * HEAD;
   const shift = 3 * HEAD;
-  const before = [head(12), 430, 378, 330, 286];
+  const before = [head(12), 444, 392, 344, 300];
   const after = [head(15), ...before.slice(1).map((x) => x - shift)];
   const path = (xs: number[]) =>
     xs.map((x, k) => `${k ? "L" : "M"}${x.toFixed(1)} ${ROW[k]}`).join("");
-  const end = `L114 390Q84 420 54 420H0`;
+  // It leaves in the direction it came.
+  const end = "L219.7 398Q205.5 420 174 420H0";
   return (
     <Figure
       w={520}
@@ -167,7 +168,7 @@ function Drivers() {
       labels={
         <>
           {NAMES.map((n, k) => (
-            <FigLabel key={n} x={84} y={ROW[k] - 24} i={k * 5} tone={k ? "muted" : "accent"}>
+            <FigLabel key={n} x={84} y={ROW[k] - 31} i={k * 5} tone={k ? "muted" : "accent"}>
               {n}
             </FigLabel>
           ))}
@@ -206,23 +207,23 @@ function Drivers() {
    finished": a loop. What leaves it is a draft, and it leaves only through a
    human approval. */
 function Agentic() {
-  const loop =
-    "M300 60H440Q470 60 470 90V236Q470 266 440 266H180Q150 266 150 236V90Q150 60 180 60Z";
-  const lap = "H440Q470 60 470 90V236Q470 266 440 266H180Q150 266 150 236V90Q150 60 180 60H300";
-  const leave = "H440Q470 60 470 90V236Q470 266 440 266H114Q84 266 84 296V390Q84 420 54 420H0";
+  // Wide enough for its words on the narrowest phone.
+  const half = "H482Q512 60 512 90V236Q512 266 482 266";
+  const lap = `${half}H158Q128 266 128 236V90Q128 60 158 60H320`;
+  const leave = `${half}H114Q84 266 84 296V390Q84 420 54 420H0`;
   return (
     <Figure
       w={520}
       h={420}
       labels={
         <>
-          <FigLabel x={300} y={78} align="middle" i={3}>
+          <FigLabel x={320} y={78} align="middle" i={3}>
             act
           </FigLabel>
-          <FigLabel x={452} y={156} align="end" i={8}>
+          <FigLabel x={494} y={156} align="end" i={8}>
             observe the result
           </FigLabel>
-          <FigLabel x={300} y={227} align="middle" i={13}>
+          <FigLabel x={320} y={227} align="middle" i={13}>
             decide the next action
           </FigLabel>
           <FigLabel x={108} y={284} i={18}>
@@ -234,46 +235,46 @@ function Agentic() {
         </>
       }
     >
-      <Line d={loop} weight="mid" i={0} />
+      <Line d={`M320 60${lap}`} weight="mid" i={0} />
       {/* which way round, for the picture without motion */}
       <Line
-        d="M386 54l8 6l-8 6M476 208l-6 8l-6 -8M234 260l-8 6l8 6M144 170l6 -8l6 8"
+        d="M412 54l8 6l-8 6M518 208l-6 8l-6 -8M228 260l-8 6l8 6M122 170l6 -8l6 8"
         weight="mid"
         i={5}
       />
-      <Dot x={300} y={60} r={5} i={2} />
-      <Dot x={470} y={163} r={5} i={7} />
-      <Dot x={300} y={266} r={5} i={12} />
-      <Line d="M150 266H114Q84 266 84 296V336" weight="soft" i={16} />
+      <Dot x={320} y={60} r={5} i={2} />
+      <Dot x={512} y={163} r={5} i={7} />
+      <Dot x={320} y={266} r={5} i={12} />
+      <Line d="M158 266H114Q84 266 84 296V336" weight="soft" i={16} />
       {/* the gate */}
       <Line d="M44 345H74M94 345H124M44 337V353M124 337V353" weight="strong" i={20} />
       <Ring x={84} y={345} r={8} i={20} />
       <Line d={`M84 353${OUT}`} weight="strong" i={23} />
-      <Pulse d={`M300 60${lap}${lap}${leave}`} dur={16} begin={1} />
-      <Pulse d={`M300 60${lap}${lap}${leave}`} dur={16} begin={9} />
+      <Pulse d={`M320 60${lap}${lap}${leave}`} dur={16} begin={1} />
+      <Pulse d={`M320 60${lap}${lap}${leave}`} dur={16} begin={9} />
     </Figure>
   );
 }
 
 /* ---- How to Improve Forecast Accuracy ------------------------------------
-   Six steps, and the miss gets smaller with each one. The upright marks are the
-   post's own reading rule for MAPE: 5, 15 and 30 percent either side. */
+   Six steps, and the miss gets smaller with each one: it swings to either side
+   of the forecast, from above 30 percent to under 5. The upright marks are the
+   post's own reading rule for MAPE. */
 const C = 300;
-const PCT = 5.4;
+const PCT = 5.4; // one percent
+const MISS = [36, -27, 19, -12.5, 7.5, -3.5]; // one per step
 function Accuracy() {
-  const top = 46;
-  const step = 54;
-  const amp = [37, 30, 23.5, 17.5, 12, 7.5]; // percent, one per step
-  const curve = amp
-    .map((a, k) => {
-      const x = (C + (k % 2 ? -1 : 1) * a * PCT * 1.33).toFixed(1);
-      const y0 = top + k * step;
-      const last = k === amp.length - 1;
-      // It starts upright, swings out and back, and ends upright.
-      return `C${k ? x : C} ${y0 + step * (k ? 0.28 : 0.1)} ${x} ${y0 + step * (last ? 0.55 : 0.72)} ${C} ${y0 + step}`;
+  const at = MISS.map((m, k) => ({ x: C + m * PCT, y: 72 + k * 52 }));
+  // Upright at every end of a swing, so the line touches exactly that much.
+  const swing = [{ x: C, y: 36 }, ...at, { x: C, y: 378 }]
+    .map((p, k, all) => {
+      if (!k) return `M${p.x} ${p.y}`;
+      const from = all[k - 1];
+      const half = (p.y - from.y) / 2;
+      return `C${from.x} ${from.y + half} ${p.x} ${p.y - half} ${p.x} ${p.y}`;
     })
     .join("");
-  const end = `V${top + 6 * step + 6}Q${C} 420 ${C - 44} 420H0`;
+  const end = `V390Q${C} 420 ${C - 30} 420H0`;
   return (
     <Figure
       w={520}
@@ -281,30 +282,33 @@ function Accuracy() {
       labels={
         <>
           {[5, 15, 30].map((p) => (
-            <FigLabel key={p} x={C + p * PCT} y={14} align="middle">
+            <FigLabel key={p} x={C + p * PCT} y={4} align="middle">
               {p}%
             </FigLabel>
           ))}
-          {range(6, 1).map((n) => (
-            <FigLabel key={n} x={0} y={top + (n - 0.5) * step - 8} i={n * 4}>
-              Step {n}
+          {at.map(({ y }, k) => (
+            <FigLabel key={y} x={0} y={y - 8} i={4 + k * 4}>
+              Step {k + 1}
             </FigLabel>
           ))}
         </>
       }
     >
+      <Line d={`M${C} 36V378`} weight="faint" />
       {[5, 15, 30].map((p) => (
         <Line
           key={p}
-          d={`M${C - p * PCT} 36V${top + 6 * step}M${C + p * PCT} 36V${top + 6 * step}`}
+          d={`M${C - p * PCT} 36V370M${C + p * PCT} 36V370`}
           weight={p === 5 ? "mid" : p === 15 ? "soft" : "faint"}
           dashed
         />
       ))}
-      <Line d={ticksY(range(7, top, step), C - 5, C + 5)} weight="mid" i={1} />
-      <Line d={`M${C} 36V${top}${curve}${end}`} weight="strong" i={2} />
-      <Pulse d={`M${C} ${top}${curve}${end}`} dur={11} begin={1} />
-      <Pulse d={`M${C} ${top}${curve}${end}`} dur={11} begin={6.5} />
+      <Line d={swing + end} weight="strong" i={2} />
+      {at.map((p, k) => (
+        <Dot key={k} x={p.x} y={p.y} r={5} i={4 + k * 4} />
+      ))}
+      <Pulse d={swing + end} dur={11} begin={1} />
+      <Pulse d={swing + end} dur={11} begin={6.5} />
     </Figure>
   );
 }

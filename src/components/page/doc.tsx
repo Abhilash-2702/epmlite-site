@@ -1,11 +1,12 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronUp } from "lucide-react";
 import { noBreakDeep } from "./no-break";
 
 export type DocEntry = { id: string; label: string };
 
-/** Which section is being read: the last one whose top has passed the header. */
+/** Which section is being read: the last one whose top has passed the header. Unknown until the page runs. */
 function useCurrentSection(ids: string[]) {
-  const [current, setCurrent] = useState(ids[0]);
+  const [current, setCurrent] = useState<string>();
   const key = ids.join(" ");
   useEffect(() => {
     let frame = 0;
@@ -36,8 +37,68 @@ function useCurrentSection(ids: string[]) {
 }
 
 /**
+ * The contents on a phone: a bar at the lower edge of the screen, in reach of the
+ * thumb. It names the section being read and opens upwards to all of them. A plain
+ * <details>, so it opens without JavaScript too.
+ */
+function ContentsBar({
+  title,
+  now,
+  children,
+}: {
+  title: string;
+  now: string;
+  children: ReactNode;
+}) {
+  const box = useRef<HTMLDetailsElement>(null);
+  const close = () => {
+    if (box.current) box.current.open = false;
+  };
+  // A tap beside the open list closes it.
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) close();
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, []);
+  return (
+    <details
+      className="pg-toc-fold"
+      ref={box}
+      // Past the end of the text the bar rests higher up, and the list would open
+      // behind the header: move the page until all of it shows. (scrollIntoView
+      // miscounts inside something sticky.)
+      onToggle={(e) => {
+        const list = e.currentTarget.querySelector("nav");
+        if (!e.currentTarget.open || !list) return;
+        const clear = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+        const top = list.getBoundingClientRect().top;
+        if (top < clear) window.scrollBy(0, top - clear);
+      }}
+      onClick={(e) => {
+        if ((e.target as Element).closest("a")) close();
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        close();
+        box.current?.querySelector("summary")?.focus({ preventScroll: true });
+      }}
+    >
+      <summary>
+        {title}
+        <b data-words-skip>{now}</b>
+        <ChevronUp className="hp-ic" aria-hidden="true" />
+      </summary>
+      <nav aria-label={title}>{children}</nav>
+    </details>
+  );
+}
+
+/**
  * A page made to be read: contents on the left, sections on the right. The
- * contents list marks the section on screen. On a phone it folds into one line.
+ * contents mark the section on screen. On a phone they are a bar at the lower
+ * edge of the screen, and a page of a few sections does without.
  * Children are <DocSection>s, plus anything that belongs in front of them.
  */
 export function Doc({
@@ -55,9 +116,12 @@ export function Doc({
   const current = useCurrentSection(entries.map((e) => e.id));
   const list = (
     <ul role="list">
-      {entries.map((e) => (
+      {entries.map((e, i) => (
         <li key={e.id}>
-          <a href={`#${e.id}`} aria-current={current === e.id ? "true" : undefined}>
+          <a
+            href={`#${e.id}`}
+            aria-current={(current ? current === e.id : i === 0) ? "true" : undefined}
+          >
             {e.label}
           </a>
         </li>
@@ -71,16 +135,15 @@ export function Doc({
         <p>{title}</p>
         {list}
       </nav>
-      <div className="pg-doc-main">
-        <details className="pg-toc-fold">
-          <summary>
-            {title}
-            <span aria-hidden="true">▾</span>
-          </summary>
-          <nav aria-label={title}>{list}</nav>
-        </details>
-        {children}
-      </div>
+      <div className="pg-doc-main">{children}</div>
+      {entries.length > 5 ? (
+        <ContentsBar
+          title={title}
+          now={(entries.find((e) => e.id === current) ?? entries[0]).label}
+        >
+          {list}
+        </ContentsBar>
+      ) : null}
     </div>
   );
 }

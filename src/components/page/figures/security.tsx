@@ -17,17 +17,18 @@ export function SecurityFigure() {
       labels={
         <>
           {["web frontend", "backend service", "database"].map((t, k) => (
-            <FigLabel key={t} x={108} y={PART[k] - 9} tone={k ? "muted" : "muted"} i={4 + k * 3}>
+            <FigLabel key={t} x={102} y={PART[k] - 9} i={4 + k * 3}>
               {t}
             </FigLabel>
           ))}
         </>
       }
     >
-      <Sheet x={334} y={TOP} w={78} h={H} r={8} weight="soft" i={2} />
-      <Sheet x={436} y={TOP} w={78} h={H} r={8} weight="faint" i={3} />
-      <Sheet x={36} y={TOP} w={274} h={H} r={8} weight="strong" i={0} />
-      {[373, 475].map((x, k) => (
+      <Sheet x={372} y={TOP} w={62} h={H} r={8} weight="soft" i={2} />
+      <Sheet x={452} y={TOP} w={62} h={H} r={8} weight="faint" i={3} />
+      {/* wide enough for its words on the narrowest phone */}
+      <Sheet x={36} y={TOP} w={318} h={H} r={8} weight="strong" i={0} />
+      {[403, 483].map((x, k) => (
         <g key={x}>
           <Line d={`M${x} ${PART[0]}V${PART[2]}`} weight={k ? "faint" : "soft"} i={8} />
           {PART.map((y) => (

@@ -79,16 +79,26 @@ export function ScaleTable({
 export function DataTable({
   caption,
   heads,
+  widths,
   rows,
 }: {
   /** For screen readers: what the table lists. */
   caption?: string;
   heads: ReactNode[];
+  /** The columns' shares of a wide screen, in percent. Without them the browser decides. */
+  widths?: number[];
   rows: { key: string; cells: ReactNode[] }[];
 }) {
   return (
     <table className="pg-table" role="table">
       {caption ? <caption>{caption}</caption> : null}
+      {widths ? (
+        <colgroup>
+          {widths.map((w, i) => (
+            <col key={i} style={{ width: `${w}%` }} />
+          ))}
+        </colgroup>
+      ) : null}
       <thead role="rowgroup">
         <tr role="row">
           {heads.map((h, i) => (

@@ -127,14 +127,16 @@ function BlogPostPage() {
             </Link>
             , {author.role}
           </span>
-          <time dateTime={post.date}>{post.date}</time>
-          {/* Search engines are told this date, so the page shows it too. */}
-          {post.updated ? (
-            <span className="pg-mono">
-              Updated <time dateTime={post.updated}>{post.updated}</time>
-            </span>
-          ) : null}
-          <span className="pg-mono">{post.readingTimeMin} min read</span>
+          <div className="pg-byline-when">
+            <time dateTime={post.date}>{post.date}</time>
+            {/* Search engines are told this date, so the page shows it too. */}
+            {post.updated ? (
+              <span>
+                Updated <time dateTime={post.updated}>{post.updated}</time>
+              </span>
+            ) : null}
+            <span>{post.readingTimeMin} min read</span>
+          </div>
         </div>
       </PageHero>
 

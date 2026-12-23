@@ -161,6 +161,8 @@ a .pg-nb {
 .pg-crumbs li,
 .pg-crumbs a {
   min-height: 44px;
+  padding-inline: 4px;
+  margin-inline: -4px;
 }
 .pg-crumbs li {
   flex: none;
@@ -200,6 +202,20 @@ a .pg-nb {
   line-height: 1.07;
   letter-spacing: -0.035em;
 }
+@media (max-width: 639px) {
+  .pg-hero h1.pg-h1-long {
+    font-size: clamp(1.9rem, 8vw, 2.05rem);
+  }
+}
+/* Under 390 px the headline shrinks with the screen, so that it breaks where it breaks at 390. */
+@media (max-width: 389px) {
+  .pg-hero h1 {
+    font-size: min(2.35rem, 10vw);
+  }
+  .pg-hero h1.pg-h1-long {
+    font-size: min(1.95rem, 8vw);
+  }
+}
 .pg-hero .pg-hero-sub {
   margin-top: 14px;
   font: 600 clamp(1.3rem, 2.35vw, 2rem) / 1.18 var(--font-display);
@@ -213,6 +229,12 @@ a .pg-nb {
   font-size: clamp(1.05rem, 1.35vw, 1.1875rem);
   line-height: 1.58;
   color: var(--hp-fg-2);
+}
+/* No scrap of a last line under the headline. Two class names, because the pages' general rule for text is stronger. */
+@media (min-width: 640px) {
+  .pg-hero .pg-hero-lede {
+    text-wrap: balance;
+  }
 }
 .pg-hero-lede strong {
   font-weight: 700;
@@ -243,11 +265,26 @@ a .pg-nb {
   left: calc(var(--pg-gutter) / 2);
   bottom: 0;
   width: calc(var(--pg-gutter) / 2 + 28px);
-  height: var(--pg-exit);
-  border: solid rgba(181, 212, 248, 0.62);
-  border-width: 1px 0 0 1px;
+  /* colour and weight of the drawing's own line, which it takes over */
+  height: calc(var(--pg-exit) + 0.75px);
+  border: solid var(--hp-accent);
+  border-width: 1.5px 0 0 1.5px;
   border-top-left-radius: 28px;
   pointer-events: none;
+}
+/* An ordinary screen draws a border of 1.5px one pixel wide, but the drawing's own line as two at three
+   quarters. Without this the line changes its weight where the drawing takes over. */
+@media (max-resolution: 1.4dppx) {
+  .pg-hero-line {
+    height: calc(var(--pg-exit) + 0.8px);
+    border-width: 2px 0 0 2px;
+  }
+}
+@media (max-resolution: 1.1dppx) {
+  .pg-hero-line {
+    height: calc(var(--pg-exit) + 1px);
+    border-color: color-mix(in srgb, var(--hp-accent) 75%, transparent);
+  }
 }
 .pg-hero-plain .pg-hero-text {
   padding-bottom: calc(var(--pg-exit) + 30px);
@@ -441,6 +478,10 @@ a .pg-nb {
   top: calc(var(--y) / var(--h) * 100%);
   white-space: nowrap;
 }
+/* Centred on its line. A label keeps its height while the drawing scales, so no fixed offset fits every width. */
+.pg-fl-level {
+  translate: 0 -50%;
+}
 .pg-fl-small {
   font: 500 12px/1.2 var(--font-mono);
   letter-spacing: 0.06em;
@@ -457,7 +498,7 @@ a .pg-nb {
 }
 @media (max-width: 359px) {
   .pg-fl-big {
-    font-size: 1.45rem;
+    font-size: 1.5rem; /* 24 px: large text, so the red of 404 is strong enough */
   }
 }
 .pg-fl-middle {
@@ -495,7 +536,8 @@ a .pg-nb {
 }
 @media (prefers-reduced-motion: no-preference) {
   .pg-l-draw {
-    stroke-dasharray: 1;
+    /* the pause is longer than the line, or a round end shows a dot at the far end before the line is there */
+    stroke-dasharray: 1 2;
     animation: pg-draw 0.9s ease-out both;
     animation-delay: calc(var(--i, 0) * 60ms);
   }
@@ -587,6 +629,7 @@ a .pg-nb {
 .pg-head > .hp-eyebrow::before,
 .pg-head > h2:first-child::before,
 .pg-art-no::before,
+.pg-links-nodes .pg-lr-meta::before,
 .pg-log-when::before {
   content: "";
   position: absolute;
@@ -602,6 +645,7 @@ a .pg-nb {
 .pg-head > .hp-eyebrow::after,
 .pg-head > h2:first-child::after,
 .pg-art-no::after,
+.pg-links-nodes .pg-lr-meta::after,
 .pg-log-when::after {
   content: "";
   position: absolute;
@@ -613,6 +657,15 @@ a .pg-nb {
 }
 .pg-head > h2:first-child {
   --at: 0.56em;
+}
+.pg-links-nodes .pg-lr-meta {
+  position: relative;
+  --at: 0.8em;
+}
+@media (min-width: 901px) {
+  .pg-links-nodes .pg-lr-meta {
+    --at: calc(7px + 0.8em);
+  }
 }
 
 /* A head on the left that stays in view, its content on the right. */
@@ -723,6 +776,7 @@ a .pg-nb {
   max-width: 24ch;
   font-size: 15px;
   line-height: 1.45;
+  text-wrap: balance;
   color: var(--hp-muted);
 }
 @media (min-width: 901px) {
@@ -1104,10 +1158,17 @@ a .pg-nb {
 .pg-table tbody p + p {
   margin-top: 0.7em;
 }
+.pg-table strong {
+  font-weight: 700;
+  color: var(--hp-fg);
+}
 .pg-table-lab {
   display: none;
 }
 @media (max-width: 900px) {
+  .pg-table colgroup {
+    display: none;
+  }
   .pg-table,
   .pg-table tbody,
   .pg-table tr,
@@ -1186,6 +1247,8 @@ a .pg-nb {
 }
 .pg-lr h2 a,
 .pg-lr h3 a {
+  /* With the keyboard: not behind the button bar of a phone. */
+  scroll-margin-bottom: 96px;
   text-decoration: none;
   transition: color 0.24s ease-out;
 }
@@ -1251,6 +1314,63 @@ a .pg-nb {
   }
   .pg-lr-go {
     padding-top: 7px;
+  }
+}
+/* A row with its own drawing. On a phone it stands beside the dates, so that the
+   text keeps the whole width; from 640px on beside the text. */
+.pg-links .pg-lr-art {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: start;
+}
+.pg-lr-art .pg-lr-meta {
+  flex-direction: column;
+  padding-top: 0;
+}
+.pg-lr-art :is(.pg-lr-main, .pg-lr-go) {
+  grid-column: 1 / -1;
+  padding-top: 0;
+}
+.pg-lr-art .pg-mini {
+  display: block;
+  grid-area: 1 / 2;
+  width: 120px;
+  pointer-events: none; /* a tap on it goes to the link of the row */
+}
+@media (min-width: 640px) {
+  .pg-links .pg-lr-art {
+    grid-template-rows: auto auto 1fr;
+    gap: 10px 40px;
+  }
+  .pg-lr-art .pg-lr-meta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .pg-lr-art :is(.pg-lr-main, .pg-lr-go) {
+    grid-column: 1;
+  }
+  .pg-lr-art .pg-mini {
+    grid-area: 2 / 2 / span 2;
+    width: 160px;
+  }
+}
+@media (min-width: 1000px) {
+  .pg-links .pg-lr-art {
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr) 200px;
+    grid-template-rows: auto 1fr;
+    gap: 14px 48px;
+  }
+  .pg-lr-art .pg-lr-meta {
+    grid-area: 1 / 1 / span 2;
+    flex-direction: column;
+    padding-top: 7px;
+  }
+  .pg-lr-art :is(.pg-lr-main, .pg-lr-go) {
+    grid-column: 2;
+  }
+  .pg-lr-art .pg-mini {
+    grid-area: 1 / 3 / span 2;
+    width: 200px;
   }
 }
 
@@ -1356,6 +1476,8 @@ a .pg-nb {
   border-top: 1px solid var(--hp-line);
 }
 .pg-rel a {
+  display: block;
+  text-wrap: balance;
   font: 600 1.0625rem/1.35 var(--font-display);
   letter-spacing: -0.015em;
   text-decoration: none;
@@ -1378,6 +1500,7 @@ a .pg-nb {
   transition: transform 0.24s ease-out;
 }
 .pg-rel li p {
+  text-wrap: balance;
   margin-top: 4px;
   max-width: 34rem;
   font-size: 15.5px;
@@ -1413,7 +1536,8 @@ a .pg-nb {
 
 /* ---------- a page made to be read ---------- */
 .pg-doc-main {
-  max-width: 46rem;
+  /* about 80 letters a line */
+  max-width: 40rem;
 }
 .pg-doc-main > * + * {
   margin-top: clamp(38px, 4vw, 52px);
@@ -1454,6 +1578,9 @@ a .pg-nb {
   padding: 0.1em 0.35em;
   border-radius: 4px;
   background: var(--hp-tint);
+  /* a header name that runs over two lines keeps its ends */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   font: 500 0.86em/1.5 var(--font-mono);
   color: var(--hp-fg);
   overflow-wrap: anywhere;
@@ -1463,7 +1590,7 @@ a .pg-nb {
 }
 .pg-toc p,
 .pg-toc-fold summary {
-  font: 500 12px/1.3 var(--font-mono);
+  font: 500 12px/1.4 var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--hp-muted);
 }
@@ -1480,32 +1607,68 @@ a .pg-nb {
   color: var(--hp-muted);
   transition: color 0.24s ease-out;
 }
+/* A phone's contents: a bar at the lower edge of the screen, as wide as the
+   screen. At the end of the text it comes to rest on the edge of the band. */
 .pg-toc-fold {
-  border: 1px solid var(--hp-line-2);
-  border-radius: 10px;
+  --pg-pad: clamp(48px, 6vw, 84px); /* the band's own */
+  --pg-right: max(20px, env(safe-area-inset-right, 0px));
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin: var(--pg-pad) calc(-1 * var(--pg-right)) calc(-1 * var(--pg-pad))
+    calc(-1 * var(--pg-gutter));
+  border-top: 1px solid var(--hp-line-2);
   background: var(--hp-panel);
 }
 .pg-toc-fold summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  padding: 0 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  padding: 9px var(--pg-right) calc(9px + env(safe-area-inset-bottom, 0px)) var(--pg-gutter);
   cursor: pointer;
   list-style: none;
+  /* It is always in view: the focus must not move the page. */
+  scroll-margin-bottom: -84px;
+}
+.pg-toc-fold summary:focus-visible {
+  outline-offset: -4px;
 }
 .pg-toc-fold summary::-webkit-details-marker {
   display: none;
 }
-.pg-toc-fold summary span {
+/* the section being read */
+.pg-toc-fold summary b {
+  min-height: 1.4em;
+  overflow: hidden;
+  font: 600 16px/1.4 var(--font-display);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hp-fg);
+}
+.pg-toc-fold summary .hp-ic {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  font-size: 22px;
   color: var(--hp-accent);
   transition: transform 0.24s ease-out;
 }
-.pg-toc-fold[open] summary span {
+.pg-toc-fold[open] summary .hp-ic {
   transform: rotate(180deg);
 }
+.pg-toc-fold nav {
+  position: absolute;
+  inset: auto 0 100%;
+  /* up to where the site's scroll-padding-top ends; the bar itself is 57px */
+  max-height: calc(100vh - 7.5rem - 60px);
+  max-height: calc(100dvh - 7.5rem - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--hp-line-2);
+  background: var(--hp-panel);
+}
 .pg-toc-fold ul {
-  padding: 4px 18px 12px;
+  padding: 8px var(--pg-right) 8px var(--pg-gutter);
 }
 .pg-toc-fold a {
   display: flex;
@@ -1513,6 +1676,53 @@ a .pg-nb {
   min-height: 44px;
   font-size: 1rem;
   line-height: 1.35;
+}
+.pg-toc-fold a[aria-current] {
+  font-weight: 700;
+  color: var(--hp-fg);
+}
+@media (max-width: 999px) {
+  /* What gets the focus must not end up behind the bar. */
+  :root:has(.pg-toc-fold) {
+    scroll-padding-bottom: 84px;
+  }
+}
+/* One line: on a phone held sideways, which has no height to give away, and
+   without scripts, when nobody can say which section is being read. */
+@media (max-height: 480px), (scripting: none) {
+  .pg-toc-fold summary {
+    align-items: center;
+    min-height: 44px;
+  }
+  .pg-toc-fold summary .hp-ic {
+    grid-area: auto;
+    justify-self: end;
+  }
+}
+@media (max-height: 480px) {
+  .pg-toc-fold summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+@media (scripting: none) {
+  .pg-toc-fold summary b {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .pg-toc-fold ul {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .pg-toc-fold li {
+    break-inside: avoid;
+  }
+}
+@media (min-width: 768px) {
+  .pg-toc-fold {
+    /* with the column in which the line runs */
+    margin-left: calc(var(--pg-out) - var(--pg-gutter));
+  }
 }
 @media (min-width: 1000px) {
   .pg-doc {
@@ -1558,9 +1768,6 @@ a .pg-nb {
   .pg-toc-fold {
     display: none;
   }
-  .pg-toc-fold + * {
-    margin-top: 0;
-  }
 }
 .pg-facts {
   padding: 0;
@@ -1571,7 +1778,7 @@ a .pg-nb {
   padding-left: 26px;
 }
 .pg-facts li + li {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .pg-facts li::before {
   content: "";
@@ -1583,26 +1790,17 @@ a .pg-nb {
   border: 1.5px solid var(--hp-accent);
   border-radius: 50%;
 }
+/* What must be read first, between two lines. Terracotta where it is a warning. */
 .pg-notice {
-  padding: 18px 22px;
-  border: 1px solid var(--hp-line-2);
-  border-left: 3px solid var(--hp-accent);
-  border-radius: 10px;
-  background: var(--hp-panel);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--hp-fg-2);
-}
-.pg-notice p {
-  font-size: inherit;
-  line-height: inherit;
+  padding: 18px 0 20px;
+  border-block: 1px solid var(--hp-line-2);
 }
 .pg-notice-alarm {
-  border-left-color: #c84534;
+  border-top: 3px solid var(--hp-alarm);
 }
-.pg-notice strong {
-  font-weight: 700;
-  color: var(--hp-fg);
+.pg-notice p {
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 /* ---------- forms ---------- */
@@ -1786,11 +1984,15 @@ a .pg-nb {
 }
 
 /* ---------- an article ---------- */
-.pg-byline {
+/* Who and when: side by side, or where there is no room one under the other. */
+.pg-byline,
+.pg-byline-when {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 22px;
+}
+.pg-byline {
   margin-top: clamp(22px, 2.4vw, 30px);
   font-size: 15px;
   line-height: 1.5;
@@ -1804,12 +2006,12 @@ a .pg-nb {
 .pg-byline a:hover {
   color: var(--hp-accent);
 }
-.pg-byline time,
-.pg-byline .pg-mono {
+.pg-byline-when {
   font: 500 13px/1.5 var(--font-mono);
 }
 .pg-article {
-  max-width: 44rem;
+  /* about 75 letters a line */
+  max-width: 40rem;
   font-size: clamp(1.125rem, 1.35vw, 1.25rem);
   line-height: 1.7;
   color: var(--hp-fg-2);
@@ -1826,10 +2028,21 @@ a .pg-nb {
 .pg-art-step + .pg-art-row {
   margin-top: clamp(36px, 4vw, 52px);
 }
-.pg-art-step h2 {
+.pg-art-step h2,
+.pg-art-part > h2 {
   font-size: clamp(1.45rem, 2.3vw, 1.95rem);
   line-height: 1.18;
   letter-spacing: -0.03em;
+}
+/* A heading without a number starts out where the numbers stand: all that
+   follows it, up to the next one, is its part of the text. */
+.pg-art-row + .pg-art-part,
+.pg-art-part + .pg-art-part {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+.pg-art-part > h2 {
+  position: relative;
+  margin-bottom: clamp(16px, 1.6vw, 24px);
 }
 .pg-art-no {
   position: relative;
@@ -1848,7 +2061,8 @@ a .pg-nb {
 }
 .pg-art-title {
   display: block;
-  max-width: 24em;
+  /* not wider than the text below it */
+  max-width: 40rem;
 }
 .pg-art-step .pg-article {
   margin-top: 16px;
@@ -1856,6 +2070,10 @@ a .pg-nb {
 @media (min-width: 901px) {
   .pg-art-row {
     margin-left: var(--pg-margin);
+  }
+  /* It ends where the text ends. */
+  .pg-art-part > h2 {
+    max-width: calc(var(--pg-margin) + 40rem);
   }
   .pg-art-step h2 {
     position: relative;
@@ -1869,14 +2087,32 @@ a .pg-nb {
     white-space: nowrap;
   }
 }
-/* The opening paragraph is the article's own summary. */
-.pg-art-row:first-child > .pg-article > p:first-child {
+/* No number here, only the node: at half the height of the capitals. */
+.pg-art-part > h2 .pg-art-no {
+  position: absolute;
+  left: 0;
+  top: 0.59em;
+  margin: 0;
+  font-size: inherit;
+}
+/* What to remember: the opening and, where a post has one, its last word. */
+.pg-art-say {
   font: 500 clamp(1.3rem, 1.95vw, 1.6rem) / 1.45 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--hp-fg);
 }
+@media (min-width: 640px) {
+  /* Lines of equal length, like a heading. On a phone there are too many of them. */
+  .pg-article .pg-art-say {
+    text-wrap: balance;
+  }
+}
 .pg-article strong {
   font-weight: 700;
+  color: var(--hp-fg);
+}
+.pg-article code {
+  font: 400 0.88em/1.4 var(--font-mono);
   color: var(--hp-fg);
 }
 .pg-article pre {
@@ -1887,12 +2123,47 @@ a .pg-nb {
   white-space: pre-wrap;
   color: var(--hp-fg);
 }
+/* Grades on one scale, a tick every five percent. On a phone the stretch stands
+   under its words, with more room beside them. */
+.pg-grades {
+  padding: 0;
+  border-top: 1px solid var(--hp-line-2);
+  list-style: none;
+}
+.pg-grades li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hp-line);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--hp-fg);
+}
+.pg-grades .pg-bar {
+  margin: 9px 0 2px;
+}
+.pg-grades .pg-bar i {
+  background: var(--hp-accent);
+}
+.pg-grades .pg-grades-open .pg-bar i {
+  background: var(--hp-alarm);
+}
+@media (min-width: 640px) {
+  .pg-grades li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44%;
+    gap: 0 24px;
+    align-items: center;
+  }
+  .pg-grades .pg-bar {
+    margin: 0;
+  }
+}
 .pg-back {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-height: 44px;
   margin-top: 24px;
+  scroll-margin-bottom: 96px; /* as for the rows above it */
   font: 600 14.5px/1.2 var(--font-display);
   text-decoration: none;
   color: var(--hp-accent);
@@ -1938,10 +2209,6 @@ a .pg-nb {
   fill: var(--hp-panel-2);
 }
 /* Small: no words, no movement, strokes and dots at their full size. */
-.pg-mini {
-  display: none;
-  width: 200px;
-}
 .pg-mini .pg-fl,
 .pg-mini .pg-pulse {
   display: none;
@@ -1964,28 +2231,11 @@ a .pg-nb {
 .pg-mini .pg-d {
   r: 5.5px;
 }
-@media (min-width: 1000px) {
-  .pg-mini {
-    display: block;
-  }
-  .pg-lr:has(.pg-mini) {
-    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr) 200px;
-  }
-  .pg-lr:has(.pg-mini) .pg-mini {
-    grid-row: 1 / span 2;
-    grid-column: 3;
-  }
-  .pg-lr:has(.pg-mini) .pg-lr-go {
-    grid-column: 2;
-    grid-row: 2;
-    padding-top: 0;
-  }
-}
 
 /* ---------- articles: phrases of the text as side headings ---------- */
 .pg-art-row + .pg-art-side,
 .pg-art-side + .pg-art-row {
-  margin-top: clamp(26px, 2.6vw, 36px);
+  margin-top: clamp(24px, 2.2vw, 30px);
 }
 .pg-art-lead {
   position: relative;
@@ -1995,17 +2245,20 @@ a .pg-nb {
   letter-spacing: -0.02em;
   color: var(--hp-accent);
 }
+/* It breaks like a heading, not like the paragraph it is. */
+.pg-art-side .pg-art-lead {
+  text-wrap: balance;
+}
 @media (min-width: 901px) {
   .pg-art-side {
-    position: relative;
+    display: grid;
+    grid-template-columns: calc(var(--pg-margin) - 48px) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+    margin-left: 0;
   }
   .pg-art-lead {
-    position: absolute;
-    left: calc(24.6 / 75.4 * -100%);
-    top: 0.2em;
-    /* the margin column without its gap */
-    width: calc(24.6 / 75.4 * 100% - 48px);
-    margin: 0;
+    margin: 0.2em 0 0;
     font-size: 1.0625rem;
   }
 }

@@ -49,6 +49,7 @@ function NotFoundComponent() {
       <Band tone="light">
         <LinkRows
           as="h2"
+          nodes
           items={NOT_FOUND_LINKS.map((l) => ({
             to: l.to,
             meta: <span className="pg-mono">{l.to}</span>,

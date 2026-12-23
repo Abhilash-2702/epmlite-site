@@ -12,7 +12,7 @@ export type LinkRow = {
   body?: ReactNode;
   /** Dates, reading time, author: set small, in front of the title. */
   meta?: ReactNode;
-  /** A small drawing at the end of the row (wide screens only). */
+  /** The small drawing that belongs to this place: beside the text, on a phone beside `meta`. */
   art?: ReactNode;
   /** The words at the end of the row, e.g. "Read post". */
   go?: ReactNode;
@@ -25,15 +25,21 @@ export type LinkRow = {
 export function LinkRows({
   items,
   as: Heading = "h3",
+  nodes = false,
 }: {
   items: LinkRow[];
   /** h2 when the list stands directly under the page's h1. */
   as?: "h2" | "h3";
+  /** Each row hangs on the page's line, with a node and a tick at its `meta`. */
+  nodes?: boolean;
 }) {
   return (
-    <ul className="pg-links" role="list">
+    <ul className={`pg-links${nodes ? " pg-links-nodes" : ""}`} role="list">
       {items.map((it, i) => (
-        <li key={i} className={`pg-lr${it.meta ? " pg-lr-3" : ""}${it.go ? "" : " pg-lr-bare"}`}>
+        <li
+          key={i}
+          className={`pg-lr${it.meta ? " pg-lr-3" : ""}${it.art ? " pg-lr-art" : ""}${it.go ? "" : " pg-lr-bare"}`}
+        >
           {it.meta ? <div className="pg-lr-meta">{it.meta}</div> : null}
           <div className="pg-lr-main">
             <Heading>

@@ -70,30 +70,30 @@ const ROWS: Row[] = [
     data: (
       <>
         <p>
-          From Nash: the user's messages and the conversation so far; the user's first and last
-          name, username and role, and the Nash preferences they have saved; today's date and which
-          years and months hold actual figures; and the results of the tools Nash calls, which carry
-          the customer data it reads to answer (only what the asking user may see) and the draft
-          cards it prepares, including the one-time password on a card that creates a user. Where
-          conversation summaries are switched on for an environment, the older messages of a long
-          saved conversation, with the summary so far, are sent to be summarised.
+          <strong>From Nash:</strong> the user's messages and the conversation so far; the user's
+          first and last name, username and role, and the Nash preferences they have saved; today's
+          date and which years and months hold actual figures; and the results of the tools Nash
+          calls, which carry the customer data it reads to answer (only what the asking user may
+          see) and the draft cards it prepares, including the one-time password on a card that
+          creates a user. Where conversation summaries are switched on for an environment, the older
+          messages of a long saved conversation, with the summary so far, are sent to be summarised.
         </p>
         <p>
-          From close runs, including scheduled ones that no user starts: when a run that carries the
-          full close completes (every run a user starts, and a scheduled run set to run the full
-          close), each step's result (row counts, totals, the largest variances and anomalies with
-          their account names, any flagged figures with their account and entity, and the source's
-          name); when any run is held, a scheduled sync included, the source's name, the hold
-          policy, up to five flagged figures with their stored and loaded values, the statement
-          totals before and after the load and the lines that moved most.
+          <strong>From close runs, including scheduled ones that no user starts:</strong> when a run
+          that carries the full close completes (every run a user starts, and a scheduled run set to
+          run the full close), each step's result (row counts, totals, the largest variances and
+          anomalies with their account names, any flagged figures with their account and entity, and
+          the source's name); when any run is held, a scheduled sync included, the source's name,
+          the hold policy, up to five flagged figures with their stored and loaded values, the
+          statement totals before and after the load and the lines that moved most.
         </p>
         <p>
-          From the onboarding wizard: the sheet name, header and up to four sample values of each
-          column it cannot match; account codes, names, types and groups, and dimension member codes
-          and names, while an upload is mapped; and, in wizard chat, each question with the
-          workspace's name, industry, fiscal-year end and currency, its numbers of entities and
-          accounts, its revenue, gross profit, EBITDA and net income for the latest year of actuals,
-          and its most recent actuals month.
+          <strong>From the onboarding wizard:</strong> the sheet name, header and up to four sample
+          values of each column it cannot match; account codes, names, types and groups, and
+          dimension member codes and names, while an upload is mapped; and, in wizard chat, each
+          question with the workspace's name, industry, fiscal-year end and currency, its numbers of
+          entities and accounts, its revenue, gross profit, EBITDA and net income for the latest
+          year of actuals, and its most recent actuals month.
         </p>
       </>
     ),
@@ -178,6 +178,7 @@ function SubprocessorsPage() {
         <DataTable
           caption="Sub-processors of the NashOS application"
           heads={HEADS}
+          widths={[12, 29, 41, 18]}
           rows={ROWS.map((r) => ({
             key: r.name,
             cells: [
