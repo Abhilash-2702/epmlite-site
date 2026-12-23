@@ -20,7 +20,7 @@ export function Linkified({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         PATHS.includes(part) ? (
-          <Link key={i} to={part as string} className="text-gold hover:underline">
+          <Link key={i} to={part as string} className="pg-link">
             {part}
           </Link>
         ) : (

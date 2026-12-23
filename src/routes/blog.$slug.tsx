@@ -128,6 +128,12 @@ function BlogPostPage() {
             , {author.role}
           </span>
           <time dateTime={post.date}>{post.date}</time>
+          {/* Search engines are told this date, so the page shows it too. */}
+          {post.updated ? (
+            <span className="pg-mono">
+              Updated <time dateTime={post.updated}>{post.updated}</time>
+            </span>
+          ) : null}
           <span className="pg-mono">{post.readingTimeMin} min read</span>
         </div>
       </PageHero>
