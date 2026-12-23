@@ -152,7 +152,7 @@ Sitemap: https://nashos.ai/sitemap.xml
 # llms.txt / llms-full.txt provide a curated, structured summary of this site's
 # content specifically for LLMs and AI answer engines (https://llmstxt.org).
 # Every capability claim in them is checked against the codebase before it is
-# published; time-saving figures are labelled as design targets, not measured
-# customer results. Keep them that way - these files get quoted verbatim.
+# published, and they state no time-saving figure for NashOS. Keep them that
+# way - these files get quoted verbatim.
 # llms.txt:      https://nashos.ai/llms.txt
 # llms-full.txt: https://nashos.ai/llms-full.txt
