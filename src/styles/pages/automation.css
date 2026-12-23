@@ -1,0 +1,1230 @@
+/* Four of the search landing pages: /finance-automation-software (pg-fa-),
+   /ai-forecasting-software (pg-fc-), /continuous-finance (pg-cf-) and
+   /financial-close-software (pg-cl-). Imported by the components in
+   components/page/automation and the hero figures; loaded after pages.css. The small
+   parts these pages share with the other landing pages are in landing.css. */
+
+/* ===== /finance-automation-software ===== */
+
+/* ---------- hero figure ---------- */
+.pg-fa-layer {
+  fill: rgba(181, 212, 248, 0.07);
+}
+.pg-fa-moved {
+  color: var(--hp-fg);
+}
+/* The headline may run on over the empty corner above the figure: two lines, not three. */
+@media (min-width: 760px) {
+  .pg-hero-in:has(.pg-fa-fig) h1 {
+    margin-right: -72px;
+  }
+}
+
+/* ---------- the two layers: the screen, open and dashed; the data, solid, under it ---------- */
+.pg-fa-question {
+  margin-top: 16px;
+}
+.pg-fa-question .pg-ln-lead {
+  color: var(--hp-muted);
+}
+.pg-fa-strata {
+  margin-top: 26px;
+}
+.pg-fa-strata > p {
+  display: grid;
+  gap: 6px 56px;
+  padding: clamp(20px, 2.4vw, 30px) clamp(20px, 2.8vw, 36px);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.pg-fa-strata > :first-child {
+  border: 1px dashed var(--hp-line-2);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  color: var(--hp-muted);
+}
+.pg-fa-strata > :first-child .pg-ln-lead {
+  color: var(--hp-muted);
+}
+.pg-fa-strata > :last-child {
+  border: 1px solid var(--hp-accent);
+  border-radius: 0 0 14px 14px;
+  background: var(--hp-panel);
+  color: var(--hp-fg-2);
+}
+@media (min-width: 701px) {
+  .pg-fa-strata > p {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---------- the jobs of a close ---------- */
+.pg .pg-fa-jobs {
+  margin-top: var(--pg-gap);
+}
+.pg-fa-jobs > .pg-ln-state {
+  display: block;
+  margin-bottom: 22px;
+}
+.pg-fa-joblist {
+  display: grid;
+  gap: 0 56px;
+}
+.pg-fa-joblist > span {
+  display: block;
+  padding: 18px 0;
+  border-top: 1px solid var(--hp-line);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--hp-fg-2);
+}
+.pg-fa-joblist strong {
+  font-weight: 700;
+  color: var(--hp-fg);
+}
+@media (min-width: 701px) {
+  .pg-fa-joblist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- what to automate first ---------- */
+.pg-fa-seq {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+.pg-fa-seq > li {
+  position: relative;
+  padding: 0 0 30px 34px;
+}
+.pg-fa-seq > li:last-child {
+  padding-bottom: 0;
+}
+.pg-fa-seq > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0.4em;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-fa-seq > li::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: calc(0.4em + 13px);
+  bottom: -0.4em;
+  width: 1px;
+  background: var(--hp-line-2);
+}
+/* Syncs and exports are one step: a thick line and a small second node. */
+.pg-fa-seq > li:first-child::after {
+  left: 5px;
+  width: 3px;
+  background: var(--hp-accent);
+}
+.pg-fa-seq > li:nth-child(2)::before {
+  left: 2px;
+  top: calc(0.4em + 2px);
+  width: 9px;
+  height: 9px;
+}
+.pg-fa-seq > li:last-child::after {
+  display: none;
+}
+.pg-fa-seq h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-fa-seq .pg-ln-meta {
+  margin-top: 8px;
+}
+.pg-fa-seq .pg-ln-to {
+  font-size: clamp(1.8rem, 2.75vw, 2.45rem);
+  line-height: 1;
+}
+.pg-fa-seq .pg-ln-t {
+  max-width: 40rem;
+  margin-top: 12px;
+  font-size: 1rem;
+  color: var(--hp-muted);
+}
+.pg-fa-planned {
+  position: relative;
+  display: block;
+  margin-top: 16px;
+  padding: 14px 0 0 24px;
+  border-top: 1px dashed var(--hp-line-2);
+  color: var(--hp-fg-2);
+}
+.pg-fa-planned::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 11px;
+  height: 11px;
+  border: 1.5px dashed var(--hp-accent);
+  border-radius: 50%;
+}
+@media (min-width: 901px) {
+  .pg-fa-seq {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  .pg-fa-seq > li,
+  .pg-fa-seq > li:last-child {
+    padding: 34px 0 0;
+  }
+  .pg-fa-seq > li::before {
+    top: 0;
+  }
+  .pg-fa-seq > li:nth-child(2)::before {
+    left: -2px;
+    top: 2px;
+  }
+  .pg-fa-seq > li::after,
+  .pg-fa-seq > li:last-child::after {
+    display: block;
+    left: 13px;
+    right: -32px;
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .pg-fa-seq > li:first-child::after {
+    left: 13px;
+    top: 5px;
+    width: auto;
+    height: 3px;
+  }
+  .pg-fa-seq > li:last-child::after {
+    right: 0;
+  }
+}
+
+/* ---------- the script and the agent ---------- */
+.pg-fa-vs {
+  overflow: hidden;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+}
+.pg-fa-vs > * + * {
+  border-top: 1px solid var(--hp-line);
+}
+.pg-fa-vs-head {
+  display: none;
+}
+.pg-fa-vs-what,
+.pg-fa-side,
+.pg-fa-vs .pg-ln-t {
+  padding: clamp(18px, 2vw, 26px) clamp(18px, 2.2vw, 30px);
+}
+.pg-fa-vs h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-fa-vs .pg-ln-meta {
+  margin-top: 8px;
+}
+.pg-fa-side {
+  display: block;
+  font-size: 1.0312rem;
+  line-height: 1.6;
+}
+.pg-fa-side:first-child {
+  color: var(--hp-muted);
+}
+.pg-fa-side:last-child,
+.pg-fa-vs .pg-ln-t {
+  margin: 0;
+  background: var(--hp-panel);
+  color: var(--hp-fg-2);
+}
+@media (max-width: 900px) {
+  .pg-fa-vs-what {
+    padding-bottom: 8px;
+  }
+  .pg-fa-side::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font: 500 12.5px/1.4 var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  .pg-fa-side:last-child::before {
+    color: var(--hp-accent);
+  }
+  .pg-fa-side:first-child {
+    padding-top: 8px;
+  }
+  .pg-fa-side:last-child {
+    border-top: 1px solid var(--hp-line);
+  }
+  .pg-fa-vs .pg-fa-vs-what:has(+ .pg-ln-t) {
+    padding-bottom: clamp(18px, 2vw, 26px);
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .pg-fa-vs article > p:not(.pg-ln-t) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-fa-side:last-child {
+    border-left: 1px solid var(--hp-line);
+    padding-top: 12px;
+  }
+  .pg-fa-side:first-child {
+    padding-top: 12px;
+    border-top: 1px solid transparent;
+  }
+}
+@media (min-width: 901px) {
+  .pg-fa-vs-head,
+  .pg-fa-vs article {
+    display: grid;
+    grid-template-columns: minmax(0, 3.4fr) minmax(0, 3.6fr) minmax(0, 5fr);
+  }
+  /* The paragraph is one, its two halves are two cells. */
+  .pg-fa-vs article > p:not(.pg-ln-t) {
+    display: contents;
+  }
+  .pg-fa-vs article > .pg-ln-t {
+    grid-column: 2 / -1;
+  }
+  .pg-fa-side,
+  .pg-fa-vs .pg-ln-t,
+  .pg-fa-vs-head > * + * {
+    border-left: 1px solid var(--hp-line);
+  }
+  .pg-fa-vs-head > * {
+    padding: 14px clamp(18px, 2.2vw, 30px);
+    font: 500 12.5px/1.3 var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--hp-muted);
+  }
+  .pg-fa-vs-head > :last-child {
+    background: var(--hp-panel);
+    color: var(--hp-accent);
+  }
+}
+
+/* ===== /ai-forecasting-software ===== */
+
+/* ---------- hero figure ---------- */
+.pg-fc-window {
+  fill: rgba(181, 212, 248, 0.07);
+}
+.pg-fc-actual .pg-l {
+  stroke: var(--hp-fg);
+}
+.pg-fc-actual .pg-d {
+  fill: var(--hp-fg);
+}
+.pg-fc-miss .pg-l {
+  stroke-width: 2.6;
+}
+
+.pg-fc-formula {
+  display: inline-block;
+  font: 500 0.94em/1.4 var(--font-mono);
+  letter-spacing: -0.045em;
+  word-spacing: -0.12em;
+  color: var(--hp-accent);
+}
+
+/* ---------- the workflow: a line that comes back to its start ---------- */
+.pg-fc-loop {
+  position: relative;
+  padding: 24px 20px 24px 0;
+  border: 1px dashed var(--hp-line-2);
+  border-left: 0;
+  border-radius: 0 28px 28px 0;
+}
+.pg-fc-loop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hp-accent);
+}
+.pg-fc-back {
+  position: absolute;
+  right: 42%;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 1.75;
+  background: var(--hp-bg);
+  transform: rotate(-90deg);
+}
+.pg-fc-loop ol {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+.pg-fc-loop li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 28px 28px;
+}
+.pg-fc-loop li:last-child {
+  padding-bottom: 0;
+}
+.pg-fc-loop li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+/* Revisit is open: it leads back to the first step. */
+.pg-fc-loop li:last-child::before {
+  border: 2px solid var(--hp-accent);
+  background: var(--hp-bg);
+}
+/* The heading stands first for a screen reader, the step number first for the eye. */
+.pg-fc-loop .pg-ln-meta,
+.pg-fc-series .pg-ln-meta {
+  order: -1;
+}
+.pg-fc-loop h3 {
+  margin-top: 8px;
+  font-size: clamp(1.7rem, 2.7vw, 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.pg-fc-loop .pg-ln-t {
+  max-width: 40rem;
+  margin-top: 12px;
+  font-size: 1rem;
+  color: var(--hp-muted);
+}
+@media (min-width: 901px) {
+  .pg .pg-fc-loop {
+    margin-top: calc(var(--pg-gap) + 8px);
+    padding: 0 clamp(20px, 2.6vw, 36px) clamp(26px, 2.8vw, 36px);
+    border-left: 1px dashed var(--hp-line-2);
+    border-radius: 28px;
+  }
+  .pg-fc-loop::before {
+    left: 28px;
+    right: 28px;
+    top: -1px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .pg-fc-back {
+    left: -7px;
+    right: auto;
+    top: 46%;
+    transform: none;
+  }
+  .pg-fc-loop ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  .pg-fc-loop li {
+    padding: 34px 0 0;
+  }
+  .pg-fc-loop li::before {
+    left: 0;
+    top: -7px;
+  }
+}
+
+/* ---------- three kinds of series ---------- */
+.pg-fc-series {
+  display: grid;
+  gap: 34px 40px;
+}
+.pg-fc-series > article {
+  display: flex;
+  flex-direction: column;
+}
+.pg-fc-sketch {
+  order: -2;
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+/* What happened is ink, what the model makes of it is blue. */
+.pg-fc-sketch .pg-l-mid {
+  stroke: var(--hp-fg);
+  stroke-opacity: 0.86;
+}
+.pg-fc-sketch g .pg-l-mid {
+  stroke: var(--hp-accent);
+}
+.pg-fc-sketch .pg-l-faint {
+  stroke: var(--hp-line-2);
+  stroke-opacity: 1;
+}
+.pg-fc-sketch .pg-l-strong {
+  stroke-width: 2.4;
+}
+.pg-fc-sketch .pg-ring {
+  fill: var(--hp-bg);
+}
+.pg-fc-sketch .pg-fl {
+  font-size: 12.5px;
+  letter-spacing: 0;
+}
+.pg-fc-series h3 {
+  margin-top: 4px;
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-fc-series .pg-ln-meta {
+  font-size: 13.5px;
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .pg-fc-series > article {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+  }
+  .pg-fc-sketch {
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+  .pg-fc-series > article > :not(.pg-fc-sketch) {
+    grid-column: 2;
+  }
+}
+@media (min-width: 901px) {
+  .pg-fc-series {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- the metric, its four grades to scale: 5, 10, 15 and the open end ---------- */
+.pg-fc-grades {
+  padding-top: clamp(22px, 2.2vw, 28px);
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-fc-grades-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+}
+.pg-fc-grades h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-fc-bands {
+  display: grid;
+  margin-top: 16px;
+}
+.pg-fc-bands > * {
+  position: relative;
+  padding: 9px 0 9px 26px;
+  font: 600 clamp(0.95rem, 1.35vw, 1.15rem) / 1.3 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.pg-fc-bands > ::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--hp-accent);
+}
+.pg-fc-bands > ::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 20px;
+  height: 1.5px;
+  background: var(--hp-fg);
+}
+.pg-fc-bands > :nth-child(3) {
+  padding-block: 16px;
+}
+.pg-fc-bands > :nth-child(3)::before {
+  opacity: 0.62;
+}
+.pg-fc-bands > :nth-child(4) {
+  padding-block: 24px;
+}
+.pg-fc-bands > :nth-child(4)::before {
+  opacity: 0.32;
+}
+.pg-fc-bands > :nth-child(5) {
+  padding-block: 16px;
+}
+.pg-fc-bands > :nth-child(5)::before {
+  background: repeating-linear-gradient(180deg, var(--hp-line-2) 0 2px, transparent 2px 6px);
+}
+.pg-fc-bands > .pg-fc-metric {
+  padding: 0 0 12px;
+  font: 500 13.5px/1.3 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--hp-muted);
+}
+.pg-fc-metric::before,
+.pg-fc-metric::after {
+  display: none;
+}
+.pg-fc-rest {
+  display: block;
+  max-width: 52rem;
+  margin-top: 20px;
+  font-size: 1.0312rem;
+  line-height: 1.62;
+  color: var(--hp-fg-2);
+}
+@media (min-width: 701px) {
+  .pg-fc-bands {
+    grid-template-columns: 5fr 10fr 15fr 10fr;
+  }
+  .pg-fc-bands > .pg-fc-metric {
+    grid-column: 1 / -1;
+    padding-bottom: 14px;
+  }
+  .pg-fc-bands > :not(.pg-fc-metric) {
+    padding: 22px 12px 0 0;
+  }
+  .pg-fc-bands > :nth-child(2):not(.pg-fc-metric) {
+    padding-right: 0;
+  }
+  .pg-fc-bands > :not(.pg-fc-metric)::before {
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 10px;
+  }
+  .pg-fc-bands > :not(.pg-fc-metric)::after {
+    left: 0;
+    top: -5px;
+    width: 1.5px;
+    height: 20px;
+  }
+  .pg-fc-bands > :nth-child(5)::before {
+    background: repeating-linear-gradient(90deg, var(--hp-line-2) 0 2px, transparent 2px 6px);
+  }
+}
+
+/* ===== /continuous-finance ===== */
+
+.pg-cf-def > :last-child {
+  margin-top: 20px;
+}
+/* ---------- what waits, and what no longer does ---------- */
+.pg .pg-cf-gaps {
+  margin-top: var(--pg-gap);
+}
+.pg-cf-gaps > .pg-ln-state {
+  display: block;
+  margin-bottom: 20px;
+}
+.pg-cf-gap {
+  display: grid;
+  grid-template-columns: auto minmax(24px, 1fr);
+  align-items: center;
+  gap: 6px 14px;
+  padding: 15px 0;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-cf-gap .pg-ln-lead {
+  white-space: nowrap;
+}
+.pg-cf-gap > :last-child {
+  grid-column: 1 / -1;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--hp-muted);
+}
+.pg-cf-gap > i {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--hp-alarm) 0 3px, transparent 3px 9px);
+}
+.pg-cf-after {
+  display: block;
+  padding-top: 18px;
+  border-top: 1px solid var(--hp-line-2);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--hp-fg-2);
+}
+@media (min-width: 701px) {
+  .pg-cf-gap {
+    grid-template-columns: auto minmax(40px, 1fr) minmax(0, 46%);
+    gap: 20px;
+  }
+  .pg-cf-gap > :last-child {
+    grid-column: auto;
+  }
+}
+/* The waits run out to their full length, one under the other, once. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-cf-gaps[data-play="wait"] .pg-cf-gap > i {
+    clip-path: inset(0 100% 0 0);
+  }
+  .pg-cf-gaps[data-play="run"] .pg-cf-gap > i {
+    animation: pg-cf-wait 1.5s linear calc(var(--i) * 0.25s) both;
+  }
+}
+@keyframes pg-cf-wait {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.pg .pg-cf-gone {
+  margin-top: var(--pg-gap);
+}
+.pg-cf-gone > .pg-ln-state {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--hp-accent);
+}
+.pg-cf-done {
+  display: grid;
+  gap: 6px 20px;
+  padding: 15px 0;
+  border-top: 2px solid var(--hp-accent);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--hp-fg-2);
+}
+.pg-cf-done > i {
+  display: none;
+}
+.pg-cf-done .pg-ln-num {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.1;
+}
+@media (min-width: 701px) {
+  .pg-cf-done {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 41%);
+    align-items: center;
+    border-top: 1px solid var(--hp-line);
+  }
+}
+@media (min-width: 901px) {
+  .pg-cf-done {
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 46%);
+  }
+  .pg-cf-done > i {
+    display: block;
+    height: 2px;
+    background: var(--hp-accent);
+  }
+}
+.pg .pg-cf-built {
+  margin-top: var(--pg-gap);
+}
+.pg-cf-built > .pg-ln-lead {
+  display: block;
+  margin-bottom: 10px;
+}
+.pg-cf-built > .pg-ln-body {
+  display: block;
+  max-width: 58rem;
+}
+
+/* ---------- the same work, two ways ---------- */
+.pg-cf-rows {
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-cf-row {
+  display: grid;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-cf-row h3 {
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hp-muted);
+}
+/* The heading, "from → to" and the text stay three elements in this order; their
+   parts are placed one by one. */
+.pg-cf-row > p {
+  display: contents;
+}
+.pg-cf-was,
+.pg-cf-now {
+  font: 700 clamp(1.5rem, 2.7vw, 2.25rem) / 1.05 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.pg-cf-was,
+.pg-cf-batch {
+  color: var(--hp-muted);
+}
+.pg-cf-now {
+  color: var(--hp-accent);
+}
+.pg-cf-ar {
+  font: 400 1.1rem/1 var(--font-mono);
+  color: var(--hp-accent);
+}
+.pg-cf-batch,
+.pg-cf-cont {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.pg-cf-cont {
+  font-size: 1.0312rem;
+  color: var(--hp-fg-2);
+}
+.pg-cf-row strong {
+  font-weight: 700;
+}
+.pg-cf-cont strong {
+  color: var(--hp-fg);
+}
+@media (max-width: 700px) {
+  .pg-cf-row > p > * {
+    padding-left: 22px;
+  }
+  .pg-cf-was,
+  .pg-cf-batch {
+    border-left: 1px dashed var(--hp-line-2);
+  }
+  .pg-cf-batch,
+  .pg-cf-cont {
+    padding-top: 6px;
+  }
+  .pg-cf-batch {
+    order: 1;
+  }
+  .pg-cf-row > p > .pg-cf-ar {
+    order: 2;
+    justify-self: start;
+    margin: 6px 0 6px -9px;
+    padding: 0;
+    transform: rotate(90deg);
+  }
+  .pg-cf-now {
+    order: 3;
+  }
+  .pg-cf-cont {
+    order: 4;
+  }
+  .pg-cf-row > p > .pg-cf-now,
+  .pg-cf-row > p > .pg-cf-cont {
+    padding-left: 21px;
+    border-left: 2px solid var(--hp-accent);
+  }
+}
+@media (min-width: 701px) {
+  .pg-cf-row {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    align-items: baseline;
+    row-gap: 10px;
+    padding: clamp(20px, 2.4vw, 30px) 0;
+  }
+  .pg-cf-row h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .pg-cf-was,
+  .pg-cf-batch {
+    grid-column: 1;
+    padding-right: 24px;
+  }
+  .pg-cf-ar {
+    grid-column: 2;
+  }
+  .pg-cf-now,
+  .pg-cf-cont {
+    grid-column: 3;
+  }
+  .pg-cf-was,
+  .pg-cf-ar,
+  .pg-cf-now {
+    grid-row: 2;
+  }
+  .pg-cf-batch,
+  .pg-cf-cont {
+    grid-row: 3;
+  }
+}
+@media (min-width: 901px) {
+  .pg-cf-row {
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 4.6fr) 40px minmax(0, 5fr);
+  }
+  .pg-cf-row h3 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pg-cf-was,
+  .pg-cf-ar,
+  .pg-cf-now {
+    grid-row: 1;
+  }
+  .pg-cf-batch,
+  .pg-cf-cont {
+    grid-row: 2;
+  }
+  .pg-cf-was,
+  .pg-cf-batch {
+    grid-column: 2;
+  }
+  .pg-cf-ar {
+    grid-column: 3;
+  }
+  .pg-cf-now,
+  .pg-cf-cont {
+    grid-column: 4;
+  }
+}
+
+/* ---------- one foundation, and what stands on it ---------- */
+.pg-cf-slab {
+  display: grid;
+  gap: 14px 56px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--hp-accent);
+  border-radius: 14px;
+  background: var(--hp-panel);
+}
+.pg-cf-slab .pg-ln-meta {
+  order: -1;
+  font: 600 clamp(1.6rem, 3.3vw, 2.8rem) / 1.05 var(--font-mono);
+  letter-spacing: -0.055em;
+  word-spacing: -0.18em;
+}
+.pg-cf-slab h3 {
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-cf-slab .pg-ln-t {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+.pg-cf-legs {
+  display: grid;
+}
+.pg .pg-cf-legs {
+  margin-top: 0;
+}
+.pg-cf-legs > article {
+  position: relative;
+  padding: 32px 0 0 38px;
+}
+.pg-cf-legs > article::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hp-accent);
+}
+.pg-cf-legs > article::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: calc(32px + 0.45em);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-cf-legs > article:last-child::before {
+  bottom: auto;
+  height: calc(32px + 0.8em);
+}
+.pg-cf-legs h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-cf-legs .pg-ln-meta {
+  margin-top: 6px;
+  font-size: 13.5px;
+}
+@media (min-width: 901px) {
+  .pg-cf-slab {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .pg-cf-slab .pg-ln-meta {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .pg-cf-slab h3,
+  .pg-cf-slab .pg-ln-t {
+    grid-column: 2;
+  }
+  .pg-cf-legs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 40px;
+  }
+  .pg-cf-legs > article {
+    padding: 54px 0 0;
+  }
+  .pg-cf-legs > article::before,
+  .pg-cf-legs > article:last-child::before {
+    bottom: auto;
+    height: 34px;
+  }
+  .pg-cf-legs > article::after {
+    top: 30px;
+  }
+}
+
+/* ===== /financial-close-software ===== */
+
+/* ---------- three waits, each with what took its place ---------- */
+.pg-cl-waits > li {
+  display: grid;
+  gap: 10px 40px;
+}
+.pg-cl-waits .pg-ln-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.pg-cl-waits .pg-ln-to {
+  font-size: clamp(1.2rem, 1.55vw, 1.35rem);
+}
+.pg-cl-waits p > .pg-ln-lead {
+  display: block;
+  margin-bottom: 6px;
+}
+@media (min-width: 701px) {
+  .pg-cl-waits > li {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+  .pg-cl-waits .pg-ln-pair {
+    display: grid;
+    gap: 8px;
+  }
+}
+@media (min-width: 901px) {
+  .pg-cl-waits > li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  }
+  .pg-cl-waits p {
+    display: contents;
+  }
+  .pg-cl-waits p > .pg-ln-lead {
+    margin: 0;
+  }
+}
+.pg-cl-record {
+  display: grid;
+  gap: 16px 56px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--hp-fg-2);
+}
+.pg .pg-cl-record {
+  margin-top: clamp(24px, 2.8vw, 36px);
+}
+@media (min-width: 701px) {
+  .pg-cl-record {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- a drawing over each of the four savings ---------- */
+.pg-cl-viz {
+  height: 104px;
+  margin-bottom: 20px;
+}
+.pg-cl-big {
+  font: 600 2.1rem/1 var(--font-mono);
+  letter-spacing: -0.045em;
+  word-spacing: -0.18em;
+  color: var(--hp-accent);
+}
+.pg-cl-old {
+  font: 400 13px/1 var(--font-mono);
+  color: var(--hp-muted);
+  text-decoration: line-through;
+}
+/* day 1 of 5 */
+.pg-cl-days {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.pg-cl-days > i {
+  width: 1.5px;
+  height: 30px;
+  background: var(--hp-line-2);
+}
+.pg-cl-days > i:first-child {
+  width: 3px;
+  height: 44px;
+  background: var(--hp-accent);
+}
+.pg-cl-days > .pg-cl-big {
+  position: absolute;
+  left: 14px;
+  top: 24px;
+}
+.pg-cl-days > .pg-cl-old {
+  position: absolute;
+  right: 0;
+  top: 44px;
+}
+/* 90 minutes of 40 hours, to scale */
+.pg-cl-hours {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.pg-cl-hours > i {
+  width: 100%;
+  height: 6px;
+  background: var(--hp-line-2);
+}
+.pg-cl-hours > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.pg-cl-hours > div > i {
+  flex: none;
+  width: 3.75%;
+  height: 6px;
+  background: var(--hp-accent);
+}
+/* what the trail keeps, by kind of save */
+.pg-cl-log {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, auto) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 6px;
+  max-width: 460px;
+  font: 500 12px/1.2 var(--font-mono);
+  color: var(--hp-muted);
+}
+.pg-cl-log > span:nth-child(-n + 5) {
+  text-align: center;
+}
+.pg-cl-log > i {
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-cl-log > .pg-cl-most {
+  background: none;
+  border: 1.5px solid var(--hp-accent);
+}
+.pg-cl-log > .pg-cl-none {
+  height: 1px;
+  border-radius: 0;
+  background: var(--hp-line-2);
+}
+/* rollups to leaves */
+.pg-cl-tree {
+  height: 104px;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+}
+.pg-cl-tree svg {
+  height: 104px;
+}
+
+/* ---------- the comparison: every close starts on day 0 ---------- */
+.pg-cl-table .pg-bar {
+  height: 14px;
+}
+.pg-cl-table .pg-bar i {
+  left: 0;
+  right: calc(100% - var(--from) / var(--max) * 100%);
+  top: 3px;
+  bottom: 3px;
+}
+/* From the shortest to the longest usual close: open. */
+.pg-cl-table .pg-bar::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--from) / var(--max) * 100%);
+  right: calc(100% - var(--to) / var(--max) * 100%);
+  top: 3px;
+  bottom: 3px;
+  background: repeating-linear-gradient(90deg, var(--hp-line-2) 0 2px, transparent 2px 5px);
+}
+.pg-cl-table .pg-scale-us .pg-bar::after {
+  top: 0;
+  bottom: 0;
+  background: var(--hp-accent);
+}
+/* Our row stands on its own ground, its value as large as the claim. */
+.pg-cl-table .pg-scale-us > * {
+  background: var(--hp-panel);
+}
+.pg-cl-table .pg-scale-us th {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--hp-fg);
+}
+.pg-cl-table .pg-scale-us td {
+  font-weight: 500;
+  color: var(--hp-fg-2);
+}
+.pg-cl-table .pg-scale-us .pg-bar + span {
+  font: 600 1.55rem/1.1 var(--font-mono);
+  letter-spacing: -0.045em;
+  word-spacing: -0.18em;
+  color: var(--hp-accent);
+}
+@media (min-width: 768px) {
+  .pg-cl-table th:first-child {
+    padding-left: 20px;
+  }
+  .pg-cl-table thead tr > *,
+  .pg-cl-table tbody tr:not(.pg-scale-us) > * {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .pg-cl-table .pg-scale tbody .pg-scale-us {
+    padding: 20px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--hp-panel);
+  }
+}
+
+/* ===== the three pages whose text names addresses ===== */
+
+/* An address keeps to one line and holds on to the full stop or bracket after it. */
+.pg:has(.pg-fa-fig, .pg-fc-window, .pg-cf-rows) [class^="pg-"] > a.text-gold {
+  display: inline;
+  white-space: nowrap;
+}

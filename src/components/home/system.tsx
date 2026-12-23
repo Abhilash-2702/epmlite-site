@@ -1,27 +1,33 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Band, SectionHead } from "./band";
 import { onStillChange, still } from "@/lib/motion";
 import { AUTO_MS, SSTEPS } from "./system-data";
 import { CollapseStep, CompressionStep, ImpactStep } from "./system-steps";
 
-// System band (navy, id="system": the hero's "Explore Nash" scrolls here),
-// ported from the mock-up's .sys block and the "System section" of its script:
-// a three-step stepper beside one canvas (Collapse, Compression, Impact).
+// The three-step stepper beside one canvas (Collapse, Compression, Impact),
+// ported from the mock-up's .sys block and the "System section" of its script.
+// SystemStepper is used twice: by the homepage's System band (navy, id="system":
+// the hero's "Explore Nash" scrolls there) and by /system, which puts its own
+// head above the steps.
 //
-// Behaviour kept from the mock-up:
+// Behaviour:
 // - auto-advance: the connector under the open step fills over AUTO_MS, then
 //   the next step opens (step 3 has no connector and simply waits AUTO_MS);
-// - clicking a step opens it and restarts the timer;
+// - a click on a step opens it and ends the auto-advance for good: from then on
+//   the visitor decides;
 // - the pointer over the band, or keyboard focus on a step, holds the timer;
 //   leaving restarts it from zero;
 // - an IntersectionObserver (threshold 0.12) on the stepper and canvas: coming
 //   into view rebuilds the open step and starts the timer; leaving stops it;
-// - motion reduced or paused: no auto-advance, and the Compression bar opens at 0.7%
-//   (the CSS drops the animations).
+// - motion reduced or paused: no auto-advance (the CSS drops the animations).
+//
+// All three steps are always in the page, on top of each other in one grid cell:
+// the canvas is as high as the highest of them and never changes its height, and
+// a search engine reads all three. Only the open one is visible.
 //
 // Every rebuild in the mock-up (renderSys) is a bump of view.run here, which
-// remounts the canvas head and body (their step-in replays, the body's
-// animations, timers and observers start over).
+// remounts the open step (its step-in replays, the body's animations and
+// observers start over).
 
 const BODIES = [CollapseStep, CompressionStep, ImpactStep];
 
@@ -33,7 +39,8 @@ function CheckMark() {
   );
 }
 
-export function SystemBand() {
+/** `head` stands above the steps, in their column. Without it the steps have the column to themselves. */
+export function SystemStepper({ head }: { head?: ReactNode }) {
   const [view, setView] = useState({ step: 0, run: 0 });
   const sysRef = useRef<HTMLDivElement>(null);
   const connRefs = useRef<(HTMLElement | null)[]>([]);
@@ -108,7 +115,6 @@ export function SystemBand() {
             if (sys.visible && !w) renderSys(sys.step);
             else if (!sys.visible) {
               cancelAnimationFrame(sys.raf);
-              sys.chosen = false;
             }
           });
         },
@@ -160,9 +166,86 @@ export function SystemBand() {
     return () => cancelAnimationFrame(sys.raf);
   }, [view]);
 
-  const s = SSTEPS[view.step];
-  const Body = BODIES[view.step];
+  const steps = (
+    <ul className="hp-stepper" role="list" ref={stepsRef}>
+      {SSTEPS.map((st, i) => {
+        const active = i === view.step;
+        const done = i < view.step;
+        return (
+          <li key={st.n}>
+            {i < 2 ? (
+              <span className="hp-conn" aria-hidden="true">
+                <b
+                  ref={(el) => {
+                    connRefs.current[i] = el;
+                  }}
+                />
+              </span>
+            ) : null}
+            <button
+              className={`hp-step-btn${done ? " hp-done" : ""}`}
+              type="button"
+              data-i={i}
+              aria-current={active ? "step" : undefined}
+              onClick={() => {
+                ctl.current.chosen = true;
+                renderSys(i);
+              }}
+            >
+              <span className="hp-step-node">{done ? <CheckMark /> : st.n}</span>
+              <span className="hp-step-txt">
+                <span className="hp-step-lab">{st.label}</span>
+                <span className="hp-step-tag">{st.tag}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
+  return (
+    <div className="hp-sys" ref={sysRef}>
+      {head ? (
+        <div className="hp-sys-side">
+          {head}
+          {steps}
+        </div>
+      ) : (
+        steps
+      )}
+      {/* The screen stays navy on a light band. */}
+      <div className="hp-canvas hp-navy">
+        <div className="hp-canvas-in">
+          <div className="hp-views">
+            {SSTEPS.map((st, i) => {
+              const Body = BODIES[i];
+              const on = i === view.step;
+              const stepIn = on ? " hp-step-in" : "";
+              return (
+                <div
+                  className={`hp-view${on ? "" : " hp-view-off"}`}
+                  key={on ? `on-${i}-${view.run}` : `off-${i}`}
+                >
+                  <div className={`hp-canvas-head${stepIn}`}>
+                    <span>{`${st.n} / ${st.label.toUpperCase()}`}</span>
+                    <i />
+                    <span>{st.tag}</span>
+                  </div>
+                  <div className={`hp-canvas-body${stepIn}`}>
+                    <Body />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SystemBand() {
   return (
     <Band id="system" tone="navy">
       <SectionHead
@@ -176,55 +259,7 @@ export function SystemBand() {
         }
         lede="Most EPM tools sell you modules. NashOS gives you one system that operates as one."
       />
-      <div className="hp-sys" ref={sysRef}>
-        <ul className="hp-stepper" role="list" ref={stepsRef}>
-          {SSTEPS.map((st, i) => {
-            const active = i === view.step;
-            const done = i < view.step;
-            return (
-              <li key={st.n}>
-                {i < 2 ? (
-                  <span className="hp-conn" aria-hidden="true">
-                    <b
-                      ref={(el) => {
-                        connRefs.current[i] = el;
-                      }}
-                    />
-                  </span>
-                ) : null}
-                <button
-                  className={`hp-step-btn${done ? " hp-done" : ""}`}
-                  type="button"
-                  data-i={i}
-                  aria-current={active ? "step" : undefined}
-                  onClick={() => {
-                    ctl.current.chosen = true;
-                    renderSys(i);
-                  }}
-                >
-                  <span className="hp-step-node">{done ? <CheckMark /> : st.n}</span>
-                  <span className="hp-step-txt">
-                    <span className="hp-step-lab">{st.label}</span>
-                    <span className="hp-step-tag">{st.tag}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="hp-canvas">
-          <div className="hp-canvas-in">
-            <div className="hp-canvas-head hp-step-in" key={`head-${view.run}`}>
-              <span>{`${s.n} / ${s.label.toUpperCase()}`}</span>
-              <i />
-              <span>{s.tag}</span>
-            </div>
-            <div className="hp-canvas-body hp-step-in" key={`body-${view.run}`}>
-              <Body />
-            </div>
-          </div>
-        </div>
-      </div>
+      <SystemStepper />
     </Band>
   );
 }

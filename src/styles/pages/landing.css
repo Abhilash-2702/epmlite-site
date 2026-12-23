@@ -1,0 +1,1010 @@
+/* The search landing pages: /financial-close-software, /agentic-fpa-platform, /finance-automation-software,
+   /ai-forecasting-software, /ai-agents-for-finance, /cfo-ai-tools, /continuous-finance.
+   Imported by components/page/landing/parts.tsx, loaded after pages.css and written by the same rules: every
+   class starts with pg-, colours only through the --hp-* tokens, complete without motion.
+   First the parts all seven share (pg-ln-), then what belongs to one page. */
+
+/* ---------- shared: type ---------- */
+.pg-ln-state {
+  font: 700 clamp(1.4rem, 2.35vw, 2.05rem) / 1.2 var(--font-display);
+  letter-spacing: -0.03em;
+}
+p.pg-ln-state,
+span.pg-ln-state {
+  max-width: 34em;
+  text-wrap: balance;
+}
+span.pg-ln-state {
+  display: block;
+}
+/* The kit asks for this too, but home.css (.hp-home p) wins over a single class. */
+.pg-hero .pg-hero-sub {
+  text-wrap: balance;
+}
+.pg-ln-lead {
+  font: 600 clamp(1.2rem, 1.75vw, 1.5rem) / 1.28 var(--font-display);
+  letter-spacing: -0.022em;
+  color: var(--hp-fg);
+  text-wrap: pretty;
+}
+.pg-ln-was {
+  color: var(--hp-muted);
+}
+.pg-ln-body {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--hp-fg-2);
+}
+.pg-ln-t {
+  margin-top: 10px;
+  font-size: 1.0312rem;
+  line-height: 1.62;
+  color: var(--hp-fg-2);
+}
+.pg-ln-meta {
+  font: 500 12.5px/1.45 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--hp-accent);
+}
+/* A title and its small line: the line stands above, the title comes first in the text. */
+.pg-ln-titled {
+  display: flex;
+  flex-direction: column;
+}
+.pg-ln-titled .pg-ln-meta {
+  order: -1;
+}
+.pg-ln-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  word-spacing: -0.18em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hp-accent);
+}
+/* Links in the text carry a line under them: colour alone does not tell them apart. */
+[class^="pg-ln-"] a:not(.hp-btn),
+.pg-ln a:not(.hp-btn) {
+  color: var(--hp-accent);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--hp-line-2);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.24s ease-out;
+}
+[class^="pg-ln-"] a:not(.hp-btn):hover,
+.pg-ln a:not(.hp-btn):hover {
+  text-decoration-color: currentColor;
+}
+
+/* A page address goes to the next line in one piece, unless it is wider than the line. */
+[class^="pg-ln-"] a.text-gold,
+.pg-ln a.text-gold {
+  display: inline-block;
+}
+
+/* ---------- shared: a rule above a block ---------- */
+.pg-ln-ruled {
+  padding-top: clamp(22px, 2.2vw, 28px);
+  border-top: 1px solid var(--hp-line-2);
+}
+
+/* ---------- shared: statement left, the rest of the paragraph right ---------- */
+.pg-ln-rows {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-ln-rows > * {
+  display: grid;
+  gap: 10px 56px;
+  padding: clamp(22px, 2.2vw, 28px) 0;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-ln-rows > :first-child {
+  border-top-color: var(--hp-line-2);
+}
+.pg-ln-rest {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--hp-fg-2);
+}
+@media (min-width: 901px) {
+  .pg-ln-rows > * {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---------- shared: two columns of prose ---------- */
+.pg-ln-cols {
+  display: grid;
+  gap: 32px 56px;
+}
+.pg-ln-cols,
+.pg-ln-cols p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--hp-fg-2);
+}
+.pg-ln-cols .pg-ln-lead {
+  display: block;
+  margin-bottom: 10px;
+}
+@media (min-width: 701px) {
+  .pg-ln-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- shared: one frame with hairlines ---------- */
+.pg-ln-frame {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-line);
+}
+.pg-ln-frame > * {
+  min-width: 0;
+  padding: clamp(22px, 2.6vw, 34px);
+  background: var(--hp-panel);
+}
+.pg-ln-frame h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-ln-frame .pg-ln-t {
+  font-size: 1rem;
+  color: var(--hp-muted);
+}
+@media (min-width: 701px) {
+  .pg-ln-frame {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- shared: from what, to what ---------- */
+.pg-ln-pair {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.pg-ln-from,
+.pg-ln-ar {
+  font: 400 15px/1.25 var(--font-mono);
+  color: var(--hp-muted);
+}
+.pg-ln-from {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.pg-ln-to {
+  font: 600 clamp(1.25rem, 1.9vw, 1.6rem) / 1.15 var(--font-mono);
+  letter-spacing: -0.045em;
+  word-spacing: -0.18em;
+  color: var(--hp-accent);
+}
+.pg-ln-pair-row {
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  margin-top: 10px;
+}
+.pg-ln-pair-row .pg-ln-to {
+  grid-column: 1 / -1;
+}
+
+/* ---------- shared: a sentence as steps on a line ---------- */
+.pg-ln-chain {
+  --dot: 11px;
+  --first: 1.45em; /* the first line's height, where the dot stands when the steps are stacked */
+  display: grid;
+}
+.pg-ln-step {
+  position: relative;
+  display: block;
+  padding: 0 0 20px 32px;
+  font: 600 1.0625rem/1.4 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--hp-fg);
+}
+.pg-ln-step:last-child {
+  padding-bottom: 0;
+}
+.pg-ln-step::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 4px;
+  top: calc(var(--first) / 2 - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-ln-step::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: calc(var(--first) / 2);
+  bottom: calc(var(--first) / -2);
+  width: 1px;
+  background: var(--hp-accent);
+  transform-origin: 0 0;
+}
+.pg-ln-step:last-child::after {
+  display: none;
+}
+.pg-ln-draft::after {
+  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, transparent 2px 7px);
+}
+.pg-ln-person {
+  --dot: 19px;
+  color: var(--hp-accent);
+}
+.pg-ln-person::before {
+  left: 0;
+  border: 2px solid var(--hp-accent);
+  background: var(--ground, var(--hp-bg));
+}
+@media (min-width: 901px) {
+  .pg-ln-chain {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .pg-ln-step,
+  .pg-ln-step:last-child {
+    padding: 32px 22px 0 0;
+  }
+  .pg-ln-step::before {
+    left: 0;
+    top: calc(10px - var(--dot) / 2);
+  }
+  .pg-ln-step::after {
+    left: 0;
+    right: 0;
+    top: 9.5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .pg-ln-draft::after {
+    background: repeating-linear-gradient(90deg, var(--hp-accent) 0 2px, transparent 2px 7px);
+  }
+}
+/* The line runs on from step to step, once. */
+[data-play="wait"] > .pg-ln-step::before,
+[data-play="wait"] > .pg-ln-step::after {
+  opacity: 0;
+}
+[data-play="run"] > .pg-ln-step::before {
+  animation: pg-fade 0.3s ease-out calc(var(--i) * 0.45s) both;
+}
+[data-play="run"] > .pg-ln-step::after {
+  animation: pg-ln-down 0.45s linear calc(var(--i) * 0.45s + 0.15s) both;
+}
+@media (min-width: 901px) {
+  [data-play="run"] > .pg-ln-step::after {
+    animation-name: pg-ln-across;
+  }
+}
+/* A clip, so that a dotted line keeps its dots while it grows. */
+@keyframes pg-ln-across {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pg-ln-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ---------- shared: labels of a figure that keep their distance to a point at every size ---------- */
+.pg-ln-above > .pg-fl {
+  translate: 0 calc(-100% - 7px);
+}
+/* clear of a ring on the line */
+.pg-ln-ring > .pg-fl {
+  translate: 0 calc(-100% - 13px);
+}
+.pg-ln-below > .pg-fl {
+  translate: 0 8px;
+}
+.pg-ln-beside > .pg-fl {
+  translate: 0 -50%;
+}
+.pg-ln-plain > .pg-fl {
+  color: var(--hp-fg);
+}
+@media (max-width: 400px) {
+  .pg-hero-fig :is(.pg-ln-above, .pg-ln-below, .pg-ln-beside) > .pg-fl,
+  .pg-ln-drawing .pg-fl {
+    letter-spacing: 0;
+  }
+}
+
+/* ---------- shared: small drawings inside a band (landing/drawings.tsx) ---------- */
+.pg-ln-drawing {
+  display: block;
+  max-width: 360px;
+}
+.pg-ln-mini {
+  max-width: 440px;
+}
+.pg-ln-bar {
+  stroke-width: 8;
+}
+
+/* ---------- /agentic-fpa-platform ---------- */
+.pg-ln-two {
+  display: grid;
+  overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+}
+.pg-ln-two > p {
+  padding: clamp(22px, 2.8vw, 38px);
+}
+.pg-ln-two > :first-child {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-muted);
+  border-bottom: 1px solid var(--hp-line-2);
+}
+.pg-ln-two > :first-child .pg-ln-lead {
+  display: block;
+  margin-bottom: 8px;
+  color: inherit;
+}
+.pg-ln-two > :last-child {
+  --ground: var(--hp-panel);
+  background: var(--hp-panel);
+}
+.pg-ln-two .pg-ln-chain {
+  margin-top: 22px;
+}
+.pg-ln-two + p {
+  margin-top: 26px;
+  max-width: 44rem;
+  text-wrap: balance;
+}
+@media (min-width: 901px) {
+  .pg-ln-two {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .pg-ln-two > :first-child {
+    border-right: 1px solid var(--hp-line-2);
+    border-bottom: 0;
+  }
+  .pg-ln-two .pg-ln-chain {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.8fr);
+    margin-top: 30px;
+  }
+  .pg-ln-two .pg-ln-step {
+    padding-right: 14px;
+  }
+}
+
+/* The four groups of tools: one word, what it does, and its stretch of the hero's line. */
+.pg-ln-words {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-ln-words > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 20px;
+  padding: clamp(18px, 2vw, 26px) 0;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-ln-words h3 {
+  font-size: clamp(2.3rem, 5.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.pg-ln-words p {
+  grid-column: 1 / -1;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+.pg-ln-words svg {
+  display: block;
+  width: min(120px, 30vw);
+  height: auto;
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.pg-ln-words .pg-ln-thin {
+  stroke-width: 1.25;
+  opacity: 0.5;
+}
+.pg-ln-words .pg-ln-dots {
+  stroke-dasharray: 2 6;
+}
+.pg-ln-words circle {
+  fill: var(--hp-bg);
+}
+@media (min-width: 901px) {
+  .pg-ln-words > li {
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 5.2fr) 176px;
+    gap: 40px;
+  }
+  .pg-ln-words p {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.125rem;
+  }
+  .pg-ln-words svg {
+    width: 176px;
+  }
+}
+
+/* The path of one change, and the three other controls under it. */
+.pg-ln-gate {
+  overflow: hidden;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+}
+.pg-ln-gate > article {
+  --ground: var(--hp-panel);
+  padding: clamp(22px, 3vw, 40px);
+  background: var(--hp-panel);
+}
+.pg-ln-gate > article h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.pg-ln-gate .pg-ln-chain {
+  margin-top: clamp(22px, 2.6vw, 34px);
+}
+.pg-ln-gate .pg-ln-step {
+  font-size: 1.1rem;
+}
+.pg-ln-gate > div {
+  display: grid;
+  gap: 1px;
+  background: var(--hp-line);
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-ln-gate > div > article {
+  padding: clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px) clamp(22px, 2.6vw, 34px);
+  background: var(--hp-bg);
+}
+.pg-ln-gate > div h3 {
+  font-size: clamp(1.2rem, 1.6vw, 1.35rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.pg-ln-gate > div p {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--hp-muted);
+}
+@media (min-width: 901px) {
+  .pg-ln-gate > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- /ai-agents-for-finance ---------- */
+/* A block that opens with a sentence instead of a headline hangs on the line all the same. */
+.pg-ln-node {
+  position: relative;
+  --at: calc(0.6 * clamp(1.4rem, 2.35vw, 2.05rem));
+}
+.pg-ln-node::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pg-out) - var(--pg-node) / 2 + 0.5px);
+  top: calc(var(--at) - var(--pg-node) / 2);
+  width: var(--pg-node);
+  height: var(--pg-node);
+  border: 1.5px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-bg);
+}
+.pg-ln-node::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--pg-out) + 8px);
+  top: var(--at);
+  width: var(--pg-tick);
+  height: 1px;
+  background: var(--hp-line-2);
+}
+/* The definition: a sentence, its point in the largest type of the page, the detail. */
+.pg-ln-def > span {
+  display: block;
+}
+.pg-ln-def .pg-ln-say {
+  margin: clamp(20px, 2.6vw, 34px) 0 clamp(16px, 2vw, 26px);
+  font: 700 clamp(2rem, 4.75vw, 3.9rem) / 1.04 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.pg-ln-def .pg-ln-body {
+  max-width: 52rem;
+}
+/* The four groups of tools along one line. */
+.pg-ln-cats .pg-ln-chain {
+  margin-top: 24px;
+}
+.pg-ln-cats .pg-ln-step {
+  --first: 1.5em;
+  font: 400 1rem/1.6 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--hp-fg-2);
+}
+.pg-ln-cats .pg-ln-step b {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 1.3rem/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--hp-fg);
+}
+@media (min-width: 901px) {
+  .pg-ln-cats .pg-ln-step:not(:last-child) {
+    padding-right: 28px;
+  }
+}
+
+/* One request on its way through the agent: asked, worked through, handed back. */
+.pg-ln-run {
+  display: block;
+  overflow: hidden;
+  margin-top: clamp(22px, 2.8vw, 34px);
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-panel);
+}
+.pg-ln-run > span {
+  display: block;
+  padding: clamp(18px, 2.2vw, 28px) clamp(18px, 2.6vw, 34px);
+}
+.pg-ln-ask {
+  background: var(--hp-panel-2);
+  border-bottom: 1px solid var(--hp-line-2);
+  font: 600 clamp(1.2rem, 2vw, 1.6rem) / 1.3 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--hp-accent);
+}
+.pg-ln-run > .pg-ln-calls {
+  display: grid;
+  gap: 26px 56px;
+  align-items: center;
+}
+@media (min-width: 901px) {
+  .pg-ln-run > .pg-ln-calls {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+}
+.pg-ln-calls .pg-ln-chain {
+  --ground: var(--hp-panel);
+  display: block;
+}
+.pg-ln-calls .pg-ln-step,
+.pg-ln-calls .pg-ln-step:last-child {
+  padding: 0 0 18px 32px;
+  font: 400 1.0625rem/1.55 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--hp-fg-2);
+}
+.pg-ln-calls .pg-ln-step:last-child {
+  padding-bottom: 0;
+}
+.pg-ln-calls .pg-ln-step::before {
+  left: 4px;
+  top: calc(var(--first) / 2 - var(--dot) / 2 + 1px);
+}
+.pg-ln-calls .pg-ln-step::after {
+  left: 9px;
+  right: auto;
+  top: calc(var(--first) / 2);
+  bottom: calc(var(--first) / -2);
+  width: 1px;
+  height: auto;
+}
+/* The words that only announce the steps are the line's open beginning. */
+.pg-ln-calls .pg-ln-step:first-child {
+  color: var(--hp-muted);
+}
+.pg-ln-calls .pg-ln-step:first-child::before {
+  border: 1.5px solid var(--hp-accent);
+  background: var(--hp-panel);
+}
+.pg-ln-calls [data-play="run"] > .pg-ln-step::after {
+  animation-name: pg-ln-down;
+}
+.pg-ln-run > .pg-ln-out {
+  border-top: 1px dashed var(--hp-line-2);
+  font: 600 clamp(1.1rem, 1.6vw, 1.35rem) / 1.35 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Two ways into the books: what the agent proposes passes four gates; data loads have their own. */
+.pg-ln-paths {
+  display: grid;
+  gap: 30px 56px;
+  align-items: start;
+}
+.pg-ln-gates {
+  display: block;
+  margin-top: 22px;
+}
+.pg-ln-gates > span {
+  position: relative;
+  display: block;
+  padding: 16px 0 16px 32px;
+  border-top: 1px solid var(--hp-line);
+  font-size: 1.0312rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+/* One line passes through all four gates. */
+.pg-ln-gates > span::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 21px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-bg);
+}
+.pg-ln-gates > span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 36px;
+  bottom: -22px;
+  width: 1px;
+  background: var(--hp-accent);
+}
+.pg-ln-gates b {
+  font-weight: 700;
+  color: var(--hp-fg);
+}
+.pg-ln-load {
+  display: block;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-panel);
+  font-size: 1.0312rem;
+  line-height: 1.62;
+  color: var(--hp-fg-2);
+}
+.pg-ln-load .pg-ln-lead {
+  display: block;
+  margin-bottom: 10px;
+}
+@media (min-width: 901px) {
+  .pg-ln-paths {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+/* A long pointer to other pages, set in two columns. */
+@media (min-width: 768px) {
+  .pg-ln-two-col {
+    columns: 2;
+    column-gap: 56px;
+  }
+}
+
+/* "The question that used to be a pivot table": what it is, and what it used to be. */
+.pg-ln-frame.pg-ln-used h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.pg-ln-used .pg-ln-mini {
+  margin-bottom: 22px;
+}
+.pg-ln-used h3 .pg-ln-was {
+  display: block;
+}
+
+/* The roll-out: three stretches of time one after the other, a fourth that is always there. */
+.pg-ln-time {
+  position: relative;
+  display: grid;
+  padding-left: 40px;
+}
+.pg-ln-time > article {
+  position: relative;
+  padding-bottom: 30px;
+}
+.pg-ln-time > article::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 4px;
+  bottom: 6px;
+  width: 10px;
+  background: var(--hp-line-2);
+}
+.pg-ln-time > article:nth-child(2)::before {
+  background: var(--hp-accent);
+  opacity: 0.55;
+}
+.pg-ln-time > article:nth-child(3)::before {
+  bottom: 14px;
+  background: var(--hp-accent);
+}
+.pg-ln-time > article:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  left: -43px;
+  bottom: 4px;
+  border: 8px solid transparent;
+  border-bottom: 0;
+  border-top: 10px solid var(--hp-accent);
+}
+.pg-ln-time > article:nth-child(4) {
+  position: static;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-ln-time > article:nth-child(4)::before {
+  left: 18px;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(180deg, var(--hp-accent) 0 2px, transparent 2px 6px);
+}
+.pg-ln-time .pg-ln-meta {
+  font-size: 13.5px;
+}
+.pg-ln-time h3 {
+  margin-top: 4px;
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+@media (min-width: 701px) {
+  .pg-ln-time {
+    grid-template-columns: 1fr 1fr 1.15fr;
+    padding-left: 0;
+  }
+  .pg-ln-time > article {
+    padding: 34px 34px 0 0;
+  }
+  .pg-ln-time > article::before {
+    left: 0;
+    right: 10px;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 12px;
+  }
+  .pg-ln-time > article:nth-child(3) {
+    padding-right: 0;
+  }
+  .pg-ln-time > article:nth-child(3)::before {
+    right: 9px;
+    bottom: auto;
+  }
+  .pg-ln-time > article:nth-child(3)::after {
+    left: auto;
+    right: 0;
+    top: -3px;
+    bottom: auto;
+    border: 9px solid transparent;
+    border-right: 0;
+    border-left: 10px solid var(--hp-accent);
+  }
+  .pg-ln-time > article:nth-child(4) {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 2.15fr;
+    margin-top: 34px;
+    padding: 30px 0 0;
+    border-top: 0;
+  }
+  .pg-ln-time > article:nth-child(4)::before {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 12px;
+    background: repeating-linear-gradient(90deg, var(--hp-accent) 0 2px, transparent 2px 6px);
+  }
+  .pg-ln-time > article:nth-child(4) > div {
+    padding-right: 34px;
+  }
+  .pg-ln-time > article:nth-child(4) .pg-ln-t {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .pg-ln-time {
+    grid-template-columns: 3fr 4fr 5fr;
+  }
+  .pg-ln-time > article:nth-child(4) {
+    grid-template-columns: 3fr 9fr;
+  }
+}
+
+/* ---------- /cfo-ai-tools ---------- */
+.pg-ln-cost {
+  display: grid;
+  gap: 8px 40px;
+  align-items: baseline;
+  margin: 26px 0 22px;
+  padding: clamp(22px, 2.2vw, 28px) 0;
+  border-block: 1px solid var(--hp-line-2);
+}
+.pg-ln-cost > :first-child {
+  font: 600 1.15rem/1.4 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--hp-muted);
+}
+.pg-ln-cost > :last-child {
+  font: 700 clamp(1.75rem, 3.7vw, 3.1rem) / 1.08 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.pg-ln-cost + .pg-ln-body {
+  display: block;
+  max-width: 52rem;
+}
+@media (min-width: 701px) {
+  .pg-ln-cost {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+/* The checklist: four boxes, ticked one after the other. */
+.pg-ln-sheet {
+  overflow: hidden;
+  border: 1px solid var(--hp-line-2);
+  border-radius: 14px;
+  background: var(--hp-panel);
+}
+.pg-ln-sheet > article {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px 16px;
+  padding: clamp(22px, 2.6vw, 34px) clamp(18px, 2.6vw, 34px);
+}
+.pg-ln-sheet > article + article {
+  border-top: 1px solid var(--hp-line);
+}
+.pg-ln-sheet svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--hp-line-2);
+  border-radius: 8px;
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pg-ln-sheet h3 {
+  font-size: clamp(1.4rem, 2.35vw, 1.95rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.pg-ln-sheet .pg-ln-meta {
+  margin-top: 10px;
+}
+.pg-ln-sheet .pg-ln-t {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+@media (min-width: 701px) {
+  .pg-ln-sheet > article {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  .pg-ln-sheet .pg-ln-t {
+    grid-column: 2;
+  }
+}
+@media (min-width: 901px) {
+  .pg-ln-sheet > article {
+    grid-template-columns: 52px minmax(0, 6fr) minmax(0, 6fr);
+    gap: 6px 28px;
+  }
+  .pg-ln-sheet .pg-ln-t {
+    grid-column: 3;
+  }
+}
+[data-play="wait"] > article > svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-play="run"] > article > svg path {
+  stroke-dasharray: 1;
+  animation: pg-draw 0.5s ease-out calc(var(--i) * 0.45s + 0.2s) both;
+}
+
+/* What changes: each with its number on a ruler, or a drawing. */
+.pg-ln-gains {
+  display: grid;
+  gap: 0 56px;
+}
+.pg-ln-gains > article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.8vw, 36px) 0;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-ln-gains > article:first-child {
+  border-top-color: var(--hp-line-2);
+}
+.pg-ln-gain-top {
+  order: -1;
+  margin-bottom: 18px;
+}
+.pg-ln-gains h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+.pg-ln-gains .pg-ln-meta {
+  margin-bottom: 8px;
+}
+.pg-ln-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.28em;
+  font: 600 clamp(2.5rem, 5vw, 4.1rem) / 1 var(--font-mono);
+  letter-spacing: -0.055em;
+  word-spacing: -0.2em;
+  color: var(--hp-accent);
+}
+.pg-ln-change .pg-ln-from {
+  font-size: 0.42em;
+  letter-spacing: -0.02em;
+  word-spacing: 0;
+}
+.pg-ln-change .pg-ln-ar {
+  font-size: 0.5em;
+}
+.pg-ln-gain-top .pg-ruler {
+  height: 26px;
+  margin-top: 18px;
+}
+@media (min-width: 701px) {
+  .pg-ln-gains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-ln-gains > article {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .pg-ln-gains > article:nth-child(2) {
+    border-top-color: var(--hp-line-2);
+  }
+  .pg-ln-gain-top,
+  .pg-ln-gain-title {
+    align-self: end;
+  }
+}

@@ -1,23 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Band } from "@/components/home/band";
+import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip } from "@/components/page/blocks";
+import { ProductsFigure } from "@/components/page/figures/products";
 import {
-  BarChart3,
-  FileSpreadsheet,
-  GitBranch,
-  Sparkles,
-  FlaskConical,
-  TrendingUp,
-  Bell,
-  Plug,
-  ShieldCheck,
-} from "lucide-react";
-import { PageShell } from "@/components/page-shell";
-import {
-  PageHero,
-  Section,
-  SectionHeader,
-  CardGrid,
-  CtaBand,
-} from "@/components/page-sections";
+  AgentAndForecast,
+  Operations,
+  PillarHead,
+  Planning,
+  Reporting,
+} from "@/components/page/products/products";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
@@ -35,131 +27,79 @@ export const Route = createFileRoute("/products")({
   component: ProductsPage,
 });
 
-const reporting = [
-  {
-    Icon: BarChart3,
-    title: "Executive Dashboard",
-    body:
-      "Revenue, Gross Profit, EBITDA, Net Income, COGS, OPEX. Variance vs Budget on every card. Monthly trend, regional breakdown, P&L waterfall, cost-structure pie. Or build your own in Designer — drag fields onto a canvas for custom dashboards and data-entry forms, no model-builder team required.",
-  },
-  {
-    Icon: FileSpreadsheet,
-    title: "P&L · Balance Sheet · Cash Flow",
-    body:
-      "Drill from rollups (TOTAL_PL, TOTAL_BS, TOTAL_CF) to leaves. Multi-currency. CSV / Excel / PDF export from any view. Backed by a 10-dimension cube.",
-  },
-];
-
-const planning = [
-  {
-    Icon: GitBranch,
-    title: "Driver-Based Planning",
-    body:
-      "Mark any account as a driver (FTE, units, %, hours). Build formulas like SALARIES_ENG = HEADCOUNT_ENG × −10000. Top-down assumptions flow into P&L automatically.",
-  },
-  {
-    Icon: FlaskConical,
-    title: "What-If Scenarios",
-    body:
-      "Percent / absolute / override adjustments at any account × period. Save scenarios, compare, delete when done. Variance results in <1 second.",
-  },
-];
-
-const ai = [
-  {
-    Icon: Sparkles,
-    title: "AI Agent",
-    body:
-      'Plain-English chat with 45 tools that cover the day-to-day work. Ask: "What\'s our runway?" "Hire 3 engineers and show the impact." "Update JPY rate to 150." Every write Nash proposes produces a draft card. Nothing the LLM says auto-mutates the database.',
-  },
-  {
-    Icon: TrendingUp,
-    title: "Forecasting · 15 algorithms",
-    body:
-      "Linear / Poly Regression, ARIMA / SARIMA, Ridge / Lasso, Random Forest, Gradient Boosting, Neural Net, Holt-Winters, Exponential Smoothing. R² / RMSE / MAE / MAPE per run. Compare 2–5 algos side-by-side and save the winner's forecast into a scenario.",
-  },
-];
-
-const operations = [
-  {
-    Icon: Bell,
-    title: "Alerts",
-    body:
-      "4 rule types — Variance vs Budget, YoY change, Statistical anomaly (z-score), Magnitude. Configurable info / warning / critical thresholds. Findings ranked by financial impact.",
-  },
-  {
-    Icon: Plug,
-    title: "Connectors",
-    body:
-      "Inbound + outbound. Self-serve today: REST · SFTP · Excel · CSV — with connection testing and full run history on every run, and scheduled REST and SFTP pulls (hourly, daily, weekly or any cron schedule). The SAP S/4HANA, NetSuite (SuiteQL), QuickBooks Online, Stripe, Oracle and ODBC engines are built and covered by automated tests, and we set those up with you — ask if you need one. NetSuite, QuickBooks Online and Stripe are inbound.",
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Audit + RBAC",
-    body:
-      "Most draft-card edits captured with before/after JSON; grid saves and bulk loads logged per save. Assignable roles: viewer · analyst · planner · admin, plus custom roles, with group and dimension scopes. Short-lived JWTs, refresh rotation, account lockout, helmet/CORS hardened.",
-  },
-];
-
 function ProductsPage() {
   return (
-    <PageShell crumbs={CRUMBS}>
+    <Page>
       <PageHero
-        tight
+        crumbs={CRUMBS}
         eyebrow="Products & platforms"
         title="Nine pillars."
-        highlight="One cube. One AI agent."
-        lede={
+        highlight={
           <>
-            Everything an FP&amp;A team needs in one product, organized around how finance
-            actually works: see what happened, plan what's next, predict the unknowns, and run
-            the machinery cleanly.
+            {"One cube. "}
+            <br />
+            One AI agent.
           </>
         }
+        lede="Everything an FP&A team needs in one product, organized around how finance actually works: see what happened, plan what's next, predict the unknowns, and run the machinery cleanly."
+        figure={<ProductsFigure />}
       />
 
-      <Section>
-        <SectionHeader
+      {/* `from` and `to` say which of the nine pillars a section holds. */}
+      <Band id="reporting" tone="light">
+        <PillarHead
           eyebrow="Reporting"
           title="See what happened"
           caption="And where it diverges from plan."
+          from={1}
+          to={2}
         />
-        <CardGrid items={reporting} cols={2} />
-      </Section>
+        <Reporting />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band id="planning" tone="navy">
+        <PillarHead
           eyebrow="Planning"
           title="Build a plan that recomputes itself"
           caption="When assumptions change, the plan reacts."
+          from={3}
+          to={4}
         />
-        <CardGrid items={planning} cols={2} />
-      </Section>
+        <Planning />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band id="forecasting" tone="light">
+        <PillarHead
           eyebrow="Forecasting & AI"
           title="The differentiator"
           caption="Plain English plus 15 forecast algorithms in a single workspace."
+          from={5}
+          to={6}
         />
-        <CardGrid items={ai} cols={2} />
-      </Section>
+        <AgentAndForecast />
+      </Band>
 
-      <Section>
-        <SectionHeader
+      <Band id="operations" tone="navy">
+        <PillarHead
           eyebrow="Operations"
-          title="The boring-but-critical machinery"
-          caption="Alerting, connectors, audit, access — the things that keep finance trustworthy."
+          title={
+            <>
+              {"The "}
+              <span className="pg-nb">boring-but-critical</span> machinery
+            </>
+          }
+          caption="Alerting, connectors, audit, access: the things that keep finance trustworthy."
+          from={7}
+          to={9}
         />
-        <CardGrid items={operations} cols={3} />
-      </Section>
-
-      <CtaBand
-        title="Ready to see it on"
-        highlight="your data?"
-        primaryCta={{ label: "Try with your data", to: "/try" }}
-        secondaryCta={{ label: "See pricing", to: "/pricing" }}
-      />
-    </PageShell>
+        <Operations />
+        <CtaStrip
+          title="Ready to see it on"
+          highlight="your data?"
+          primaryCta={{ label: "Try with your data", to: "/try" }}
+          secondaryCta={{ label: "See pricing", to: "/pricing" }}
+        />
+      </Band>
+    </Page>
   );
 }

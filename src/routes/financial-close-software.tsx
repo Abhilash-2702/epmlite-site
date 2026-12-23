@@ -1,18 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
+import { CtaStrip, Head, Note, Questions, Tallies, type Tally } from "@/components/page/blocks";
+import type { ScaleRow } from "@/components/page/tables";
 import {
-  CtaStrip,
-  Head,
-  Note,
-  Prose,
-  Questions,
-  Rows,
-  Sequence,
-  Tallies,
-  type Tally,
-} from "@/components/page/blocks";
-import { ScaleTable, type ScaleRow } from "@/components/page/tables";
+  CloseTable,
+  CloseWaits,
+  Record,
+  Savings,
+  type Saving,
+  type Wait,
+} from "@/components/page/automation/close";
 import { CloseFigure } from "@/components/page/figures/close";
 import { seo } from "@/lib/seo";
 
@@ -39,7 +37,30 @@ const STAT: Tally[] = [
   { num: "15", label: "Forecast algorithms compared side-by-side", of: 15 },
 ];
 
-const PILLARS = [
+// One paragraph in three parts. `from` and `to` are the text's own words again, for
+// the small drawing at the end of each row.
+const WAITS: Wait[] = [
+  {
+    lead: "The first wait is for data.",
+    rest: "Connectors pull the trial balance on a schedule (hourly, nightly or weekly), so it is in the cube on day one rather than day five.",
+    from: "day five",
+    to: "day one",
+  },
+  {
+    lead: "The second is reconciliation across entities and currencies,",
+    rest: "which runs as computation (intercompany matching, non-controlling interests, period-average FX under IAS 21) instead of as a spreadsheet exercise.",
+    from: "spreadsheet exercise",
+    to: "computation",
+  },
+  {
+    lead: "The third is the variance pack,",
+    rest: "assembled from the cube with movers ranked by financial impact rather than rebuilt in slides.",
+    from: "rebuilt in slides",
+    to: "assembled from the cube",
+  },
+];
+
+const PILLARS: [Saving, Saving, Saving, Saving] = [
   {
     title: "Reconciliation on every load, not a month-end sprint",
     body: "Connectors run on schedule, not on a deadline, and a schedule set to run the full close reconciles every new load. Trial balance lands in the cube on day 1 of close, not day 5. Reconciliation lives in queryable tables, not a Slack thread.",
@@ -53,12 +74,12 @@ const PILLARS = [
     body: "Every edit committed from a Nash draft card has a who and a when, most with before-after JSON, and every grid save and bulk load is recorded with who saved it, when and how many rows it inserted or updated.",
   },
   {
-    title: "P&L · Balance Sheet · Cash Flow with full hierarchy",
+    title: "P&L · Balance Sheet · Cash\u00a0Flow with full hierarchy",
     body: "Drill from rollups to leaves. Multi-currency, multi-entity. CSV / Excel / PDF export from any view. Variance vs budget on every line.",
   },
 ];
 
-// `from` and `to` draw the typical close on a scale of days.
+// `from` and `to` draw the typical close on a scale of days, from day 0.
 const COMPARISON: ScaleRow[] = [
   {
     name: "NashOS",
@@ -119,7 +140,7 @@ function FinancialCloseSoftwarePage() {
         crumbs={CRUMBS}
         eyebrow="Month-end close"
         title="Financial Close Automation"
-        subtitle="An 11-day month-end close, collapsed to one."
+        subtitle={"An 11-day month-end close, collapsed\u00a0to\u00a0one."}
         lede={
           <>
             Multi-entity, multi-currency consolidation with an audit trail by construction, not a
@@ -138,32 +159,20 @@ function FinancialCloseSoftwarePage() {
           title="What financial close automation changes, week by week"
           caption="It is not one feature. It is the removal of the wait states that make a close take eleven days."
         />
-        <Sequence
-          items={[
-            {
-              title: "The first wait is for data.",
-              body: "Connectors pull the trial balance on a schedule (hourly, nightly or weekly), so it is in the cube on day one rather than day five.",
-            },
-            {
-              title: "The second is reconciliation across entities and currencies,",
-              body: "which runs as computation (intercompany matching, non-controlling interests, period-average FX under IAS 21) instead of as a spreadsheet exercise.",
-            },
-            {
-              title: "The third is the variance pack,",
-              body: "assembled from the cube with movers ranked by financial impact rather than rebuilt in slides.",
-            },
-          ]}
-        />
-        <Prose>
-          <p>
+        <CloseWaits items={WAITS} />
+        <Record>
+          <>
             Because each of those steps leaves a record (every connector run and grid save logged
             with who and when, and most edits committed from a Nash draft card with their
             before-and-after values), sign-off changes too: the reviewer opens a query, not a Slack
-            thread. That is the operating model we call{" "}
+            thread.{" "}
+          </>
+          <>
+            That is the operating model we call{" "}
             <Link to="/continuous-finance">continuous finance</Link>: a close that is always
             current, verified at month-end rather than assembled there.
-          </p>
-        </Prose>
+          </>
+        </Record>
       </Band>
 
       <Band tone="navy">
@@ -171,12 +180,12 @@ function FinancialCloseSoftwarePage() {
           title="Where financial close automation actually saves the days"
           caption="Most close-cycle pain isn't the journal entries. It's the 7 days of human reconciliation either side. Finance automation software earns its place by removing those days, not by adding dashboards."
         />
-        <Rows items={PILLARS} />
+        <Savings items={PILLARS} />
       </Band>
 
       <Band tone="light">
         <Head title="Versus the alternatives" />
-        <ScaleTable
+        <CloseTable
           heads={["Tool", "Typical close", "Time-to-live", "Starting price"]}
           rows={COMPARISON}
           max={14}

@@ -1,0 +1,979 @@
+/* /vs/anaplan, /vs/adaptive, /vs/excel.
+   Loaded after pages.css; same rules: pg- classes, colours only through --hp-*. */
+
+/* In the text for screen readers, not on screen. */
+.pg-vs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the figures in the hero ---------- */
+/* Their labels stand ON a line: y is the foot of the text, at every size of the
+   figure. The big ones grow with the drawing. */
+.pg-vf {
+  container-type: inline-size;
+}
+.pg-vf .pg-fl {
+  margin-top: -1.2em;
+}
+.pg-vf .pg-fl-small {
+  font-size: 12px;
+}
+.pg-vf .pg-fl-big {
+  margin-top: -1em;
+  font-size: max(1.6rem, 9.6cqw);
+}
+.pg-vf .pg-fl-big.pg-fl-muted {
+  color: var(--hp-fg);
+}
+.pg-vf-mid .pg-fl-big {
+  font-size: max(15px, 5.1cqw);
+}
+/* In the middle of its cell. */
+.pg-vf .pg-fl-alarm {
+  margin-top: -0.6em;
+  font-size: max(12px, 3.2cqw);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.pg-vf-tint {
+  fill: var(--hp-accent);
+  fill-opacity: 0.16;
+}
+.pg-vf-box,
+.pg-vf-sum {
+  fill: var(--hp-bg);
+}
+.pg-vf-gone {
+  fill: var(--hp-alarm);
+  fill-opacity: 0.12;
+}
+.pg-vf .pg-l-alarm {
+  stroke-width: 1.3;
+}
+/* One tool after the other, all 45 in 27 seconds. */
+.pg-vf-sweep path {
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pg-vf-sweep {
+    animation: pg-vf-sweep 27s steps(45) infinite;
+  }
+}
+@keyframes pg-vf-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-vf-sweep {
+    display: none;
+  }
+}
+[data-motion="paused"] .pg-vf-sweep {
+  display: none;
+}
+
+/* ---------- the table: every row is taken by one side ---------- */
+.pg-vs {
+  --win: var(--hp-action);
+  --win-fg: #ffffff;
+  width: 100%;
+  overflow: clip;
+  border: 1px solid var(--hp-line-2);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  background: var(--hp-panel);
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+.pg-vs th,
+.pg-vs td {
+  padding: 0;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+.pg-vs thead th {
+  padding: 20px 28px 18px;
+  border-bottom: 1px solid var(--hp-line-2);
+  font: 700 clamp(1.25rem, 1.9vw, 1.6rem) / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.pg-vs thead th:first-child {
+  padding-bottom: 22px;
+  vertical-align: bottom;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--hp-muted);
+}
+.pg-vs tbody th {
+  width: 23%;
+  padding: 0 20px 0 28px;
+  font: 600 15.5px/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.pg-vs .pg-vs-val {
+  width: 34%;
+  height: 62px;
+  padding: 12px 28px;
+  text-wrap: balance;
+  color: var(--hp-fg-2);
+}
+.pg-vs tbody tr > * {
+  border-top: 1px solid var(--hp-line);
+}
+.pg-vs tbody tr:first-child > * {
+  border-top: 0;
+}
+.pg-vs .pg-vs-val.pg-vs-win {
+  border-top-color: rgba(255, 255, 255, 0.22);
+  background-color: var(--win);
+  color: var(--win-fg);
+}
+.pg-vs-win strong {
+  font-weight: 600;
+}
+.pg-vs .pg-vs-mid {
+  position: relative;
+  width: 96px;
+  min-width: 96px;
+  padding: 0;
+}
+/* The svg starts 1px higher: the row's border must not cut the line. */
+.pg-vs-mid svg {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: block;
+  width: 100%;
+  height: calc(100% + 1px);
+  overflow: visible;
+}
+.pg-vs-mid path {
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+}
+.pg-vs-mid i {
+  position: absolute;
+  left: var(--at);
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+[data-lead="draw"] .pg-vs-mid i {
+  border: 1.75px solid var(--hp-accent);
+  background: var(--hp-panel);
+}
+.pg-vs-mid b {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--hp-accent);
+}
+[data-lead="nashos"] .pg-vs-mid b {
+  left: 0;
+  width: var(--at);
+}
+[data-lead="rival"] .pg-vs-mid b {
+  right: 0;
+  left: var(--at);
+}
+/* Phones: the row's name is a bar of its own, the two values stand under it, and
+   the two names stay in view under the header while the rows pass. */
+@media (max-width: 767px) {
+  .pg-vs,
+  .pg-vs thead,
+  .pg-vs tbody {
+    display: block;
+  }
+  .pg-vs {
+    overflow: visible;
+    font-size: 15px;
+  }
+  .pg-vs tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  }
+  .pg-vs thead {
+    position: sticky;
+    top: calc(var(--hp-header-h) - 36px);
+    z-index: 3;
+    border-bottom: 1px solid var(--hp-line-2);
+    border-radius: 13px 13px 0 0;
+    background: var(--hp-panel);
+  }
+  .pg-vs thead th {
+    padding: 11px 14px 12px;
+    border: 0;
+    font-size: 1.15rem;
+  }
+  .pg-vs thead th:first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--hp-line);
+  }
+  .pg-vs tbody th {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 8px 14px;
+    border-top-color: var(--hp-line-2);
+    background: var(--hp-panel-2);
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .pg-vs .pg-vs-val,
+  .pg-vs .pg-vs-mid {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    border-top: 0;
+  }
+  .pg-vs .pg-vs-val {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 10px 14px;
+    line-height: 1.36;
+    text-wrap: pretty;
+  }
+  .pg-vs tbody tr:last-child .pg-vs-val:nth-child(2) {
+    border-bottom-left-radius: 13px;
+  }
+  .pg-vs tbody tr:last-child .pg-vs-val:last-child {
+    border-bottom-right-radius: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .pg-vs .pg-vs-val,
+  .pg-vs thead th,
+  .pg-vs thead th:first-child,
+  .pg-vs tbody th {
+    padding-inline: 10px;
+  }
+}
+
+/* Once, when the table comes into view: the line comes down row by row, and each
+   row's cell fills from the line outwards. The words are there before and after;
+   their ink turns in one step while the fill passes under them. */
+.pg-vs[data-play="wait"] .pg-vs-val.pg-vs-win {
+  border-top-color: var(--hp-line);
+  background-color: transparent;
+  color: var(--hp-fg-2);
+}
+.pg-vs[data-play="wait"] .pg-vs-mid svg {
+  clip-path: inset(0 -20px 100% -20px);
+}
+.pg-vs[data-play="wait"] .pg-vs-mid :is(i, b) {
+  opacity: 0;
+}
+.pg-vs[data-play="run"] .pg-vs-mid svg {
+  animation: pg-vs-down 0.12s linear calc(var(--i) * 0.12s) both;
+}
+.pg-vs[data-play="run"] .pg-vs-mid :is(i, b) {
+  animation: pg-fade 0.2s ease-out calc(var(--i) * 0.12s + 0.06s) both;
+}
+.pg-vs[data-play="run"] .pg-vs-win {
+  background: linear-gradient(var(--win), var(--win)) no-repeat right / 100% 100%;
+  animation:
+    pg-vs-fill 0.26s ease-out calc(var(--i) * 0.12s + 0.1s) both,
+    pg-vs-ink 0.26s step-end calc(var(--i) * 0.12s + 0.1s) both;
+}
+.pg-vs[data-play="run"] [data-lead="rival"] .pg-vs-win {
+  background-position: left;
+  animation-duration: 0.26s, 0.08s;
+}
+@keyframes pg-vs-down {
+  from {
+    clip-path: inset(0 -20px 100% -20px);
+  }
+  to {
+    clip-path: inset(0 -20px -4px -20px);
+  }
+}
+@keyframes pg-vs-fill {
+  from {
+    background-size: 0 100%;
+  }
+}
+@keyframes pg-vs-ink {
+  0% {
+    border-top-color: var(--hp-line);
+    color: var(--hp-fg-2);
+  }
+  45% {
+    border-top-color: rgba(255, 255, 255, 0.22);
+    color: var(--win-fg);
+  }
+}
+
+/* ---------- who it is for: one line, two ends ---------- */
+.pg-ends {
+  position: relative;
+  display: grid;
+  gap: 34px 64px;
+}
+.pg-ends h3 {
+  position: relative;
+  font: 600 1.0625rem/1.35 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--hp-accent);
+}
+/* On a phone both readers hang on the page's own line. */
+.pg-ends h3::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pg-out) - var(--pg-node) / 2 + 0.5px);
+  top: 0.68em;
+  z-index: 1;
+  width: var(--pg-node);
+  height: var(--pg-node);
+  margin-top: calc(var(--pg-node) / -2);
+  border: 1.5px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-bg);
+}
+.pg-ends p {
+  margin-top: 14px;
+}
+.pg-ends-part {
+  display: block;
+  padding: 16px 0;
+  border-top: 1px solid var(--hp-line);
+  text-wrap: balance;
+  font: 600 clamp(1.12rem, 1.6vw, 1.35rem) / 1.36 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.pg-ends-part:last-child {
+  padding-bottom: 0;
+}
+@media (min-width: 768px) {
+  .pg-ends {
+    --drop: 44px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: var(--drop);
+  }
+  /* The branch to the second reader, then the one to the first. */
+  .pg-ends::before,
+  .pg-ends::after {
+    content: "";
+    position: absolute;
+    left: var(--pg-out);
+    top: 0;
+    width: calc(50% + 33px - var(--pg-out));
+    height: var(--drop);
+    border: solid var(--hp-accent);
+    border-width: 1px 1px 0 0;
+    border-top-right-radius: 28px;
+  }
+  .pg-ends::after {
+    left: -27px;
+    width: 28px;
+  }
+  .pg-ends h3 {
+    padding-left: 18px;
+  }
+  .pg-ends h3::before {
+    left: -5px;
+    width: 11px;
+    height: 11px;
+    margin-top: -5.5px;
+  }
+}
+
+/* ---------- /vs/anaplan ---------- */
+.pg-vs-lead {
+  max-width: 44rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--hp-fg-2);
+}
+.pg-head + .pg-vs-lead {
+  margin-top: clamp(20px, 2.6vw, 34px);
+}
+/* a question and its two answers */
+.pg-forks {
+  margin-top: clamp(20px, 2.4vw, 30px);
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-fork {
+  display: grid;
+  grid-template: "q s a" 1fr "q s b" 1fr / minmax(0, 5fr) 92px minmax(0, 6fr);
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-fork-q {
+  grid-area: q;
+  align-self: center;
+  padding: 22px 20px 22px 0;
+  text-wrap: balance;
+  font: 600 clamp(1.2rem, 1.7vw, 1.5rem) / 1.25 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.pg-fork svg {
+  grid-area: s;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pg-fork-a,
+.pg-fork-b {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.pg-fork-a {
+  grid-area: a;
+  color: var(--hp-muted);
+}
+.pg-fork-b {
+  grid-area: b;
+  font-weight: 600;
+  color: var(--hp-accent);
+}
+.pg-fork path {
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+}
+.pg-fork .pg-fork-off {
+  stroke: var(--hp-muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 5;
+}
+.pg-fork-a::before,
+.pg-fork-b::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 16px 0 -5px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-fork-a::before {
+  border: 1.5px solid var(--hp-muted);
+  background: var(--hp-bg);
+}
+@media (max-width: 767px) {
+  .pg-fork {
+    grid-template: "q q" auto "s a" 1fr "s b" 1fr / 26px minmax(0, 1fr);
+    padding-bottom: 14px;
+  }
+  .pg-fork-q {
+    padding: 18px 0 4px;
+  }
+  .pg-fork-a,
+  .pg-fork-b {
+    min-height: 44px;
+    font-size: 1.02rem;
+  }
+  .pg-fork-a::before,
+  .pg-fork-b::before {
+    margin-right: 12px;
+  }
+}
+/* Once, when the questions come into view, each line goes its way. */
+.pg-forks[data-play="wait"] svg {
+  clip-path: inset(0 100% 0 0);
+}
+.pg-forks[data-play="run"] svg {
+  animation: pg-fork-go 0.55s ease-out both;
+}
+.pg-forks[data-play="run"] > :nth-child(2) svg {
+  animation-delay: 0.22s;
+}
+.pg-forks[data-play="run"] > :nth-child(3) svg {
+  animation-delay: 0.44s;
+}
+.pg-forks[data-play="run"] > :nth-child(4) svg {
+  animation-delay: 0.66s;
+}
+@keyframes pg-fork-go {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* one sentence, four stops */
+.pg-rail-lead {
+  text-wrap: balance;
+  font: 700 clamp(1.3rem, 2.2vw, 1.85rem) / 1.2 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.pg-rail-stops {
+  display: grid;
+  margin: 24px 0 0 5px;
+  border-left: 1.75px solid var(--hp-accent);
+}
+.pg-rail-stops > span {
+  position: relative;
+  display: block;
+  padding: 0 0 20px 22px;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  color: var(--hp-fg-2);
+}
+.pg-rail-stops > span:last-child {
+  padding-bottom: 0;
+}
+.pg-rail-stops > span::before {
+  content: "";
+  position: absolute;
+  left: -6.4px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border: 1.75px solid var(--hp-accent);
+  border-radius: 50%;
+  background: var(--hp-bg);
+}
+@media (min-width: 1024px) {
+  .pg-rail-stops {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 30px;
+    margin: 28px 0 0;
+    border: 0;
+    border-top: 1.75px solid var(--hp-accent);
+  }
+  .pg-rail-stops > span {
+    padding: 22px 0 0;
+  }
+  .pg-rail-stops > span::before {
+    left: 0;
+    top: -6.4px;
+  }
+}
+/* two remarks of equal weight */
+.pg-aside2 {
+  display: grid;
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-aside2 p {
+  padding-top: 22px;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+.pg-aside2 p + p {
+  margin-top: 22px;
+  border-top: 1px solid var(--hp-line);
+}
+@media (min-width: 768px) {
+  .pg-aside2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-aside2 p {
+    padding: 24px 36px 0 0;
+  }
+  .pg-aside2 p + p {
+    margin: 0;
+    padding: 24px 0 0 36px;
+    border-top: 0;
+    border-left: 1px solid var(--hp-line-2);
+  }
+}
+/* what they do, what we do */
+.pg-voices {
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-voice {
+  display: grid;
+  gap: 18px 56px;
+  padding: clamp(26px, 3.2vw, 40px) 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-voice h3 {
+  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.pg-voice-big {
+  display: block;
+  /* the sign's own side bearing: its stroke stands on the text's left edge */
+  margin: 4px 0 0 -0.06em;
+  font: 800 clamp(4.4rem, 8.6vw, 7.25rem) / 0.95 var(--font-display);
+  letter-spacing: -0.05em;
+  color: var(--hp-accent);
+}
+.pg-voice > div {
+  display: grid;
+  align-content: start;
+}
+.pg-voice p {
+  position: relative;
+  padding: 0 0 20px 26px;
+  line-height: 1.55;
+}
+.pg-voice p:last-child {
+  padding-bottom: 0;
+}
+/* The line to the next node, and the node. */
+.pg-voice p::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  bottom: -11px;
+  border-left: 1.75px solid var(--hp-accent);
+}
+.pg-voice p:last-child::before {
+  display: none;
+}
+.pg-voice p::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hp-accent);
+}
+.pg-voice .pg-voice-us {
+  font-size: clamp(1.1rem, 1.5vw, 1.2rem);
+  color: var(--hp-fg);
+}
+.pg-voice .pg-voice-us::after {
+  top: 9px;
+}
+.pg-voice .pg-voice-them {
+  font-size: 1.02rem;
+  color: var(--hp-muted);
+}
+.pg-voice .pg-voice-them::before {
+  border-left: 1.25px dashed var(--hp-line-2);
+}
+.pg-voice .pg-voice-them::after {
+  border: 1.5px solid var(--hp-muted);
+  background: var(--hp-bg);
+}
+.pg-voice-names {
+  font: 500 0.88em/1.7 var(--font-mono);
+  letter-spacing: -0.02em;
+  color: var(--hp-accent);
+}
+@media (min-width: 901px) {
+  .pg-voice {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* ---------- small drawings ---------- */
+.pg-vd {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pg-vd-line,
+.pg-vd-heavy,
+.pg-vd-soft,
+.pg-vd-dash,
+.pg-vd-alarm,
+.pg-vd-alarm-soft,
+.pg-vd-alarm-dash {
+  fill: none;
+  stroke: var(--hp-accent);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.pg-vd-heavy {
+  stroke-width: 2.25;
+}
+.pg-vd-soft {
+  stroke: var(--hp-line-2);
+  stroke-width: 1;
+}
+.pg-vd-dash {
+  stroke-width: 1.25;
+  stroke-opacity: 0.62;
+  stroke-dasharray: 3 4;
+}
+.pg-vd-alarm,
+.pg-vd-alarm-soft,
+.pg-vd-alarm-dash {
+  stroke: var(--hp-alarm);
+  stroke-width: 1.25;
+}
+.pg-vd-alarm-soft {
+  stroke-width: 0.75;
+  stroke-opacity: 0.6;
+}
+.pg-vd-alarm-dash {
+  stroke-dasharray: 3 5;
+}
+.pg-vd-fill {
+  fill: var(--hp-accent);
+}
+.pg-vd-tint {
+  fill: var(--hp-accent);
+  fill-opacity: 0.4;
+}
+.pg-vd-grey {
+  fill: var(--hp-muted);
+}
+.pg-vd-ring {
+  fill: var(--hp-bg);
+  stroke: var(--hp-accent);
+  stroke-width: 1.5;
+}
+.pg-vd-sheet {
+  fill: var(--hp-bg-2);
+}
+.pg-vd-lab {
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: -0.01em;
+  fill: var(--hp-fg-2);
+}
+.pg-vd-num {
+  font: 600 30px/1 var(--font-mono);
+  letter-spacing: -0.05em;
+  fill: var(--hp-accent);
+}
+.pg-vd-num-grey {
+  fill: var(--hp-muted);
+}
+
+/* ---------- /vs/adaptive: a statement beside the drawing of it ---------- */
+.pg-drawn {
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-drawn > article {
+  display: grid;
+  gap: 22px 56px;
+  align-items: center;
+  padding: clamp(26px, 2.9vw, 38px) 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-drawn .pg-vd {
+  max-width: 320px;
+}
+.pg-drawn h3 {
+  text-wrap: balance;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.pg-drawn p {
+  margin-top: 12px;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hp-fg-2);
+}
+@media (min-width: 768px) {
+  .pg-drawn > article {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  }
+}
+
+/* ---------- /vs/excel: a before and an after, and what the text describes ---------- */
+.pg-splits {
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-splits > article {
+  display: grid;
+  gap: 26px 60px;
+  align-items: center;
+  padding: clamp(30px, 3.6vw, 48px) 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+.pg-splits h3 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.pg-splits h3 span {
+  display: block;
+}
+.pg-split-was {
+  color: var(--hp-muted);
+}
+.pg-split-now {
+  color: var(--hp-accent);
+}
+.pg-splits p {
+  margin-top: 16px;
+  max-width: 60ch;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  color: var(--hp-fg-2);
+}
+.pg-split-shows {
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 24px);
+  border: 1px solid var(--hp-line-2);
+  border-radius: 12px;
+  background: var(--hp-bg-2);
+}
+.pg-split-shows .pg-vd-ring {
+  fill: var(--hp-bg-2);
+}
+@media (min-width: 768px) {
+  .pg-splits > article {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: clamp(36px, 4.2vw, 60px);
+  }
+}
+.pg-say {
+  padding: 13px 16px;
+  border: 1px solid var(--hp-line);
+  border-radius: 10px;
+  background: var(--hp-panel);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.pg-say + .pg-vd {
+  margin-top: 20px;
+}
+/* A draft (dashed) is confirmed, and only then it counts (filled). */
+.pg-saves {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  font: 500 12.5px/1 var(--font-mono);
+  color: var(--hp-accent);
+}
+.pg-saves::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--hp-line-2);
+}
+.pg-saves span {
+  position: relative;
+  padding: 11px 14px;
+  border: 1px solid var(--hp-accent);
+  border-radius: 7px;
+  background: var(--hp-bg-2);
+}
+.pg-saves span:first-child {
+  border-style: dashed;
+}
+.pg-saves span:last-child {
+  background: var(--hp-accent);
+  color: var(--hp-ink);
+}
+/* The log's records. */
+.pg-records {
+  font: 500 12.5px/1.3 var(--font-mono);
+  letter-spacing: -0.01em;
+}
+.pg-records > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) 42px 42px minmax(0, 1.7fr);
+  align-items: center;
+  gap: 0 10px;
+  min-height: 42px;
+  border-top: 1px solid var(--hp-line);
+}
+.pg-records > .pg-records-head {
+  min-height: 0;
+  padding-bottom: 10px;
+  border-top: 0;
+  color: var(--hp-muted);
+}
+.pg-records span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pg-records svg {
+  flex: none;
+  height: 20px;
+}
+@media (max-width: 420px), (min-width: 768px) and (max-width: 1099px) {
+  .pg-records {
+    font-size: 12px;
+    letter-spacing: -0.03em;
+  }
+  .pg-records > div {
+    grid-template-columns: 76px 32px 32px minmax(0, 1fr);
+    gap: 0 4px;
+  }
+  .pg-records span {
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+  .pg-records svg[viewBox="0 0 44 20"] {
+    height: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .pg-records > div {
+    grid-template-columns: 70px 24px 24px minmax(0, 1fr);
+  }
+  .pg-records svg,
+  .pg-records svg[viewBox="0 0 44 20"] {
+    height: 13px;
+  }
+  .pg-records svg[viewBox="0 0 20 20"] {
+    height: 17px;
+  }
+}
+
+/* The last one closes with the band, not with a line and more air. */
+:is(.pg-voices, .pg-drawn, .pg-splits) > :last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+/* Drawings shrink with their column, their labels do not. */
+@media (max-width: 1279px) {
+  .pg-split-shows .pg-vd-lab {
+    font-size: 13.6px;
+  }
+}
+@media (max-width: 959px) {
+  .pg-split-shows .pg-vd-lab {
+    font-size: 18.5px;
+    letter-spacing: -0.04em;
+  }
+}
+@media (max-width: 767px) {
+  .pg-split-shows .pg-vd-lab {
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .pg-split-shows .pg-vd-lab {
+    font-size: 16.2px;
+  }
+}
+@media (max-width: 359px) {
+  .pg-drawn .pg-vd-lab {
+    font-size: 13.8px;
+    letter-spacing: -0.04em;
+  }
+  .pg-split-shows .pg-vd-lab {
+    font-size: 20.5px;
+  }
+}

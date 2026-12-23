@@ -1,13 +1,13 @@
 import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { still } from "@/lib/motion";
+import { nb } from "./nb";
 import { BEFORE, BEFORE_STATS, IMPACT, LEGACY, NASH, NOW, NOW_STATS } from "./system-data";
 
 // The three bodies of the System canvas, ported from the mock-up's
-// mountCollapse, mountCompression and mountImpact. The band (system.tsx)
+// mountCollapse, mountCompression and mountImpact. The stepper (system.tsx)
 // remounts the open body every time the mock-up would rebuild it with
 // innerHTML (a step change, a click, the band scrolling back into view), so
-// each body's entry animations replay and its timers and observers start from
-// scratch.
+// each body's entry animations replay and its observers start from scratch.
+// The two bodies that wait are mounted too, hidden and without motion.
 
 /* ---------- 01 Collapse ---------- */
 
@@ -300,27 +300,17 @@ function Stats({ rows }: { rows: [string, string][] }) {
 }
 
 /**
- * The compression bar shrinks from 100% to 0.7% (CSS transition, 2200ms),
- * starting 250ms after the step opens. With motion reduced or paused it opens at
- * 0.7%.
- * The width is settled in a layout effect, before the first paint, so the
- * reduced-motion case never shows the full bar.
+ * The compression bar stands at 0.7%. When the step opens it shrinks to that from
+ * the full width (hp-cbar-in in home.css).
  */
 export function CompressionStep() {
-  const [fill, setFill] = useState(100);
-
-  useLayoutEffect(() => {
-    if (still()) {
-      setFill(0.7);
-      return;
-    }
-    const t = window.setTimeout(() => setFill(0.7), 250);
-    return () => window.clearTimeout(t);
-  }, []);
-
   return (
     <>
-      <h3>From workflows → intent-driven execution.</h3>
+      <h3>
+        {/* The arrow ends the first line, and the compound does not break. */}
+        {"From workflows\u00a0→ "}
+        {nb("intent-driven execution.")}
+      </h3>
       <p className="hp-sub">
         Old way: build, model, scenario, export, rework. Nash way: ask, execute, commit.
       </p>
@@ -330,7 +320,7 @@ export function CompressionStep() {
           <b>~10–14d → ~1 min</b>
         </div>
         <div className="hp-cbar-track">
-          <b style={{ width: `${fill}%` }} />
+          <b style={{ width: "0.7%" }} />
         </div>
         <div className="hp-cbar-bot">
           <span>~10–14 days of rework</span>

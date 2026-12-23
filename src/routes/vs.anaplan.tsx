@@ -1,18 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
-import {
-  CtaStrip,
-  Duo,
-  Fit,
-  Frame,
-  Head,
-  Prose,
-  Questions,
-  Sequence,
-} from "@/components/page/blocks";
-import { Compare, type CompareRow } from "@/components/page/tables";
-import { ForkFigure } from "@/components/page/figures/fork";
+import { CtaStrip, Head, Questions } from "@/components/page/blocks";
+import { DayToDay, HowToEvaluate } from "@/components/page/compare/anaplan";
+import { TwoEnds, VerdictTable, type VerdictRow } from "@/components/page/compare/parts";
+import { AnaplanFigure } from "@/components/page/figures/vs-anaplan";
 import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
@@ -35,7 +27,7 @@ export const Route = createFileRoute("/vs/anaplan")({
   component: VsAnaplanPage,
 });
 
-const ROWS: CompareRow[] = [
+const ROWS: VerdictRow[] = [
   { label: "Setup time", nashos: "Hours", rival: "6–9 months", winner: "nashos" },
   {
     label: "Commercial model",
@@ -111,25 +103,6 @@ const FAQ = [
   },
 ];
 
-const CARDS = [
-  {
-    title: "AI is the foundation, not a feature",
-    body: "Anaplan's chat sits on top of a model-builder paradigm from 2010. NashOS was designed around LLM tool-use from day one: the chat is how you read AND write to the cube.",
-  },
-  {
-    title: "Implementation tax = 0",
-    body: "Anaplan needs trained model builders and 6+ months. NashOS is set up by your finance lead in an afternoon. The same week you sign, you have variance reporting.",
-  },
-  {
-    title: "AI forecasting software, judged on what it writes",
-    body: "ARIMA, SARIMA, Random Forest, Gradient Boosting, Holt-Winters, Neural Net, Ridge, Lasso, compared side-by-side with R²/RMSE/MAPE. If the question is how to improve forecast accuracy, comparing candidates on the same history beats picking one by reputation. Anaplan offers a fraction of this.",
-  },
-  {
-    title: "Priced for a mid-market budget",
-    body: "An Anaplan-tier deployment is a six-figure annual commitment. NashOS is quoted against your entity count, data volume and rollout pace, so you can run a real plan without an Anaplan-tier budget.",
-  },
-];
-
 function VsAnaplanPage() {
   return (
     <Page>
@@ -141,92 +114,46 @@ function VsAnaplanPage() {
         lede="Anaplan is excellent for Fortune 500s with full BPM teams. For everyone else, the implementation tax is the killer. Among Anaplan alternatives, NashOS gives you AI-native planning, drivers, and forecasting at mid-market price, live in your environment in hours."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
-        figure={<ForkFigure short="Hours" long="6–9 months" months={9} from={6} />}
+        figure={<AnaplanFigure />}
       />
 
       <Band tone="light">
-        <Head title="Side-by-side" />
-        <Compare rival="Anaplan" rows={ROWS} />
+        <Head title={<span id="sbs">Side-by-side</span>} />
+        <VerdictTable rival="Anaplan" rows={ROWS} labelledBy="sbs" />
       </Band>
 
       <Band tone="navy">
-        <Duo
-          head={
-            <Head
-              title="How to evaluate Anaplan alternatives"
-              caption="The feature grid rarely decides these projects. Four questions do."
-            />
-          }
-        >
-          <Prose>
-            <p>
-              Most Anaplan alternatives get compared on a grid of features, and the grid rarely
-              settles anything.
-            </p>
-          </Prose>
-          <Sequence
-            wide={false}
-            items={[
-              {
-                title: "Who operates the model day to day:",
-                body: "a trained model builder, or the finance lead who owns the numbers?",
-              },
-              {
-                title: "How long until the first real report:",
-                body: "a quarter, or the same week?",
-              },
-              {
-                title: "What is the commercial model:",
-                body: "a six-figure annual contract, or a quote against your entity count and volume?",
-              },
-              {
-                title: "And what is the AI actually allowed to do:",
-                body: "describe the plan, or change it under review?",
-              },
-            ]}
-          />
-          <Prose>
-            <p>
-              On those four, NashOS is built for the mid-market answer: a finance lead can have a
-              live workspace in hours and a pilot running in days rather than a quarter; planning,
-              reporting and consolidation sit on one 10-dimension cube rather than separate builds;
-              pricing is quoted to your scale; and the agent drafts writes that a person approves.
-              Forecasting is its own comparison: NashOS fits 15 algorithms and scores them on
-              holdout error, covered in depth on the{" "}
-              <Link to="/ai-forecasting-software">AI forecasting software</Link> page, with the
-              practical playbook in{" "}
-              <Link to="/blog/$slug" params={{ slug: "how-to-improve-forecast-accuracy" }}>
-                how to improve forecast accuracy
-              </Link>
-              .
-            </p>
-            <p>
-              Anaplan remains the right answer for a Fortune 500 with a 20-person FP&amp;A team and
-              a dedicated model builder; the table above is where the two diverge.
-            </p>
-          </Prose>
-        </Duo>
+        <HowToEvaluate />
       </Band>
 
       <Band tone="light">
-        <Head
-          title="Anaplan alternatives: what actually changes day to day"
-          caption="Feature grids rarely decide these projects. Who operates the model, how fast a change recomputes, and what the agent is allowed to write: those do."
-        />
-        <Frame items={CARDS} />
-        <Fit
-          us={{
-            title: "NashOS is for you if",
-            body: "You're a $5M–$200M ARR company. You want planning that recomputes itself when assumptions change, with an AI agent that answers in plain English. You don't have a six-month runway for an Anaplan rollout.",
-          }}
-          them={{
-            title: "Anaplan is for you if",
-            body: "You're a Fortune 500 with a 20+ person FP&A team, a dedicated Anaplan model builder, and complex consolidation requirements that justify a 6-month implementation.",
-          }}
-        />
+        <DayToDay />
       </Band>
 
       <Band tone="navy">
+        <TwoEnds
+          ends={[
+            {
+              title: "NashOS is for you if",
+              parts: [
+                "You're a $5M–$200M ARR company.",
+                "You want planning that recomputes itself when assumptions change, with an AI agent that answers in plain English.",
+                "You don't have a six-month runway for an Anaplan rollout.",
+              ],
+            },
+            {
+              title: "Anaplan is for you if",
+              parts: [
+                "You're a Fortune 500 with a 20+ person FP&A team,",
+                "a dedicated Anaplan model builder,",
+                "and complex consolidation requirements that justify a 6-month implementation.",
+              ],
+            },
+          ]}
+        />
+      </Band>
+
+      <Band tone="light">
         <Questions eyebrow="FAQ" title="Common questions" items={FAQ} />
         <CtaStrip
           title="See it on your data in"
