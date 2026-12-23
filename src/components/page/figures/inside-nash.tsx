@@ -12,11 +12,12 @@ const SYSTEMS = [
   "Data Foundation",
   "Integrations",
 ];
-/** Where a thread runs, where its label stands and where the line under it begins. */
+/** Where a thread runs and where it begins: its name stands right above. The middle one
+    begins higher, so that the three names have room on a phone too. */
 const THREADS = [
-  { x: 290, label: "one model", at: 27, from: 40, time: 7 },
-  { x: 376, label: "one set of dimensions", at: 7, from: 20, time: 8.3 },
-  { x: 462, label: "one audit trail", at: 27, from: 40, time: 9.6 },
+  { x: 270, label: "one model", from: 40, time: 7 },
+  { x: 364, label: "one set of dimensions", from: 12, time: 8.3 },
+  { x: 458, label: "one audit trail", from: 40, time: 9.6 },
 ];
 const row = (i: number) => 50 + i * 48;
 const ONE = THREADS[1].x;
@@ -37,7 +38,7 @@ export function InsideNashFigure() {
             </FigLabel>
           ))}
           {THREADS.map((t, i) => (
-            <FigLabel key={t.label} x={t.x} y={t.at} align="middle" tone="accent" i={i * 2 + 8}>
+            <FigLabel key={t.label} x={t.x} y={t.from} align="middle" tone="accent" i={i * 2 + 8}>
               {t.label}
             </FigLabel>
           ))}

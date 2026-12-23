@@ -33,40 +33,46 @@
   fill-opacity: 0.24;
 }
 
-/* ---------- a head, and the nine pillars at its end ---------- */
+/* ---------- a head, and at its end the cube with this section's pillars lit ---------- */
 .pg-pr-head {
   position: relative;
 }
 .pg-pr-head > svg {
   position: absolute;
   right: 0;
-  /* they stand on the eyebrow's line */
-  top: -35px;
+  bottom: 0;
   margin: 0;
-  width: 142px;
-  height: 48px;
+  width: 166px;
+  height: auto;
 }
-.pg-pr-head rect {
-  fill: none;
+.pg-pr-head > svg path {
+  fill: var(--hp-bg);
   stroke: var(--hp-line-2);
   stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
-.pg-pr-head .pg-pr-on {
+/* solid, its edges cut out in the colour of the ground */
+.pg-pr-head > svg .pg-pr-on {
   fill: var(--hp-accent);
-  stroke: var(--hp-accent);
+  stroke: var(--hp-bg);
 }
 @media (max-width: 1099px) {
   .pg-pr-head > svg {
-    top: -22px;
-    width: 104px;
-    height: 35px;
+    width: 140px;
   }
 }
 @media (max-width: 767px) {
   .pg-pr-head > svg {
-    top: -18px;
-    width: 92px;
-    height: 31px;
+    bottom: auto;
+    top: -33px;
+    width: 84px;
+  }
+}
+/* "boring-but-critical" kept in one piece would leave "The" alone on a line. */
+@media (max-width: 359px) {
+  .pg-pr-head .pg-nb {
+    display: inline;
   }
 }
 
@@ -520,6 +526,10 @@ strong.pg-pr-say {
 }
 
 /* ---------- operations: a specification sheet ---------- */
+/* One grid for all three rows: four columns, or two times two of them. */
+.pg-pr-spec {
+  --g: clamp(24px, 2.8vw, 40px);
+}
 .pg-pr-spec > article {
   display: grid;
   gap: 18px 32px;
@@ -547,7 +557,7 @@ strong.pg-pr-say {
 .pg-pr-rules {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 24px var(--g);
   margin-top: 20px;
 }
 .pg-pr-rules > span {
@@ -561,7 +571,7 @@ strong.pg-pr-say {
 }
 .pg-pr-two {
   display: grid;
-  gap: 24px 40px;
+  gap: 24px var(--g);
   margin-top: 28px;
 }
 .pg-pr-levels > span {
@@ -619,7 +629,7 @@ strong.pg-pr-say {
 .hp-navy .pg-pr-small {
   color: var(--hp-muted);
 }
-/* The roles as a staircase: each one stands a step higher. */
+/* The roles as steps: each one reaches further than the one before it. */
 .pg-pr-stairs {
   display: grid;
   gap: 6px;
@@ -634,26 +644,39 @@ strong.pg-pr-say {
   white-space: nowrap;
   color: var(--hp-fg);
 }
+.pg-pr-stairs > :nth-child(1) {
+  margin-right: 60%;
+}
 .pg-pr-stairs > :nth-child(2) {
-  margin-left: 26px;
+  margin-right: 40%;
 }
 .pg-pr-stairs > :nth-child(3) {
-  margin-left: 52px;
-}
-.pg-pr-stairs > :nth-child(4) {
-  margin-left: 78px;
+  margin-right: 20%;
 }
 @media (min-width: 768px) {
   .pg-pr-two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pg-pr-levels {
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pg-pr-levels > :first-child {
+    grid-column: span 3;
   }
   .pg-pr-links > span + span {
-    padding: 0 0 0 32px;
+    position: relative;
+    padding: 0;
     border: 0;
-    border-left: 1px solid var(--hp-line-2);
+  }
+  /* in the middle of the gap, so that the text keeps to the grid */
+  .pg-pr-links > span + span::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--g) / -2);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--hp-line-2);
   }
   /* The left column has a small label on top; both names start on one line. */
   .pg-pr-links > span + span > .pg-pr-say {
@@ -677,7 +700,7 @@ strong.pg-pr-say {
   .pg-pr-stairs > span,
   .pg-pr-stairs > :nth-child(n) {
     height: 38px;
-    margin-left: 0;
+    margin-right: 0;
     padding: 12px 0 0 10px;
   }
   .pg-pr-stairs > :nth-child(2) {

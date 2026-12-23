@@ -15,58 +15,45 @@
   }
 }
 
-/* ---------- the running title of the screen below it ---------- */
-.pg-head.pg-ld-title {
-  display: grid;
-  gap: 0 40px;
+/* ---------- three seats, one screen ---------- */
+/* No frame around it all: the navy is one piece from the sentence at its head to its
+   foot, the texts are white sheets at its side. Each piece brings its own edge. */
+.pg-ld-seats {
+  --p: clamp(22px, 2.9vw, 40px);
 }
-.pg-ld-title > .hp-eyebrow {
-  justify-self: start;
-}
-.pg-ld-title h2 {
+.pg-ld-seats > h2 {
   max-width: none;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.14;
   text-wrap: balance;
 }
-.pg-ld-title .pg-cap {
-  margin-top: 12px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
+.pg-ld-same {
+  margin-top: 22px;
+  padding: 20px var(--p);
+  border-radius: 14px 14px 0 0;
+  font: 500 1rem/1.5 var(--font-display);
+  letter-spacing: -0.012em;
 }
-@media (min-width: 900px) {
-  .pg-head.pg-ld-title {
-    grid-template-columns: minmax(0, 1fr) 19.5rem;
-    align-items: end;
-  }
-  .pg-ld-title > .hp-eyebrow {
-    grid-column: 1 / -1;
-  }
-  .pg-ld-title .pg-cap {
-    margin: 0;
-  }
-}
-
-/* ---------- three seats, one screen ---------- */
-.pg-ld-seats {
-  overflow: hidden;
-  border: 1px solid var(--hp-line-2);
-  border-radius: 14px;
-  background: var(--hp-panel);
-}
-.pg-ld-title + .pg-ld-seats {
-  margin-top: clamp(22px, 2.4vw, 32px);
-}
-.pg-ld-seat {
-  --p: clamp(22px, 2.9vw, 40px);
+.pg-ld-seats > .pg-ld-same {
+  text-wrap: balance;
 }
 .pg-ld-claim,
 .pg-ld-screen {
   min-width: 0;
   padding: var(--p);
 }
+.pg-ld-claim,
+.pg-ld-more {
+  border: solid var(--hp-line-2);
+  border-width: 0 1px;
+  background: var(--hp-panel);
+}
 .pg-ld-seat + .pg-ld-seat > .pg-ld-claim {
-  border-top: 1px solid var(--hp-line-2);
+  border-top-width: 1px;
+}
+.pg-ld-seat:last-child > .pg-ld-more {
+  border-bottom-width: 1px;
+  border-radius: 0 0 14px 14px;
 }
 .pg-ld-who {
   display: flex;
@@ -135,16 +122,50 @@
   text-underline-offset: 0.22em;
 }
 @media (min-width: 901px) {
+  .pg-ld-seats,
   .pg-ld-seat {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .pg-ld-seats > .hp-eyebrow {
+    justify-self: start;
+  }
+  .pg-ld-seats > h2 {
+    padding: 0 var(--p) 28px 0;
+  }
+  .pg-ld-same {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-content: end;
+    margin: 0;
+    padding: 0 var(--p) 27px;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.36;
+  }
+  .pg-ld-seat {
+    grid-column: 1 / -1;
     grid-template-rows: auto 1fr;
+  }
+  .pg-ld-claim,
+  .pg-ld-more {
+    border-width: 0 0 0 1px;
   }
   .pg-ld-claim {
     padding-bottom: 0;
   }
   .pg-ld-more {
     padding-top: 22px;
+  }
+  .pg-ld-same + .pg-ld-seat > .pg-ld-claim {
+    border-top-width: 1px;
+    border-top-left-radius: 14px;
+  }
+  .pg-ld-seat:last-child > .pg-ld-more {
+    border-radius: 0 0 0 14px;
+  }
+  .pg-ld-seat:last-child > .pg-ld-screen {
+    border-bottom-right-radius: 14px;
   }
   .pg-ld-screen {
     grid-column: 2;
@@ -153,8 +174,11 @@
     flex-direction: column;
     justify-content: center;
   }
-  .pg-ld-seat + .pg-ld-seat > :is(.pg-ld-claim, .pg-ld-screen) {
+  .pg-ld-screen {
     border-top: 1px solid var(--hp-line);
+  }
+  .pg-ld-seat + .pg-ld-seat > .pg-ld-claim {
+    border-top-color: var(--hp-line);
   }
 }
 
@@ -200,6 +224,18 @@
 }
 .pg-ld-log > div > :last-child {
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* The narrowest screen beside a text: every entry still on one line. */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .pg-ld-log {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+  .pg-ld-log > div {
+    grid-template-columns: 8ch 9ch minmax(0, 1fr);
+    column-gap: 12px;
+  }
 }
 
 /* The bar ends at the handle, at 58% of its length; the three lines start there too. */
@@ -349,10 +385,14 @@
 }
 
 /* Each screen does its one thing once, when it comes into view: the entries arrive in
-   order, the handle moves and three figures follow, the runway runs down to zero. */
+   order, the handle moves and three figures follow, the runway runs down to zero. The
+   rows and the names are there from the start, so no screen ever stands empty. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-play="wait"] :is(.pg-ld-log > div, .pg-ld-pace b, .pg-ld-three, .pg-ld-fall i) {
+  [data-play="wait"] :is(.pg-ld-log > div > span, .pg-ld-three .pg-ld-v, .pg-ld-fall i) {
     opacity: 0;
+  }
+  [data-play="wait"] .pg-ld-pace b {
+    left: 0;
   }
   [data-play="wait"] :is(.pg-ld-pace i, .pg-ld-fall svg) {
     clip-path: inset(-4px 100% -4px 0);
@@ -360,20 +400,20 @@
   [data-play="wait"] .pg-ld-split {
     clip-path: inset(0 0 100% 0);
   }
-  [data-play="run"] .pg-ld-log > div {
+  [data-play="run"] .pg-ld-log > div > span {
     animation: pg-fade 0.4s ease-out both;
   }
-  [data-play="run"] .pg-ld-log > div:nth-child(2) {
-    animation-delay: 0.45s;
+  [data-play="run"] .pg-ld-log > div:nth-child(2) > span {
+    animation-delay: 0.3s;
   }
-  [data-play="run"] .pg-ld-log > div:nth-child(3) {
+  [data-play="run"] .pg-ld-log > div:nth-child(3) > span {
+    animation-delay: 0.6s;
+  }
+  [data-play="run"] .pg-ld-log > div:nth-child(4) > span {
     animation-delay: 0.9s;
   }
-  [data-play="run"] .pg-ld-log > div:nth-child(4) {
-    animation-delay: 1.35s;
-  }
-  [data-play="run"] .pg-ld-log > div:nth-child(5) {
-    animation-delay: 1.8s;
+  [data-play="run"] .pg-ld-log > div:nth-child(5) > span {
+    animation-delay: 1.2s;
   }
   [data-play="run"] .pg-ld-pace i {
     animation: pg-ld-across 1.1s ease-in-out both;
@@ -384,8 +424,8 @@
   [data-play="run"] .pg-ld-split {
     animation: pg-ld-down 0.7s ease-out 1.1s both;
   }
-  [data-play="run"] .pg-ld-three {
-    animation: pg-fade 0.4s ease-out 1.7s both;
+  [data-play="run"] .pg-ld-three .pg-ld-v {
+    animation: pg-fade 0.4s ease-out 1.6s both;
   }
   [data-play="run"] .pg-ld-fall svg {
     animation: pg-ld-across 1.6s ease-in-out both;

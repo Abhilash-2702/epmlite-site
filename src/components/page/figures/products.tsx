@@ -2,42 +2,18 @@ import { useEffect, useState } from "react";
 import "@/styles/pages/products.css";
 import { onStillChange, still } from "@/lib/motion";
 import { Figure, Line, Pulse } from "../figure";
+import { DX, DY, HALF, ORDER, PILLARS, TOP } from "../products/pillars";
 
 // /products: "Nine pillars. One cube. One AI agent." Nine pillars stand on one cube,
 // one on each field of it, and one agent goes round to all of them.
 const H = 404;
-const TOP = { x: 240, y: 70 }; // the back corner of the cube
-const DX = 190;
-const DY = 95;
 const DEEP = 112;
-const HALF = 19; // half the width of a pillar
-
-// How high each pillar is, by its field: [column, row], counted from the back corner.
-const HIGH: [number, number, number][] = [
-  [0, 0, 88],
-  [1, 0, 72],
-  [0, 1, 79],
-  [2, 0, 70],
-  [1, 1, 95],
-  [0, 2, 59],
-  [2, 1, 50],
-  [1, 2, 66],
-  [2, 2, 43],
-];
 
 const n = (v: number) => Math.round(v * 10) / 10;
 const pts = (...p: [number, number][]) => p.map(([x, y]) => `${n(x)},${n(y)}`).join(" ");
 
-/** Back to front, so that a pillar never covers one that stands before it. */
-const PILLARS = HIGH.map(([c, r, high]) => {
-  const x = TOP.x + ((c - r) * DX) / 3;
-  const foot = TOP.y + ((c + r + 1) * DY) / 3;
-  return { key: `${c}${r}`, x, foot, top: foot - high };
-});
-
-// Round the eight outer ones, then to the one in the middle, and round again.
-const ORDER = ["02", "01", "00", "10", "20", "21", "22", "12", "11", "02"];
-const STOPS = ORDER.map((k) => PILLARS.find((p) => p.key === k)!);
+// Round all nine, and from the last one back to the first.
+const STOPS = [...ORDER, ORDER[0]].map((k) => PILLARS.find((p) => p.key === k)!);
 const ROUTE = `M ${STOPS.map((p) => `${n(p.x)} ${n(p.top)}`).join(" L ")}`;
 
 // For each stop, the share of the way that lies behind it; and the times: the agent
@@ -49,7 +25,7 @@ const WAY = LENGTHS.reduce((a, b) => a + b, 0);
 const SHARES = LENGTHS.map(
   (_, i) => Math.round((LENGTHS.slice(0, i + 1).reduce((a, b) => a + b, 0) / WAY) * 1e4) / 1e4,
 );
-const MOVES = ORDER.length - 1;
+const MOVES = ORDER.length;
 const POINTS = SHARES.flatMap((s, i) => (i < MOVES ? [s, s] : [1])).join(";");
 const TIMES = SHARES.flatMap((_, i) => (i < MOVES ? [i / MOVES, (i + 0.5) / MOVES] : [1]))
   .map((t) => Math.round(t * 1e4) / 1e4)

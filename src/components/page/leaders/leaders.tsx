@@ -8,25 +8,6 @@ import { usePlayOnce } from "../play-once";
 // three people. First as one screen beside three texts, then as one line that
 // arrives at three questions.
 
-/** The page's headline a second time, as the small running title of what is below it. */
-export function RunningHead({
-  eyebrow,
-  title,
-  caption,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  caption: string;
-}) {
-  return (
-    <div className="pg-head pg-ld-title">
-      <span className="hp-eyebrow">{eyebrow}</span>
-      <h2>{title}</h2>
-      <p className="pg-cap">{caption}</p>
-    </div>
-  );
-}
-
 /* ---------- one screen, three seats ---------- */
 
 const LOG = [
@@ -217,10 +198,25 @@ function Seat({ mark, role, sub, label, line, points, cta, screen }: SeatProps) 
   );
 }
 
-/** Three seats at one screen: the navy column runs unbroken beside the three texts. */
-export function Seats() {
+/**
+ * Three seats at one screen. The page's headline and its first sentence come a second
+ * time here, and now each of them names a column: the headline the three texts, the
+ * sentence the navy one, which is the "same system" that runs unbroken beside them.
+ */
+export function Seats({
+  eyebrow,
+  title,
+  caption,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  caption: string;
+}) {
   return (
-    <div className="pg-ld-seats">
+    <div className="pg-head pg-ld-seats">
+      <span className="hp-eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      <p className="pg-ld-same hp-navy">{caption}</p>
       {SEATS.map((s) => (
         <Seat key={s.role} {...s} />
       ))}
@@ -256,7 +252,7 @@ export function ThreeQuestions({ items }: { items: SeatQuestion[] }) {
         <article key={q.role}>
           <h3>{q.role}</h3>
           <p>
-            <strong>{keepQuotes(q.question)}</strong> <span>{q.answer}</span>
+            <strong>{keepQuotes(q.question)}</strong> <span>{noBreak(q.answer)}</span>
           </p>
         </article>
       ))}

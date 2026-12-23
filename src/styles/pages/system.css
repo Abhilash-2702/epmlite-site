@@ -50,14 +50,14 @@
   border-color: rgba(25, 64, 113, 0.5);
   background: rgba(25, 64, 113, 0.08);
 }
+/* Its panel is narrower than the homepage's, so the two sides of the drawing are too. */
 @media (min-width: 1024px) {
   .pg .hp-collapse-grid {
     grid-template-columns: minmax(0, 160px) minmax(0, 1fr) minmax(0, 220px);
-    gap: 22px;
+    column-gap: 22px;
   }
   .pg .hp-col-label {
     letter-spacing: 0.04em;
-    white-space: nowrap;
   }
   .pg .hp-collapse .hp-tags {
     flex-wrap: wrap;
@@ -73,7 +73,7 @@
   }
   .pg .hp-collapse-grid {
     grid-template-columns: minmax(0, 146px) minmax(0, 1fr) minmax(0, 200px);
-    gap: 14px;
+    column-gap: 14px;
   }
   .pg .hp-hub {
     padding-inline: 16px;
@@ -134,22 +134,29 @@ strong.pg-sys-state {
 .pg-sys-eight {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
+  gap: 10px;
 }
 .pg-sys-sheet {
-  display: grid;
-  gap: 10px;
-  align-content: start;
+  position: relative;
 }
 .pg-sys-name {
   font: 500 14px/1.25 var(--font-sans);
   color: var(--hp-fg);
 }
+/* On a phone the name is the title on its sheet, so all eight and what follows from
+   them stand on one screen. */
+.pg-sys-sheet .pg-sys-name {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 13px;
+  white-space: nowrap;
+}
 .pg-sys-paper {
   position: relative;
   display: grid;
-  gap: 13px;
-  padding: 20px 12px 34px;
+  gap: 9px;
+  padding: 42px 36px 16px 13px;
   border: 1px solid var(--hp-line-2);
   border-radius: 5px;
   background: var(--hp-bg);
@@ -159,47 +166,73 @@ strong.pg-sys-state {
   background: var(--hp-accent);
   opacity: 0.42;
 }
+@media (max-width: 359px) {
+  .pg-sys-sheet .pg-sys-name {
+    left: 10px;
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
+  }
+  .pg-sys-sheet .pg-sys-paper {
+    padding-left: 10px;
+  }
+}
 /* The change. */
 .pg-sys-paper u {
   position: absolute;
-  right: 9px;
-  bottom: 10px;
+  right: 13px;
+  bottom: 22px;
   width: 9px;
   height: 9px;
   border-radius: 2px;
   background: var(--hp-accent);
 }
-/* One sheet under five names. On a phone the five names are its rows. */
+/* One sheet under five names: its three lines run through all five. On a phone it
+   stands beside them. */
 .pg-sys-five {
-  position: relative;
   display: grid;
-  padding: 6px 0;
-  border: 1px solid var(--hp-accent);
-  border-radius: 6px;
-  background: var(--hp-bg);
 }
 .pg-sys-five .pg-sys-name {
-  padding: 12px 16px;
   font: 600 15px/1.25 var(--font-display);
 }
-.pg-sys-five .pg-sys-name + .pg-sys-name {
-  border-top: 1px solid var(--hp-line);
-}
 .pg-sys-five .pg-sys-paper {
-  position: static;
-  padding: 0;
-  border: 0;
-  background: none;
+  border-color: var(--hp-accent);
 }
 .pg-sys-five i {
-  display: none;
+  opacity: 0.75;
 }
 .pg-sys-five u {
-  top: 20px;
-  right: 16px;
-  bottom: auto;
   width: 11px;
   height: 11px;
+}
+@media (max-width: 767px) {
+  .pg-sys-five {
+    grid-template-rows: repeat(5, 46px);
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .pg-sys-five .pg-sys-name {
+    display: grid;
+    align-items: center;
+    padding-right: 16px;
+  }
+  .pg-sys-five .pg-sys-name + .pg-sys-name {
+    border-top: 1px solid var(--hp-line-2);
+  }
+  .pg-sys-five .pg-sys-paper {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    grid-template-columns: repeat(3, 1px);
+    gap: 0;
+    justify-content: space-evenly;
+    padding: 0;
+  }
+  .pg-sys-five i {
+    height: auto;
+  }
+  .pg-sys-five u {
+    top: 17px;
+    right: calc(25% - 6px);
+    bottom: auto;
+  }
 }
 @media (min-width: 768px) {
   .pg-sys-eight {
@@ -207,40 +240,43 @@ strong.pg-sys-state {
     gap: 26px 16px;
     margin-bottom: 14px;
   }
+  .pg-sys-sheet {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .pg-sys-sheet .pg-sys-name {
+    position: static;
+  }
+  .pg-sys-sheet .pg-sys-paper {
+    gap: 13px;
+    padding: 20px 12px 34px;
+  }
+  .pg-sys-sheet u {
+    right: 9px;
+    bottom: 10px;
+  }
   .pg-sys-sheet:nth-child(even) .pg-sys-paper {
     margin: 14px 0 -14px;
   }
   .pg-sys-five {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px 0;
-    padding: 0;
-    border: 0;
-    background: none;
   }
   .pg-sys-five .pg-sys-name {
     align-self: end;
-    padding: 0 10px 0 0;
-  }
-  .pg-sys-five .pg-sys-name + .pg-sys-name {
-    border: 0;
+    padding-right: 10px;
   }
   .pg-sys-five .pg-sys-paper {
-    position: relative;
     grid-column: 1 / -1;
     gap: 22px;
     padding: 26px 0 27px;
-    border: 1px solid var(--hp-accent);
     /* a hairline at the end of each fifth */
     background:
       linear-gradient(90deg, transparent calc(100% - 1px), var(--hp-line-2) 0) 0 0 / 20% 100%,
       var(--hp-bg);
   }
-  .pg-sys-five i {
-    display: block;
-    opacity: 0.75;
-  }
   .pg-sys-five u {
-    top: auto;
     right: auto;
     bottom: 22px;
     left: 20px;
@@ -265,7 +301,6 @@ strong.pg-sys-state {
   }
   .pg-sys-eight .pg-sys-name {
     font-size: clamp(12.5px, 1.27vw, 14px);
-    white-space: nowrap;
   }
 }
 /* It arrives eight times above, once below. */
@@ -350,6 +385,7 @@ strong.pg-sys-state {
 .pg-sys-run > span {
   position: relative;
   padding: 0 0 20px 32px;
+  text-wrap: balance;
   font: 600 1.12rem/1.3 var(--font-display);
   letter-spacing: -0.015em;
   color: var(--hp-fg);
@@ -431,6 +467,7 @@ strong.pg-sys-state {
   list-style: none;
 }
 .pg-sys-loop-now li {
+  text-wrap: balance;
   padding: 12px 0;
   font-size: 1rem;
   line-height: 1.5;
@@ -456,6 +493,9 @@ strong.pg-sys-state {
   }
   .pg-sys-run > span {
     padding: 28px 14px 0 0;
+  }
+  .pg-sys-run-5 > span:last-of-type {
+    padding-right: 0;
   }
   .pg-sys-run > span::before {
     top: 6px;
@@ -657,6 +697,12 @@ strong.pg-sys-state {
   .pg .hp-impact-card .hp-note {
     margin-top: 0;
     padding-top: 12px;
+  }
+}
+/* "Continuous" is the longest of the four: at 375 and 360 px it ran past its row. */
+@media (min-width: 360px) and (max-width: 389px) {
+  .pg .hp-impact-card .hp-to b {
+    font-size: 1.4rem;
   }
 }
 @media (max-width: 359px) {

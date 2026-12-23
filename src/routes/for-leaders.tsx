@@ -3,12 +3,7 @@ import { Band } from "@/components/home/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
 import { LeadersFigure } from "@/components/page/figures/for-leaders";
-import {
-  RunningHead,
-  Seats,
-  ThreeQuestions,
-  type SeatQuestion,
-} from "@/components/page/leaders/leaders";
+import { Seats, ThreeQuestions, type SeatQuestion } from "@/components/page/leaders/leaders";
 import { seo, type Crumb, type Faq } from "@/lib/seo";
 
 const CRUMBS: Crumb[] = [{ name: "For Leaders", path: "/for-leaders" }];
@@ -94,7 +89,7 @@ function ForLeadersPage() {
       />
 
       <Band id="for-leaders" tone="light">
-        <RunningHead
+        <Seats
           eyebrow="Built for finance leaders"
           title={
             <>
@@ -104,7 +99,6 @@ function ForLeadersPage() {
           }
           caption="Same system, three lenses, each tuned to what your role needs to ship today."
         />
-        <Seats />
       </Band>
 
       <Band id="seats" tone="navy">

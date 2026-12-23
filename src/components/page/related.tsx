@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Band } from "@/components/home/band";
 import { relatedPages } from "@/lib/pages";
+import { noBreak } from "./no-break";
 
 /**
  * "More like this": where a reader of this page is likely to go next, chosen in
@@ -21,13 +22,13 @@ export function Related() {
             <li key={p.to}>
               <Link to={p.to as string}>
                 {/* The arrow stays with the last word, also when the title wraps. */}
-                {p.title.slice(0, p.title.lastIndexOf(" ") + 1)}
+                {noBreak(p.title.slice(0, p.title.lastIndexOf(" ") + 1))}
                 <span>
                   {p.title.slice(p.title.lastIndexOf(" ") + 1)}
                   <ArrowRight className="hp-ic" aria-hidden="true" />
                 </span>
               </Link>
-              <p>{p.blurb}</p>
+              <p>{noBreak(p.blurb)}</p>
             </li>
           ))}
         </ul>

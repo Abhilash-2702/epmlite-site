@@ -11,11 +11,9 @@
 .pg-ins-fig .pg-fl-accent {
   color: var(--hp-accent);
 }
-/* Beside the text there is no room for them: the sentence there says the three. */
-@media (max-width: 1099px) {
-  .pg-ins-fig .pg-fl-middle {
-    display: none;
-  }
+/* the name of a thread, always the same way above its beginning */
+.pg-ins-fig .pg-fl-middle {
+  translate: 0 calc(-100% - 4px);
 }
 
 /* ---------- the head that repeats the h1 ---------- */
@@ -155,15 +153,17 @@
     height: auto;
   }
 }
+/* What it does and how it does it stand under the texts of the plates above. */
 @media (min-width: 1024px) {
   .pg-ins-plate:nth-child(n + 4) p {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 24px;
+    grid-template-columns: subgrid;
     align-items: center;
+    padding: 0;
   }
-  .pg-ins-plate:nth-child(n + 4) p b {
+  .pg-ins-plate:nth-child(n + 4) p > * {
     margin: 0;
+    padding-left: clamp(22px, 2.6vw, 36px);
   }
 }
 @media (max-width: 359px) {
@@ -505,20 +505,18 @@
   }
 }
 
-/* What is stored of an edit. */
+/* What is stored of an edit: one row is one edit, so all four stand side by side. */
 .pg-ins-rec {
+  --p: 14px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow: hidden;
   border: 1px solid var(--hp-line-2);
   border-radius: 10px;
   background: var(--hp-bg);
 }
 .pg-ins-rec > div {
-  padding: 14px 14px 6px;
-}
-.pg-ins-rec > div:nth-child(n + 3) {
-  border-top: 1px solid var(--hp-line-2);
+  padding: 14px var(--p) 6px;
 }
 .pg-ins-rec b {
   display: block;
@@ -532,8 +530,8 @@
   display: flex;
   align-items: center;
   height: 34px;
-  margin-inline: -14px;
-  padding-inline: 14px;
+  margin-inline: calc(var(--p) * -1);
+  padding-inline: var(--p);
   border-top: 1px solid var(--hp-line);
 }
 .pg-ins-rec i::before {
@@ -546,11 +544,21 @@
 .pg-ins-rec > div:nth-child(2) i::before {
   background: var(--hp-accent);
 }
-@media (min-width: 1024px) {
+/* Narrow: "before value" in two lines, and more room for the longest name. */
+@media (max-width: 1023px) {
   .pg-ins-rec {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --p: clamp(6px, 2.2vw, 10px);
+    grid-template-columns: 5fr 5fr 4fr 6fr;
   }
-  .pg-ins-rec > div:nth-child(n + 3) {
-    border-top: 0;
+  .pg-ins-rec b {
+    display: flex;
+    align-items: end;
+    height: 2.4em;
+    white-space: normal;
+  }
+}
+@media (max-width: 359px) {
+  .pg-ins-rec b {
+    font-size: 12px;
   }
 }

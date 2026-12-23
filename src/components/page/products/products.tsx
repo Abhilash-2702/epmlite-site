@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Head } from "../blocks";
 import { noBreak } from "../no-break";
 import { usePlayOnce } from "../play-once";
+import { DX, DY, HALF, ORDER, PILLARS, TOP } from "./pillars";
 
 // The blocks of /products. The page says what its nine pillars do in full sentences.
 // Here the sentence itself is the drawing: it is cut into pieces, and each piece stands
@@ -12,10 +13,22 @@ import { usePlayOnce } from "../play-once";
 
 /* ---------- the nine pillars, counted down the page ---------- */
 
-// The heights of the pillars in the hero's figure, halved, in the order the agent goes.
-const PILLARS = [28, 38, 42, 34, 33, 24, 20, 31, 45];
+/** A box seen from its front corner, in one path: the outline, then the three edges
+    inside it, drawn in the same direction so that the fill has no hole. */
+const box = (x: number, y: number, half: number, high: number) => {
+  const at = (dx: number, dy: number) => `${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`;
+  const deep = half / 2;
+  return (
+    `M${at(-half, 0)}L${at(0, -deep)}L${at(half, 0)}` +
+    `L${at(half, high)}L${at(0, high + deep)}L${at(-half, high)}Z` +
+    `M${at(half, 0)}L${at(0, deep)}L${at(-half, 0)}M${at(0, deep)}L${at(0, high + deep)}`
+  );
+};
 
-/** A section's head. The bars at its end are the nine pillars; `from` to `to` are in this section. */
+/**
+ * A section's head. At its end stands the hero's cube once more, small: the pillars
+ * from `from` to `to` are the ones this section tells of.
+ */
 export function PillarHead({
   eyebrow,
   title,
@@ -29,19 +42,17 @@ export function PillarHead({
   from: number;
   to: number;
 }) {
+  const here = ORDER.slice(from - 1, to);
   return (
     <div className="pg-pr-head">
       <Head eyebrow={eyebrow} title={title} caption={caption} />
-      <svg viewBox="0 0 142 48" aria-hidden="true" focusable="false">
-        {PILLARS.map((h, i) => (
-          <rect
-            key={i}
-            className={i + 1 >= from && i + 1 <= to ? "pg-pr-on" : undefined}
-            x={i * 16 + 1}
-            y={47.5 - h}
-            width={11}
-            height={h}
-            rx={2}
+      <svg viewBox="48 2 384 290" aria-hidden="true" focusable="false">
+        <path d={box(TOP.x, TOP.y + DY, DX, 30)} />
+        {PILLARS.map((p) => (
+          <path
+            key={p.key}
+            className={here.includes(p.key) ? "pg-pr-on" : undefined}
+            d={box(p.x, p.top, HALF, p.foot - p.top)}
           />
         ))}
       </svg>
