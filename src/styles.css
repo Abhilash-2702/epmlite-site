@@ -8,7 +8,6 @@
 @import "./styles/home.css";
 /* Inner pages (2026-12): the same design system, extended. */
 @import "./styles/pages.css";
-@import "./styles/pages/company.css";
 
 @custom-variant dark (&:is(.dark *));
 

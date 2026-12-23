@@ -865,7 +865,7 @@ details.hp-more>summary{padding:8px 0}
 .hp-band{scroll-margin-top:calc(var(--hp-header-h) - 7.5rem)}
 
 /* P12. Touch: nothing under 44px */
-.hp-menu-btn{width:44px;height:44px}
+.hp-menu-btn{width:44px;height:44px;margin-right:-10px}
 @media (pointer:coarse){
   .hp-util a,.hp-nav a,.hp-signin,.hp-lens-cta,.hp-foot-brand address a,.hp-foot-bottom a,.hp-site-footer ul.hp-links a{min-height:44px}
   .hp-nav a,.hp-foot-brand address a{display:inline-flex;align-items:center}

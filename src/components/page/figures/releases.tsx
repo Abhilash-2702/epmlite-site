@@ -1,3 +1,4 @@
+import "@/styles/pages/company.css";
 import { Dot, FigLabel, Figure, Line, Pulse } from "../figure";
 
 const DAY = 86_400_000;

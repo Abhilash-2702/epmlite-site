@@ -1,3 +1,4 @@
+import "@/styles/pages/company.css";
 import { Dot, FigLabel, Figure, Line, Pulse } from "../figure";
 
 // /roadmap: every planned item is a line that comes in from the right. It is
