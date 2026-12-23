@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import {
   COUNT_MS,
   EXAMPLES,
@@ -72,8 +72,13 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
         <div className="hp-bubble hp-turn">
           <div className="hp-who">You</div>
           <div className="hp-say">
-            <span>{typed}</span>
-            {phase === TYPING ? <span className="hp-caret" /> : null}
+            <span>
+              {typed}
+              {phase === TYPING ? <span className="hp-caret" /> : null}
+              {/* What is not typed yet holds its place, so no line breaks anew while it
+                  comes. Without JavaScript it shows, and the question is complete. */}
+              <span className="hp-untyped">{ex.q.slice(typed.length)}</span>
+            </span>
           </div>
         </div>
         <div className="hp-stack">
@@ -87,7 +92,7 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
               </div>
             </div>
           ) : null}
-          <div className={`hp-bubble hp-turn${tools ? "" : " hp-wait"}`}>
+          <div className={`hp-bubble hp-turn hp-calls${tools ? "" : " hp-wait"}`}>
             <div className="hp-who">Nash</div>
             <div className="hp-say">
               <div className="hp-tools-label">Calling tools</div>
@@ -107,12 +112,21 @@ export function AskPane({ q, prm }: { q: number; prm: boolean }) {
         </div>
         <AnswerBubble a={a} prm={prm} shown={phase >= ANSWER} />
       </div>
-      <div className="hp-status">Connected to ledger · 3 entities · USD/EUR · audit on</div>
+      <div className="hp-status">
+        <span>
+          Connected to ledger · <span className="hp-nb">3 entities ·</span>{" "}
+          <span className="hp-nb">USD/EUR ·</span> <span className="hp-nb">audit on</span>
+        </span>
+      </div>
     </div>
   );
 }
 
 function AnswerBubble({ a, prm, shown }: { a: Answer; prm: boolean; shown: boolean }) {
+  // Parts of one figure (their shares make 100%) stand as a bridge: each bar starts
+  // where the one above it ends, so the eye sees them add up to the headline.
+  const before = (i: number) => a.rows.slice(0, i).reduce((sum, r) => sum + r.pct, 0);
+  const bridge = before(a.rows.length) === 100;
   return (
     <div className={`hp-bubble hp-answer${shown ? "" : " hp-wait"}`}>
       <div className="hp-who">Nash</div>
@@ -134,9 +148,15 @@ function AnswerBubble({ a, prm, shown }: { a: Answer; prm: boolean; shown: boole
               style={{ animationDelay: `${prm ? 0 : i * ROW_STAGGER_MS}ms` }}
             >
               <span className="hp-lab">{r.label}</span>
-              <span className="hp-trk">
-                <b className={`hp-${r.tone}`} style={{ width: `${r.pct}%` }} />
-              </span>
+              {/* A row that measures nothing has no bar: an empty one would read as zero. */}
+              {r.tone === "neutral" ? null : (
+                <span className="hp-trk">
+                  <b
+                    className={`hp-${r.tone}`}
+                    style={{ width: `${r.pct}%`, marginLeft: `${bridge ? before(i) : 0}%` }}
+                  />
+                </span>
+              )}
               <span className="hp-val">{r.value}</span>
             </div>
           ))}
@@ -229,6 +249,7 @@ export function TestPane({ prm, onInput }: { prm: boolean; onInput: () => void }
           min={1}
           max={10}
           value={hires}
+          style={{ "--hp-v": (hires - 1) / 9 } as CSSProperties}
           onChange={(ev) => {
             setHires(+ev.target.value);
             setDraws((n) => n + 1);
@@ -259,7 +280,12 @@ export function TestPane({ prm, onInput }: { prm: boolean; onInput: () => void }
         ))}
       </div>
       <div className="hp-pane-note">
-        Recomputed across <b>3 entities</b> · {h * 12}k payroll/mo · base FY26
+        Recomputed across{" "}
+        <span className="hp-nb">
+          <b>3 entities</b> ·
+        </span>{" "}
+        <span className="hp-nb">{h * 12}k payroll/mo ·</span>{" "}
+        <span className="hp-nb">base FY26</span>
       </div>
     </div>
   );

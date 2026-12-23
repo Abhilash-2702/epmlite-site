@@ -1,7 +1,10 @@
-// Copy, figures and timing for the System band, taken verbatim from the
-// approved mock-up (Website/redesign-2026-11/index.html in the NashOS monorepo,
-// the "System section" block of its script). Do not reword: the figures and the
-// line "Real outcomes from teams running Nash." are owner-approved as written.
+// Copy and timing for the System band. The layout comes from the approved
+// mock-up (Website/redesign-2026-11/index.html in the NashOS monorepo, the
+// "System section" block of its script). The time figures that mock-up carried
+// (11 days to 1 day, 40 hours to 90 min, 14 days to 1 min) and the line "Real
+// outcomes from teams running Nash." were removed on 2026-12-23 (owner
+// decision): the site states no time saving. Do not put a time figure back
+// without a measured customer result behind it.
 
 export const LEGACY = [
   "Planning",
@@ -25,9 +28,9 @@ export const NASH = [
 export const BEFORE = ["Build", "Model", "Scenario", "Export", "Rework"];
 
 export const NOW = [
-  { n: "1", t: "Ask", s: "~5s" },
-  { n: "2", t: "System executes", s: "~30s" },
-  { n: "3", t: "Draft → Commit", s: "~25s" },
+  { n: "1", t: "Ask", s: "In chat" },
+  { n: "2", t: "System executes", s: "Recomputed" },
+  { n: "3", t: "Draft → Commit", s: "You confirm" },
 ];
 
 export const BEFORE_STATS: [string, string][] = [
@@ -43,8 +46,18 @@ export const NOW_STATS: [string, string][] = [
 ];
 
 export const IMPACT = [
-  { k: "Close cycle", from: "11 days", to: "1 day", note: "Compressed from ~11 days to ~1 day." },
-  { k: "Variance analysis", from: "40 hours", to: "90 min", note: "Variance pack in ~90 mins." },
+  {
+    k: "Close cycle",
+    from: "Month-end sprint",
+    to: "One run",
+    note: "Collect, reconcile, calculate, review, report.",
+  },
+  {
+    k: "Variance analysis",
+    from: "Rebuilt each period",
+    to: "Computed",
+    note: "Actual against budget and last year, from one model.",
+  },
   {
     k: "Forecasting",
     from: "Periodic",

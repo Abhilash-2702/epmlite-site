@@ -18,7 +18,7 @@ export const HOME_FAQ: Faq[] = [
   {
     question: "How is NashOS different from Anaplan or Adaptive Planning?",
     answer:
-      "Those platforms are module-based: planning, consolidation and reporting are separate builds that hold their own copies of the model, so a structural change means a rebuild and a re-reconciliation. NashOS runs one model with one data foundation, so a driver change recomputes everything downstream. Implementation is measured in days rather than months.",
+      "Those platforms are module-based: planning, consolidation and reporting are separate builds that hold their own copies of the model, so a structural change means a rebuild and a re-reconciliation. NashOS runs one model with one data foundation, so a driver change recomputes everything downstream.",
   },
   {
     question: "Does NashOS handle multi-entity and multi-currency consolidation?",
@@ -28,7 +28,7 @@ export const HOME_FAQ: Faq[] = [
   {
     question: "How long does implementation take?",
     answer:
-      "Pilots run on your own data in days, not months. You connect a data source, map your chart of accounts and dimensions, load a period, and reconcile against your existing reports before anything else is built.",
+      "Pilots run on your own data. You connect a data source, map your chart of accounts and dimensions, load a period, and reconcile against your existing reports before anything else is built.",
   },
   {
     question: "Is my data auditable and is every AI-generated change reviewable?",
