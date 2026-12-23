@@ -1,11 +1,115 @@
 import "@/styles/pages/automation.css";
 import type { ReactNode } from "react";
 import { Beat, Dot, FigLabel, Figure, Line, Ring } from "../figure";
-import { Meta, T, Text } from "../landing/parts";
+import { Meta, State, T, Text, type Said } from "../landing/parts";
 
-// The parts of /ai-forecasting-software. The workflow is a loop, because its last
-// step sends the reader back to the first. The three kinds of series are drawn on
-// the same scale of months. The metric is a ruler with its four grades to scale.
+// The parts of /ai-forecasting-software. The claim everything hangs on, the holdout
+// window, is drawn: a model that knows the past by heart and misses what comes next.
+// The workflow is a loop, because its last step sends the reader back to the first.
+// The three kinds of series are drawn on the same scale of months. The metric is a
+// ruler with its four grades to scale.
+
+/** The claim that opens the page: the statement large, the rest of its paragraph beside it. */
+export function Opening({ lead, rest }: Said) {
+  return (
+    <p className="pg-fc-open">
+      <State as="span">{lead}</State> <span className="pg-ln-rest">{rest}</span>
+    </p>
+  );
+}
+
+// Fifteen months that both models know and three that neither of them saw, one step apart.
+const PAST = [250, 210, 232, 247, 185, 227, 197, 227, 164, 172, 200, 148, 174, 183, 145];
+const HELD = [143, 132, 131];
+// The least squares line through PAST, at the first month and at the last one held back.
+const TREND = [239.4, 137.4];
+// How the curve that touches every point of the past runs on by itself.
+const ASTRAY = [104, 60, 12];
+const STEP = 35;
+const monthX = (t: number) => 12 + STEP * t;
+const r1 = (v: number) => Math.round(v * 10) / 10;
+
+/** A curve that touches every one of its points. */
+function through(ys: number[]) {
+  const y = (t: number) => ys[t] ?? (t < 0 ? 2 * ys[0] - ys[1] : 2 * ys[t - 1] - ys[t - 2]);
+  const bend = (t: number) => (y(t + 1) - y(t - 1)) / 6;
+  return ys.reduce(
+    (d, v, t) =>
+      t
+        ? `${d} C ${r1(monthX(t - 1) + STEP / 3)} ${r1(y(t - 1) + bend(t - 1))}` +
+          ` ${r1(monthX(t) - STEP / 3)} ${r1(v - bend(t))} ${monthX(t)} ${v}`
+        : `M ${monthX(0)} ${v}`,
+    "",
+  );
+}
+
+/**
+ * "A model can trace your historical revenue perfectly and still know nothing about next
+ * quarter." One model knows every month by heart and is lost in the window; the straight line
+ * hits none of them and stays close. The upright lines are its misses.
+ */
+function Overfit() {
+  const [w, h, foot] = [630, 330, 300];
+  const months = [...PAST, ...HELD];
+  const cut = monthX(PAST.length - 0.5);
+  const ticks = months.map((_, t) => `M ${monthX(t)} ${foot} v 6`).join(" ");
+  return (
+    <Figure
+      w={w}
+      h={h}
+      className="pg-fc-over"
+      labels={
+        <>
+          <FigLabel x={0} y={foot + 14}>
+            historical revenue
+          </FigLabel>
+          <FigLabel x={w} y={foot + 14} align="end">
+            holdout window
+          </FigLabel>
+          <FigLabel x={cut - 12} y={58} align="end" tone="alarm" i={20}>
+            overfitting
+          </FigLabel>
+          <FigLabel x={cut - 12} y={236} align="end" tone="accent" i={14}>
+            linear regression
+          </FigLabel>
+        </>
+      }
+    >
+      <rect x={cut} y={0} width={w - cut} height={foot} className="pg-fc-held" />
+      <Line d={`M ${cut} 0 V ${foot}`} dashed />
+      <Line d={`M 0 ${foot} H ${w} ${ticks}`} still />
+      {HELD.map((y, k) => (
+        <Line
+          key={y}
+          d={`M ${monthX(PAST.length + k)} ${y - 7} V ${ASTRAY[k]}`}
+          weight="alarm"
+          i={24 + k}
+        />
+      ))}
+      <Line d={through([...PAST, ...ASTRAY])} weight="alarm" i={8} />
+      <Line
+        d={`M ${monthX(0)} ${TREND[0]} L ${monthX(months.length - 1)} ${TREND[1]}`}
+        weight="strong"
+        i={8}
+      />
+      {months.map((y, t) => (
+        <Dot key={t} x={monthX(t)} y={y} r={4} i={t < PAST.length ? t / 2 : t + 4} />
+      ))}
+    </Figure>
+  );
+}
+
+/** The one claim with a picture: statement, drawing, and the rest of the paragraph. */
+export function WholeGame({ lead, rest }: Said) {
+  return (
+    <div className="pg-fc-game">
+      <p>
+        <State as="span">{lead}</State> <span className="pg-ln-rest">{rest}</span>
+      </p>
+      <Overfit />
+    </div>
+  );
+}
 
 export type Step = { title: string; meta: string; body: string };
 

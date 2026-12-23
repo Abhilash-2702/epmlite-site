@@ -1,6 +1,6 @@
 import "@/styles/pages/automation.css";
 import type { ReactNode } from "react";
-import { Beat, Dot, Figure, Line } from "../figure";
+import { Beat, Dot, FigLabel, Figure, Line } from "../figure";
 import { Lead, Pair, Panels, T, Text } from "../landing/parts";
 import { ScaleTable, type ScaleRow } from "../tables";
 
@@ -90,30 +90,38 @@ function Trail() {
   );
 }
 
-/** From the rollup to its leaves: one, three, nine. The drill runs once. */
+/** The three statements, each from its rollup to its leaves. The drill runs once. */
+const STATEMENTS = ["P&L", "Balance Sheet", "Cash Flow"];
 function Tree() {
-  const [w, x1, x2] = [440, 170, 420];
-  const mid = [14, 52, 90];
-  const first = (y: number) => `M 12 52 C ${x1 / 2} 52 ${x1 / 2} ${y} ${x1 - 4} ${y}`;
-  const second = (y: number, leaf: number) =>
-    `M ${x1 + 4} ${y} C ${(x1 + x2) / 2} ${y} ${(x1 + x2) / 2} ${leaf} ${x2} ${leaf}`;
-  const leaves = mid.flatMap((y) => [-11, 0, 11].map((k) => ({ y, leaf: y + k })));
+  const [w, h, rollup, leaf] = [500, 104, 310, 495];
+  const y = (i: number) => 14 + i * 38;
+  const first = (to: number) => `M 12 ${y(1)} C 36 ${y(1)} 34 ${to} 64 ${to} H ${rollup - 5}`;
+  const second = (from: number, to: number) =>
+    `M ${rollup + 5} ${from} C 400 ${from} 400 ${to} ${leaf - 5} ${to}`;
   return (
-    <div className="pg-cl-viz">
-      <Figure w={w} h={104} className="pg-cl-tree">
-        <Dot x={6} y={52} r={5.5} />
-        {mid.map((y) => (
-          <g key={y}>
-            <Line d={first(y)} i={2} />
-            <Dot x={x1} y={y} r={4} i={10} />
-            <Beat d={first(y)} at={[1.6, 2.4]} />
-          </g>
+    <div className="pg-cl-viz pg-cl-drill">
+      <Figure
+        w={w}
+        h={h}
+        labels={STATEMENTS.map((s, i) => (
+          <FigLabel key={s} x={60} y={y(i)} i={6}>
+            {s}
+          </FigLabel>
         ))}
-        {leaves.map(({ y, leaf }) => (
-          <g key={leaf}>
-            <Line d={second(y, leaf)} i={12} />
-            <Dot x={x2 + 5} y={leaf} r={2.4} i={22} weight="mid" />
-            <Beat d={second(y, leaf)} at={[2.4, 3.4]} r={2} />
+      >
+        <Dot x={6} y={y(1)} r={5.5} />
+        {STATEMENTS.map((s, i) => (
+          <g key={s}>
+            <Line d={first(y(i))} i={2} />
+            <Dot x={rollup} y={y(i)} r={4.5} i={10} />
+            <Beat d={first(y(i))} at={[1.6, 2.4]} />
+            {[-11, 0, 11].map((k) => (
+              <g key={k}>
+                <Line d={second(y(i), y(i) + k)} i={12} />
+                <Dot x={leaf} y={y(i) + k} r={2.6} i={22} weight="mid" />
+                <Beat d={second(y(i), y(i) + k)} at={[2.4, 3.4]} r={2} />
+              </g>
+            ))}
           </g>
         ))}
       </Figure>

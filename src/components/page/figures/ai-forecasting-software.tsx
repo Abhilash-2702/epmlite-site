@@ -3,8 +3,9 @@ import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 
 // /ai-forecasting-software: the bake-off. One history on the left. Fifteen
 // algorithms go on from its end across the holdout window, whose real values
-// (the dots) they never saw. What really happened is white, what a model says is blue. On the right the scoreboard: how far each one missed.
-// The one that followed the dots has no miss, and its line is the one that leaves.
+// (the dots) they never saw. What really happened is white, what a model says is
+// blue. On the right the scoreboard: how far each one missed. The one that followed
+// the dots has no miss, and its line is the one that leaves.
 const H = 350;
 const W = 480;
 const HISTORY = 14; // months known to the models
@@ -14,9 +15,9 @@ const X0 = 2;
 const ALGORITHMS = 15;
 const WINNER = 6; // its place on the board, counted from the top
 const ROW = 17.9;
-const BOARD = 368;
+const BOARD = 377;
 const MISS = 72; // the longest miss
-const EDGE = 466; // where the winning line turns down
+const EDGE = 479; // where the winning line turns down
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const px = (t: number) => r1(X0 + t * STEP);

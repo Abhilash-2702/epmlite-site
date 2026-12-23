@@ -3,7 +3,8 @@ import { Beat, Dot, FigLabel, Figure, Line } from "../figure";
 // /continuous-finance: the same truth, reached in two ways. The continuous line
 // is right at every moment. The batch line stands still, waits after the period
 // has ended (dotted) and then jumps to where the other one was at the period end.
-// Both start from the line that runs down the page.
+// The dashed line at each period end is how far behind it stands by then. Both
+// start from the line that runs down the page.
 const W = 480;
 const H = 320;
 const TOP = 16;
@@ -52,7 +53,7 @@ export function ContinuousFigure() {
       h={H}
       labels={
         <>
-          <FigLabel x={286} y={at(326) - 34} align="end" tone="accent" i={12}>
+          <FigLabel x={300} y={at(326) - 26} align="end" tone="accent" i={12}>
             Continuous
           </FigLabel>
           <FigLabel x={372} y={last.level + 12} i={14}>
@@ -61,11 +62,9 @@ export function ContinuousFigure() {
         </>
       }
     >
-      {ENDS.map((x) => (
-        <Line key={x} d={`M ${x} 0 V ${H}`} weight="faint" dashed />
-      ))}
       {steps.map((s, i) => (
         <g key={s.end}>
+          <Line d={`M ${s.end} ${s.next + 7} V ${s.level}`} weight="soft" dashed i={6 + i * 3} />
           <Line d={`M ${s.from} ${s.level} H ${s.end}`} i={3 + i * 4} />
           <Line d={`M ${s.end} ${s.level} H ${s.jump}`} weight="mid" dotted i={5 + i * 4} />
           <Line d={`M ${s.jump} ${s.level} V ${s.next}`} i={6 + i * 4} />

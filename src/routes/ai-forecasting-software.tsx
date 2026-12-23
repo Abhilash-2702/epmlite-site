@@ -8,7 +8,9 @@ import {
   Bakeoff,
   Formula,
   Grades,
+  Opening,
   SeriesKinds,
+  WholeGame,
   type Series,
   type Step,
 } from "@/components/page/automation/forecasting";
@@ -20,7 +22,7 @@ const CRUMBS = [{ name: "AI forecasting", path: "/ai-forecasting-software" }];
 
 // The explainer comes first on the page: the definition stands where answer
 // engines look for it. Each entry is one paragraph, opened by its own claim.
-const CLAIMS: Said[] = [
+const [BAKE_OFF, HOLDOUT, ...CLAIMS]: Said[] = [
   {
     lead: "Honest AI forecasting is a bake-off, not an oracle.",
     rest: (
@@ -49,11 +51,9 @@ const CLAIMS: Said[] = [
           }
         </T>
         <strong>
-          <T>
-            {
-              "under 5% is excellent, 5–15% good, 15–30% workable, above 30% means the model isn't useful."
-            }
-          </T>
+          <T>{"under 5% is excellent, "}</T>
+          <span className="pg-nb">5–15%</span> good, <span className="pg-nb">15–30%</span>
+          <T>{" workable, above 30% means the model isn't useful."}</T>
         </strong>
         <T>
           {
@@ -196,6 +196,8 @@ function AiForecastingPage() {
 
       <Band tone="light">
         <Head title="How AI forecasting actually works, when done honestly" />
+        <Opening {...BAKE_OFF} />
+        <WholeGame {...HOLDOUT} />
         <SaidRows items={CLAIMS} />
       </Band>
 
@@ -218,7 +220,7 @@ function AiForecastingPage() {
           meta="Rule of thumb"
           metric="MAPE"
           grades={[
-            "under 5% is excellent,",
+            "under 5% is\u00a0excellent,",
             "5–15% good,",
             "15–30% workable,",
             "above 30% not useful.",

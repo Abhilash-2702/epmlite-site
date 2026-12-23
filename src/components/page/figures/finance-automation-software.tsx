@@ -1,49 +1,51 @@
 import "@/styles/pages/automation.css";
+import type { CSSProperties } from "react";
 import { Dot, FigLabel, Figure, Line, Pulse, Ring, Sheet } from "../figure";
 
 // /finance-automation-software: automation at two layers. Above, a script clicks
-// its way through three screens and breaks where the layout has changed: that
-// screen has moved down, the field is no longer where the script looks for it.
+// its way through three screens, from right to left. The layout of the last one
+// changes: it moves down, and the field is no longer where the script looks for it.
 // Below, the agent's line runs straight through the data layer and on into the page.
 const H = 350;
-const SCREEN = { w: 118, h: 82 };
+const SCREEN = { w: 126, h: 92, bar: 16 };
 const TOP = 32;
-const MOVED = 38;
-const Y = 76; // where the script clicks: the field of an unmoved screen
-const XS = [12, 180, 346]; // the screens, left to right; the script comes from the right
-const field = (x: number) => x + 24;
+const FIELD = { x: 84, y: 40, w: 34, h: 20 }; // in its screen
+const CLICK = { x: FIELD.x + FIELD.w / 2, y: TOP + FIELD.y + FIELD.h / 2 };
+const MOVED = 42; // now the script hits the title bar
+const XS = [0, 177, 354]; // the screens, left to right
 
 const LAYER = { y: 236, h: 56 };
 const FLOW = LAYER.y + LAYER.h / 2;
 const AGENT = `M 480 ${FLOW} H 58 Q 30 ${FLOW} 30 ${FLOW + 28} V ${H - 28} Q 30 ${H} 2 ${H} H 0`;
 
 function Screen({ x, y, i }: { x: number; y: number; i: number }) {
-  const { w, h } = SCREEN;
+  const { w, h, bar } = SCREEN;
   return (
-    <g>
+    <g className="pg-l-fade" style={{ "--i": i } as CSSProperties}>
       <Sheet x={x} y={y} w={w} h={h} i={i} />
-      <Line d={`M ${x} ${y + 15} H ${x + w}`} i={i} still />
       <Line
-        d={`M ${x + 62} ${y + 30} H ${x + w - 10} M ${x + 62} ${y + 44} H ${x + w - 22} M ${x + 62} ${y + 58} H ${x + w - 14}`}
+        d={
+          `M ${x} ${y + bar} h ${w}` +
+          ` M ${x + 10} ${y + 33} h 54 M ${x + 10} ${y + 67} h 42 M ${x + 10} ${y + 79} h 50`
+        }
         weight="faint"
-        i={i}
         still
       />
-      <Sheet x={x + 9} y={y + 35} w={31} h={18} r={3} i={i} />
+      <Sheet {...FIELD} x={x + FIELD.x} y={y + FIELD.y} r={3} i={i} />
     </g>
   );
 }
 
 export function FinanceAutomationFigure() {
   const [first, second, third] = XS;
-  const stop = first + SCREEN.w + 8;
+  const [miss, y] = [first + CLICK.x, CLICK.y];
   return (
     <Figure
       h={H}
       className="pg-fa-fig"
       labels={
         <>
-          <FigLabel x={first} y={0} i={16}>
+          <FigLabel x={0} y={0} i={14}>
             <span className="pg-fa-moved">the layout changes</span>
           </FigLabel>
           <FigLabel x={480} y={0} align="end" i={2}>
@@ -58,20 +60,22 @@ export function FinanceAutomationFigure() {
         </>
       }
     >
-      {/* Where the screen used to be. */}
-      <Sheet {...SCREEN} x={first} y={TOP} dashed weight="faint" />
       <Screen x={third} y={TOP} i={0} />
       <Screen x={second} y={TOP} i={3} />
-      <Screen x={first} y={TOP + MOVED} i={6} />
+      {/* Where the last screen used to be. */}
+      <Sheet {...SCREEN} x={first} y={TOP} dashed weight="faint" i={12} />
+      <g className="pg-fa-slips">
+        <Screen x={first} y={TOP + MOVED} i={6} />
+      </g>
 
-      <Line d={`M 480 ${Y} H ${stop}`} weight="mid" i={4} />
-      <Dot x={field(third)} y={Y} r={3} weight="mid" i={6} />
-      <Dot x={field(second)} y={Y} r={3} weight="mid" i={10} />
-      <Line d={`M ${stop} ${Y} H ${field(first) + 6}`} weight="alarm" dashed i={16} />
+      <Line d={`M ${third + CLICK.x} ${y} H ${second}`} weight="mid" i={4} />
+      <Dot x={third + CLICK.x} y={y} r={3} weight="mid" i={4} />
+      <Dot x={second + CLICK.x} y={y} r={3} weight="mid" i={10} />
+      <Line d={`M ${second} ${y} H ${miss + 10}`} weight="alarm" dashed i={18} />
       <Line
-        d={`M ${field(first) - 4} ${Y - 4} l 8 8 M ${field(first) + 4} ${Y - 4} l -8 8`}
+        d={`M ${miss - 4} ${y - 4} l 8 8 M ${miss + 4} ${y - 4} l -8 8`}
         weight="alarm"
-        still
+        i={22}
       />
 
       <rect x="0" y={LAYER.y} width="480" height={LAYER.h} className="pg-fa-layer" />
@@ -79,11 +83,11 @@ export function FinanceAutomationFigure() {
       <Line d={`M 0 ${LAYER.y + LAYER.h} H 480`} weight="faint" still />
       <Line d={AGENT} weight="strong" i={18} />
 
-      <Pulse d={`M 480 ${Y} H ${stop}`} dur={4} begin={1} stay />
+      <Pulse d={`M ${third + CLICK.x} ${y} H ${second}`} dur={4} begin={1} stay />
       <Pulse d={AGENT} dur={8} begin={1} />
       <Pulse d={AGENT} dur={8} begin={5} />
       {XS.map((x, i) => (
-        <Ring key={x} x={field(x) + (i ? 0 : 42)} y={FLOW} i={26 - i * 3} />
+        <Ring key={x} x={x + CLICK.x} y={FLOW} i={26 - i * 3} />
       ))}
     </Figure>
   );

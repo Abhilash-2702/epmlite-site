@@ -157,15 +157,18 @@ function FinancialCloseSoftwarePage() {
         <Tallies items={STAT} />
         <Head
           title="What financial close automation changes, week by week"
-          caption="It is not one feature. It is the removal of the wait states that make a close take eleven days."
+          caption={
+            "It is not one feature. It is the removal of the wait states that make a close take\u00a0eleven\u00a0days."
+          }
         />
         <CloseWaits items={WAITS} />
         <Record>
           <>
             Because each of those steps leaves a record (every connector run and grid save logged
-            with who and when, and most edits committed from a Nash draft card with their
-            before-and-after values), sign-off changes too: the reviewer opens a query, not a Slack
-            thread.{" "}
+            with who and when, and most edits committed from a Nash draft card with their{" "}
+            <span className="pg-nb">before-and-after</span> values),{" "}
+            <span className="pg-nb">sign-off</span> changes too: the reviewer opens a query, not a
+            Slack thread.{" "}
           </>
           <>
             That is the operating model we call{" "}

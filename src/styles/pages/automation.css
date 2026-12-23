@@ -13,6 +13,17 @@
 .pg-fa-moved {
   color: var(--hp-fg);
 }
+/* Once, before the script gets there, the last screen leaves its place. */
+@keyframes pg-fa-slip {
+  from {
+    transform: translateY(-42px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pg-fa-slips {
+    animation: pg-fa-slip 0.6s ease-in-out 0.85s backwards;
+  }
+}
 /* The headline may run on over the empty corner above the figure: two lines, not three. */
 @media (min-width: 760px) {
   .pg-hero-in:has(.pg-fa-fig) h1 {
@@ -21,6 +32,12 @@
 }
 
 /* ---------- the two layers: the screen, open and dashed; the data, solid, under it ---------- */
+/* Seven lines on a small phone: a browser balances no more than six. */
+@media (max-width: 389px) {
+  .pg-fa-layers > .pg-ln-state {
+    text-wrap: pretty;
+  }
+}
 .pg-fa-question {
   margin-top: 16px;
 }
@@ -58,34 +75,107 @@
   }
 }
 
-/* ---------- the jobs of a close ---------- */
+/* ---------- the jobs of a close, on the data layer ---------- */
 .pg .pg-fa-jobs {
   margin-top: var(--pg-gap);
 }
-.pg-fa-jobs > .pg-ln-state {
-  display: block;
-  margin-bottom: 22px;
-}
-.pg-fa-joblist {
+.pg-fa-run {
   display: grid;
-  gap: 0 56px;
+  gap: 36px;
+  margin-top: 28px;
 }
-.pg-fa-joblist > span {
-  display: block;
-  padding: 18px 0;
-  border-top: 1px solid var(--hp-line);
+.pg-fa-run p {
+  margin-top: 16px;
   font-size: 1.0625rem;
   line-height: 1.6;
   text-wrap: pretty;
   color: var(--hp-fg-2);
 }
-.pg-fa-joblist strong {
+.pg-fa-run strong {
   font-weight: 700;
   color: var(--hp-fg);
 }
-@media (min-width: 701px) {
-  .pg-fa-joblist {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* The layer everything runs on: one strip under each drawing, and one under all three
+   where they stand side by side. Three in a row would meet with a visible seam. */
+.pg-fa-part::before,
+.pg-fa-run::before {
+  content: "";
+  position: absolute;
+  inset: calc(134 / 190 * 100%) 0 0;
+  border: 1px solid var(--hp-accent);
+  border-width: 1px 0;
+  background: var(--hp-panel);
+}
+.pg-fa-run::before {
+  display: none;
+}
+.pg-fa-part .pg-ring {
+  fill: var(--hp-panel);
+}
+.pg-fa-pulls {
+  stroke-width: 7;
+}
+/* These names stand in the middle of what they name. */
+.pg-fa-docs > .pg-fl {
+  letter-spacing: 0;
+  translate: 0 -50%;
+}
+.pg-fa-total {
+  fill: var(--hp-accent);
+}
+.pg-fa-step {
+  fill: var(--hp-accent);
+  fill-opacity: 0.45;
+}
+@media (min-width: 701px) and (max-width: 1099px) {
+  .pg-fa-run > div {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-content: start;
+    column-gap: 40px;
+  }
+  .pg-fa-part {
+    grid-row: 1 / span 4;
+  }
+  .pg-fa-run p {
+    grid-column: 2;
+  }
+  .pg-fa-part + p {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .pg-fa-run {
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .pg-fa-run > :not(:last-child) > p {
+    padding-right: 48px;
+  }
+  .pg-fa-part::before {
+    display: none;
+  }
+  .pg-fa-run::before {
+    display: block;
+    inset: 0 0 auto;
+    margin-top: calc(134 / 1140 * 100%);
+    aspect-ratio: 1140 / 56;
+  }
+}
+
+/* ---------- why it is safe: a paragraph that is a list ---------- */
+.pg-fa-guard {
+  display: block;
+}
+.pg-fa-guard + .pg-fa-guard {
+  margin-top: 10px;
+}
+@media (min-width: 901px) {
+  .pg-fa-guard + .pg-fa-guard {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hp-line);
   }
 }
 
@@ -125,6 +215,7 @@
 /* Syncs and exports are one step: a thick line and a small second node. */
 .pg-fa-seq > li:first-child::after {
   left: 5px;
+  bottom: calc(-0.4em - 2px);
   width: 3px;
   background: var(--hp-accent);
 }
@@ -133,6 +224,9 @@
   top: calc(0.4em + 2px);
   width: 9px;
   height: 9px;
+}
+.pg-fa-seq > li:nth-child(2)::after {
+  top: calc(0.4em + 11px);
 }
 .pg-fa-seq > li:last-child::after {
   display: none;
@@ -186,7 +280,7 @@
     top: 0;
   }
   .pg-fa-seq > li:nth-child(2)::before {
-    left: -2px;
+    left: 0;
     top: 2px;
   }
   .pg-fa-seq > li::after,
@@ -204,6 +298,10 @@
     top: 5px;
     width: auto;
     height: 3px;
+  }
+  .pg-fa-seq > li:nth-child(2)::after {
+    left: 9px;
+    top: 6px;
   }
   .pg-fa-seq > li:last-child::after {
     right: 0;
@@ -339,6 +437,64 @@
   letter-spacing: -0.045em;
   word-spacing: -0.12em;
   color: var(--hp-accent);
+}
+
+/* ---------- the two claims the page stands on; the second one drawn ---------- */
+.pg-fc-open {
+  display: grid;
+  gap: 14px 56px;
+}
+.pg-fc-game {
+  display: grid;
+  gap: 20px 56px;
+  padding-top: clamp(22px, 2.2vw, 28px);
+  border-top: 1px solid var(--hp-line-2);
+}
+.pg-fc-game > p {
+  display: contents;
+}
+.pg-fc-over {
+  order: 1;
+}
+.pg-fc-game .pg-ln-rest {
+  order: 2;
+}
+/* What happened is ink, what a model makes of it has a colour. */
+.pg-fc-over .pg-d {
+  fill: var(--hp-fg);
+}
+.pg-fc-held {
+  fill: var(--hp-panel);
+}
+.pg-fc-over .pg-l-strong {
+  stroke-width: 2.4;
+}
+/* A round end would show as a dot before its line is drawn. */
+.pg-fc-over .pg-l-draw {
+  stroke-linecap: butt;
+}
+/* Terracotta is too light for small words on this ground: the same colour, darker. */
+.pg-fc-over .pg-fl-alarm {
+  color: var(--hp-fg);
+  color: color-mix(in srgb, var(--hp-alarm) 66%, var(--hp-fg));
+}
+@media (max-width: 700px) {
+  .pg-fc-over .pg-fl {
+    letter-spacing: 0;
+  }
+}
+@media (min-width: 901px) {
+  .pg-fc-open,
+  .pg-fc-game {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .pg-fc-game > p {
+    display: block;
+  }
+  .pg-fc-game .pg-ln-rest {
+    display: block;
+    margin-top: 16px;
+  }
 }
 
 /* ---------- the workflow: a line that comes back to its start ---------- */
@@ -538,14 +694,14 @@
 }
 .pg-fc-bands > * {
   position: relative;
-  padding: 9px 0 9px 26px;
+  padding: 9px 0 9px 32px;
   font: 600 clamp(0.95rem, 1.35vw, 1.15rem) / 1.3 var(--font-display);
   letter-spacing: -0.015em;
 }
 .pg-fc-bands > ::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: 5px;
   top: 0;
   bottom: 0;
   width: 10px;
@@ -554,10 +710,10 @@
 .pg-fc-bands > ::after {
   content: "";
   position: absolute;
-  left: -5px;
+  left: 0;
   top: 0;
   width: 20px;
-  height: 1.5px;
+  height: 2px;
   background: var(--hp-fg);
 }
 .pg-fc-bands > :nth-child(3) {
@@ -590,13 +746,15 @@
 }
 .pg-fc-rest {
   display: block;
-  max-width: 52rem;
+  max-width: 56rem;
   margin-top: 20px;
+  text-wrap: pretty;
   font-size: 1.0312rem;
   line-height: 1.62;
   color: var(--hp-fg-2);
 }
-@media (min-width: 701px) {
+/* Narrower than this the first grade is wider than its five parts of the scale. */
+@media (min-width: 820px) {
   .pg-fc-bands {
     grid-template-columns: 5fr 10fr 15fr 10fr;
   }
@@ -611,15 +769,15 @@
     padding-right: 0;
   }
   .pg-fc-bands > :not(.pg-fc-metric)::before {
+    left: 0;
     right: 0;
     bottom: auto;
     width: auto;
     height: 10px;
   }
   .pg-fc-bands > :not(.pg-fc-metric)::after {
-    left: 0;
     top: -5px;
-    width: 1.5px;
+    width: 2px;
     height: 20px;
   }
   .pg-fc-bands > :nth-child(5)::before {
@@ -657,9 +815,10 @@
   line-height: 1.5;
   color: var(--hp-muted);
 }
+/* Counted from the right, so that all of them end in one line. */
 .pg-cf-gap > i {
-  height: 1px;
-  background: repeating-linear-gradient(90deg, var(--hp-alarm) 0 3px, transparent 3px 9px);
+  height: 2px;
+  background: repeating-linear-gradient(270deg, var(--hp-alarm) 0 4px, transparent 4px 10px);
 }
 .pg-cf-after {
   display: block;
@@ -723,19 +882,20 @@
 }
 @media (min-width: 701px) {
   .pg-cf-done {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 41%);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 46%);
     align-items: center;
     border-top: 1px solid var(--hp-line);
   }
-}
-@media (min-width: 901px) {
-  .pg-cf-done {
-    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 46%);
-  }
   .pg-cf-done > i {
     display: block;
+    width: 40px;
     height: 2px;
     background: var(--hp-accent);
+  }
+}
+@media (min-width: 901px) {
+  .pg-cf-done > i {
+    width: 72px;
   }
 }
 .pg .pg-cf-built {
@@ -820,7 +980,8 @@
   .pg-cf-row > p > .pg-cf-ar {
     order: 2;
     justify-self: start;
-    margin: 6px 0 6px -9px;
+    /* its middle on the line it interrupts */
+    margin: 6px 0 6px -4.5px;
     padding: 0;
     transform: rotate(90deg);
   }
@@ -902,15 +1063,24 @@
 /* ---------- one foundation, and what stands on it ---------- */
 .pg-cf-slab {
   display: grid;
-  gap: 14px 56px;
+  gap: 14px;
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid var(--hp-accent);
   border-radius: 14px;
   background: var(--hp-panel);
 }
+.pg-cf-cube {
+  order: -2;
+  max-width: 416px;
+}
+/* The surface of the cube. */
+.pg-cf-cube .pg-l-strong {
+  stroke-width: 2.5;
+  stroke-linecap: butt;
+}
 .pg-cf-slab .pg-ln-meta {
   order: -1;
-  font: 600 clamp(1.6rem, 3.3vw, 2.8rem) / 1.05 var(--font-mono);
+  font: 600 clamp(1.4rem, 7vw, 1.7rem) / 1.05 var(--font-mono);
   letter-spacing: -0.055em;
   word-spacing: -0.18em;
 }
@@ -965,32 +1135,48 @@
   margin-top: 6px;
   font-size: 13.5px;
 }
-@media (min-width: 901px) {
+@media (min-width: 701px) {
+  /* The last row takes what the text needs, so the word stays under its line. */
   .pg-cf-slab {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template: auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(36px, 4vw, 56px);
+  }
+  .pg-cf-cube {
+    grid-area: 1 / 1 / 3;
   }
   .pg-cf-slab .pg-ln-meta {
-    grid-row: 1 / 3;
-    align-self: center;
+    grid-area: 3 / 1;
+    align-self: start;
+    font-size: clamp(1.55rem, 3.3vw, 2.8rem);
   }
-  .pg-cf-slab h3,
+  .pg-cf-slab h3 {
+    grid-area: 1 / 2;
+  }
   .pg-cf-slab .pg-ln-t {
-    grid-column: 2;
+    grid-area: 2 / 2 / 4;
   }
+}
+@media (min-width: 901px) {
   .pg-cf-legs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 40px;
   }
+  /* The first stem carries on the left edge of the slab, so that corner is square. */
+  .pg-cf-slab {
+    border-bottom-left-radius: 0;
+  }
   .pg-cf-legs > article {
-    padding: 54px 0 0;
+    padding: 52px 0 0;
   }
   .pg-cf-legs > article::before,
   .pg-cf-legs > article:last-child::before {
+    left: 0;
     bottom: auto;
-    height: 34px;
+    height: 30px;
   }
   .pg-cf-legs > article::after {
-    top: 30px;
+    left: -4px;
+    top: 26px;
   }
 }
 
@@ -1129,7 +1315,9 @@
   font: 500 12px/1.2 var(--font-mono);
   color: var(--hp-muted);
 }
+/* The name of a column stands on its column, also when the one next to it has two lines. */
 .pg-cl-log > span:nth-child(-n + 5) {
+  align-self: end;
   text-align: center;
 }
 .pg-cl-log > i {
@@ -1149,14 +1337,24 @@
   background: var(--hp-line-2);
 }
 /* rollups to leaves */
-.pg-cl-tree {
-  height: 104px;
-  width: auto;
-  max-width: 100%;
-  aspect-ratio: auto;
+.pg-cl-drill {
+  display: flex;
+  align-items: flex-end;
 }
-.pg-cl-tree svg {
-  height: 104px;
+.pg-cl-drill > .pg-fig {
+  max-width: 500px;
+}
+/* The name of a statement stands on its line. */
+.pg-cl-drill .pg-fl {
+  padding: 0 7px;
+  letter-spacing: 0;
+  background: var(--hp-panel);
+  translate: 0 -50%;
+}
+@media (max-width: 700px) {
+  .pg-cl-drill {
+    height: auto;
+  }
 }
 
 /* ---------- the comparison: every close starts on day 0 ---------- */
@@ -1213,8 +1411,12 @@
   }
 }
 @media (max-width: 767px) {
+  /* All rows are set in by the same measure, or a day would be longer in some than in ours. */
+  .pg-cl-table .pg-scale tbody tr {
+    padding-inline: 16px;
+  }
   .pg-cl-table .pg-scale tbody .pg-scale-us {
-    padding: 20px 18px;
+    padding-block: 20px;
     border: 0;
     border-radius: 12px;
     background: var(--hp-panel);

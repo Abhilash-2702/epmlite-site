@@ -3,13 +3,15 @@ import { Band } from "@/components/home/band";
 import { StickyCta } from "@/components/sticky-cta";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head, Questions } from "@/components/page/blocks";
-import { SaidRows, type Said } from "@/components/page/landing/parts";
+import { SaidRows, T, type Said } from "@/components/page/landing/parts";
 import {
+  Guards,
   Jobs,
   PaybackLine,
   Strata,
   Versus,
   type FirstJob,
+  type Job,
   type Layer,
   type VersusRow,
 } from "@/components/page/automation/finance-automation";
@@ -33,42 +35,88 @@ const LAYERS: [Layer, Layer] = [
   },
 ];
 
-const JOBS = [
-  {
-    what: "Connector pulls",
-    how: "from REST APIs and SFTP run on a schedule (hourly, nightly or weekly), so trial balance lands without anyone exporting it by hand, and Excel and CSV uploads land in the same cube.",
-  },
-  {
-    what: "The SAP S/4HANA, NetSuite, QuickBooks Online and Stripe engines",
-    how: "are built and covered by automated tests, and we set those up with you.",
-  },
-  {
-    what: "Consolidation",
-    how: "runs as computation (intercompany matching, non-controlling interests, dated ownership, period-average FX translation under IAS 21), with a consolidation bridge and board pack as outputs.",
-  },
-  {
-    what: "Variance movers",
-    how: "are ranked by financial impact rather than eyeballed in a pivot.",
-  },
-  { what: "Reports", how: "export to CSV, Excel, or PDF from any view." },
-  {
-    what: "Forecasting",
-    how: "compares 15 algorithms on holdout windows using R², RMSE, MAE, and MAPE, and saves the winner's forecast into a forecast scenario.",
-  },
+// What comes in, what is computed, what comes out.
+const JOBS: [Job[], Job[], Job[]] = [
+  [
+    {
+      what: "Connector pulls",
+      how: "from REST APIs and SFTP run on a schedule (hourly, nightly or weekly), so trial balance lands without anyone exporting it by hand, and Excel and CSV uploads land in the same cube.",
+    },
+    {
+      what: "The SAP S/4HANA, NetSuite, QuickBooks Online and Stripe engines",
+      how: "are built and covered by automated tests, and we set those up with you.",
+    },
+  ],
+  [
+    {
+      what: "Consolidation",
+      how: "runs as computation (intercompany matching, non-controlling interests, dated ownership, period-average FX translation under IAS 21), with a consolidation bridge and board pack\u00a0as\u00a0outputs.",
+    },
+  ],
+  [
+    {
+      what: "Variance movers",
+      how: "are ranked by financial impact rather than eyeballed in a pivot.",
+    },
+    { what: "Reports", how: "export to CSV, Excel, or PDF\u00a0from\u00a0any\u00a0view." },
+    {
+      what: "Forecasting",
+      how: "compares 15 algorithms on holdout windows using R², RMSE, MAE, and MAPE, and saves the winner's forecast into a forecast scenario.",
+    },
+  ],
 ];
 
 const REASONS: Said[] = [
   {
     lead: "The agentic difference shows up when something changes.",
-    rest: "An RPA bot that scripts your ERP's export screen fails the day the export moves; a macro embeds its logic in a workbook nobody dares reopen. A NashOS agent reads and writes through the same computation path as the rest of the system (45 tools covering the day-to-day work, across Read, Plan, Forecast, and Decide categories), so there is no screen to break. Change a driver and member formulas recompute the downstream lines through OPEX, EBITDA, and net income. Nothing gets re-recorded or re-scripted.",
+    rest: (
+      <>
+        <T>
+          {
+            "An RPA bot that scripts your ERP's export screen fails the day the export moves; a macro embeds its logic in a workbook nobody dares reopen. A NashOS agent reads and writes through the same computation path as the rest of the system (45 tools covering the day-to-day work, across Read, Plan, Forecast, and Decide categories), "
+          }
+        </T>
+        <strong>so there is no screen to break.</strong>
+        <T>
+          {
+            " Change a driver and member formulas recompute the downstream lines through OPEX, EBITDA, and net income. Nothing gets re-recorded or re-scripted."
+          }
+        </T>
+      </>
+    ),
   },
   {
-    lead: "Automation that writes to financial data has to be safe by construction, not by policy.",
-    rest: "Every write Nash proposes produces a draft card a human must Post, and the backend re-validates before commit: the model never auto-mutates the database. Tool calls run with the calling user's permissions, enforced at the API layer; the LLM never holds a session token or a stored connector secret. Edits committed from a draft card land in the audit trail with actor and timestamp, most with before/after JSON, and grid saves and bulk loads are logged per save. And the agent streams its work live, step by step, with a per-agent kill switch and an audit mode above that.",
+    lead: "Automation that writes to financial data has to be safe by construction, not\u00a0by\u00a0policy.",
+    rest: (
+      <Guards
+        items={[
+          "Every write Nash proposes produces a draft card a human must Post, and the backend re-validates before commit: the model never auto-mutates the database.",
+          "Tool calls run with the calling user's permissions, enforced at the API layer; the LLM never holds a session token or a stored connector secret.",
+          "Edits committed from a draft card land in the audit trail with actor and timestamp, most with before/after JSON, and grid saves and bulk loads are logged per save.",
+          "And the agent streams its work live, step by step, with a per-agent kill switch and an audit mode above that.",
+        ]}
+      />
+    ),
   },
   {
     lead: "All of it runs on one data foundation,",
-    rest: "the 10-dimension cube described at /system, so automations compound instead of fragmenting into bots that each hold their own copy of the truth. That is how NashOS collapses an 11-day close cycle to 1 day and a 40-hour variance pack to 90 minutes. For the close specifically, see /financial-close-software; for the agent layer, /inside-nash; for the platform design, /agentic-fpa-platform. A pilot takes days, not months, and a walkthrough on your data happens within one business day.",
+    rest: (
+      <>
+        <T>
+          {
+            "the 10-dimension cube described at /system, so automations compound instead of fragmenting into bots that each hold their own copy of the truth. That is how NashOS collapses "
+          }
+        </T>
+        <strong>
+          <T>{"an 11-day close cycle to 1 day and a 40-hour variance pack to 90 minutes."}</T>
+        </strong>
+        <T>
+          {
+            " For the close specifically, see /financial-close-software; for the agent layer, /inside-nash; for the platform design, /agentic-fpa-platform. A pilot takes days, not months, and a walkthrough on your data happens within one business day."
+          }
+        </T>
+      </>
+    ),
   },
 ];
 
@@ -193,7 +241,7 @@ function FinanceAutomationPage() {
           question="The useful question is no longer whether to automate but at which layer."
           layers={LAYERS}
         />
-        <Jobs state="More of the close is automatable than most teams assume." items={JOBS} />
+        <Jobs state="More of the close is automatable than most teams assume." groups={JOBS} />
         <SaidRows items={REASONS} />
       </Band>
 

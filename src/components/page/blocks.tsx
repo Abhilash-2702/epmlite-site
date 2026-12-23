@@ -92,7 +92,7 @@ export function Tallies({ items }: { items: Tally[] }) {
         <div className="pg-tally" key={t.num + String(t.label)}>
           {t.of ? <Ruler of={t.of} on={t.on} /> : null}
           <span className="pg-tally-num">{t.num}</span>
-          <span className="pg-tally-lab">{t.label}</span>
+          <span className="pg-tally-lab">{noBreak(t.label)}</span>
         </div>
       ))}
     </div>
@@ -184,7 +184,8 @@ export function Questions({
         {items.map((f) => (
           <details key={f.question}>
             <summary>
-              {f.question}
+              {/* One element, or every kept word becomes a column of its own. */}
+              <span>{noBreak(f.question)}</span>
               <span aria-hidden="true">▾</span>
             </summary>
             <p>
