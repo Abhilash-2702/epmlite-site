@@ -106,6 +106,12 @@ export function seo({
 
   const scripts: Array<{ type: string; children: string }> = [];
 
+  // Structured data is for search engines. They read it in the HTML the server sends, and the
+  // browser keeps what was sent, so the browser's copy of this function leaves it out. The routes
+  // do the same with their FAQ and breadcrumb lists (`import.meta.env.SSR ? FAQ : undefined`):
+  // otherwise every visitor would load the questions of every page.
+  if (!import.meta.env.SSR) return { meta, links, scripts };
+
   if (faq?.length) {
     scripts.push({
       type: "application/ld+json",

@@ -31,7 +31,7 @@ export function InsideNashBand() {
           </>
         }
       />
-      <div className="hp-six">
+      <div className="hp-six" data-with-line="">
         <article>
           <DecisionFig />
           <h3>Decision System</h3>

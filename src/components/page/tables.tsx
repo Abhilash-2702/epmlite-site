@@ -81,16 +81,24 @@ export type ScaleRow = {
  * first for the name, the second for the drawn value.
  */
 export function ScaleTable({
+  label,
   heads,
   rows,
   max,
 }: {
+  /** For screen readers: what the table compares. Use words that stand on the page. */
+  label?: string;
   heads: string[];
   rows: ScaleRow[];
   max: number;
 }) {
   return (
-    <table className="pg-scale" role="table" style={{ "--max": max } as CssVars}>
+    <table
+      className="pg-scale"
+      role="table"
+      aria-label={label}
+      style={{ "--max": max } as CssVars}
+    >
       <thead role="rowgroup">
         <tr role="row">
           {heads.map((h) => (

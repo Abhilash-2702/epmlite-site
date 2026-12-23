@@ -201,7 +201,9 @@ export function SiteFooter({ closing = true }: { closing?: boolean }) {
 
         {/* Bottom bar */}
         <div className="hp-foot-bottom">
-          <p>© {year} NashOS. All rights reserved.</p>
+          {/* Pages are built ahead of time, so in January the year in the page's HTML can be last
+              year's: the browser must not take that for a fault of the page. */}
+          <p suppressHydrationWarning>© {year} NashOS. All rights reserved.</p>
           <div>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>

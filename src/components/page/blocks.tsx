@@ -25,7 +25,7 @@ export function Head({
     <div className="pg-head">
       {eyebrow ? <span className="hp-eyebrow">{eyebrow}</span> : null}
       <h2>{noBreak(title)}</h2>
-      {caption ? <p className="pg-cap">{caption}</p> : null}
+      {caption ? <p className="pg-cap">{noBreak(caption)}</p> : null}
     </div>
   );
 }

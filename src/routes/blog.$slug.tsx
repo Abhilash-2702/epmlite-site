@@ -7,6 +7,7 @@ import { ArticleBody } from "@/components/page/article";
 import { Head } from "@/components/page/blocks";
 import { LinkRows } from "@/components/page/links";
 import { POSTS, CATEGORY_LABEL } from "@/lib/posts";
+import { POST_BODIES } from "@/lib/post-bodies";
 import { StickyCta } from "@/components/sticky-cta";
 import { absoluteUrl, ogPicture, seo } from "@/lib/seo";
 import { relatedPages } from "@/lib/pages";
@@ -42,6 +43,9 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: post.title, path: `/blog/${post.slug}` },
       ],
     });
+    // The rest is for search engines, who read it in the server's HTML (see lib/seo.ts).
+    if (!import.meta.env.SSR) return base;
+
     // BlogPosting with a named Person author — the E-E-A-T signal the 2026-09
     // audit asked for. The author @id is the same one /about's Person graph
     // uses, so both resolve to one entity.
@@ -58,7 +62,7 @@ export const Route = createFileRoute("/blog/$slug")({
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
       articleSection: CATEGORY_LABEL[post.category] ?? post.category,
-      wordCount: post.body.split(/\s+/).length,
+      wordCount: POST_BODIES[post.slug].split(/\s+/).length,
       image: ogPicture(`/blog/${post.slug}`).url,
       author: {
         "@type": "Person",
@@ -124,13 +128,19 @@ function BlogPostPage() {
             , {author.role}
           </span>
           <time dateTime={post.date}>{post.date}</time>
+          {/* Search engines are told this date, so the page shows it too. */}
+          {post.updated ? (
+            <span className="pg-mono">
+              Updated <time dateTime={post.updated}>{post.updated}</time>
+            </span>
+          ) : null}
           <span className="pg-mono">{post.readingTimeMin} min read</span>
         </div>
       </PageHero>
 
       <Band tone="light">
         <article>
-          <ArticleBody body={post.body} />
+          <ArticleBody body={POST_BODIES[post.slug]} />
         </article>
       </Band>
 

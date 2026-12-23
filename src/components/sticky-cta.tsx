@@ -7,9 +7,9 @@ import { ArrowRight } from "lucide-react";
  * up the fixed header always shows "Try with your data", so a second floating
  * button there would only cover the text.
  *
- * It appears once the reader is past the hero and leaves again when the footer
- * is on screen: the footer carries its own closing block, and two competing
- * calls to action on top of each other are worse than one.
+ * It appears once the reader is past the hero and leaves again when the page's
+ * closing strip or the footer is on screen: both carry their own buttons, and two
+ * competing calls to action on top of each other are worse than one.
  */
 export function StickyCta({
   label = "Book a demo",
@@ -19,7 +19,7 @@ export function StickyCta({
   to?: string;
 }) {
   const [past, setPast] = useState(false);
-  const [footerVisible, setFooterVisible] = useState(false);
+  const [end, setEnd] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setPast(window.scrollY > 700);
@@ -29,16 +29,24 @@ export function StickyCta({
   }, []);
 
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting), {
-      rootMargin: "0px 0px -10% 0px",
-    });
-    io.observe(footer);
+    const ends = document.querySelectorAll(".pg-strip, footer");
+    if (!ends.length || typeof IntersectionObserver === "undefined") return;
+    const onScreen = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) onScreen.add(e.target);
+          else onScreen.delete(e.target);
+        }
+        setEnd(onScreen.size > 0);
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    ends.forEach((e) => io.observe(e));
     return () => io.disconnect();
   }, []);
 
-  const show = past && !footerVisible;
+  const show = past && !end;
 
   return (
     <div aria-hidden={!show} className={`hp-home hp-navy pg-sticky${show ? " pg-sticky-on" : ""}`}>

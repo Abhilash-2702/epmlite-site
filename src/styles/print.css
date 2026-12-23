@@ -1,0 +1,110 @@
+/* What a page looks like on paper and as a PDF: black on white, words before pictures. Buyers' security and legal
+   teams file /security, the subprocessors, /privacy and /terms that way; as screens they are pale text on navy.
+
+   Loaded with media="print" (routes/__root.tsx), so it never holds up a page on screen. It mostly resets the colour
+   tokens of home.css; what only makes sense on a screen is left out. */
+@page {
+  margin: 16mm 15mm;
+}
+html,
+body {
+  background: #ffffff !important;
+}
+.hp-home,
+.hp-navy,
+.hp-light,
+.hp-site-footer {
+  --hp-bg: #ffffff !important;
+  --hp-bg-2: #ffffff !important;
+  --hp-panel: #ffffff !important;
+  --hp-panel-2: #ffffff !important;
+  --hp-fg: #0b0b0d !important;
+  --hp-fg-2: #222226 !important;
+  --hp-muted: #4a4a50 !important;
+  --hp-accent: #194071 !important;
+  --hp-line: #d4d4d8 !important;
+  --hp-line-2: #a1a1aa !important;
+  --hp-tint: #ffffff !important;
+  background: none !important;
+  color: #0b0b0d !important;
+  color-scheme: light !important;
+}
+/* only on a screen: the way through the site, the decoration, everything one has to click */
+.hp-site-header,
+.hp-site-footer .hp-closing,
+.hp-site-footer nav,
+.hp-foot-spine,
+.hp-spine,
+.hp-spine-anchor,
+.hp-hero-grid,
+.hp-hero-fx,
+.hp-hero-label,
+.pg-skip,
+.pg-sticky,
+.pg-strip,
+.pg-rel,
+.pg-crumbs,
+.pg-hero-fig,
+.pg-hero-line,
+.pg-hero-panel,
+.hp-hero-cta,
+.hp-btn {
+  display: none !important;
+}
+/* one column that starts at the paper's edge */
+.hp-wrap {
+  max-width: none !important;
+  padding-inline: 0 !important;
+}
+.hp-band,
+.pg-hero,
+.hp-hero {
+  min-height: 0 !important;
+  padding-block: 0 7mm !important;
+  overflow: visible !important;
+}
+main h1 {
+  font-size: 24pt !important;
+}
+main h2 {
+  font-size: 15pt !important;
+}
+main h1,
+main h2,
+main h3 {
+  break-after: avoid;
+}
+main p,
+main li {
+  orphans: 3;
+  widows: 3;
+}
+main tr,
+main article,
+main figure {
+  break-inside: avoid;
+}
+/* closed questions and "more detail" are part of the text */
+details::details-content {
+  content-visibility: visible !important;
+  block-size: auto !important;
+}
+/* what waits for the scroll or draws itself is simply there */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+.hp-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* a link on paper can only be followed when its address is there */
+main a[href^="http"]::after,
+main a[href^="mailto:"]::after {
+  content: " (" attr(href) ")";
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}

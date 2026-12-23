@@ -66,3 +66,12 @@ function subscribe(fn: () => void) {
 export function useMotionPaused(): boolean {
   return useSyncExternalStore(subscribe, isPaused, () => false);
 }
+
+/** Whether a decoration may move by itself. False in the server's HTML, so it is only ever added. */
+export function useMoves(): boolean {
+  return useSyncExternalStore(
+    onStillChange,
+    () => !still(),
+    () => false,
+  );
+}
