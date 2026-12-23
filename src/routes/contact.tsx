@@ -79,7 +79,7 @@ function ContactPage() {
         <div className="pg-pair">
           <div>
             <h2>Follow along</h2>
-            <p>Product updates, FP&amp;A patterns, and what we ship each week.</p>
+            <p>Product updates, FP&amp;A patterns, and what we ship.</p>
             <SocialLinks />
           </div>
           <div>

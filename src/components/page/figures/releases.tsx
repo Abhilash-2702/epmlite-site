@@ -3,7 +3,7 @@ import { Dot, FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 
 const DAY = 86_400_000;
 const BASE = 296;
-const STEP = 46;
+const STEP = 46; // from mark to mark; less where a month has more than five
 
 export type Tag = "feature" | "improvement" | "fix";
 
@@ -34,6 +34,7 @@ export function ReleasesFigure({
   const first = months[0];
   const last = months[months.length - 1];
   const day = 392 / Math.max(1, (last.t - first.t) / DAY);
+  const step = Math.min(STEP, (5 * STEP) / Math.max(...months.map((m) => m.items.length)));
   const x = (t: number) => Math.round((36 + ((t - first.t) / DAY) * day) * 10) / 10;
   const out = `H444 Q476 ${BASE} 476 ${BASE + 32} Q476 360 444 360 H0`;
   const mondays = Array.from(
@@ -46,7 +47,7 @@ export function ReleasesFigure({
         <FigLabel
           key={r.date}
           x={x(r.t)}
-          y={BASE - r.items.length * STEP - 37}
+          y={BASE - r.items.length * step - 37}
           align="middle"
           tone={r === last ? "accent" : "muted"}
           i={6 + k * 2}
@@ -64,11 +65,11 @@ export function ReleasesFigure({
       <Line d={`M${x(first.from)} ${BASE} ${out}`} weight="strong" i={0} />
       {months.map((r, k) => (
         <g key={r.date}>
-          <Line d={`M${x(r.t)} ${BASE} v${-r.items.length * STEP}`} weight="soft" i={4 + k * 2} />
+          <Line d={`M${x(r.t)} ${BASE} v${-r.items.length * step}`} weight="soft" i={4 + k * 2} />
           {r.items.map((tag, j) => {
             const at = {
               x: x(r.t),
-              y: BASE - (r.items.length - j) * STEP,
+              y: BASE - (r.items.length - j) * step,
               i: 6 + k * 2 + r.items.length - j,
             };
             return tag === "improvement" ? (

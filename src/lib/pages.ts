@@ -187,7 +187,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/contact",
         title: "Contact",
-        blurb: "Send a note, book a 15-min demo, or write to admin@nashos.ai.",
+        blurb: "Book a 15-min demo, or write to admin@nashos.ai.",
       },
       {
         to: "/security",

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { still } from "@/lib/motion";
 import { FigLabel, Figure } from "../figure";
 
-// /demo: "Drag the revenue / hiring sliders, see EBITDA + runway recompute". The page's
+// /demo: "Change revenue or hiring, see EBITDA + runway recompute". The page's
 // own line comes in from the left and forks into the two sliders. Above them are the
 // two answers: EBITDA as a level, runway as the way to the point where the cash line
 // lands. Dashed is where things stood before, the tint is what the sliders changed.
