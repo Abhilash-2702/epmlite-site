@@ -364,12 +364,12 @@ function SecurityPage() {
                     Most cards that change stored figures or settings show the value before and the
                     value after,
                   </strong>{" "}
-                  as the consolidation set-up card does for each row; the forecast-save card shows
-                  the forecast it will write; a connector card that runs connectors names them; the
-                  what-if save card shows the adjustments and an estimate of how many rows the new
-                  scenario will hold, and the what-if delete card the scenario and how many rows it
-                  removes; and the load-approval card shows up to five flagged figures with their
-                  stored and loaded values and the statement totals before and after.
+                  as the consolidation set-up card does for each row; a connector card that runs
+                  connectors names them; the what-if save card shows the adjustments and an estimate
+                  of how many rows the new scenario will hold, and the what-if delete card the
+                  scenario and how many rows it removes; and the load-approval card shows up to five
+                  flagged figures with their stored and loaded values and the statement totals
+                  before and after.
                 </>,
                 <>
                   <strong>Nothing is written until the user confirms it,</strong> and the server
@@ -395,8 +395,7 @@ function SecurityPage() {
                   rates and the members of the built-in dimensions.
                 </>,
                 <>
-                  <strong>Some Nash cards are recorded differently:</strong> a forecast saved from
-                  the forecast-save card is recorded like a grid save, below; figures loaded by a
+                  <strong>Some Nash cards are recorded differently:</strong> figures loaded by a
                   connector run started from a connector card are recorded as a connector run;
                   saving or deleting a what-if scenario records the scenario and how many rows it
                   holds; and approving or rejecting a held load from the load-approval card records
@@ -405,12 +404,11 @@ function SecurityPage() {
                 </>,
                 <>
                   <strong>Figures saved from the app's grids</strong> (Data Entry, Drivers, forms
-                  and the Plan Actions grids), forecasts saved from Nash, and bulk loads are
-                  recorded per save in a separate run log: who saved them, when, the operation, how
-                  many rows were inserted or updated, and each row the save turned away on a scope,
-                  member or currency check, with the reason (the first 100 per save, with a count of
-                  any more). When the person saving adds a note, the audit log also records the save
-                  with its row count and the note.
+                  and the Plan Actions grids) and bulk loads are recorded per save in a separate run
+                  log: who saved them, when, the operation, how many rows were inserted or updated,
+                  and each row the save turned away on a scope, member or currency check, with the
+                  reason (the first 100 per save, with a count of any more). When the person saving
+                  adds a note, the audit log also records the save with its row count and the note.
                 </>,
                 <>
                   <strong>In Plan Actions</strong> (the Driver Forecasting page in the app), two

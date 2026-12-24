@@ -252,7 +252,7 @@ export function DriverDrawing() {
   );
 }
 
-/** "compare them ... over a holdout window, and save the winner's forecast". */
+/** "compare them on RMSE, MAE, and MAPE over a holdout window". */
 export function HoldoutDrawing() {
   const past = "M 0 66 C 21 40 35 40 56 58 S 95 74 116 46 S 158 28 179 50 S 206 62 226 44";
   return (

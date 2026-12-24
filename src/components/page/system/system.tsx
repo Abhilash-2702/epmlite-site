@@ -103,6 +103,9 @@ export function Copies() {
             <u />
           </span>
         </span>
+        <span className="pg-sys-text">
+          {"A sixth system, Integrations, connects them to your sources. "}
+        </span>
         <strong className="pg-sys-state">
           One model, one set of dimensions, one computation path.
         </strong>

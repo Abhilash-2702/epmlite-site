@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Band } from "@/components/base/band";
 import { Page, PageHero } from "@/components/page/page";
 import { CtaStrip, Head } from "@/components/page/blocks";
-import { TRACK_DRAWINGS, Tracks, Vacant } from "@/components/page/company";
+import { TRACK_DRAWINGS, Tracks } from "@/components/page/company";
 import { PartnersFigure } from "@/components/page/figures/partners";
 import { seo } from "@/lib/seo";
 
@@ -60,22 +60,6 @@ function PartnersPage() {
       <Band tone="light">
         <Head title="Three tracks" />
         <Tracks items={tracks} />
-      </Band>
-
-      <Band tone="navy">
-        <Head
-          title="Partner logos coming soon"
-          caption={
-            <>
-              We're onboarding the first wave now. If you want to be on this strip,{" "}
-              <a className="pg-link" href={MAIL}>
-                write to us
-              </a>
-              .
-            </>
-          }
-        />
-        <Vacant label="Your logo" n={6} />
         <CtaStrip
           title="Become a"
           highlight="partner."

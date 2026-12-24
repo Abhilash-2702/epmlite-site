@@ -582,28 +582,6 @@
   }
 }
 
-/* ---------- reserved places ---------- */
-.pg .pg-vacant {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0 1px 1px 0;
-  list-style: none;
-}
-.pg-vacant li {
-  display: grid;
-  place-items: center;
-  margin: 0 -1px -1px 0;
-  min-height: clamp(62px, 6.4vw, 92px);
-  border: 1px dashed var(--ns-line-2);
-  font: 500 13px/1.4 var(--font-mono);
-  color: var(--ns-muted);
-}
-@media (min-width: 760px) {
-  .pg .pg-vacant {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-
 /* ---------- the sheets of a pack ---------- */
 .pg .pg-sheets {
   display: grid;

@@ -1351,6 +1351,22 @@
   .pg-cl-table tbody tr:not(.pg-scale-us) > * {
     white-space: nowrap;
   }
+  /* The last column ends with the table: the bars need the room. "Quoted per customer" stands
+     on one line and breaks only where a reader sets wider letters. */
+  .pg-cl-table .pg-scale tbody tr > :last-child {
+    min-width: 9.6em;
+    padding-right: 0;
+    white-space: normal;
+  }
+  .pg-cl-table .pg-scale-us td {
+    text-wrap: balance;
+  }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  /* On a tablet the gap after the bars is that of the other columns. */
+  .pg-cl-table .pg-scale tbody td:nth-child(2) {
+    padding-right: 32px;
+  }
 }
 @media (max-width: 767px) {
   /* All rows are set in by the same measure, so that every line of the table starts at one edge. */

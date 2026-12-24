@@ -9,10 +9,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
-const CRUMBS = [
-  { name: "Compare", path: "/products" },
-  { name: "vs Excel", path: "/vs/excel" },
-];
+const CRUMBS = [{ name: "Compare" }, { name: "vs Excel", path: "/vs/excel" }];
 
 export const Route = createFileRoute("/vs/excel")({
   head: () =>
@@ -41,7 +38,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "AI agent",
-    nashos: "45 tools · plain-English reads, drafted writes",
+    nashos: "45+ tools · plain-English reads, drafted writes",
     rival: "Copilot bolt-on (read-only on data)",
     winner: "nashos",
   },
@@ -71,7 +68,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "What-if scenarios",
-    nashos: "Live slider · saves stack",
+    nashos: "In chat or on screen · saves stack",
     rival: "Copy sheet, change inputs, hope",
     winner: "nashos",
   },
@@ -101,7 +98,7 @@ function VsExcelPage() {
           </>
         }
         highlight="stops scaling."
-        lede="70% of mid-market finance teams still run on Excel. It works, until headcount, entities, or board cadence breaks it. NashOS is the AI-native upgrade for teams that have outgrown the spreadsheet but can't justify Anaplan."
+        lede="Many mid-market finance teams still run on Excel. It works, until headcount, entities, or board cadence breaks it. NashOS is the AI-native upgrade for teams that have outgrown the spreadsheet but can't justify Anaplan."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<ExcelFigure />}

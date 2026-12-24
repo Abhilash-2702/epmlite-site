@@ -4,7 +4,7 @@ import { Dot, FigLabel, Figure, Line, Pulse, Ring, Sheet } from "../figure";
 // /agentic-fpa-platform: two products share the label "AI for FP&A". Both are asked, and
 // both come back. The chatbot turns round at the wall of the system. The agent goes in,
 // works its way through the four groups of tools, and comes out with a draft that runs on
-// only after a person has approved it. One tooth on its way for each of the 45 tools.
+// only after a person has approved it. 45 teeth on its way, for the 45+ tools.
 const H = 440;
 const WALL = 118;
 const TOP = 78;
@@ -77,7 +77,7 @@ export function AgenticPlatformFigure() {
           ))}
           <span className="pg-ln-beside pg-ln-tools">
             <FigLabel x={(WALL + R) / 2} y={MID} size="big" align="middle" i={14}>
-              45 <span>agent tools</span>
+              45+ <span>agent tools</span>
             </FigLabel>
           </span>
           <span className="pg-ln-beside">

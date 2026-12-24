@@ -30,23 +30,23 @@ export const Route = createFileRoute("/demo")({
 
 const HIGHLIGHTS: DrawnRow[] = [
   {
-    title: "Executive dashboard on $50M ARR sample",
+    title: "Executive dashboard on sample data",
     body: "Revenue, Gross Profit, EBITDA, Net Income with variance vs budget. Status badge on top. Drill into any KPI.",
     figure: <KpiFigure names={["Revenue", "Gross Profit", "EBITDA", "Net Income"]} />,
   },
   {
-    title: "AI agent: 45 tools",
+    title: "AI agent: 45+ tools",
     body: 'Ask: "What\'s our runway?" "Why is COGS up?" "Hire 3 engineers and show the impact." Watch tool calls stream live.',
     figure: <ToolsFigure tools={45} />,
   },
   {
-    title: "What-if slider",
-    body: "Drag the revenue / hiring sliders, see EBITDA + runway recompute in <1 second. Save the scenario to compare later.",
+    title: "What-if scenarios",
+    body: "Change revenue or hiring, see EBITDA + runway recompute in <1\u00a0second.",
     figure: <KnobFigure sliders={["revenue", "hiring"]} results={["EBITDA", "runway"]} />,
   },
   {
     title: "Forecast comparison",
-    body: "Run 5 algorithms side-by-side on the same series. See R² / RMSE / MAPE. Save the forecast you trust.",
+    body: "Run 5 algorithms side-by-side on the same series. See R²\u00a0/ RMSE\u00a0/ MAPE.",
     figure: <FiveFigure />,
   },
 ];
@@ -57,14 +57,13 @@ function DemoPage() {
       <PageHero
         crumbs={CRUMBS}
         eyebrow="Live demo · sample data"
-        title="Touch the product."
-        highlight="No signup."
-        lede="A working slice of NashOS running on sample data from a $50M ARR SaaS. Click around the dashboard, ask the agent a question, and run a what-if. When you're ready, book a real walkthrough on your data."
-        primaryCta={{ label: "Open the demo app", href: "https://app.nashos.ai" }}
-        secondaryCta={{ label: "Book a walkthrough", to: "/try" }}
+        title="See the product"
+        highlight="live."
+        lede="A working slice of NashOS running on sample data. We go through the dashboard, ask the agent a question, and run a what-if. When you're ready, we do the same on your data."
+        primaryCta={{ label: "Book a walkthrough", to: "/try" }}
         figure={
           <WhatIfFigure
-            name="What-if slider"
+            name="What-if"
             sliders={["revenue", "hiring"]}
             results={["EBITDA", "runway"]}
           />
@@ -72,7 +71,7 @@ function DemoPage() {
       />
 
       <Band tone="light">
-        <Head title="What you can try" caption="Read-only · sample numbers · no data is saved." />
+        <Head title="What you will see" caption="Read-only · sample numbers · no data is saved." />
         <DrawnRows items={HIGHLIGHTS} />
       </Band>
 

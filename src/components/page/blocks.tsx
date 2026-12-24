@@ -74,7 +74,7 @@ export type Tally = {
   mark?: ReactNode;
 };
 
-/** Key figures and key statements side by side: 45 tools under 45 marks. */
+/** Key figures and key statements side by side: 45+ tools under 45 marks. */
 export function Tallies({ items }: { items: Tally[] }) {
   const vars: CssVars = { "--cols": items.length };
   return (

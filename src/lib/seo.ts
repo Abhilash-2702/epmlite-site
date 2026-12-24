@@ -31,7 +31,8 @@ export function ogPicture(path: string): { url: string; alt: string } {
 }
 
 export type Faq = { question: string; answer: string };
-export type Crumb = { name: string; path: string };
+/** A step without a page of its own has no `path`: plain text, and not in the BreadcrumbList. */
+export type Crumb = { name: string; path?: string };
 
 type SeoInput = {
   /** Full <title>. Aim for <= 60 chars, primary keyword first, brand last. */
@@ -129,7 +130,10 @@ export function seo({
   }
 
   if (breadcrumbs?.length) {
-    const trail: Crumb[] = [{ name: "Home", path: "/" }, ...breadcrumbs];
+    // Every step but the last needs an address there.
+    const trail = [{ name: "Home", path: "/" }, ...breadcrumbs].filter((c): c is Required<Crumb> =>
+      Boolean(c.path),
+    );
     scripts.push({
       type: "application/ld+json",
       children: JSON.stringify({

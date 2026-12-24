@@ -54,7 +54,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/demo",
         title: "Live demo",
-        blurb: "Touch the product with sample data: dashboards, the AI agent, what-ifs.",
+        blurb: "See the product live on sample data: dashboards, the AI agent, what-ifs.",
       },
       {
         to: "/try",
@@ -74,7 +74,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/changelog",
         title: "Changelog",
-        blurb: "Everything shipped, by week.",
+        blurb: "What shipped, and when.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/vs/adaptive",
         title: "NashOS vs Workday Adaptive",
-        blurb: "Built for the LLM era: 45 tools, 15 forecast algorithms.",
+        blurb: "Built for the LLM era: 45+\u00a0tools, 15 forecast algorithms.",
       },
       {
         to: "/vs/excel",
@@ -116,7 +116,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/ai-agents-for-finance",
         title: "AI agents for finance",
-        blurb: "45 tools across Read, Plan, Forecast and Decide, and what keeps them safe.",
+        blurb: "45+ tools across Read, Plan, Forecast and Decide, and what keeps them safe.",
       },
       {
         to: "/finance-automation-software",
@@ -172,7 +172,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/about",
         title: "Who we are",
-        blurb: "Built by an FP&A operator who got tired of rebuilding the same spreadsheet.",
+        blurb: "Built by people who got tired of rebuilding the same spreadsheet.",
       },
       {
         to: "/careers",
@@ -187,7 +187,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/contact",
         title: "Contact",
-        blurb: "Send a note, book a 15-min demo, or write to admin@nashos.ai.",
+        blurb: "Book a 15-min demo, or write to admin@nashos.ai.",
       },
       {
         to: "/security",
