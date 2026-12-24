@@ -47,8 +47,8 @@ const GROUPS: ChainStep[] = [
       <>
         <b>Forecast</b>{" "}
         <T>
-          runs the 15 algorithms, compares them on R², RMSE, MAE, and MAPE, and saves the winner's
-          forecast into a forecast scenario.
+          runs any of the 15 algorithms, compares them on R², RMSE, MAE, and MAPE, and names the
+          most accurate one.
         </T>
       </>
     ),
@@ -85,8 +85,7 @@ const GATES = [
     with before/after JSON, and grid saves and bulk loads per save.
   </>,
   <>
-    And <b>runs stream live</b>, step by step, with a per-agent kill switch and an audit mode above
-    that.
+    And <b>runs stream live</b>, step by step, with an audit mode above that.
   </>,
 ];
 
@@ -107,7 +106,7 @@ const USED_TO_BE: Work[] = [
     drawing: <HoldoutDrawing />,
     now: "The forecast",
     was: "that used to be one fitted line",
-    body: "Shortlist candidate algorithms from the 15 that ship, compare them on R², RMSE, MAE, and MAPE over a holdout window, and save the winner's forecast into a forecast scenario. The agent runs the comparison; you read the holdout column.",
+    body: "Shortlist candidate algorithms from the 15 that ship, and compare them on RMSE, MAE, and MAPE over a holdout window. The agent runs the comparison; you read the holdout column and save the winner's forecast into a forecast scenario.",
   },
   {
     drawing: <ChainDrawing />,
@@ -134,8 +133,8 @@ const ROLL_OUT = [
   },
   {
     meta: "Always",
-    title: "Keep the brakes in reach",
-    body: "Runs stream their tool calls live, step by step, so you see each one as it happens, and an administrator kill switch on every agent removes it from all future runs. Every edit committed from a draft card is in the audit trail with actor and timestamp, most with before/after values.",
+    title: "Keep an eye on it",
+    body: "Runs stream their tool calls live, step by step, so you see each one as it happens. Every edit committed from a draft card is in the audit trail with actor and timestamp, most with before/after values.",
   },
 ];
 
@@ -144,12 +143,12 @@ const FAQ = [
   {
     question: "What are AI agents for finance?",
     answer:
-      "AI agents for finance are LLM-driven software that completes finance tasks by calling tools (reading data, updating plans, running forecasts, and drafting changes) rather than just answering questions in chat. The distinguishing features are tool use, multi-step chaining, and operating inside a real permission system. In NashOS, the agent works through 45 tools covering the day-to-day work in the app, and every write it drafts requires human approval before it commits.",
+      "AI agents for finance are LLM-driven software that completes finance tasks by calling tools (reading data, updating plans, running forecasts, and drafting changes) rather than just answering questions in chat. The distinguishing features are tool use, multi-step chaining, and operating inside a real permission system. In NashOS, the agent works through 45+ tools covering the day-to-day work in the app, and every write it drafts requires human approval before it commits.",
   },
   {
     question: "What tasks can AI agents handle in a finance system today?",
     answer:
-      "In production today: querying the 10-dimension cube and trial balance, updating drivers and member formulas, creating and comparing scenarios, running 15 forecast algorithms and saving the best performer's forecast into a scenario, ranking variance movers by financial impact, drafting writes for approval, and exporting reports to CSV, Excel, or PDF. Multi-step chains work too. 'Hire 3 engineers and show the runway impact' runs end to end: Nash finds the headcount driver and runs a what-if that returns the statement and runway before and after. Auto-written paragraph variance commentary is on the near-term roadmap.",
+      "In production today: querying the 10-dimension cube and trial balance, updating drivers and member formulas, creating and comparing scenarios, running any of 15 forecast algorithms and naming the best performer, ranking variance movers by financial impact, drafting writes for approval, and exporting reports to CSV, Excel, or PDF. Multi-step chains work too. 'Hire 3 engineers and show the runway impact' runs end to end: Nash finds the headcount driver and runs a what-if that returns the statement and runway before and after. Auto-written paragraph variance commentary is on the near-term roadmap.",
   },
   {
     question: "What stops an agent from corrupting the numbers?",
@@ -164,7 +163,7 @@ const FAQ = [
   {
     question: "Do humans stay in control?",
     answer:
-      "Yes, by design, at every step. No write Nash proposes in chat reaches the database without a human clicking Post on the draft, every tool call is limited to the calling user's own permissions, and every run streams live, step by step. There is also an administrator kill switch on every agent that removes it from all future runs. Data loads are written by the load pipeline and governed by its load controls: a close-run load that moves figures beyond the hold policy waits for an administrator to approve it, and running a connector directly needs administrator rights.",
+      "Yes, by design, at every step. No write Nash proposes in chat reaches the database without a human clicking Post on the draft, every tool call is limited to the calling user's own permissions, and every run streams live, step by step. Data loads are written by the load pipeline and governed by its load controls: a close-run load that moves figures beyond the hold policy waits for an administrator to approve it, and running a connector directly needs administrator rights.",
   },
   {
     question: "Which models power the agents?",
@@ -178,7 +177,7 @@ export const Route = createFileRoute("/ai-agents-for-finance")({
     seo({
       title: "AI Agents for Finance | Automate Finance Tasks – NashOS",
       description:
-        "AI agents for finance automate planning, forecasting, reporting and finance tasks with 45 tools, human approvals, permissions and an audit trail.",
+        "AI agents for finance automate planning, forecasting, reporting and finance tasks with 45+ tools, human approvals, permissions and an audit trail.",
       path: "/ai-agents-for-finance",
       faq: import.meta.env.SSR ? FAQ : undefined,
       breadcrumbs: import.meta.env.SSR ? CRUMBS : undefined,
@@ -195,7 +194,7 @@ function AgentsPage() {
         title="AI agents for finance"
         long
         subtitle="Day to day: what they do, and why they're safe to run."
-        lede="AI agents for finance earn their keep by operating the system, not chatting about it. In NashOS the agent works through 45 tools (reading the cube, updating drivers, running forecasts, drafting writes), chained into multi-step tasks you watch stream live. Every change is drafted first and permission-checked server-side, and every figure saved is recorded with who saved it and when."
+        lede="AI agents for finance earn their keep by operating the system, not chatting about it. In NashOS the agent works through 45+ tools (reading the cube, updating drivers, running forecasts, drafting writes), chained into multi-step tasks you watch stream live. Every change is drafted first and permission-checked server-side, and every figure saved is recorded with who saved it and when."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<AgentsFigure />}
@@ -207,7 +206,7 @@ function AgentsPage() {
           opening="AI agents for finance are software that carries a task end to end: read the numbers, change the plan, run the forecast, and draft the result for a human to approve."
           no="Not a summarizer:"
           yes="an operator."
-          detail="In NashOS the agent works through 45 tools covering the day-to-day work in the app (reading reports, moving drivers, running forecasts, drafting changes), chained into multi-step tasks under that person's permissions, with a draft for every change and a record of every figure saved."
+          detail="In NashOS the agent works through 45+ tools covering the day-to-day work in the app (reading reports, moving drivers, running forecasts, drafting changes), chained into multi-step tasks under that person's permissions, with a draft for every change and a record of every figure saved."
         />
         <ToolLine
           lead="The tools divide into four categories that mirror how finance work actually flows."

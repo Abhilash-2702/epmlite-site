@@ -1,7 +1,7 @@
 import "@/styles/pages/compare.css";
 import { FigLabel, Figure, Line, Pulse, Ring } from "../figure";
 
-// /vs/adaptive: "Bolt-on assistant" against "Native · 45 tools". Above, a box hangs
+// /vs/adaptive: "Bolt-on assistant" against "Native · 45+ tools". Above, a box hangs
 // on the line by two bolts; without it the line would be the same. Below, the line
 // runs through a ring of exactly 45 marks: take the ring away and there is no line.
 const H = 424;
@@ -36,7 +36,7 @@ export function AdaptiveFigure() {
             NashOS
           </FigLabel>
           <FigLabel x={X0} y={270} size="big" tone="accent" i={10}>
-            Native · 45 tools
+            Native · 45+ tools
           </FigLabel>
         </>
       }

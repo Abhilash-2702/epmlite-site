@@ -38,7 +38,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "AI architecture",
-    nashos: "Native · 45 tools",
+    nashos: "Native · 45+ tools",
     rival: "Bolt-on assistant",
     winner: "nashos",
   },
@@ -48,7 +48,7 @@ const ROWS: VerdictRow[] = [
     rival: "2–3 traditional",
     winner: "nashos",
   },
-  { label: "What-if scenarios", nashos: "Live slider · sub-second", rival: "Yes", winner: "draw" },
+  { label: "What-if scenarios", nashos: "In chat or on screen", rival: "Yes", winner: "draw" },
   {
     label: "Excel-like grids",
     nashos: "Yes (chat-first, grid fallback)",

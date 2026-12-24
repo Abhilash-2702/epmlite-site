@@ -90,7 +90,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/vs/adaptive",
         title: "NashOS vs Workday Adaptive",
-        blurb: "Built for the LLM era: 45 tools, 15 forecast algorithms.",
+        blurb: "Built for the LLM era: 45+\u00a0tools, 15 forecast algorithms.",
       },
       {
         to: "/vs/excel",
@@ -116,7 +116,7 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
       {
         to: "/ai-agents-for-finance",
         title: "AI agents for finance",
-        blurb: "45 tools across Read, Plan, Forecast and Decide, and what keeps them safe.",
+        blurb: "45+ tools across Read, Plan, Forecast and Decide, and what keeps them safe.",
       },
       {
         to: "/finance-automation-software",

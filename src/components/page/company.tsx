@@ -192,9 +192,9 @@ export function Counts({ items }: { items: { num: string; label: string; ticks?:
         return (
           <div className="pg-count" key={s.num}>
             <p className="pg-count-num">
-              {/* "10-dim": the unit is set smaller, so all numbers have one size. */}
-              {s.num.replace(/\D.*$/, "")}
-              <small>{s.num.replace(/^\d+/, "")}</small>
+              {/* "10-dim": the unit is set smaller, so all numbers have one size. "45+" is one number. */}
+              {s.num.replace(/[^\d+].*$/, "")}
+              <small>{s.num.replace(/^[\d+]+/, "")}</small>
             </p>
             <div>
               <p className="pg-count-lab">

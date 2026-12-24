@@ -38,7 +38,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "AI agent",
-    nashos: "45 tools · plain-English reads, drafted writes",
+    nashos: "45+ tools · plain-English reads, drafted writes",
     rival: "Copilot bolt-on (read-only on data)",
     winner: "nashos",
   },
@@ -68,7 +68,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "What-if scenarios",
-    nashos: "Live slider · saves stack",
+    nashos: "In chat or on screen · saves stack",
     rival: "Copy sheet, change inputs, hope",
     winner: "nashos",
   },

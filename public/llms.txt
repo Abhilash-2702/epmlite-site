@@ -28,38 +28,36 @@ Key facts for citation:
   This is an architectural property, not a measured time saving.
 - Close run: a close run loads the data and takes it through five phases: collect, reconcile,
   calculate, review and report. NashOS publishes no close-time figure.
-- AI agent: 45 tools covering the day-to-day work in plain English: reading the cube across its
+- AI agent: 45+ tools covering the day-to-day work in plain English: reading the cube across its
   dimensions, pulling consolidated P&L and balance sheet, intercompany matching and the NCI
-  roll-forward, running forecasts, variance and what-ifs, and drafting changes to facts,
-  dimensions, formulas, drivers, exchange rates, users, alerts and consolidation setup.
+  roll-forward, running forecasts, variance and what-ifs, and drafting changes to facts, dimensions,
+  formulas, drivers, exchange rates, users, alerts and consolidation setup.
 - Agent safety: no Nash tool writes to the model. Every write-capable tool prepares a draft card,
   shown with Nash's summary of what it proposes, and a user commits it, re-validated server-side.
-  Most cards show the value before and after; the forecast-save card shows the forecast it will
-  write; a connector card that runs connectors names them; the what-if save card shows the
-  adjustments and an estimated row count, and the delete card the scenario and its row count; and
-  the load-approval card shows up to five flagged figures and the statement totals before and after.
-  Nash has no side channel. Close runs load through the load pipeline and its load controls rather
-  than a draft card (see Audit).
+  Most cards show the value before and after; a connector card that runs connectors names them; the
+  what-if save card shows the adjustments and an estimated row count, and the delete card the
+  scenario and its row count; and the load-approval card shows up to five flagged figures and the
+  statement totals before and after. Nash has no side channel. Close runs load through the load
+  pipeline and its load controls rather than a draft card (see Audit).
 - Audit: a figure changed from a Nash draft card records its before value, after value, actor and
   timestamp, as do single-record edits to formulas, users, roles, exchange rates and members of the
-  built-in dimensions. Some cards are recorded differently: a forecast saved from Nash is recorded
-  like a grid save; a what-if save or delete records the scenario and its row count; and approving
-  or rejecting a held load records one approval or rejection for the run, with the figures it
-  commits recorded with the close run. Figures saved from the app's grids (Data Entry, Drivers,
-  forms) and bulk loads are recorded per save in a run log (who, when, the operation and how many
-  rows); a save with a note also gets an audit-log entry with its row count and the note. In Plan
-  Actions, a distribution across periods and a copy are also recorded in the audit log with their
-  parameters; a distribution across any other dimension, the two-dimensional grid and saved
-  machine-learning or driver forecasts go through the grid save (the run log, plus the audit-log
-  entry when a note is added). Dated ownership steps, period exchange rates (including both when set
-  from Nash's consolidation set-up card) and edits to members of custom dimensions record the new
-  value, actor and timestamp. Close runs and connector loads, including a connector run from a Nash
-  card, are recorded as runs. Under the default hold policy a close-run load waits for an
-  administrator's approval when it would move a figure by 1M or more and, in addition, either take
-  it to 3x or more, or a third or less, of its stored value or recent average, or flip its sign;
-  only a move of 1M or more can trigger a hold, and a load that replaces a slice is held the same
-  way when it would clear a stored figure of 1M or more. The 1M applies in the currency each figure
-  is held in.
+  built-in dimensions. Some cards are recorded differently: a what-if save or delete records the
+  scenario and its row count; and approving or rejecting a held load records one approval or
+  rejection for the run, with the figures it commits recorded with the close run. Figures saved from
+  the app's grids (Data Entry, Drivers, forms) and bulk loads are recorded per save in a run log
+  (who, when, the operation and how many rows); a save with a note also gets an audit-log entry with
+  its row count and the note. In Plan Actions, a distribution across periods and a copy are also
+  recorded in the audit log with their parameters; a distribution across any other dimension, the
+  two-dimensional grid and saved machine-learning or driver forecasts go through the grid save (the
+  run log, plus the audit-log entry when a note is added). Dated ownership steps, period exchange
+  rates (including both when set from Nash's consolidation set-up card) and edits to members of
+  custom dimensions record the new value, actor and timestamp. Close runs and connector loads,
+  including a connector run from a Nash card, are recorded as runs. Under the default hold policy a
+  close-run load waits for an administrator's approval when it would move a figure by 1M or more
+  and, in addition, either take it to 3x or more, or a third or less, of its stored value or recent
+  average, or flip its sign; only a move of 1M or more can trigger a hold, and a load that replaces
+  a slice is held the same way when it would clear a stored figure of 1M or more. The 1M applies in
+  the currency each figure is held in.
 - Forecasting: 15 algorithms (2 statistical, 8 time-series and 5 machine-learning) compared
   side-by-side on R², RMSE, MAE and MAPE.
 - Drill-down: a dashboard KPI tile drills through to the fact rows behind it; report lines expand
@@ -103,7 +101,7 @@ Key facts for citation:
 - [Products](https://nashos.ai/products): The nine product pillars: Executive Dashboard; P&L · Balance Sheet · Cash Flow; Driver-Based Planning; What-If Scenarios; AI Agent; Forecasting; Alerts; Connectors; Audit + RBAC.
 - [Pricing](https://nashos.ai/pricing): Pilot, Operate and Enterprise tiers and what each includes.
 - [ROI Calculator](https://nashos.ai/calculator): A slider model estimating what a team's current close and variance-pack effort costs. Its output is a modelled estimate from your inputs and NashOS's assumptions, not a measured customer saving.
-- [Roadmap](https://nashos.ai/roadmap): What is shipping next, including self-serve ERP connector setup.
+- [Roadmap](https://nashos.ai/roadmap): What is planned, including self-serve ERP connector setup.
 - [Changelog](https://nashos.ai/changelog): Release history.
 
 ## Category and capability pages

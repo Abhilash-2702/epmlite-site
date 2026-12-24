@@ -312,7 +312,7 @@ export function AgentAndForecast() {
         <h3>AI Agent</h3>
         <p>
           <span className="pg-pr-say">
-            {"Plain-English chat with 45 tools that cover the day-to-day work. "}
+            {"Plain-English chat with 45+ tools that cover the day-to-day work. "}
           </span>
           <span className="pg-pr-asks">
             <span className="pg-pr-key">{"Ask: "}</span>

@@ -32,7 +32,7 @@ Phase 3: Review and sign-off (days 10–11). Senior controller and CFO review. C
 
 [MAPE] is a percentage: {under 5% is excellent, 5–15% is good, 15–30% is workable, above 30% means the model isn't useful.} Always look at MAPE on a holdout window, not on training data.
 
-[[The last move: save the winner.]] Nash names the most accurate algorithm on the holdout backtest, and the forecast-save card writes that algorithm's forecast into a forecast scenario. Revisit the choice annually.`,
+[[The last move: save the winner.]] Nash names the most accurate algorithm on the holdout backtest, and you save that algorithm's forecast into a forecast scenario. Revisit the choice annually.`,
 
   "what-driver-based-planning-actually-means": `>"Driver-based planning" is one of those phrases that gets tossed around in FP&A circles without a clear definition. Here's what it actually means in practice.
 
@@ -70,7 +70,7 @@ Underneath the fog there is a real, fairly precise distinction, and you can test
 
 [Analysis:] run forecast algorithms, compare error metrics on a holdout window, rank variance movers by financial impact instead of raw percentage.
 
-In NashOS (the worked example here, because it is the system we can describe precisely) the agent has 45 tools covering the day-to-day work in the app, across four categories: Read, Plan, Forecast and Decide. The grids are still there, but they are the fallback, not the primary interface.
+In NashOS (the worked example here, because it is the system we can describe precisely) the agent has 45+ tools covering the day-to-day work in the app, across four categories: Read, Plan, Forecast and Decide. The grids are still there, but they are the fallback, not the primary interface.
 
 [Chaining is where an agent earns its keep.] Take the request "Hire 3 engineers and show the runway impact." The agent finds the ~HEADCOUNT_ENG~ driver and previews the hire: the driver moves, a member formula recomputes engineering salaries, and the result renders as a card with the P&L and months of cash before and after, each step streaming in as it happens, and saving it as a scenario is a draft the user posts. One sentence replaces what would otherwise be a run of grid edits and a manual model rerun. Nothing in that chain is exotic; every step is a capability the software already had. The agent's contribution is sequencing them correctly without being walked through it.
 
@@ -84,12 +84,12 @@ In NashOS (the worked example here, because it is the system we can describe pre
 
 [Primitive three: audit trails.] Every edit committed from the agent's drafts is logged with actor and timestamp, and most with before-and-after values, so "who changed what in March, and when?" is a query, not an investigation.
 
-Add operational controls on top (watching the agent work step by step, a per-agent kill switch, an audit mode) and you have something an auditor can live with.
+Add operational controls on top (watching the agent work step by step, and an audit mode) and you have something an auditor can live with.
 
 [[What are agents genuinely good at today?]] -Mechanical work over structured data.
 -Answering "what moved and why" straight from the cube.
 -Ranking variance movers by impact so commentary starts from a ranked list instead of a blank page.
--Running the forecast comparisons no analyst has time for: NashOS ships 15 algorithms and scores them on holdout R², RMSE, MAE, and MAPE, and the useful part is not the count, it is that the agent runs the full comparison and you save the winner's forecast.
+-Running the forecast comparisons no analyst has time for: NashOS ships 15 algorithms and scores them on holdout RMSE, MAE, and MAPE, and the useful part is not the count, it is that the agent runs the full comparison and you save the winner's forecast.
 -Chaining routine multi-step tasks like the hiring example.
 -Drafting a first pass of almost anything.
 
@@ -132,7 +132,7 @@ Time spent on data routinely beats time spent on models.
 Step 3: Decompose to drivers instead of forecasting the total. Net income is not a forecastable series. It's arithmetic sitting downstream of things that are. Statistical forecasting belongs on the lines with genuine external signal (demand, retention, pricing), while everything mechanical should be computed, not predicted: salaries follow headcount, commissions follow bookings, hosting follows usage.
 This is what driver-based planning is for. In NashOS, you mark an account as a driver and write a member formula (~SALARIES_ENG = HEADCOUNT_ENG × −10000~), so changing the headcount assumption recomputes salaries, which rolls through OPEX, EBITDA, and Net Income. Every line you compute instead of forecast is a line that can't miss on its own; its error reduces to the error of its inputs. Decomposition shrinks the surface area where forecasting can go wrong, which is most of the battle.
 
-Step 4: Pick the algorithm empirically, then keep the winner. The argument about whether ARIMA beats Holt-Winters on your revenue line is not worth having in a conference room, because it has an empirical answer that differs by series. Run the candidates side-by-side on the same holdout window and read the scores. NashOS runs 15 forecast algorithms and compares them on R², RMSE, MAE, and MAPE against the holdout, but the method matters more than the tool: whatever you use, the winner is the lowest holdout MAPE, not the prettiest training fit and not the most sophisticated name.
+Step 4: Pick the algorithm empirically, then keep the winner. The argument about whether ARIMA beats Holt-Winters on your revenue line is not worth having in a conference room, because it has an empirical answer that differs by series. Run the candidates side-by-side on the same holdout window and read the scores. NashOS runs 15 forecast algorithms and compares them on RMSE, MAE, and MAPE against the holdout, but the method matters more than the tool: whatever you use, the winner is the lowest holdout MAPE, not the prettiest training fit and not the most sophisticated name.
 Then save the winner's forecast into the forecast scenario and keep that algorithm for the next cycle instead of re-litigating the choice. Revisit when the business changes shape (a new product line, a pricing change, an acquisition), not every month.
 
 Step 5: Reforecast on cadence, not annually. A forecast is a perishable good. The annual budget set in November is asked to be right about a December thirteen months away, and every month that passes adds information the plan never absorbs. The teams with accurate forecasts aren't better at predicting December from the previous November; they re-predict it in March, June, and September, and each pass is shorter-range and better-informed. Shortening the horizon is the single highest-leverage way to improve forecast accuracy, and it costs nothing statistically, only operationally.

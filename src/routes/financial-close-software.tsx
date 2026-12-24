@@ -43,7 +43,7 @@ const STAT: Tally[] = [
     label: "The variance pack is assembled from it, not rebuilt in slides",
     mark: <CubeMark />,
   },
-  { num: "45", label: "AI agent tools covering the day-to-day work", of: 45 },
+  { num: "45+", label: "AI agent tools covering the day-to-day work", of: 45 },
   { num: "15", label: "Forecast algorithms compared side-by-side", of: 15 },
 ];
 
@@ -112,8 +112,8 @@ const COMPARISON: ScaleRow[] = [
     to: 8,
     cells: ["5–8 days", "3–6 months", "Quoted per customer"],
   },
-  { name: "Oracle EPM", from: 7, to: 9, cells: ["7–9 days", "9–12 months", "$200k+ / yr"] },
-  { name: "Vena", from: 6, to: 9, cells: ["6–9 days", "3–5 months", "$25k+ / yr"] },
+  { name: "Oracle EPM", from: 7, to: 9, cells: ["7–9 days", "9–12 months", "List price per user"] },
+  { name: "Vena", from: 6, to: 9, cells: ["6–9 days", "3–5 months", "Quoted per customer"] },
 ];
 
 const FAQ = [

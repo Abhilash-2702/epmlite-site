@@ -43,7 +43,7 @@ export function KpiFigure({ names }: { names: [string, string, string, string] }
   );
 }
 
-/** "45 tools": forty-five marks on one line; a question lights the few it needs. */
+/** "45+ tools": forty-five marks on one line; a question lights the few it needs. */
 export function ToolsFigure({ tools }: { tools: number }) {
   const x = (i: number) => Math.round((3 + (i * 294) / (tools - 1)) * 10) / 10;
   const used = [4, 13, 26, 37];

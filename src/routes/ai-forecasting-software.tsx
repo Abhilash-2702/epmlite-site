@@ -35,7 +35,7 @@ const [BAKE_OFF, HOLDOUT, ...CLAIMS]: Said[] = [
         <strong>ship the one that earned it.</strong>
         <T>
           {
-            ' NashOS runs this as a workflow: 15 algorithms available, candidates compared side by side on holdout R², RMSE, MAE, and MAPE, with the best performer\'s forecast saved into a forecast scenario. No single "AI" makes the forecast. The scoreboard does.'
+            ' NashOS runs this as a workflow: 15 algorithms available, candidates compared side by side on holdout RMSE, MAE, and MAPE, with the best performer\'s forecast saved into a forecast scenario. No single "AI" makes the forecast. The scoreboard does.'
           }
         </T>
       </>
@@ -86,8 +86,8 @@ const [BAKE_OFF, HOLDOUT, ...CLAIMS]: Said[] = [
     ),
   },
   {
-    lead: "The agent runs the same workflow.",
-    rest: "Forecasting is one of four tool categories (the forecasting tools among the 45 fit algorithms, compare metrics, save the winner's forecast, and run what-ifs), and every write lands as a draft a human must post, with the save recorded against who made it and when. Ask for a forecast in plain English; ratify the result. How the whole agent platform works is at /agentic-fpa-platform.",
+    lead: "The agent runs the same comparison.",
+    rest: "Forecasting is one of four tool categories (among the 45+ tools, the forecasting ones fit algorithms, compare metrics, name the most accurate algorithm, and run what-ifs), and every write lands as a draft a human must post, with the save recorded against who made it and when. Ask for a comparison in plain English, then save the winner's forecast yourself. How the whole agent platform works is at /agentic-fpa-platform.",
   },
 ];
 
@@ -100,7 +100,7 @@ const WORKFLOW: Step[] = [
   {
     title: "Compare",
     meta: "Step 2",
-    body: "Side-by-side R² / RMSE / MAE / MAPE, scored on the holdout window only. Training fit is ignored: it rewards overfitting. Lowest holdout MAPE is usually your winner.",
+    body: "Side-by-side RMSE / MAE / MAPE, scored on the holdout window only. Training fit is ignored: it rewards overfitting. Lowest holdout MAPE is usually your winner.",
   },
   {
     title: "Save",
@@ -136,7 +136,7 @@ const FAQ = [
   {
     question: "What is AI forecasting software?",
     answer:
-      "AI forecasting software fits statistical and machine-learning models to your historical financials and projects them forward. Done honestly, it fits several algorithms per series, scores each on a holdout window the models never saw, and ships the best performer. NashOS makes 15 algorithms available, compares candidates on holdout R² / RMSE / MAE / MAPE, and saves the winner's forecast into a forecast scenario.",
+      "AI forecasting software fits statistical and machine-learning models to your historical financials and projects them forward. Done honestly, it fits several algorithms per series, scores each on a holdout window the models never saw, and ships the best performer. NashOS makes 15 algorithms available, compares candidates on holdout RMSE / MAE / MAPE, and saves the winner's forecast into a forecast scenario.",
   },
   {
     question: "How accurate is AI forecasting?",
@@ -156,7 +156,7 @@ const FAQ = [
   {
     question: "How does NashOS pick the winning algorithm?",
     answer:
-      "It doesn't guess: it measures. 15 algorithms are available; each candidate is scored on R² / RMSE / MAE / MAPE against a holdout window, and you compare candidates side by side: lowest holdout MAPE is usually the one to keep. You save the winner's forecast into a forecast scenario, and the agent can run the whole comparison, with every write gated by draft-before-commit.",
+      "It doesn't guess: it measures. 15 algorithms are available; each candidate is scored on RMSE / MAE / MAPE against a holdout window, and you compare candidates side by side: lowest holdout MAPE is usually the one to keep. You save the winner's forecast into a forecast scenario, and the agent can run the whole comparison, with every write gated by draft-before-commit.",
   },
   {
     question: "Do I need a data science team to run AI forecasting software?",
@@ -187,7 +187,7 @@ function AiForecastingPage() {
         title="AI Forecasting Software"
         subtitle={"Shows its work: 15\u00a0algorithms, one honest scoreboard."}
         lede={
-          "Most AI forecasting software asks you to trust a black box. NashOS fits 15\u00a0algorithms to your series, scores them on holdout MAPE / R² / RMSE, and saves the winner's forecast: the forecast that ships is the one that earned it. For series with no history, a driver-based plan takes over."
+          "Most AI forecasting software asks you to trust a black box. NashOS fits 15\u00a0algorithms to your series, scores them on holdout MAPE / RMSE / MAE, and saves the winner's forecast: the forecast that ships is the one that earned it. For series with no history, a driver-based plan takes over."
         }
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
@@ -225,7 +225,7 @@ function AiForecastingPage() {
             "15–30% workable,",
             "above 30% not useful.",
           ]}
-          rest="R² near 1 means strong historical fit; RMSE and MAE state the typical miss in dollars. Always read all of them on holdout."
+          rest="R² near 1 means strong historical fit; RMSE and MAE state the typical miss in dollars. Always read MAPE, RMSE, and MAE on holdout."
         />
       </Band>
 

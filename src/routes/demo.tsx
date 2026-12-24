@@ -35,7 +35,7 @@ const HIGHLIGHTS: DrawnRow[] = [
     figure: <KpiFigure names={["Revenue", "Gross Profit", "EBITDA", "Net Income"]} />,
   },
   {
-    title: "AI agent: 45 tools",
+    title: "AI agent: 45+ tools",
     body: 'Ask: "What\'s our runway?" "Why is COGS up?" "Hire 3 engineers and show the impact." Watch tool calls stream live.',
     figure: <ToolsFigure tools={45} />,
   },
@@ -63,7 +63,7 @@ function DemoPage() {
         primaryCta={{ label: "Book a walkthrough", to: "/try" }}
         figure={
           <WhatIfFigure
-            name="What-if slider"
+            name="What-if"
             sliders={["revenue", "hiring"]}
             results={["EBITDA", "runway"]}
           />
