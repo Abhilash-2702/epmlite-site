@@ -22,13 +22,141 @@ export const Route = createFileRoute("/changelog")({
 });
 
 type Entry = {
+  /** A day, or a month ("2026-06") where one entry stands for all of it. */
   date: string;
-  version: string;
+  version?: string;
   title: string;
   items: { tag: Tag; text: string }[];
 };
 
+// One entry per month from June 2026 on, and only what other pages of this site say too.
 const ENTRIES: Entry[] = [
+  {
+    date: "2026-12",
+    title: "Inner pages redesigned",
+    items: [
+      {
+        tag: "improvement",
+        text: "The inner pages of nashos.ai now follow the design of the new homepage.",
+      },
+    ],
+  },
+  {
+    date: "2026-11",
+    title: "Forecasting rebuilt, new homepage",
+    items: [
+      {
+        tag: "improvement",
+        text: "Driver-based forecasts: the forecasting screens in the app are rebuilt.",
+      },
+      {
+        tag: "improvement",
+        text: "New homepage on nashos.ai.",
+      },
+    ],
+  },
+  {
+    date: "2026-10",
+    title: "Access reviews, write scopes, append-only audit log",
+    items: [
+      {
+        tag: "feature",
+        text: "User access review in the app, with the signed-off review exported as CSV.",
+      },
+      {
+        tag: "improvement",
+        text: "Dimension scopes now also limit which figures a user can enter or change.",
+      },
+      {
+        tag: "improvement",
+        text: "The audit log is now append-only.",
+      },
+      {
+        tag: "improvement",
+        text: "Forecast comparison: with a year or more of history, RMSE, MAE and MAPE are now scored on a holdout window.",
+      },
+    ],
+  },
+  {
+    date: "2026-09",
+    title: "Close loads held for approval, deeper consolidation",
+    items: [
+      {
+        tag: "feature",
+        text: "A close load that moves figures beyond set limits waits until an administrator approves it.",
+      },
+      {
+        tag: "feature",
+        text: "Consolidation: dated ownership and period-average FX translation under IAS 21.",
+      },
+      {
+        tag: "feature",
+        text: "Consolidation bridge and board pack, from the same cube that ran the close.",
+      },
+      {
+        tag: "feature",
+        text: "QuickBooks Online and Stripe connectors, inbound, set up with our team. Shown with test accounts so far.",
+      },
+      {
+        tag: "improvement",
+        text: "The audit log now also records sign-ins and exports.",
+      },
+    ],
+  },
+  {
+    date: "2026-08",
+    title: "The close as a single run",
+    items: [
+      {
+        tag: "feature",
+        text: "Close run: collect, reconcile, calculate, review and report in a single run.",
+      },
+      {
+        tag: "feature",
+        text: "REST API and SFTP pulls can run on a schedule: hourly, nightly or weekly.",
+      },
+      {
+        tag: "feature",
+        text: "Audit mode: a close run's main figures can be recomputed and checked against what the run reported.",
+      },
+      {
+        tag: "improvement",
+        text: "Each connector keeps the source rows of its recent runs.",
+      },
+    ],
+  },
+  {
+    date: "2026-07",
+    title: "Consolidation with intercompany eliminations",
+    items: [
+      {
+        tag: "feature",
+        text: "Intercompany partner is the cube's tenth dimension, with a matching report.",
+      },
+      {
+        tag: "feature",
+        text: "Consolidated P&L and balance sheet: non-controlling interests computed, elimination detail line by line.",
+      },
+      {
+        tag: "feature",
+        text: "SAP S/4HANA and NetSuite connector engines, covered by automated tests and set up with our team. NetSuite is inbound only.",
+      },
+    ],
+  },
+  {
+    date: "2026-06",
+    title: "Planning cycles with approval and lock",
+    items: [
+      {
+        tag: "feature",
+        text: "Planning cycles: tasks move through submit, review and approval, and a cycle can be locked.",
+      },
+      {
+        tag: "feature",
+        text: "Onboarding wizard: upload a P&L or GL, accounts are mapped automatically and a live workspace opens.",
+      },
+    ],
+  },
   {
     date: "2026-05-06",
     version: "v0.7 · production",
@@ -36,7 +164,7 @@ const ENTRIES: Entry[] = [
     items: [
       {
         tag: "feature",
-        text: "Production deployment to app.nashos.ai (Vercel + Railway + Postgres-aOrl).",
+        text: "Production deployment to app.nashos.ai (Vercel + Railway + Postgres).",
       },
       {
         tag: "feature",
@@ -71,12 +199,8 @@ const ENTRIES: Entry[] = [
   {
     date: "2026-05-03",
     version: "v0.5 · numeric truth",
-    title: "Deterministic summaries kill the $1B/mo hallucination",
+    title: "Deterministic summaries in the numeric tools",
     items: [
-      {
-        tag: "fix",
-        text: "Customer-demo bug: bot computed '$1B/month growth' on top of correct $126M chart numbers (off by 1,200×).",
-      },
       {
         tag: "feature",
         text: "Every numeric tool now returns a pre-computed summary string the LLM must quote verbatim.",
@@ -144,21 +268,24 @@ const ENTRIES: Entry[] = [
   },
 ];
 
+const MONTH = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
+/** A day as it is written, a month by its name. */
+const when = (date: string) => (date.length > 7 ? date : MONTH.format(Date.parse(date)));
+
 function ChangelogPage() {
   return (
     <Page>
       <PageHero
         crumbs={CRUMBS}
         eyebrow="Changelog"
-        title="Everything shipped,"
-        highlight="by week."
-        lede="We're shipping in days, not months. This page is the receipt."
+        title="What shipped,"
+        highlight="and when."
+        lede="The main releases since launch, newest first. This page is the receipt."
         figure={
           <ReleasesFigure
-            entries={ENTRIES.map((e) => ({
+            entries={ENTRIES.slice(0, 7).map((e) => ({
               date: e.date,
               items: e.items.map((it) => it.tag),
-              label: e.version.split(" ")[0],
             }))}
           />
         }
@@ -167,10 +294,10 @@ function ChangelogPage() {
       <Band tone="light">
         <ol className="pg-log" role="list">
           {ENTRIES.map((e) => (
-            <li key={e.version}>
+            <li key={e.date}>
               <div className="pg-log-when">
-                <time dateTime={e.date}>{e.date}</time>
-                <span>{e.version}</span>
+                <time dateTime={e.date}>{when(e.date)}</time>
+                {e.version ? <span>{e.version}</span> : null}
               </div>
               <div>
                 <h2>{noBreak(e.title)}</h2>

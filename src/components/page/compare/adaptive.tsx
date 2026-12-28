@@ -72,7 +72,7 @@ const Connectors = () => (
   </Drawing>
 );
 
-/** Two prices. Adaptive's starts up there; a quote from NashOS rises in steps with
+/** Two ways to quote. Adaptive's is one bar; a quote from NashOS rises in steps with
  *  entity count and data volume, and thirty people stand on the first one. */
 const TwoPrices = () => (
   <Drawing w={320} h={150}>
@@ -82,7 +82,7 @@ const TwoPrices = () => (
       Adaptive
     </Label>
     <text x={310} y={17} textAnchor="end" className="pg-vd-lab">
-      six figures
+      quoted per customer
     </text>
     <path d="M0 126V114H188V104H232V94H276V84H320V126Z" className="pg-vd-tint" />
     <P d="M0 114H188V104H232V94H276V84H320" />
@@ -124,7 +124,7 @@ const STATEMENTS: { drawing: ReactNode; title: string; body: string }[] = [
   {
     drawing: <TwoPrices />,
     title: "Pricing that lets a 30-person company actually buy it",
-    body: "Adaptive's mid-market pricing starts in six figures. NashOS is quoted against your entity count and data volume, for the same core capabilities, at a number the CFO who'd never get budget for Adaptive can actually approve.",
+    body: "Adaptive is quoted per customer. NashOS is quoted against your entity count and data volume, for the same core capabilities, at a number the CFO who'd never get budget for Adaptive can actually approve.",
   },
 ];
 

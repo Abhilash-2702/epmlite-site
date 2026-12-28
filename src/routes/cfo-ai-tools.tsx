@@ -20,7 +20,7 @@ const CRUMBS = [{ name: "CFO AI tools", path: "/cfo-ai-tools" }];
 const ANSWERS: Said[] = [
   {
     lead: "NashOS passes that inspection by construction.",
-    rest: "Every write Nash proposes produces a draft card a human must Post, and the backend re-validates before commit: the model never auto-mutates the database. Tool calls run with the calling user's permissions; the LLM never holds a session token or a stored connector secret, and RBAC is enforced at the API layer. Edits committed from a draft card are logged with actor and timestamp, most with before/after JSON, and grid saves and bulk loads per save. Above all of that sit a per-agent kill switch and an audit mode, and every agent run streams live, step by step.",
+    rest: "Every write Nash proposes produces a draft card a human must Post, and the backend re-validates before commit: the model never auto-mutates the database. Tool calls run with the calling user's permissions; the LLM never holds a session token or a stored connector secret, and RBAC is enforced at the API layer. Edits committed from a draft card are logged with actor and timestamp, most with before/after JSON, and grid saves and bulk loads per save. Above all of that sits an audit mode, and every agent run streams live, step by step.",
   },
   {
     lead: "What that buys the CFO personally is speed without asterisks.",
@@ -53,9 +53,9 @@ const CHECKLIST = [
     body: "Tool calls run with the calling user's permissions, enforced at the API layer by RBAC. The LLM never holds a session token or a stored connector secret.",
   },
   {
-    meta: "Kill switch + audit mode",
-    title: "Can you stop it, and prove what happened?",
-    body: "Agent runs stream live, step by step. A per-agent kill switch and an audit mode sit above that, and the audit trail records who saved each figure and when, with before/after values on most edits committed from a draft.",
+    meta: "Live steps + audit mode",
+    title: "Can you reconstruct what happened?",
+    body: "Agent runs stream live, step by step. An audit mode sits above that, and the audit trail records who saved each figure and when, with before/after values on most edits committed from a draft.",
   },
 ];
 

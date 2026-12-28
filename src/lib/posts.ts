@@ -17,6 +17,7 @@ export type Post = {
   date: string;
   /** Last substantive edit (ISO date) — emitted as BlogPosting.dateModified. */
   updated?: string;
+  /** The words of the article at 230 a minute, rounded up. */
   readingTimeMin: number;
   category: PostCategory;
   /** Byline + BlogPosting.author; resolves against lib/team.ts. */
@@ -37,7 +38,7 @@ export const POSTS: Post[] = [
     description:
       "What the median 11-day close actually breaks down into, and the three layers most teams can collapse without changing software.",
     date: "2026-04-30",
-    readingTimeMin: 7,
+    readingTimeMin: 2,
     category: "process",
     author: "sooryah-pokkali",
   },
@@ -47,7 +48,7 @@ export const POSTS: Post[] = [
     description:
       "A practical guide to the 15 algorithms NashOS ships with: when to use each, and how to read R² / RMSE / MAPE without a stats degree.",
     date: "2026-04-22",
-    readingTimeMin: 9,
+    readingTimeMin: 2,
     category: "forecasting",
     author: "murali-reddy",
   },
@@ -57,7 +58,7 @@ export const POSTS: Post[] = [
     description:
       "Beyond the buzzword: a worked example of why marking HEADCOUNT_ENG as a driver and writing one formula turns a model rework into a single edit.",
     date: "2026-04-15",
-    readingTimeMin: 6,
+    readingTimeMin: 2,
     category: "concepts",
     author: "murali-reddy",
   },
@@ -71,7 +72,7 @@ export const POSTS: Post[] = [
       "What agentic AI in finance actually means (tool use, multi-step loops, permissions), plus the safety primitives and a realistic adoption path.",
     date: "2026-09-12",
     updated: "2026-10-19",
-    readingTimeMin: 9,
+    readingTimeMin: 6,
     category: "concepts",
     author: "murali-reddy",
   },
@@ -85,7 +86,7 @@ export const POSTS: Post[] = [
       "How to improve forecast accuracy: measure holdout MAPE, fix the data, decompose to drivers, pick algorithms empirically, reforecast on cadence.",
     date: "2026-09-10",
     updated: "2026-09-26",
-    readingTimeMin: 8,
+    readingTimeMin: 5,
     category: "forecasting",
     author: "sooryah-pokkali",
   },

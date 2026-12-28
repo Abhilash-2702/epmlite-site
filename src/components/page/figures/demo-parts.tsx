@@ -2,7 +2,7 @@ import "@/styles/pages/act.css";
 import type { CSSProperties, ReactNode } from "react";
 import { Beat, FigLabel, Figure, Line, Ring, Sheet } from "../figure";
 
-// /demo: four small drawings, one for each thing to try, each in the form its
+// /demo: four small drawings, one for each thing you will see, each in the form its
 // sentence describes; and the closing one, a file whose rows become a workspace.
 // All of it is drawn with the band's tokens.
 
@@ -43,7 +43,7 @@ export function KpiFigure({ names }: { names: [string, string, string, string] }
   );
 }
 
-/** "45 tools": forty-five marks on one line; a question lights the few it needs. */
+/** "45+ tools": forty-five marks on one line; a question lights the few it needs. */
 export function ToolsFigure({ tools }: { tools: number }) {
   const x = (i: number) => Math.round((3 + (i * 294) / (tools - 1)) * 10) / 10;
   const used = [4, 13, 26, 37];
@@ -65,7 +65,7 @@ export function ToolsFigure({ tools }: { tools: number }) {
   );
 }
 
-/** "Drag the revenue / hiring sliders, see EBITDA + runway recompute": two knobs, and what they added. */
+/** "Change revenue or hiring, see EBITDA + runway recompute": two knobs, and what they added. */
 export function KnobFigure({
   sliders,
   results,
@@ -120,7 +120,7 @@ export function KnobFigure({
   );
 }
 
-/** "Run 5 algorithms side-by-side on the same series": five ways on, one you trust. */
+/** "Run 5 algorithms side-by-side on the same series": five ways on, the best one strong. */
 export function FiveFigure() {
   const ends = [10, 26, 40, 62, 84];
   return (

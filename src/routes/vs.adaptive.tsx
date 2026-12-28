@@ -9,10 +9,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
-const CRUMBS = [
-  { name: "Compare", path: "/products" },
-  { name: "vs Adaptive", path: "/vs/adaptive" },
-];
+const CRUMBS = [{ name: "Compare" }, { name: "vs Adaptive", path: "/vs/adaptive" }];
 
 export const Route = createFileRoute("/vs/adaptive")({
   head: () =>
@@ -36,12 +33,12 @@ const ROWS: VerdictRow[] = [
   {
     label: "Commercial model",
     nashos: "Quoted to your entity count and volume",
-    rival: "Six-figure annual contract",
-    winner: "nashos",
+    rival: "Quoted per customer",
+    winner: "draw",
   },
   {
     label: "AI architecture",
-    nashos: "Native · 45 tools",
+    nashos: "Native · 45+ tools",
     rival: "Bolt-on assistant",
     winner: "nashos",
   },
@@ -51,7 +48,7 @@ const ROWS: VerdictRow[] = [
     rival: "2–3 traditional",
     winner: "nashos",
   },
-  { label: "What-if scenarios", nashos: "Live slider · sub-second", rival: "Yes", winner: "draw" },
+  { label: "What-if scenarios", nashos: "In chat or on screen", rival: "Yes", winner: "draw" },
   {
     label: "Excel-like grids",
     nashos: "Yes (chat-first, grid fallback)",

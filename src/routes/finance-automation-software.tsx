@@ -61,7 +61,7 @@ const JOBS: [Job[], Job[], Job[]] = [
     { what: "Reports", how: "export to CSV, Excel, or PDF\u00a0from\u00a0any\u00a0view." },
     {
       what: "Forecasting",
-      how: "compares 15 algorithms on holdout windows using R², RMSE, MAE, and MAPE, and saves the winner's forecast into a forecast scenario.",
+      how: "compares 15 algorithms on holdout windows using RMSE, MAE, and MAPE, and saves the winner's forecast into a forecast scenario.",
     },
   ],
 ];
@@ -73,7 +73,7 @@ const REASONS: Said[] = [
       <>
         <T>
           {
-            "An RPA bot that scripts your ERP's export screen fails the day the export moves; a macro embeds its logic in a workbook nobody dares reopen. A NashOS agent reads and writes through the same computation path as the rest of the system (45 tools covering the day-to-day work, across Read, Plan, Forecast, and Decide categories), "
+            "An RPA bot that scripts your ERP's export screen fails the day the export moves; a macro embeds its logic in a workbook nobody dares reopen. A NashOS agent reads and writes through the same computation path as the rest of the system (45+ tools covering the day-to-day work, across Read, Plan, Forecast, and Decide categories), "
           }
         </T>
         <strong>so there is no screen to break.</strong>
@@ -93,7 +93,7 @@ const REASONS: Said[] = [
           "Every write Nash proposes produces a draft card a human must Post, and the backend re-validates before commit: the model never auto-mutates the database.",
           "Tool calls run with the calling user's permissions, enforced at the API layer; the LLM never holds a session token or a stored connector secret.",
           "Edits committed from a draft card land in the audit trail with actor and timestamp, most with before/after JSON, and grid saves and bulk loads are logged per save.",
-          "And the agent streams its work live, step by step, with a per-agent kill switch and an audit mode above that.",
+          "And the agent streams its work live, step by step, with an audit mode above that.",
         ]}
       />
     ),
@@ -132,10 +132,10 @@ const VERSUS: VersusRow[] = [
   {
     title: "Tools,",
     not: "not screen scripts",
-    meta: "45 typed tools",
+    meta: "45+ typed tools",
     old: "RPA breaks when a layout, export format, or field name changes.",
     agent:
-      "NashOS agents call 45 typed tools against the data model, with permissions enforced at the API layer, so there is no screen to break.",
+      "NashOS agents call 45+ typed tools against the data model, with permissions enforced at the API layer, so there is no screen to break.",
   },
   {
     title: "Drafts,",
@@ -154,10 +154,10 @@ const VERSUS: VersusRow[] = [
       "NashOS tool calls run with the calling user's permissions, enforced server-side at the API layer: the LLM never holds a session token or a stored connector secret.",
   },
   {
-    title: "Audit trail and kill switch",
+    title: "Audit trail and live steps",
     meta: "Every figure saved is logged",
     agent:
-      "Edits committed from a draft card are logged with actor and timestamp, most with before/after JSON; grid saves and bulk loads are logged per save. The agent streams its steps live over SSE and sits behind a per-agent kill switch and an audit mode.",
+      "Edits committed from a draft card are logged with actor and timestamp, most with before/after JSON; grid saves and bulk loads are logged per save. The agent streams its steps live over SSE, with an audit mode above that.",
   },
 ];
 
@@ -165,7 +165,7 @@ const FAQ = [
   {
     question: "What is finance automation software?",
     answer:
-      "Finance automation software runs recurring finance work (close, consolidation, variance analysis, reporting, and planning) as software rather than manual effort. Legacy approaches automate the screen with RPA bots and macros; agentic automation works at the data layer, where AI agents call typed tools against a governed data model. NashOS is the agentic kind: 45 tools cover the day-to-day work, and every write the agent proposes is drafted for human review.",
+      "Finance automation software runs recurring finance work (close, consolidation, variance analysis, reporting, and planning) as software rather than manual effort. Legacy approaches automate the screen with RPA bots and macros; agentic automation works at the data layer, where AI agents call typed tools against a governed data model. NashOS is the agentic kind: 45+ tools cover the day-to-day work, and every write the agent proposes is drafted for human review.",
   },
   {
     question: "How is agentic automation different from RPA?",
@@ -180,7 +180,7 @@ const FAQ = [
   {
     question: "Is it safe to automate writes to financial data?",
     answer:
-      "Only with the right primitives, and they have to be structural rather than policy. In NashOS every write Nash proposes produces a draft a human must Post, and the backend re-validates on commit: the model never auto-mutates the database. Tool calls run with the calling user's permissions, the LLM never holds a session token or a stored connector secret, and every edit committed from a draft is logged with actor and timestamp, most with before/after JSON. The agent streams its work live, step by step, and sits behind a per-agent kill switch.",
+      "Only with the right primitives, and they have to be structural rather than policy. In NashOS every write Nash proposes produces a draft a human must Post, and the backend re-validates on commit: the model never auto-mutates the database. Tool calls run with the calling user's permissions, the LLM never holds a session token or a stored connector secret, and every edit committed from a draft is logged with actor and timestamp, most with before/after JSON. The agent streams its work live, step by step.",
   },
   {
     question: "How long does finance automation software take to implement?",
@@ -210,7 +210,7 @@ function FinanceAutomationPage() {
         eyebrow="Finance automation"
         title="Finance Automation Software"
         subtitle="Agentic, not RPA: it won't break when the layout changes."
-        lede="Most finance automation software scripts the screen, and breaks the day a layout changes. NashOS automates at the data layer instead: AI agents with 45 typed tools draft forecasts and plan changes and rank variance movers by financial impact on one 10-dimension foundation, and a human posts every write the agents propose."
+        lede="Most finance automation software scripts the screen, and breaks the day a layout changes. NashOS automates at the data layer instead: AI agents with 45+ typed tools run forecasts, draft plan changes and rank variance movers by financial impact on one 10-dimension foundation, and a human posts every write the agents propose."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<FinanceAutomationFigure />}

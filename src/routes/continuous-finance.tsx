@@ -101,8 +101,8 @@ const ON_IT: Part[] = [
   },
   {
     title: "Agents with a paper trail",
-    meta: "45 tools",
-    body: "AI agents operate the system (45 tools covering the day-to-day work), but every write Nash proposes produces a draft a human must post, and every edit committed from a draft logs actor and timestamp, most with before/after JSON. Close runs and connector runs load data through the load pipeline, governed by its load controls: a close-run load beyond the hold policy waits for an administrator to approve it, and connectors are set up and scheduled by administrators. How Nash works under the hood: /inside-nash.",
+    meta: "45+ tools",
+    body: "AI agents operate the system (45+ tools covering the day-to-day work), but every write Nash proposes produces a draft a human must post, and every edit committed from a draft logs actor and timestamp, most with before/after JSON. Close runs and connector runs load data through the load pipeline, governed by its load controls: a close-run load beyond the hold policy waits for an administrator to approve it, and connectors are set up and scheduled by administrators. How Nash works under the hood: /inside-nash.",
   },
 ];
 
@@ -180,7 +180,7 @@ function ContinuousFinancePage() {
         <NoWaits state="This model removes the waits by removing the assembly." items={REMOVED} />
         <Built
           lead="NashOS is built as this model rather than adapted to it."
-          rest="Eight traditional EPM modules collapse into five systems on one 10-dimension cube; the architecture is laid out at /system. Connectors for REST APIs and SFTP sync on schedule; CSV and Excel uploads land in the same cube. AI agents operate the system through 45 tools, every write Nash proposes goes through a draft a human must post, and every figure saved is recorded with who saved it and when, across entities and currencies. More on the agent layer at /agentic-fpa-platform."
+          rest="Eight traditional EPM modules collapse into five systems on one 10-dimension cube; the architecture is laid out at /system. Connectors for REST APIs and SFTP sync on schedule; CSV and Excel uploads land in the same cube. AI agents operate the system through 45+ tools, every write Nash proposes goes through a draft a human must post, and every figure saved is recorded with who saved it and when, across entities and currencies. More on the agent layer at /agentic-fpa-platform."
         />
       </Band>
 

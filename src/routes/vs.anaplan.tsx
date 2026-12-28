@@ -9,10 +9,7 @@ import { StickyCta } from "@/components/sticky-cta";
 import { seo } from "@/lib/seo";
 
 // Visible trail + BreadcrumbList schema. Same array to both so they can't drift.
-const CRUMBS = [
-  { name: "Compare", path: "/products" },
-  { name: "vs Anaplan", path: "/vs/anaplan" },
-];
+const CRUMBS = [{ name: "Compare" }, { name: "vs Anaplan", path: "/vs/anaplan" }];
 
 export const Route = createFileRoute("/vs/anaplan")({
   head: () =>
@@ -37,12 +34,12 @@ const ROWS: VerdictRow[] = [
   {
     label: "Commercial model",
     nashos: "Quoted to your entity count and volume",
-    rival: "Six-figure annual contract",
-    winner: "nashos",
+    rival: "Quoted per customer",
+    winner: "draw",
   },
   {
     label: "AI architecture",
-    nashos: "Native · 45 tools",
+    nashos: "Native · 45+ tools",
     rival: "Bolt-on copilot",
     winner: "nashos",
   },
@@ -54,7 +51,7 @@ const ROWS: VerdictRow[] = [
   },
   {
     label: "What-if scenarios",
-    nashos: "Live slider · sub-second",
+    nashos: "In chat or on screen",
     rival: "Yes (slower modeling)",
     winner: "nashos",
   },
@@ -104,7 +101,7 @@ const FAQ = [
   {
     question: "How do we improve forecast accuracy without a data science team?",
     answer:
-      "The honest version of how to improve forecast accuracy is to stop choosing an algorithm by intuition. NashOS lets you run two to five algorithms side by side, compare them on R\u00b2, RMSE, MAE and MAPE, and save the forecast of the one that fits your history best. Drivers do the rest: mark headcount, units, hours or a percentage as a driver, write the formula once, and dependent lines recompute from the assumption instead of being typed in again.",
+      "The honest version of how to improve forecast accuracy is to stop choosing an algorithm by intuition. NashOS lets you run two to five algorithms side by side, compare them on R\u00b2, RMSE, MAE and MAPE, and save the forecast of the most accurate one. Drivers do the rest: mark headcount, units, hours or a percentage as a driver, write the formula once, and dependent lines recompute from the assumption instead of being typed in again.",
   },
 ];
 

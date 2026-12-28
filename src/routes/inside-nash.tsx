@@ -57,7 +57,7 @@ function InsideNashPage() {
         eyebrow="Inside Nash"
         title="Six systems."
         highlight="One operating model."
-        lede="Nash is not a chatbot layered over a planning tool. It is six systems sharing one model, one set of dimensions and one audit trail."
+        lede="Nash is not a chatbot layered over a planning tool. It is six systems sharing one model, one set of dimensions and one audit trail. Five take the place of the usual EPM modules; the sixth, Integrations, connects them to your sources."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "See the architecture", to: "/system" }}
         figure={<InsideNashFigure />}

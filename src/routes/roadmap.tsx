@@ -77,9 +77,9 @@ const LATER: Item[] = [
 ];
 
 const SECTIONS = [
-  { id: "now", label: "Now", sub: "shipping next 4–8 weeks", tone: "light", items: NOW },
-  { id: "next", label: "Next", sub: "Q3–Q4 2026", tone: "navy", items: NEXT },
-  { id: "later", label: "Later", sub: "directional · 2027", tone: "light", items: LATER },
+  { id: "now", label: "Now", sub: "top of the list", tone: "light", items: NOW },
+  { id: "next", label: "Next", sub: "planned", tone: "navy", items: NEXT },
+  { id: "later", label: "Later", sub: "directional", tone: "light", items: LATER },
 ] as const;
 
 // The certainty of a horizon is drawn: solid lines for what is being built,
@@ -95,9 +95,9 @@ function RoadmapPage() {
         highlight="What we're honest about."
         lede={
           <>
-            Three horizons: <strong>Now</strong> (shipping in weeks), <strong>Next</strong> (this
-            year), and <strong>Later</strong> (directional). No fake dates. Order shifts based on
-            what design partners ask for first.
+            Three horizons: <strong>Now</strong> (top of the list), <strong>Next</strong> (planned),
+            and <strong>Later</strong> (directional). No fake dates. Order shifts based on what
+            design partners ask for first.
           </>
         }
         figure={

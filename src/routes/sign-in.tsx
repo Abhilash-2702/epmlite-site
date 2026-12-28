@@ -54,7 +54,7 @@ function SignIn() {
         lede={
           submitted
             ? undefined
-            : "Accounts are set up by the NashOS team. Drop your email and we'll set you up."
+            : "Already a customer? Sign in at the address of your own workspace. Accounts are set up by the NashOS team. Drop your email and we'll set you up."
         }
         figure={<GateFigure open={submitted} you="Work email" keeper="NashOS team" />}
       >

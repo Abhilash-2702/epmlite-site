@@ -30,7 +30,7 @@ const TOOL_CATEGORIES = [
   },
   {
     title: "Forecast",
-    body: "Run 15 forecast algorithms, compare with R²/RMSE/MAE/MAPE, save the winner's forecast to a scenario, run what-if scenarios.",
+    body: "Run any of 15 forecast algorithms, compare with R²/RMSE/MAE/MAPE, name the most accurate one, run what-if scenarios.",
   },
   {
     title: "Decide",
@@ -66,7 +66,7 @@ const FAQ = [
   {
     question: "What is an agentic FP&A platform?",
     answer:
-      "An agentic FP&A platform is built around AI agents for finance (software that can chain multiple tool calls, read and write financial data under the calling user's permissions, and carry a multi-step finance task through to a reviewable result) rather than a chatbot UI bolted onto a legacy planning tool. NashOS was built around agents from day one: 45 tools cover the day-to-day work, every write the agent proposes produces a draft for human review, and every figure saved is recorded with who saved it and when.",
+      "An agentic FP&A platform is built around AI agents for finance (software that can chain multiple tool calls, read and write financial data under the calling user's permissions, and carry a multi-step finance task through to a reviewable result) rather than a chatbot UI bolted onto a legacy planning tool. NashOS was built around agents from day one: 45+ tools cover the day-to-day work, every write the agent proposes produces a draft for human review, and every figure saved is recorded with who saved it and when.",
   },
   {
     question: "How is this different from a chatbot in Anaplan or Adaptive?",
@@ -86,7 +86,7 @@ const FAQ = [
   {
     question: "What can agentic AI in finance actually do inside a planning model?",
     answer:
-      "Read fact tables, draft entries, run 15 forecast algorithms, commit writes through draft cards, export reports as CSV/Excel/PDF, manage scenarios and what-ifs, query the audit log, manage drivers and formulas, and answer plain-English questions about the cube. 45 tools cover the day-to-day work.",
+      "Read fact tables, draft entries, run 15 forecast algorithms, commit writes through draft cards, export reports as CSV/Excel/PDF, manage scenarios and what-ifs, query the audit log, manage drivers and formulas, and answer plain-English questions about the cube. 45+ tools cover the day-to-day work.",
   },
   {
     question: "Can the agent handle multi-step tasks?",
@@ -121,7 +121,7 @@ function AgenticFpaPlatformPage() {
         eyebrow="Agentic finance"
         title="AI for FP&A"
         subtitle="Built for AI agents. Not retrofitted with a chatbot."
-        lede="AI for FP&A, done as a platform rather than a plug-in: NashOS was designed around agents from day one. 45 agent tools cover the day-to-day work. Every write the agent proposes is drafted, and every figure saved is recorded with who saved it and when. The agentic alternative to Anaplan, Adaptive, and Excel."
+        lede="AI for FP&A, done as a platform rather than a plug-in: NashOS was designed around agents from day one. 45+ agent tools cover the day-to-day work. Every write the agent proposes is drafted, and every figure saved is recorded with who saved it and when. The agentic alternative to Anaplan, Adaptive, and Excel."
         primaryCta={{ label: "Try with your data", to: "/try" }}
         secondaryCta={{ label: "Book a walkthrough", to: "/demo" }}
         figure={<AgenticPlatformFigure />}
@@ -151,7 +151,7 @@ function AgenticFpaPlatformPage() {
           ruled
           items={[
             {
-              lead: "In practice the agent works through 45 typed tools in four groups: Read, Plan, Forecast and Decide.",
+              lead: "In practice the agent works through 45+ typed tools in four groups: Read, Plan, Forecast and Decide.",
               rest: (
                 <>
                   It can query fact tables and pull a P&amp;L or balance sheet, update drivers and
@@ -185,7 +185,7 @@ function AgenticFpaPlatformPage() {
       <Band tone="navy">
         <Head
           title="How the agent layer is built"
-          caption="Most AI for FP&A today is a chatbot bolted onto a planning tool built long before tool-using models existed. NashOS inverted the design: the agent is the primary interface, traditional grids are the fallback. 45 tools across four categories."
+          caption="Most AI for FP&A today is a chatbot bolted onto a planning tool built long before tool-using models existed. NashOS inverted the design: the agent is the primary interface, traditional grids are the fallback. 45+ tools across four categories."
         />
         <ToolGroups items={TOOL_CATEGORIES} />
       </Band>
@@ -203,7 +203,7 @@ function AgenticFpaPlatformPage() {
         <CtaStrip
           title="Watch the agent run"
           highlight="live."
-          lede="Open the demo, ask the agent a question, watch it chain six tool calls in real time."
+          lede="Book a demo, ask the agent a question, watch it chain six tool calls in real time."
           primaryCta={{ label: "Try with your data", to: "/try" }}
           secondaryCta={{ label: "Book a demo", to: "/demo" }}
         />

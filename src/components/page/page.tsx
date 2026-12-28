@@ -65,12 +65,14 @@ function Crumbs({ items }: { items: Crumb[] }) {
           <Link to="/">Home</Link>
         </li>
         {items.map((c, i) => (
-          <li key={c.path}>
+          <li key={c.name}>
             <ChevronRight className="ns-ic" aria-hidden="true" />
             {i === items.length - 1 ? (
               <span aria-current="page">{c.name}</span>
+            ) : c.path ? (
+              <Link to={c.path}>{c.name}</Link>
             ) : (
-              <Link to={c.path as string}>{c.name}</Link>
+              <span>{c.name}</span>
             )}
           </li>
         ))}

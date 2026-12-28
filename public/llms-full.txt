@@ -49,9 +49,9 @@ Source: https://nashos.ai/inside-nash
 
 NashOS is described on its Inside Nash page as six systems sharing one model, one set of dimensions
 and one change record. The /system page describes the same product as eight conventional EPM
-modules collapsing into five systems on one data foundation; it names only those five and does not
-mention Integrations, which Inside Nash adds as the sixth. The pages differ in what they count,
-not in what the product is.
+modules collapsing into five systems on one data foundation, and names Integrations as the sixth
+system, which connects them to your sources. The pages differ in what they count, not in what the
+product is.
 
 1. **Decision System.** Holds P&L, Balance Sheet and Cash Flow as one model rather than three
    separate reports, with variance, drivers, report lines that expand from rollup to leaf, and
@@ -204,7 +204,7 @@ Source: https://nashos.ai/about, https://nashos.ai/products
 
 - **Nine product pillars:** Executive Dashboard; P&L · Balance Sheet · Cash Flow; Driver-Based
   Planning; What-If Scenarios; AI Agent; Forecasting; Alerts; Connectors; Audit + RBAC.
-- **45 AI tools** covering the day-to-day work in plain English: reading the cube, pulling
+- **45+ AI tools** covering the day-to-day work in plain English: reading the cube, pulling
   consolidated statements, intercompany matching and the NCI roll-forward, running forecasts,
   variance and what-ifs, and drafting changes to facts, dimensions, formulas, drivers, exchange
   rates, users, alerts and consolidation setup.
@@ -216,9 +216,9 @@ Source: https://nashos.ai/about, https://nashos.ai/products
 
 ### Origin story
 
-NashOS was built by an FP&A operator who found that existing tools (Excel, Anaplan, Adaptive)
-each solved one problem while creating two others. The goal was a close measured in days, a
-variance pack measured in minutes, and an AI agent that could safely read and write the model.
+NashOS was built by people who found that existing tools (Excel, Anaplan, Adaptive) each solved
+one problem while creating two others. The goal was a close measured in days, a variance pack
+measured in minutes, and an AI agent that could safely read and write the model.
 
 ### Stated product beliefs
 
@@ -272,22 +272,21 @@ NetSuite, QuickBooks Online and Stripe are inbound (pull) sources.
 
 - A figure changed from a Nash draft card records its before value, after value, actor and
   timestamp, as do single-record edits to formulas, users, roles, exchange rates and members of the
-  built-in dimensions. Some Nash cards are recorded differently: a forecast saved from the
-  forecast-save card is recorded like a grid save; figures loaded by a connector run started from a
-  connector card are recorded as a connector run; saving or deleting a what-if scenario records the
-  scenario and how many rows it holds; and approving or rejecting a held load from the
-  load-approval card records one approval or rejection for the run, and the figures it commits are
-  recorded with the close run.
+  built-in dimensions. Some Nash cards are recorded differently: figures loaded by a connector run
+  started from a connector card are recorded as a connector run; saving or deleting a what-if
+  scenario records the scenario and how many rows it holds; and approving or rejecting a held load
+  from the load-approval card records one approval or rejection for the run, and the figures it
+  commits are recorded with the close run.
 - Most Nash draft cards that change stored figures or settings show the value before and after, as
-  the consolidation set-up card does for each row. The forecast-save card shows the forecast it will
-  write; a connector card that runs connectors names them; the what-if save card shows the
-  adjustments and an estimate of how many rows the new scenario will hold, and the what-if delete
-  card the scenario and how many rows it removes; and the load-approval card shows up to five
-  flagged figures with their stored and loaded values and the statement totals before and after.
-- Figures saved from the app's grids (Data Entry, Drivers, forms and the Plan Actions grids),
-  forecasts saved from Nash and bulk loads are recorded per save in a run log: who, when, the
-  operation and how many rows were inserted or updated. A save with a note is also recorded in the
-  audit log with its row count and the note.
+  the consolidation set-up card does for each row. A connector card that runs connectors names them;
+  the what-if save card shows the adjustments and an estimate of how many rows the new scenario will
+  hold, and the what-if delete card the scenario and how many rows it removes; and the load-approval
+  card shows up to five flagged figures with their stored and loaded values and the statement totals
+  before and after.
+- Figures saved from the app's grids (Data Entry, Drivers, forms and the Plan Actions grids) and
+  bulk loads are recorded per save in a run log: who, when, the operation and how many rows were
+  inserted or updated. A save with a note is also recorded in the audit log with its row count and
+  the note.
 - In Plan Actions (the Driver Forecasting page in the app), a distribution across periods and a
   copy are also recorded in the audit log, with their parameters. A distribution across any other
   dimension, a save from the two-dimensional grid, and a machine-learning or driver forecast saved

@@ -84,7 +84,7 @@ const stats = [
     label:
       "Product pillars · Executive Dashboard, P&L/BS/CF, Driver-Based Planning, What-If Scenarios, AI Agent, Forecasting, Alerts, Connectors, Audit + RBAC",
   },
-  { num: "45", label: "AI tools that run the day-to-day work in plain English", ticks: 45 },
+  { num: "45+", label: "AI tools that run the day-to-day work in plain English", ticks: 45 },
   {
     num: "15",
     label: "Forecasting algorithms (statistical, time-series and ML) compared on R²/RMSE/MAE/MAPE",
