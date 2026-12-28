@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Field, FormDone, FormPage, Message, SendButton } from "@/components/page/form";
+import { Field, FormDone, FormError, FormPage, SendButton } from "@/components/page/form";
 import { GateFigure } from "@/components/page/figures/gate";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/base/site-header";
 import { SiteFooter } from "@/components/base/site-footer";
-import { submitLead } from "@/lib/lead";
+import { LEAD_LIMITS, submitLead } from "@/lib/lead";
+import { useTurnstile } from "@/lib/turnstile";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/sign-in")({
@@ -27,6 +28,7 @@ function SignIn() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const turnstile = useTurnstile();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,15 +37,25 @@ function SignIn() {
     setSending(true);
 
     const data = new FormData(e.currentTarget);
+    const turnstileToken = await turnstile.getToken();
+    if (turnstileToken === null) {
+      setSending(false);
+      setError(turnstile.explain());
+      return;
+    }
     const result = await submitLead({
       source: "sign-in",
       email: String(data.get("email") || ""),
       nash_hp: String(data.get("nash_hp") || ""),
+      turnstileToken,
     });
 
     setSending(false);
     if (result.ok) setSubmitted(true);
-    else setError(result.error);
+    else {
+      setError(result.error);
+      turnstile.reset();
+    }
   }
 
   return (
@@ -72,6 +84,7 @@ function SignIn() {
                   name="email"
                   type="email"
                   placeholder="you@company.com"
+                  maxLength={LEAD_LIMITS.email}
                   required
                 />
                 {/* Honeypot — hidden from users, filled by bots. */}
@@ -83,11 +96,9 @@ function SignIn() {
                   aria-hidden
                   className="hidden"
                 />
-                {error && (
-                  <p className="pg-form-error" role="alert">
-                    <Message text={error} />
-                  </p>
-                )}
+                {/* Cloudflare Turnstile: empty unless VITE_TURNSTILE_SITE_KEY is set. */}
+                <div className="pg-form-check" ref={turnstile.containerRef} />
+                {error && <FormError text={error} />}
                 <SendButton sending={sending}>Request access</SendButton>
                 <p className="pg-form-note">
                   New to Nash? <Link to="/try">Try with your data</Link>

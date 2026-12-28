@@ -5,7 +5,19 @@
 // as a failure and surfaced to the user. The previous forms reported success
 // unconditionally and lost every lead.
 
-export type LeadSource = "try" | "sign-in" | "contact";
+// The forms that post here. /api/lead rejects any other name, so adding a form
+// means adding it to SOURCE_LABELS in api/lead.ts as well.
+export type LeadSource = "try" | "sign-in";
+
+// Input maxLength values. Keep in step with FIELD_LIMITS in api/lead.ts, which
+// rejects anything longer.
+export const LEAD_LIMITS = {
+  name: 100,
+  email: 254,
+  company: 120,
+  entities: 40,
+  message: 2000,
+} as const;
 
 export type LeadFields = {
   source: LeadSource;
@@ -15,6 +27,8 @@ export type LeadFields = {
   entities?: string;
   message?: string;
   nash_hp?: string;
+  /** Cloudflare Turnstile token from useTurnstile(); absent while Turnstile is off. */
+  turnstileToken?: string;
 };
 
 export type LeadResult = { ok: true } | { ok: false; error: string };
