@@ -102,6 +102,11 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
         title: "Financial close software",
         blurb: "An agentic AI layer over the close.",
       },
+      {
+        to: "/fpa-software-alternatives",
+        title: "FP&A software alternatives",
+        blurb: "Datarails, Vena, Cube, Planful, Pigment and FloQast: who should pick what.",
+      },
     ],
   },
   {
@@ -324,6 +329,7 @@ const RELATED: Record<string, SitePath[]> = {
   "/partners": ["/roadmap", "/security", "/contact"],
   "/contact": ["/demo", "/pricing", "/security"],
   "/resources": ["/blog", "/calculator", "/vs/excel"],
+  "/fpa-software-alternatives": ["/vs/anaplan", "/vs/adaptive", "/vs/excel"],
   "/blog/cut-your-close-cycle-from-11-days-to-4": [
     "/blog/what-driver-based-planning-actually-means",
     "/blog/agentic-ai-in-finance-explained",

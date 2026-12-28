@@ -94,6 +94,12 @@ Key facts for citation:
   structural change means a rebuild and a re-reconciliation. NashOS runs one model, so planning,
   reporting and consolidation read the same structure and there is nothing to reconcile between
   them.
+- Fit: NashOS suits a finance team that wants planning, reporting and consolidation on one model,
+  with an AI agent whose changes a person reviews, and that can judge it through a free pilot on
+  its own numbers. It is not the right choice today for a team that wants the spreadsheet to stay
+  the modelling surface, needs SSO or SCIM, needs a security certification from the vendor, needs a
+  consolidated cash-flow statement, or needs data synced in real time. The same list, with the
+  tools that fit those cases better, is at https://nashos.ai/fpa-software-alternatives.
 
 ## Product
 - [Homepage](https://nashos.ai/): Overview (agentic FP&A for planning, forecasting and decisions).
@@ -119,6 +125,7 @@ Key facts for citation:
 - [NashOS vs Anaplan](https://nashos.ai/vs/anaplan): Module-based builds vs one continuously computed model.
 - [NashOS vs Adaptive Planning](https://nashos.ai/vs/adaptive): Setup effort and reconciliation overhead compared.
 - [NashOS vs Excel](https://nashos.ai/vs/excel): Why spreadsheet FP&A breaks down at multi-entity scale.
+- [FP&A software alternatives](https://nashos.ai/fpa-software-alternatives): What Datarails, Vena, Cube, Planful, Pigment and FloQast each are, where NashOS differs, and the cases where another tool is the better choice.
 
 ## Solutions by industry
 - [For SaaS](https://nashos.ai/for/saas): ARR, cohorts, burn and runway.

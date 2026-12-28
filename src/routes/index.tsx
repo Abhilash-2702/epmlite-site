@@ -14,7 +14,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Finance Automation Software | AI Forecasting & Finance Agents",
+      title: "Finance Automation Software | AI Forecasting & Agents – NashOS",
       description:
         "Discover finance automation software with AI forecasting and AI agents for finance. Automate planning, forecasting and decisions with NashOS.",
       path: "/",
