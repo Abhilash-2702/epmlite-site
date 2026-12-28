@@ -256,6 +256,19 @@ QuickBooks Online and Stripe have been shown with test accounts only. ODBC is no
 NashOS's standard hosting today. No connector syncs in real time: loads run by hand or on a
 schedule.
 
+**TallyPrime (in pilot, not one of the ten engines above):** Source:
+https://nashos.ai/fpa-software-for-tally. A Tally connector is in pilot and is not generally
+available or self-serve. A read-only agent runs on the Windows machine where TallyPrime runs, reads
+Tally's own XML interface on that machine and sends the data out over HTTPS to the customer's
+NashOS environment; no inbound port is opened and the agent refuses any request that is not a
+Tally export. The pilot reads one company whose books are kept in rupees: ledger groups, ledgers,
+monthly balances (April to March year), vouchers and bill-wise outstandings. Each month has to pass
+three checks before anything is written (the trial balance foots, the vouchers tie to the ledger
+balances, the balance sheet balances). Not yet verified on live books: cost-centre allocations,
+multi-currency ledgers, integrated inventory, and several Tally companies in one consolidation. No
+cash-flow lines are loaded from Tally. NashOS never writes to Tally and is not accounting, GST or
+compliance software.
+
 Every inbound load is validated before anything is written, and each connector keeps the source
 rows of its three most recent runs, each with the cell it landed on (entity, account, period, year
 and scenario) or the reason it was rejected, so a bad load is visible before it reaches a report.
@@ -454,6 +467,7 @@ rather than listed as a fixed price.
 - https://nashos.ai/for/consulting
 - https://nashos.ai/for/manufacturing
 - https://nashos.ai/for/hardware
+- https://nashos.ai/fpa-software-for-tally
 
 ### Company
 - https://nashos.ai/about

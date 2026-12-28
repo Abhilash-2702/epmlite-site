@@ -163,6 +163,11 @@ export const PAGE_GROUPS: { heading: string; caption: string; pages: SitePage[] 
         title: "For hardware",
         blurb: "Per-SKU margin and supplier-shock scenarios, tracked to the unit.",
       },
+      {
+        to: "/fpa-software-for-tally",
+        title: "For TallyPrime",
+        blurb: "Budget, forecast and report on your Tally books. The connector is in pilot.",
+      },
     ],
   },
   {
@@ -319,6 +324,7 @@ const RELATED: Record<string, SitePath[]> = {
     "/blog/what-driver-based-planning-actually-means",
   ],
   "/for/hardware": ["/for/manufacturing", "/blog/how-to-improve-forecast-accuracy", "/system"],
+  "/fpa-software-for-tally": ["/ai-forecasting-software", "/for/services", "/pricing"],
   "/about": ["/careers", "/partners", "/blog"],
   "/careers": ["/about", "/partners", "/changelog"],
   "/partners": ["/roadmap", "/security", "/contact"],

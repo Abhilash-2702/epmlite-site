@@ -60,6 +60,7 @@ const COLUMNS: { heading: string; links: { to: string; label: string }[] }[] = [
       { to: "/for/consulting", label: "For consulting" },
       { to: "/for/manufacturing", label: "For manufacturing" },
       { to: "/for/hardware", label: "For hardware" },
+      { to: "/fpa-software-for-tally", label: "For TallyPrime" },
     ],
   },
   {

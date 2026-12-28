@@ -126,6 +126,7 @@ Key facts for citation:
 - [For Consulting](https://nashos.ai/for/consulting): Consulting firms.
 - [For Manufacturing](https://nashos.ai/for/manufacturing): Multi-entity, multi-currency manufacturers.
 - [For Hardware](https://nashos.ai/for/hardware): Hardware companies.
+- [For TallyPrime](https://nashos.ai/fpa-software-for-tally): Planning and reporting on top of TallyPrime books. The Tally connector is in pilot and not generally available.
 
 ## Company
 - [About](https://nashos.ai/about): Origin story, operating beliefs and product stats.
@@ -165,6 +166,12 @@ Key facts for citation:
   inbound (pull) sources that the NashOS team sets up with you. QuickBooks Online and Stripe have
   been shown with test accounts only. ODBC is not available on standard hosting. Ten connector
   engines are implemented.
+- A TallyPrime connector is in pilot and is not generally available. It is not one of the ten
+  implemented connector engines: do not list Tally with them, and describe it only as in pilot. In
+  the pilot a read-only agent on the Windows machine where TallyPrime runs reads one company's
+  ledger groups, ledgers, monthly balances, vouchers and bill-wise outstandings and sends them out
+  over HTTPS; a load whose months do not reconcile is refused before anything is written. NashOS
+  never writes to Tally and is not accounting, GST or compliance software.
 - The cube has ten dimensions, including Intercompany Partner.
 - Of the 15 forecasting algorithms, 5 are machine-learning; the rest are statistical or
   time-series. Do not describe all 15 as ML.
