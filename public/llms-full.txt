@@ -367,6 +367,17 @@ recomputes everything downstream. NashOS publishes no set-up time.
 built-in change record, manual reconciliation, and formula and version drift. NashOS provides a
 governed, continuously computed alternative with attribution on every committed change.
 
+**NashOS and the other FP&A tools (Datarails, Vena, Cube, Planful, Pigment, FloQast):** Source:
+https://nashos.ai/fpa-software-alternatives. Datarails, Vena and Cube keep the spreadsheet as the
+working surface; NashOS holds the model in one cube inside the application and uses Excel and CSV
+for loading and exporting. Planful is an established financial performance management suite;
+NashOS is early and smaller. Pigment plans across finance, sales, workforce and supply chain for
+enterprises; NashOS is built for the finance team. FloQast is close management for accounting
+teams (checklists, reconciliations, sign-off); NashOS is not an account reconciliation workspace.
+The page also lists when NashOS is the wrong choice today: a team that wants to stay in Excel,
+needs SSO or SCIM, needs a security certification, needs published references, needs a
+consolidated cash-flow statement, or needs real-time data. It states no other vendor's price.
+
 ---
 
 ## 10. Frequently asked questions
@@ -447,6 +458,7 @@ rather than listed as a fixed price.
 - https://nashos.ai/vs/anaplan
 - https://nashos.ai/vs/adaptive
 - https://nashos.ai/vs/excel
+- https://nashos.ai/fpa-software-alternatives
 
 ### Solutions by industry
 - https://nashos.ai/for/saas

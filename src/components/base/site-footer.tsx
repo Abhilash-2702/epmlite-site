@@ -39,6 +39,7 @@ const COLUMNS: { heading: string; links: { to: string; label: string }[] }[] = [
       { to: "/vs/adaptive", label: "vs Adaptive" },
       { to: "/vs/excel", label: "vs Excel" },
       { to: "/financial-close-software", label: "Close software" },
+      { to: "/fpa-software-alternatives", label: "Alternatives" },
     ],
   },
   {
