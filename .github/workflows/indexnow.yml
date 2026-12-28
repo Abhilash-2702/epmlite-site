@@ -1,0 +1,44 @@
+# Tells Bing and the other IndexNow search engines that pages changed, a few minutes after a
+# release to main, once Vercel has had time to put it live. Bing's index is also what ChatGPT's
+# search and Copilot read. The why is in docs/ai-search.md; the work is scripts/indexnow.mjs.
+#
+# Nothing here is secret: the IndexNow key is public by design (public/<key>.txt).
+# To send by hand: Actions tab, this workflow, "Run workflow".
+name: Tell search engines about the release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Give Vercel time to put the release live
+        if: github.event_name == 'push'
+        run: sleep 180
+
+      # The script sends nothing until the live site serves the key file, so a slow release
+      # is retried rather than reported to the search engines too early.
+      - name: Send the sitemap's pages to IndexNow
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node scripts/indexnow.mjs; then exit 0; fi
+            echo "Attempt $attempt did not go through. Waiting a minute."
+            sleep 60
+          done
+          exit 1

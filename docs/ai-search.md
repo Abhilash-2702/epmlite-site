@@ -52,13 +52,14 @@ reading, not a verdict.
 
 ## After every release that adds or changes pages
 
-1. Wait until the release is live.
-2. `node scripts/indexnow.mjs` (all sitemap pages) or `node scripts/indexnow.mjs /new-page`.
-   It checks that the live site serves the key file and sends nothing if it does not.
-   `--dry-run` prints the list only.
-3. Google does not take part in IndexNow. In Search Console, inspect the new URL and press
+1. Nothing to run for Bing. `.github/workflows/indexnow.yml` waits a few minutes after a change
+   to `src/` or `public/` reaches `main`, then runs `scripts/indexnow.mjs` on every sitemap page.
+   The script checks that the live site serves the key file and sends nothing if it does not.
+   To send by hand: the Actions tab, _Tell search engines about the release_, _Run workflow_;
+   or `node scripts/indexnow.mjs` (`/new-page` for one page, `--dry-run` to print the list only).
+2. Google does not take part in IndexNow. In Search Console, inspect the new URL and press
    _Request indexing_.
-4. Add the page to `public/sitemap.xml`, `public/urllist.txt`, `src/lib/pages.ts`, `public/llms.txt`
+3. Add the page to `public/sitemap.xml`, `public/urllist.txt`, `src/lib/pages.ts`, `public/llms.txt`
    and `public/llms-full.txt` in the same change.
 
 ## Rules
